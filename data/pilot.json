@@ -53739,5 +53739,88 @@
         "thumbnail_file": "models/assemblies/tractor/two-wheel/implements/j4-rear-category1-working-lift/open-cad-studio-isometric.png"
       }
     ]
+  },
+  {
+    "id": "j4-category1-mini-inter-row-cultivator",
+    "name": "Category 1 mini inter-row cultivator",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Discussion construction proposal",
+    "description": "One-sided Category 1 bed-edge cultivator with a 100 mm replaceable flat hoe share, a sliding shielded carrier and a three-position gauge wheel. The trip shank uses a retained sacrificial pin envelope and a separate rearward travel stop.",
+    "tags": [
+      "tractor",
+      "inter-row cultivation",
+      "depth adjustment",
+      "gauge wheel",
+      "Category 1",
+      "potato",
+      "carrot"
+    ],
+    "aliases": [
+      "J4 bed-edge hoe",
+      "C19 mini cultivator"
+    ],
+    "variant": "Potato setting, nominal depth",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/two-wheel/implements",
+    "file": "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/j4-category1-mini-inter-row-cultivator.dwg",
+    "dimensions": [
+      {
+        "name": "Share width",
+        "value": "100 mm",
+        "evidence": "native readback"
+      },
+      {
+        "name": "Depth index pitch",
+        "value": "16 mm",
+        "evidence": "native bore readback"
+      },
+      {
+        "name": "Gauge wheel",
+        "value": "Ø250 × 80 mm",
+        "evidence": "supplier dimensions and native tyre envelope"
+      },
+      {
+        "name": "Nominal cut on level ground",
+        "value": "30 mm",
+        "evidence": "calculated geometry at −38° J4 lift setting"
+      }
+    ],
+    "model_references": [],
+    "sources": [
+      {
+        "title": "ISO 730 Category 1 interface",
+        "url": "https://www.iso.org/obp/ui/?_escaped_fragment_=iso%3Astd%3Aiso%3A730%3Aed-1%3Aen"
+      },
+      {
+        "title": "K.U.L.T. ARGUS shank and flat share",
+        "url": "https://www.kult-ivation.com/en/produkte/argus-hacksystem.php"
+      },
+      {
+        "title": "Wetherell 1700 gauge wheel and trip parts",
+        "url": "https://static1.squarespace.com/static/57c9b468bebafb1f8b2d9246/t/5d642dd5dee102000108389f/1566846455888/1700%2BManual.pdf"
+      },
+      {
+        "title": "Bigham 889 replaceable shear bolt",
+        "url": "https://irp.cdn-website.com/cd58bdfc/files/uploaded/B15-889.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/open-cad-studio-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/j4-category1-mini-inter-row-cultivator.dwg",
+      "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/j4-category1-mini-inter-row-cultivator.md",
+      "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/open-cad-studio-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/open-cad-studio-isometric.png",
+        "view": "OpenCADStudio · Isometric",
+        "alt": "Side-offset cultivator showing gauge wheel, indexed slide and crop shield",
+        "thumbnail_file": "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/open-cad-studio-isometric.png"
+      }
+    ]
   }
 ]
