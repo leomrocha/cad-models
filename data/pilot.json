@@ -53822,5 +53822,401 @@
         "thumbnail_file": "models/assemblies/tractor/two-wheel/implements/j4-category1-mini-inter-row-cultivator/open-cad-studio-isometric.png"
       }
     ]
+  },
+  {
+    "id": "ose-bobcat-2017-10-23-operating",
+    "name": "Open Source Ecology Bobcat quick attach",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Implement receiver, guide, levers and locking wedges from the original OSE FreeCAD solids. The pickup and roll path is reconstructed. The source geometry licence remains unresolved.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "42 in MicroTrac interface, 23 October 2017"
+    ],
+    "variant": "42 in MicroTrac interface, 23 October 2017",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/ose-bobcat-2017-10-23-operating.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "OSE Bobcat quick-attach technical record",
+        "url": "https://wiki.opensourceecology.org/wiki/Bobcat_Standard_Quick_Attach"
+      },
+      {
+        "title": "OSE original male FreeCAD file history",
+        "url": "https://wiki.opensourceecology.org/wiki/File:Bobcat_QA_v3.fcstd"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/retained-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/ose-bobcat-2017-10-23-operating.dwg",
+      "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/ose-bobcat-2017-10-23-operating.md",
+      "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/retained-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/retained-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the retained plate and wedge locks",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/ose-bobcat-2017-10-23-operating/retained-isometric.png"
+      }
+    ]
+  },
+  {
+    "id": "land-pride-qh30-dt55-operating",
+    "name": "Land Pride QH30 quick hitch and DT55 ditcher coupling",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "QH30 U-frame, three implement-side hooks, two lower lock arms, release handles and the DT55 mast. The DWG reconstructs operating geometry from the manuals and inferred part profiles.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category III, DT55 serial 407821 and later"
+    ],
+    "variant": "Category III, DT55 serial 407821 and later",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/land-pride-qh30-dt55-operating.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Land Pride QH30 parts manual 320-003P",
+        "url": "https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/320-003p.pdf"
+      },
+      {
+        "title": "Land Pride DT55 operator manual 324-053M",
+        "url": "https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/324-053m.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/seated-locked-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/land-pride-qh30-dt55-operating.dwg",
+      "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/land-pride-qh30-dt55-operating.md",
+      "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/seated-locked-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/seated-locked-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the ditcher mast seated in the locked quick hitch",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/land-pride-qh30-dt55-operating/seated-locked-isometric.png"
+      }
+    ]
+  },
+  {
+    "id": "pavarini-rapid-kar16-category2-operating",
+    "name": "Pavarini RAPID KAR 16 Category 2 link coupler",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Handed lower hooks, threaded upper hook, implement balls, pins, keepers and actuator geometry. The model reuses measured lower-ball solids from the standards reference and reconstructs the hook profiles and operating positions.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category 2, M27 × 3 upper hook"
+    ],
+    "variant": "Category 2, M27 × 3 upper hook",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/pavarini-rapid-kar16-category2-operating.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Pavarini general catalogue, 6 September 2021, PDF pp. 59–61",
+        "url": "https://www.pavarinicomponents.com/media/docs/Catalogo-generale-General-catalogue_2021-09-06-094512_wmmm.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/seated-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/pavarini-rapid-kar16-category2-operating.dwg",
+      "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/pavarini-rapid-kar16-category2-operating.md",
+      "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/seated-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/seated-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the KAR 16 hooks and seated balls",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/pavarini-rapid-kar16-category2-operating/seated-isometric.png"
+      }
+    ]
+  },
+  {
+    "id": "deere-8r-front-cat2-operating-reconstruction-r2",
+    "name": "John Deere 8R front linkage and F310R/F350R mower headstock",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Front linkage, A-frame adapter and mower cradle mounting geometry. The DWG reuses native ISO reference pin solids and reconstructs the linkage and headstock from Deere assembly photographs.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category 2, adapter-equipped front linkage"
+    ],
+    "variant": "Category 2, adapter-equipped front linkage",
+    "materials": null,
+    "standards": null,
+    "revision": 2,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/deere-8r-front-cat2-operating-reconstruction-r2.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Deere front hitch reference image r4a062421",
+        "url": "https://salesmanual.deere.com/customer/sales/salesmanual/images/NA/hay_forage/features_attachment/moco/f310r_f350r_fm_moco/f300r_front_hitch_r4a062421_275x200.jpg"
+      },
+      {
+        "title": "Deere front hitch reference image r4a062427",
+        "url": "https://salesmanual.deere.com/customer/sales/salesmanual/images/NA/hay_forage/features_attachment/moco/f310r_f350r_fm_moco/f300r_front_hitch_r4a062427_275x200.jpg"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/view-retained.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/deere-8r-front-cat2-operating-reconstruction-r2.dwg",
+      "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/deere-8r-front-cat2-operating-reconstruction-r2.md",
+      "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/view-retained.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/view-retained.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the retained front linkage and mower headstock",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/deere-8r-front-cat2-operating-reconstruction-r2/view-retained.png"
+      }
+    ]
+  },
+  {
+    "id": "deere-5075e-rc6r-release-r2",
+    "name": "John Deere 5075E rear linkage and RC6R rotary cutter",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Rear linkage, three direct-pin connections and RC6R mounting shoes. The DWG reconstructs the pin and keeper engagement in separate operating positions.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category 2 direct pins, telescopic draft links"
+    ],
+    "variant": "Category 2 direct pins, telescopic draft links",
+    "materials": null,
+    "standards": null,
+    "revision": 2,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/deere-5075e-rc6r-release-r2.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "John Deere RC6R manufacturer photograph",
+        "url": "https://www.deere.com.mx/assets/images/region-3/products/hay-and-forage/rotary-cutters/rc6r/RC6R_2_large_3a8c0a24b9d3d49f16faeec28739f0313084602b.jpg"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/native-retained-lower-detail-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/deere-5075e-rc6r-release-r2.dwg",
+      "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/deere-5075e-rc6r-release-r2.md",
+      "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/native-retained-lower-detail-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/native-retained-lower-detail-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric detail of a retained lower hitch pin and mounting shoe",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/deere-5075e-rc6r-release-r2/native-retained-lower-detail-isometric.png"
+      }
+    ]
+  },
+  {
+    "id": "kubota-bx23s-land-pride-ca1548-operating",
+    "name": "Kubota BX23S rear linkage and Land Pride CA1548 aerator",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Three-point linkage, direct hitch pins, Land Pride aerator mounting plates and representative working body. The reconstructed linkage uses the ISO reference axes, nominal bore diameters and opening widths.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category 1 direct pins"
+    ],
+    "variant": "Category 1 direct pins",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/kubota-bx23s-land-pride-ca1548-operating.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Kubota BX Series matched implement table",
+        "url": "https://www.kubotausa.com/docs/default-source/lp-pdfs/01-bx-series-lp-implements.pdf"
+      },
+      {
+        "title": "Land Pride CA15 operator manual 325-091M",
+        "url": "https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/325-091m.pdf"
+      },
+      {
+        "title": "Land Pride CA15 parts manual 325-091P",
+        "url": "https://cdn-assets.landpride.com/ari/attach/lp/public/manuals/325-091p.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/retained-raised-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/kubota-bx23s-land-pride-ca1548-operating.dwg",
+      "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/kubota-bx23s-land-pride-ca1548-operating.md",
+      "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/retained-raised-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/retained-raised-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the CA1548 attached to the raised BX23S linkage",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/kubota-bx23s-land-pride-ca1548-operating/retained-raised-isometric.png"
+      }
+    ]
+  },
+  {
+    "id": "sonalika-di22-kuhn-el42-1n-operating-r2",
+    "name": "Sonalika DI-22 S1 rear linkage and KUHN EL42 tiller",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Category 1N linkage and KUHN EL42 hitch frame with the yokes on the inside. The tractor-side geometry is reconstructed from the DI-22 family; the KUHN manual gives 400 mm lower and 390 mm vertical hitch spacing.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Category 1N candidate pairing"
+    ],
+    "variant": "Category 1N candidate pairing",
+    "materials": null,
+    "standards": null,
+    "revision": 2,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/sonalika-di22-kuhn-el42-1n-operating-r2.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Sonalika DI-22 Gardentrac S1 manufacturer brochure",
+        "url": "https://www.sonalika.com/media/product-brochure/gt-22-4wd-1768301938.pdf#page=2"
+      },
+      {
+        "title": "KUHN EL42 operator manual, pp. 25–27",
+        "url": "https://content.storefront7.co.za/stores/za.co.storefront7.rovic/uploads/kuhn/02-soil-preparation/03-power-tillers/el-42.pdf#page=28"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/06_raised.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/sonalika-di22-kuhn-el42-1n-operating-r2.dwg",
+      "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/sonalika-di22-kuhn-el42-1n-operating-r2.md",
+      "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/06_raised.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/06_raised.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the raised Category 1N linkage and tiller",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/sonalika-di22-kuhn-el42-1n-operating-r2/06_raised.png"
+      }
+    ]
+  },
+  {
+    "id": "schneider-125018100-125019000-operating",
+    "name": "Schneider Category II S A-frame coupling",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Operating reconstruction",
+    "description": "Tractor triangle, implement triangle and latch reconstructed in five operating positions from Schneider drawings and product literature. The saved DWG contains closed mesh bodies and named operating views.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "operating reconstruction"
+    ],
+    "aliases": [
+      "Tractor triangle 125.018.100 and implement triangle 125.019.000"
+    ],
+    "variant": "Tractor triangle 125.018.100 and implement triangle 125.019.000",
+    "materials": null,
+    "standards": null,
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/schneider-125018100-125019000-operating.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Schneider tractor triangle drawing 125.018.100",
+        "url": "https://www.schneider-fc.com/fileadmin/bilder/Produkte_Agrar/Schlepperdeiecke/125.018.100_Schlepperdreieck-Kat.IIS_EN.pdf"
+      },
+      {
+        "title": "Schneider implement triangle drawing 125.019.000",
+        "url": "https://www.schneider-fc.com/fileadmin/bilder/Produkte_Agrar/Schlepperdeiecke/125.019.000_Geraetedreieck_Kat_I-III_EN.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/ocs-retained-latch-detail-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/schneider-125018100-125019000-operating.dwg",
+      "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/schneider-125018100-125019000-operating.md",
+      "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/ocs-retained-latch-detail-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/ocs-retained-latch-detail-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric detail of the retained Schneider A-frame latch",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/ocs-retained-latch-detail-isometric.png"
+      }
+    ]
   }
 ]
