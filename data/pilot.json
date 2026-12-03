@@ -54320,5 +54320,316 @@
         "thumbnail_file": "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-oem-fixed.png"
       }
     ]
+  },
+  {
+    "id": "iso11001-1-2016-category-2n",
+    "name": "ISO 11001-1:2016 U-frame coupler, Category 2N",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Seated frame, implement hitch and lower latches. The actuator bearing supports have a 75.924 mm mounting gap.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-1",
+      "Category 2N U-frame coupler"
+    ],
+    "variant": "Category 2N",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-1:2016"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/iso11001-1-2016-category-2n.dwg",
+    "dimensions": null,
+    "model_references": [
+      "land-pride-qh30-dt55-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-1:2016",
+        "url": "https://www.iso.org/standard/60879.html"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/seated-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/iso11001-1-2016-category-2n.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/iso11001-1-2016-category-2n.md",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/seated-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-2n/seated-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the U-frame coupler, Category 2N"
+      }
+    ]
+  },
+  {
+    "id": "iso11001-1-2016-category-3",
+    "name": "ISO 11001-1:2016 U-frame coupler, Category 3",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Seated frame, implement hitch and lower latches. The upper-hook lead-in measures 21 mm against the required 48 mm minimum. The upper-hook land measures 0 mm against the required 8.6 mm minimum.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-1",
+      "Category 3 U-frame coupler"
+    ],
+    "variant": "Category 3",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-1:2016"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/iso11001-1-2016-category-3.dwg",
+    "dimensions": null,
+    "model_references": [
+      "land-pride-qh30-dt55-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-1:2016",
+        "url": "https://www.iso.org/standard/60879.html"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/seated-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/iso11001-1-2016-category-3.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/iso11001-1-2016-category-3.md",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/seated-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-3/seated-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the U-frame coupler, Category 3"
+      }
+    ]
+  },
+  {
+    "id": "iso11001-1-2016-category-4n",
+    "name": "ISO 11001-1:2016 U-frame coupler, Category 4N",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Seated frame, implement hitch and lower latches. The lower socket overhang is 158.920 mm against the 130 mm maximum. The upper spring straps intersect the release cranks.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-1",
+      "Category 4N U-frame coupler"
+    ],
+    "variant": "Category 4N",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-1:2016"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/iso11001-1-2016-category-4n.dwg",
+    "dimensions": null,
+    "model_references": [
+      "land-pride-qh30-dt55-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-1:2016",
+        "url": "https://www.iso.org/standard/60879.html"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/seated-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/iso11001-1-2016-category-4n.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/iso11001-1-2016-category-4n.md",
+      "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/seated-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/iso11001-1-2016-category-4n/seated-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the U-frame coupler, Category 4N"
+      }
+    ]
+  },
+  {
+    "id": "iso11001-2-1993-category-2",
+    "name": "ISO 11001-2:1993 A-frame coupler, Category 2",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Retained tractor-side frame, implement triangle and latch. The transverse brace opening measures 58 mm against the required 70.33 mm.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-2",
+      "Category 2 A-frame coupler"
+    ],
+    "variant": "Category 2",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-2:1993"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/iso11001-2-1993-category-2.dwg",
+    "dimensions": null,
+    "model_references": [
+      "schneider-125018100-125019000-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-2:1993",
+        "url": "https://www.iso.org/standard/18982.html"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/retained-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/iso11001-2-1993-category-2.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/iso11001-2-1993-category-2.md",
+      "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/retained-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/iso11001-2-1993-category-2/retained-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the A-frame coupler, Category 2"
+      }
+    ]
+  },
+  {
+    "id": "iso11001-3-2009-category-2n",
+    "name": "ISO 11001-3:2009 link coupler, Category 2N",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Retained assembly with 68 solids, including three hooks, implement balls, pins and latch parts. Seat contact, retention interference, release clearance and moving-part checks remain open.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-3",
+      "Category 2N link coupler"
+    ],
+    "variant": "Category 2N",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-3:2009"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2n/iso11001-3-2009-category-2n.dwg",
+    "dimensions": null,
+    "model_references": [
+      "pavarini-rapid-kar16-category2-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-3:2009",
+        "url": "https://www.iso.org/standard/42848.html"
+      }
+    ],
+    "thumbnail_file": null,
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2n/iso11001-3-2009-category-2n.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2n/iso11001-3-2009-category-2n.md"
+    ],
+    "previews": []
+  },
+  {
+    "id": "iso11001-3-2009-category-2",
+    "name": "ISO 11001-3:2009 link coupler, Category 2",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Work in progress",
+    "description": "Retained assembly with three hooks, implement balls, pin-type lower mounts and retainers. The lower release hardware intersects the catches. The upper release lever intersects the pin and linchpin during actuation.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "coupling",
+      "three-point hitch",
+      "work in progress"
+    ],
+    "aliases": [
+      "ISO 11001-3",
+      "Category 2 link coupler"
+    ],
+    "variant": "Category 2",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 11001-3:2009"
+      }
+    ],
+    "revision": 1,
+    "needs_information": true,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/iso11001-3-2009-category-2.dwg",
+    "dimensions": null,
+    "model_references": [
+      "pavarini-rapid-kar16-category2-operating"
+    ],
+    "sources": [
+      {
+        "title": "ISO 11001-3:2009",
+        "url": "https://www.iso.org/standard/42848.html"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/retained-isometric.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/iso11001-3-2009-category-2.dwg",
+      "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/iso11001-3-2009-category-2.md",
+      "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/retained-isometric.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/iso11001-3-2009-category-2/retained-isometric.png",
+        "view": "Isometric",
+        "alt": "Isometric view of the link coupler, Category 2"
+      }
+    ]
   }
 ]
