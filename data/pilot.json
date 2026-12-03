@@ -54218,5 +54218,54 @@
         "thumbnail_file": "models/assemblies/tractor/attachment-linkages/schneider-125018100-125019000-operating/ocs-retained-latch-detail-isometric.png"
       }
     ]
+  },
+  {
+    "id": "ringfeder-5050-b-nz-msd-seated-r33",
+    "name": "Ringfeder 5050 B-NZ-msd and D50 drawbar eye",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Seated assembly",
+    "description": "Seated assembly with the D50 drawbar eye and coupling bolt down. OpenCADStudio readback verified 28 components in the saved position.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "trailer coupling",
+      "drawbar eye"
+    ],
+    "aliases": [
+      "Ringfeder 5050",
+      "14991608",
+      "6991394",
+      "D50"
+    ],
+    "variant": "5050 B-NZ-msd, drawing issue f, 6991394 drawbar eye",
+    "materials": null,
+    "standards": null,
+    "revision": 33,
+    "needs_information": false,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/ringfeder-5050-b-nz-msd-seated-r33.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Ringfeder drawing P 14991608-info, issue f",
+        "url": "https://www.ringfeder-rf.com/globalassets/inriver/resources/ringfeder-coupling-5050-b-nz-msd---info-drawing---14991608.pdf"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/seated-r33.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/ringfeder-5050-b-nz-msd-seated-r33.dwg",
+      "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/ringfeder-5050-b-nz-msd-seated-r33.md",
+      "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/seated-r33.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/seated-r33.png",
+        "view": "Isometric",
+        "alt": "Seated Ringfeder coupling with a detail of the upper guide and swivel casting",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/seated-r33.png"
+      }
+    ]
   }
 ]
