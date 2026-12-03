@@ -54267,5 +54267,58 @@
         "thumbnail_file": "models/assemblies/tractor/attachment-linkages/ringfeder-5050-b-nz-msd-seated-r33/seated-r33.png"
       }
     ]
+  },
+  {
+    "id": "faster-2p508-4-12g-f-c-fixed",
+    "name": "Faster P508 hydraulic multi-coupler, fixed half",
+    "kind": "subassembly",
+    "subject": "Subassemblies",
+    "state": "Fixed half in manufacturer placement",
+    "description": "Fixed half of the 2P508-4-12G F C hydraulic multi-coupler with a long U lever, four ½-inch BSP female ports, safety lock and dust cover. The DWG contains 32 named component layers in the manufacturer’s STEP placement.",
+    "tags": [
+      "tractor",
+      "agricultural attachment",
+      "hydraulic coupling",
+      "quick coupling"
+    ],
+    "aliases": [
+      "MultiFaster P508",
+      "2P508-4-12G F C",
+      "HG.010600"
+    ],
+    "variant": "2P508-4-12G F C",
+    "materials": null,
+    "standards": [
+      {
+        "designation": "ISO 1179-1",
+        "relationship": "BSP female port thread"
+      }
+    ],
+    "revision": 35,
+    "needs_information": false,
+    "category_path": "assemblies/tractor/attachment-linkages",
+    "file": "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-2p508-4-12g-f-c-fixed.dwg",
+    "dimensions": null,
+    "model_references": [],
+    "sources": [
+      {
+        "title": "Faster MultiFaster configurator, STEP export for 2P508-4-12G F C",
+        "url": "https://www.fastercouplings.com/multifaster/configurator"
+      }
+    ],
+    "thumbnail_file": "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-oem-fixed.png",
+    "package_assets": [
+      "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-2p508-4-12g-f-c-fixed.dwg",
+      "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-2p508-4-12g-f-c-fixed.md",
+      "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-oem-fixed.png"
+    ],
+    "previews": [
+      {
+        "file": "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-oem-fixed.png",
+        "view": "Isometric",
+        "alt": "Faster P508 fixed plate with four hydraulic couplings, U lever and dust cover",
+        "thumbnail_file": "models/assemblies/tractor/attachment-linkages/faster-2p508-4-12g-f-c-fixed/faster-oem-fixed.png"
+      }
+    ]
   }
 ]
