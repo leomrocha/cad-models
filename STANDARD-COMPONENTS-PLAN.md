@@ -246,3 +246,7 @@ Generated SKF PCM 202315 E and PCMF 202315 E representatives for the cylindrical
 ### Item 4.4 continuation. Crowned yoke track roller
 
 Generated one INA LR203NPPU representative. IFC readback verified the Ø17 mm bore, Ø47 mm maximum outside diameter, 12 mm width, R500 mm axial crown and closed annular topology. The model represents the mounting and running surfaces as one envelope. [Schaeffler track roller drawing and dimension table](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/prg_us_us.pdf#page=84)
+
+### Item 4.4 continuation. Closed linear ball bush
+
+Generated one THK LM20UU mounting envelope. IFC readback verified its Ø20 mm shaft opening, Ø32 mm outside diameter, 42 mm overall width and both Ø30.5 × 1.6 mm retaining grooves across a 30.5 mm outside span. The generator uses the THK LM series drawing and treats [ISO 10285:2007](https://www.iso.org/standard/32465.html) as the reference for boundary dimensions and tolerances. [THK catalogue, Model LM](https://tech.thk.com/en/products/pdf/en_a04_042.pdf)
