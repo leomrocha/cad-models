@@ -408,3 +408,7 @@ Generated one MS35335-33 representative from revision H and checked both ends of
 ### Item 4.2 continuation. Internal and external tooth lock washer
 
 Generated one MS45904-818 representative from the zinc-nickel series of MS45904C. The recipe covers all 25 current dash numbers listed in Table I. Sculta adds two staggered rows to a single rim. IFC readback at the representative and two size endpoints verified one closed solid, the rim thickness, the bore and outside diameter, and both rows of 12 twisted teeth. The tooth shape, twist and count are selected CAD geometry. [MS45904C, Table I and Figure 1](https://quicksearch.dla.mil/Transient/A7D455660BBA413B90662914EC3CB4D8.pdf)
+
+### Item 4.2 continuation. Conical spring washer
+
+Generated one DIN 6796 M10 free-state representative from the Böllhoff engineering sheet. The local recipe covers 12 nominal sizes. Sculta revolves the closed section with parallel conical faces. The generator calculates the slope from the selected free height and the thickness normal to the conical faces. IFC readback at M3, M10 and M24 verified a closed annulus, both diameters, the height relative to the outer bearing edge and the normal stock thickness. The CAD uses sharp section edges and the midpoint of the documented free-height range. [DIN 6796:2009-08](https://www.dinmedia.de/en/standard/din-6796/118048617), [Böllhoff engineering sheet](https://eshop.boellhoff.cz/out/media/pdf/DIN_6796_Stahl_Federstahl_mz___en.pdf)

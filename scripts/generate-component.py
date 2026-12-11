@@ -94,6 +94,7 @@ PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
 COUNTERSUNK_WASHER_DRAWING = "MS20002E"
 SPRING_WASHER_DRAWING = "MS35338L"
+CONICAL_WASHER_STANDARD = "DIN 6796:2009-08"
 INTERNAL_TOOTH_WASHER_DRAWING = "MS35333K"
 EXTERNAL_TOOTH_WASHER_DRAWING = "MS35335H"
 DUAL_TOOTH_WASHER_DRAWING = "MS45904C"
@@ -749,6 +750,8 @@ def bored_component(dimensions, size, standard):
         return countersunk_washer(dimensions, size, standard)
     if standard == SPRING_WASHER_DRAWING:
         return spring_washer(dimensions, size, standard)
+    if standard == CONICAL_WASHER_STANDARD:
+        return conical_washer(dimensions, size, standard)
     if standard in TOOTH_WASHER_STANDARDS:
         return tooth_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
@@ -1734,6 +1737,31 @@ def spring_washer(dimensions, size, standard):
     return f'units("mm")\ncomponent = sweep({section}, {path}, twist={twist})\n', result
 
 
+def conical_washer(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    inner = positive_mm(row["bore_mm"], "Bore diameter") / 2
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    thickness = positive_mm(row["stock_thickness_mm"], "Stock thickness normal to the cone")
+    height_min = positive_mm(row["height_min_mm"], "Minimum free height")
+    height_max = positive_mm(row["height_max_mm"], "Maximum free height")
+    if not inner < outer or not thickness < height_min <= height_max:
+        raise ValueError("The free height and diameters must accommodate a conical section")
+    height = (height_min + height_max) / 2
+    span = outer - inner
+    # Solve h = rise + thickness * hypot(1, rise / span).
+    height_difference = (height - thickness) * (height + thickness)
+    rise = height_difference / (height + thickness * math.hypot(1, math.sqrt(height_difference) / span))
+    axial = height - rise
+    profile = [(outer, 0), (outer, axial), (inner, height), (inner, rise), (outer, 0)]
+    result.update(bore_mm=2 * inner, outside_diameter_mm=2 * outer, stock_thickness_mm=thickness,
+                  free_height_mm=height, free_height_limits_mm=[height_min, height_max],
+                  cone_slope_deg=math.degrees(math.atan2(rise, span)), material=row["material"],
+                  surface_finish=row["surface_finish"],
+                  datum="Outer bearing edge Z = 0 mm, inner edge raised in +Z",
+                  representation="Conical spring washer in the free state, with parallel conical faces and sharp edges")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
 def tooth_washer(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_number(row["bore_in"], "Bore (in)") * MM_PER_INCH
@@ -2133,7 +2161,7 @@ def main():
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
-        "spring-washer": (SPRING_WASHER_DRAWING,),
+        "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
