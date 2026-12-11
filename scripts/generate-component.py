@@ -2481,6 +2481,37 @@ def bearing_locknut(dimensions, size, standard):
     return script + "\n", result
 
 
+def bearing_locking_clip(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Clip width")
+    span = positive_mm(row["inside_span_mm"], "Inside span between legs")
+    length = positive_mm(row["axial_height_mm"], "Axial height")
+    hole = positive_mm(row["hole_diameter_mm"], "Bolt hole diameter")
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    if stock >= length or hole >= min(width, span):
+        raise ValueError("The clip needs projecting legs and a bolt hole within its web")
+
+    inner = span / 2
+    outer = inner + stock
+    # Each outer quarter circle ends at the square inner bend, keeping the
+    # axial and transverse dimensions of the straight web and legs exact.
+    arc = [(stock - stock * math.sin(math.pi * index / 16),
+            inner + stock * math.cos(math.pi * index / 16)) for index in range(9)]
+    profile = ([(length, outer)] + arc + [(x, -y) for x, y in reversed(arc)]
+               + [(length, -outer), (length, -inner), (stock, -inner), (stock, inner), (length, inner)])
+    script = (
+        'units("mm")\n'
+        f"component = extrude2d({profile}, {-width / 2}, {width / 2})"
+        f" | cut(cyl({hole / 2}, {stock + 2}, segs=64, z0=0) | rot(0,90,0) | move(-1,0,0))\n"
+    )
+    result.update(width_mm=width, inside_span_mm=span, overall_span_mm=2 * outer,
+                  axial_height_mm=length, hole_diameter_mm=hole, thickness_mm=stock,
+                  mating_locknut=row["mating_locknut"], clip_bolt=row["clip_bolt"],
+                  datum="Web outside face X = 0 mm, legs along +X, bolt axis centred on Y = Z = 0 mm",
+                  representation="C-section MS bearing locking clip with plain bolt clearance hole and idealized bends")
+    return script, result
+
+
 def bearing_lockwasher(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_mm(row["bore_mm"], "Bore diameter") / 2
@@ -3017,6 +3048,7 @@ def main():
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
+        "bearing-locking-clip": (CLIP_LOCKNUT_STANDARD,),
         "bearing-lockwasher": (BEARING_LOCKWASHER_STANDARD,),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
@@ -3128,6 +3160,8 @@ def main():
                 script, result = disc_spring(dimensions, args.size, standard, args.deflection_mm)
             elif args.command == "bearing-locknut":
                 script, result = bearing_locknut(dimensions, args.size, standard)
+            elif args.command == "bearing-locking-clip":
+                script, result = bearing_locking_clip(dimensions, args.size, standard)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
