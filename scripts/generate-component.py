@@ -36,13 +36,15 @@ INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
 INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
+DOWEL_PIN_STANDARD = "ISO 8734:1997"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS
+PIN_COMMANDS = ("parallel-dowel-pin",)
+LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
 
 
 def positive_number(value, label):
@@ -55,7 +57,7 @@ def positive_mm(value, label):
     return positive_number(value, f"{label} (mm)")
 
 
-def dimension_row(dimensions, standard, size):
+def dimension_row(dimensions, standard, size, *, metric_thread=True):
     if dimensions["standard"] != standard:
         raise ValueError(f"Expected dimension data for {standard}")
     if size not in dimensions["sizes"]:
@@ -64,10 +66,10 @@ def dimension_row(dimensions, standard, size):
     if not isinstance(row["source"], str) or not row["source"].strip():
         raise ValueError(f"{size} requires a dimension source")
     grade = row.get("grade")
-    if standard.startswith("ISO ") and grade not in ("A", "B"):
+    if metric_thread and standard.startswith("ISO ") and grade not in ("A", "B"):
         raise ValueError(f"{size} requires ISO product grade A or B")
     diameter = positive_mm(row["diameter_mm"], "Thread diameter")
-    if standard.startswith("ISO ") and size != f"M{diameter:g}":
+    if metric_thread and standard.startswith("ISO ") and size != f"M{diameter:g}":
         raise ValueError(f"Thread diameter {diameter:g} mm does not match {size}")
     return row, {
         "standard": standard, "size": size, "grade": grade,
@@ -386,6 +388,24 @@ def headless_fastener(dimensions, size, length, standard):
     return f'units("mm")\n{script}\n', result
 
 
+def pin_component(dimensions, size, length, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    check_length(row, size, length, "mm")
+    radius = result["diameter_mm"] / 2
+    chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
+    angle = positive_number(row["chamfer_angle_deg"], "End chamfer angle to axis (deg)")
+    if 2 * chamfer >= length or angle >= 90:
+        raise ValueError("Both chamfers must fit within the pin")
+    end_radius = positive_mm(radius - chamfer * math.tan(math.radians(angle)), "End radius")
+    profile = [(end_radius, 0), (radius, chamfer),
+               (radius, length - chamfer), (end_radius, length)]
+    result.update(length_mm=length, chamfer_length_mm=chamfer, chamfer_angle_deg=angle,
+                  fit=row["fit"], pin_type=row["pin_type"],
+                  datum="First end face Z = 0 mm, opposite end along +Z",
+                  representation="Hardened parallel dowel pin with nominal cylindrical body and chamfered ends")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
 def bored_component(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
@@ -575,6 +595,7 @@ def main():
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
+        "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -613,7 +634,12 @@ def main():
                 if raw_length is None:
                     raise ValueError(f"{standard} requires --length-{units}")
                 length = positive_number(raw_length, f"Length ({units})")
-                build = headed_fastener if args.command in HEADED_COMMANDS else headless_fastener
+                if args.command in PIN_COMMANDS:
+                    build = pin_component
+                elif args.command in HEADED_COMMANDS:
+                    build = headed_fastener
+                else:
+                    build = headless_fastener
                 script, result = build(dimensions, args.size, length, standard)
             else:
                 script, result = bored_component(dimensions, args.size, standard)

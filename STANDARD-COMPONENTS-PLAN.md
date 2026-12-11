@@ -171,3 +171,7 @@ Generated one nominal 1/2-inch extra-thick circular washer from [ASTM F436/F436M
 ### Item 4.2 continuation. Type Z cross-recess pan-head screw
 
 Generated one M5 × 20 mm type Z representative from [ISO 7045:2011](https://www.iso.org/standard/57372.html) with the [ISO 4757](https://www.iso.org/standard/10742.html) drive family recorded. IFC readback verified closed geometry and separate principal and diagonal relief floors. The selected cavity geometry is a simplified CAD representation. Its dimensions do not qualify a driver gauge.
+
+### Item 4.3. Hardened parallel dowel pin
+
+Generated one type A Ø6 × 30 mm representative from [ISO 8734:1997](https://www.iso.org/standard/20002.html). IFC readback verified the closed geometry, 6 mm nominal shank diameter, 30 mm end-to-end length, and 1.2 mm chamfers at 15° to the pin axis. The m6 tolerance designation is input metadata. The preview, regeneration companion and intake draft passed their local checks.
