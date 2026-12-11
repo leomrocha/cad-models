@@ -225,3 +225,16 @@ Generated one nominal Ø3 × 13.8 mm [ISO 3096:2018](https://www.iso.org/standar
 ### Item 4.4 continuation. Individual tapered roller
 
 Generated a manufacturer-series tapered roller envelope using QIBR's 10.017 × 17.52 mm, 4° reference. The included angle interpretation is an inference from the listed mass. A simple frustum gives about 9.56 g versus the listed 9.46 g. Readback checked a 17.52 mm length, Ø10.017 mm and Ø8.793 mm end diameters, the resulting 4° included angle and closure. Exact end and rolling-surface profiles require a dimensioned manufacturer drawing.
+
+### Item 4.4 continuation. Bearing mounting envelopes
+
+Generated six SKF representatives. Dimensions in millimetres are bore × outside diameter × overall width. IFC readback verified both end faces, the three dimensions and closed annular geometry for every draft. The models encode the mounting envelope. Bearing rings, rolling elements and cages require separate source geometry.
+
+| Bearing type | Designation | Dimensions | Dimension plan |
+|---|---|---|---|
+| Deep groove | 6204 | 20 × 47 × 14 | [ISO 15:2017](https://www.iso.org/standard/69977.html) |
+| Angular contact | 7205 BEP | 25 × 52 × 15 | ISO 15:2017 |
+| Thrust | 51104 | 20 × 35 × 10 | [ISO 104:2015](https://www.iso.org/standard/62974.html) |
+| Cylindrical roller | NU 206 ECP | 30 × 62 × 16 | ISO 15:2017 |
+| Needle roller | NA 4904 | 20 × 37 × 17 | [ISO 1206:2023](https://www.iso.org/standard/85375.html) |
+| Tapered roller | 30205 J2/Q | 25 × 52 × 16.25 | [ISO 355:2019](https://www.iso.org/standard/73836.html) |

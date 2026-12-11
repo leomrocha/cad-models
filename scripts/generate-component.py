@@ -50,6 +50,12 @@ BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 CYLINDRICAL_ROLLER_STANDARD = "ISO 12297-1:2021"
 NEEDLE_ROLLER_STANDARD = "ISO 3096:2018"
 TAPERED_ROLLER_SERIES = "QIBR tapered rollers"
+RADIAL_BEARING_STANDARD = "ISO 15:2017"
+THRUST_BEARING_STANDARD = "ISO 104:2015"
+TAPERED_BEARING_STANDARD = "ISO 355:2019"
+NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
+BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
+                     TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -650,6 +656,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard in BEARING_STANDARDS:
+        return bearing_envelope(dimensions, size, standard)
     if standard == BEARING_BALL_STANDARD:
         return bearing_ball(dimensions, size, standard)
     if standard == WOODRUFF_KEY_STANDARD:
@@ -735,6 +743,25 @@ def bearing_ball(dimensions, size, standard):
     result.update(ball_grade=row.get("ball_grade"), datum="Ball centre X = Y = Z = 0 mm",
                   representation="Nominal steel bearing ball with tessellated spherical surface")
     return f'units("mm")\ncomponent = sphere({radius}, segs=96, rings=48)\n', result
+
+
+def bearing_envelope(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    bore = result.pop("diameter_mm")
+    outside = positive_mm(row["outside_diameter_mm"], "Bearing outside diameter")
+    height = positive_mm(row["width_mm"], "Bearing mounting width")
+    if outside <= bore:
+        raise ValueError("Bearing outside diameter must exceed its bore")
+    script = (
+        'units("mm")\n'
+        f"component = cyl({outside / 2}, {height}, segs=96, z0=0)"
+        f" | cut(cyl({bore / 2}, {3 * height}, segs=96, z0={-height}))\n"
+    )
+    result.update(bore_mm=bore, outside_diameter_mm=outside, width_mm=height,
+                  manufacturer=row["manufacturer"], bearing_type=row["bearing_type"],
+                  datum="Mounting end face Z = 0 mm, axis along +Z",
+                  representation="Annular bearing mounting envelope representing d, D and total width")
+    return script, result
 
 
 def bearing_roller(dimensions, size, length, standard):
@@ -956,6 +983,7 @@ def main():
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
+        "bearing-envelope": BEARING_STANDARDS,
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
