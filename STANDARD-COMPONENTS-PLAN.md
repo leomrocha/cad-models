@@ -306,3 +306,7 @@ Generated one 160 mm TS20-20M fit envelope. IFC readback verified a closed mesh 
 ### Item 4.5 continuation. Sawn and planed timber and rectangular glulam
 
 Generated separate sawn 50 × 150 mm, planed 45 × 145 mm and GL24h 120 × 240 mm glulam profiles at 2,400 mm cut length. IFC readback verified nominal sections, length and closed meshes. The glulam model has four 4 mm diagonal chamfer faces and records its six 40 mm nominal laminations in metadata. [Swedish Wood nominal sections](https://www.swedishwood.com/wood-facts/choosing-wood/wood-grades/), [EN 336:2013](https://www.dinmedia.de/en/standard/din-en-336/186058741), [Schneider EN 14080 glulam dimensions and edge profile](https://www.schneider-holz.com/en/products/timber/glulam-glued-wood/glulam/)
+
+### Item 4.6. Smooth and ring-shank nails
+
+Generated a Ø3.4 × 70 mm plain wire nail with a Ø7.7 mm round flat head and selected 0.9 mm head thickness. Also generated a CNA4.0 × 40 type 1 ring-shank nail with a 38.5 mm under-head length, Ø7 mm head, tapered neck and 25 mm ringed region. IFC readback verified the lengths, head and shank dimensions, ring crests and mesh closure. The CNA uses a selected 1.25 mm ring pitch and a conical approximation of the documented pyramid point. [EN 10230-1:1999](https://www.dinmedia.de/en/standard/din-en-10230-1/26047032), [ETA-04/0013, Annex A](https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10)

@@ -75,6 +75,8 @@ ALIPLAST_SERIES = "Aliplast standard profiles 2021"
 T_SLOT_SERIES = "Alufab TS20-20M fit"
 SOLID_TIMBER_STANDARD = "EN 336:2013"
 GLULAM_STANDARD = "EN 14080:2013"
+WIRE_NAIL_STANDARD = "EN 10230-1:1999"
+RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -86,7 +88,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
-    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section",
+    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail",
 )
 
 
@@ -1231,6 +1233,57 @@ def timber_section(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
+def nail(dimensions, size, length, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    check_length(row, size, length, "mm")
+    shank = result["diameter_mm"] / 2
+    head = positive_mm(row["head_diameter_mm"], "Head diameter") / 2
+    thickness = positive_mm(row["head_thickness_mm"], "Head thickness")
+    angle = positive_number(row["point_angle_deg"], "Point angle (deg)")
+    if angle >= 180 or shank >= head:
+        raise ValueError("The nail needs a pointed tip and a head wider than the shank")
+    profile = [(head, -thickness), (head, 0)]
+    length_under_head = length
+    if standard == RING_NAIL_SERIES:
+        variant = row["variants"][f"{length:g}"]
+        length_under_head = positive_mm(variant["length_under_head_mm"], "Length below head")
+        ring_length = positive_mm(variant["profiled_length_mm"], "Ringed length")
+        neck = positive_mm(row["neck_length_mm"], "Tapered neck length")
+        neck_top = positive_mm(row["neck_diameter_mm"], "Maximum neck diameter") / 2
+        root = positive_mm(row["root_diameter_mm"], "Ring root diameter") / 2
+        crest = positive_mm(row["crest_diameter_mm"], "Ring crest diameter") / 2
+        pitch = positive_mm(row["ring_pitch_mm"], "CAD ring pitch")
+        if not root < shank < crest < neck_top < head:
+            raise ValueError("The ring and neck diameters must fit below the nail head")
+        point_start = length_under_head - root / math.tan(math.radians(angle / 2))
+        ring_start = point_start - ring_length
+        count = math.floor(ring_length / pitch + 1e-10)
+        if ring_start <= neck or not 1 <= count <= 200:
+            raise ValueError("The ringed region must fit between the neck and point")
+        profile.extend([(neck_top,0), (shank,neck), (shank,ring_start), (root,ring_start)])
+        for i in range(count):
+            start = ring_start + i * pitch
+            profile.extend([(crest,start + 0.6 * pitch), (crest,start + 0.75 * pitch),
+                            (root,start + pitch)])
+        if point_start > profile[-1][1] + 1e-8:
+            profile.append((root, point_start))
+        result.update(neck_diameter_mm=2 * neck_top, neck_length_mm=neck,
+                      root_diameter_mm=2 * root, crest_diameter_mm=2 * crest,
+                      ring_pitch_mm=pitch, ring_count=count, profiled_length_mm=ring_length,
+                      representation="Annular ring-shank nail with tapered neck and conical CAD point")
+    else:
+        point_start = length - shank / math.tan(math.radians(angle / 2))
+        if point_start <= 0:
+            raise ValueError("The tip must fit into the nail length")
+        profile.extend([(shank,0), (shank,point_start)])
+        result.update(representation="Smooth round-head wire nail with conical CAD point")
+    profile.append((0, length_under_head))
+    result.update(length_mm=length, length_under_head_mm=length_under_head, head_diameter_mm=2 * head,
+                  head_thickness_mm=thickness, point_angle_deg=angle,
+                  datum="Underside of head Z = 0 mm, point along +Z")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1463,6 +1516,7 @@ def main():
         "aluminium-open-section": (ALIPLAST_SERIES,),
         "aluminium-t-slot": (T_SLOT_SERIES,),
         "timber-section": (SOLID_TIMBER_STANDARD, GLULAM_STANDARD),
+        "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1521,6 +1575,8 @@ def main():
                     build = aluminium_t_slot
                 elif args.command == "timber-section":
                     build = timber_section
+                elif args.command == "nail":
+                    build = nail
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
