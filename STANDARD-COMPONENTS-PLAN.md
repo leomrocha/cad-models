@@ -432,3 +432,7 @@ Generated one Ø22 × 125 mm installed SD1 stud with a Ø35 × 10 mm head and an
 ### Item 4.6 continuation. HR structural bolting assembly
 
 Generated one System HR M16 × 80 assembly. The recipe supports three bolt lengths and validates the clamp interval from EN 14399-3 Annex A. The 80 mm representative has 40 mm between the washers and 48 mm between the bolt and nut bearing faces. IFC readback at 75, 80 and 85 mm verified four closed parts, the washer locations, the 38 mm bolt thread envelope and the washer-faced HR nut. The model uses a clearance bore in the nut. [EN 14399-3:2015](https://www.dinmedia.de/en/standard/din-en-14399-3/207944385), [EN 14399-6:2015](https://www.dinmedia.de/en/standard/din-en-14399-6/207944614), [V.A.R.VIT. clamp table](https://secure.varvit.com/pdf/EN14399.pdf#page=40)
+
+### Item 4.6 continuation. Square beveled structural washer
+
+Generated one ASTM F436 nominal 3/4 in square beveled washer with 1.75 in sides, a Ø13/16 in bore, 5/16 in mean thickness and a 1:6 bearing-face slope. The local recipe covers nine inch sizes. IFC readback at the representative and range endpoints verified a closed part, the cylindrical hole normal to the flat bearing face, the side lengths and both thickness extremes. The model uses a smooth bore and square edges. [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html), [Coburn-Myers engineering drawing](https://www.coburnmyers.com/uploads/f436%20hardened%20washers.pdf#page=2)

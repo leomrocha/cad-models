@@ -1790,6 +1790,27 @@ def countersunk_washer(dimensions, size, standard):
             f' | cut(revolve({tool}, segs=64))\n'), result
 
 
+def beveled_washer(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    side = positive_number(row["side_in"], "Square side (in)") * MM_PER_INCH
+    thickness = positive_number(row["mean_thickness_in"], "Mean thickness (in)") * MM_PER_INCH
+    bore = positive_number(row["bore_in"], "Washer bore (in)") * MM_PER_INCH
+    half_side = side / 2
+    low, high = thickness - half_side / 6, thickness + half_side / 6
+    if low <= 0 or bore >= side:
+        raise ValueError("The square beveled section must leave material around the bore and at the thin edge")
+    outline = [(-half_side, 0), (half_side, 0), (half_side, high), (-half_side, low)]
+    result.update(side_mm=side, bore_mm=bore, mean_thickness_mm=thickness, taper=1 / 6,
+                  edge_thickness_mm=[low, high], material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Flat bearing face Z = 0 mm, thickness rises along +X",
+                  representation="Hardened square washer with a 1:6 beveled bearing face and a cylindrical bore")
+    return (
+        'units("mm")\n'
+        f"component = extrude2d({outline}, {-half_side}, {half_side}) | rot(90,0,0)"
+        f" | cut(cyl({bore / 2}, {high + 2}, segs=64, z0=-1))\n"
+    ), result
+
+
 def spring_washer(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_number(row["bore_in"], "Selected bore diameter (in)") * MM_PER_INCH
@@ -2244,6 +2265,7 @@ def main():
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
+        "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
@@ -2322,6 +2344,8 @@ def main():
                 script, result = aircraft_bolt(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-screw":
                 script, result = aircraft_screw(dimensions, args.size, args.length_code, standard)
+            elif args.command == "beveled-washer":
+                script, result = beveled_washer(dimensions, args.size, standard)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
