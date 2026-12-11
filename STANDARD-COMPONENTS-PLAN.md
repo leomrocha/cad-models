@@ -221,3 +221,7 @@ Generated one nominal Ø4 × 6 mm [ISO 12297-1:2021](https://www.iso.org/standar
 ### Item 4.4 continuation. Rounded-end needle roller
 
 Generated one nominal Ø3 × 13.8 mm [ISO 3096:2018](https://www.iso.org/standard/67519.html) representative from its preferred length series. IFC readback checked closure, nominal diameter and length, and the two selected hemispherical end envelopes.
+
+### Item 4.4 continuation. Individual tapered roller
+
+Generated a manufacturer-series tapered roller envelope using QIBR's 10.017 × 17.52 mm, 4° reference. The included angle interpretation is an inference from the listed mass. A simple frustum gives about 9.56 g versus the listed 9.46 g. Readback checked a 17.52 mm length, Ø10.017 mm and Ø8.793 mm end diameters, the resulting 4° included angle and closure. Exact end and rolling-surface profiles require a dimensioned manufacturer drawing.
