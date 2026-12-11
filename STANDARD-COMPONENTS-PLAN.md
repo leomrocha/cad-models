@@ -285,3 +285,16 @@ Generated one 300 mm representative each for an equal angle, tee, parallel chann
 | UPE 100 | 100 × 55 mm, 4.5 mm web, 7.5 mm flange, 10 mm root | [EN 10365:2017 UPE section table](https://orangebook.arcelormittal.com/node/253) |
 | IPE 100 | 100 × 55 mm, 4.1 mm web, 5.7 mm flange, 7 mm root | [EN 10365:2017 IPE section table](https://orangebook.arcelormittal.com/index.php/node/232) |
 | HE 100 A | 96 × 100 mm, 5 mm web, 8 mm flange, 12 mm root | [EN 10365:2017 HE section table](https://orangebook.arcelormittal.com/node/16) |
+
+### Item 4.5 continuation. Standard aluminium angles, channels, tees and tubes
+
+Generated six 160 mm Aliplast die-section representatives from its 2021 catalogue. IFC readback verified closed meshes, nominal dimensions, tube openings and cap areas. The calculated masses per metre at 2,700 kg/m³ agreed with the catalogue values within 0.5%. The profile geometry comes from the die drawings. [Aliplast standard profile catalogue, §1.1 and §1.3–1.7](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf), [EN 755-9:2016 extruded profile tolerances](https://www.dinmedia.de/en/standard/din-en-755-9/254894632)
+
+| Form | Die | Nominal section, mm |
+|---|---|---|
+| Angle | M1.90019 | 30 × 30 × 3 |
+| Channel | M1.90367 | 20 × 20 × 1.5 |
+| Tee | M1.90126 | 60 × 50 × 2.5 |
+| Round tube | M1.90242 | Ø60 × 2 |
+| Square tube | M1.90024 | 30 × 30 × 3 |
+| Rectangular tube | M1.90006 | 40 × 20 × 2 |

@@ -71,6 +71,7 @@ STEEL_ANGLE_STANDARD = "EN 10056-1:2017"
 STEEL_TEE_STANDARD = "EN 10055:1995"
 STEEL_BEAM_STANDARD = "EN 10365:2017"
 OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STANDARD)
+ALIPLAST_SERIES = "Aliplast standard profiles 2021"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -82,6 +83,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
+    "aluminium-tube", "aluminium-open-section",
 )
 
 
@@ -986,7 +988,7 @@ def rounded_rectangle(width, height, radius):
     ]
 
 
-def steel_tube(dimensions, size, length, standard):
+def stock_tube(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
     wall = positive_mm(row["wall_mm"], "Nominal wall")
     form = row["form"]
@@ -1006,10 +1008,16 @@ def steel_tube(dimensions, size, length, standard):
         depth = positive_mm(row["depth_mm"], "Tube section depth")
         if (form == "SHS") != (width == depth):
             raise ValueError("SHS needs equal sides and RHS needs unequal sides")
-        outer_radius, inner_radius = 1.5 * wall, wall
+        if standard == STEEL_TUBE_STANDARD:
+            outer_radius, inner_radius = 1.5 * wall, wall
+        else:
+            outer_radius = positive_mm(row["outer_radius_mm"], "Outer corner radius")
+            inner_radius = positive_mm(row["inner_radius_mm"], "Inner corner radius")
         inner_width, inner_depth = width - 2 * wall, depth - 2 * wall
-        if 2 * inner_radius >= min(inner_width, inner_depth):
+        if 2 * outer_radius >= min(width, depth) or 2 * inner_radius >= min(inner_width, inner_depth):
             raise ValueError("The wall and nominal radii must fit with room for an open bore")
+        if outer_radius >= inner_radius + (2 + math.sqrt(2)) * wall:
+            raise ValueError("The outer corner must contain the inner corner")
         outer_section = rounded_rectangle(width, depth, outer_radius)
         inner_section = rounded_rectangle(inner_width, inner_depth, inner_radius)
         outer = f"extrude2d({outer_section}, 0, {length})"
@@ -1019,10 +1027,11 @@ def steel_tube(dimensions, size, length, standard):
         result.update(width_mm=width, depth_mm=depth, outer_radius_mm=outer_radius,
                       inner_radius_mm=inner_radius)
     else:
-        raise ValueError(f"Unknown steel tube form: {form}")
+        raise ValueError(f"Unknown stock tube form: {form}")
+    material = "Hot-finished steel" if standard == STEEL_TUBE_STANDARD else "Extruded aluminium"
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
-                  representation=f"Hot-finished {form} nominal section with open bore and square cut ends")
+                  representation=f"{material} {form} nominal section with open bore and square cut ends")
     return f'units("mm")\ncomponent = {outer} | cut({inner})\n', result
 
 
@@ -1110,6 +1119,44 @@ def steel_open_section(dimensions, size, length, standard):
                   flange_mm=flange, root_radius_mm=root, form=form,
                   datum="Section bounding box centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{form} hot-rolled steel section with nominal radii and square cut ends")
+    return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
+
+
+def aluminium_open_section(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Section width")
+    height = positive_mm(row["height_mm"], "Section depth")
+    web = positive_mm(row["web_mm"], "Web or leg thickness")
+    flange = positive_mm(row["flange_mm"], "Flange or leg thickness")
+    root = positive_mm(row["root_radius_mm"], "Root radius")
+    edge = positive_mm(row["edge_radius_mm"], "Outer edge radius")
+    if web >= width or flange >= height:
+        raise ValueError("Web and flange must fit within the section")
+    b, h, w = width / 2, height / 2, web / 2
+    floor = -h + flange
+    form = row["form"]
+    if form == "L":
+        x = -b + web
+        vertices = [(-b,-h), (b,-h), (b,floor), (x,floor), (x,h), (-b,h)]
+        radii = [edge,edge,edge,root,edge,edge]
+    elif form == "U":
+        if web >= b:
+            raise ValueError("Opposed channel walls must leave an open slot")
+        x = b - web
+        vertices = [(-b,-h), (b,-h), (b,h), (x,h), (x,floor),
+                    (-x,floor), (-x,h), (-b,h)]
+        radii = [edge,edge,edge,edge,root,root,edge,edge]
+    elif form == "T":
+        vertices = [(-b,-h), (b,-h), (b,floor), (w,floor), (w,h),
+                    (-w,h), (-w,floor), (-b,floor)]
+        radii = [edge,edge,edge,root,edge,edge,root,edge]
+    else:
+        raise ValueError(f"Unknown extruded aluminium section: {form}")
+    profile = filleted_outline(vertices, radii)
+    result.update(length_mm=length, width_mm=width, height_mm=height, web_mm=web,
+                  flange_mm=flange, root_radius_mm=root, edge_radius_mm=edge, form=form,
+                  datum="Section bounding box centered in X and Y, cut end at Z = 0 mm",
+                  representation=f"{form} extruded aluminium nominal section with square cut ends")
     return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
 
 
@@ -1341,6 +1388,8 @@ def main():
         "steel-bar": BAR_STANDARDS,
         "steel-tube": (STEEL_TUBE_STANDARD,),
         "steel-open-section": OPEN_STEEL_STANDARDS,
+        "aluminium-tube": (ALIPLAST_SERIES,),
+        "aluminium-open-section": (ALIPLAST_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1389,10 +1438,12 @@ def main():
                     build = guide_rail
                 elif args.command == "steel-bar":
                     build = steel_bar
-                elif args.command == "steel-tube":
-                    build = steel_tube
+                elif args.command in ("steel-tube", "aluminium-tube"):
+                    build = stock_tube
                 elif args.command == "steel-open-section":
                     build = steel_open_section
+                elif args.command == "aluminium-open-section":
+                    build = aluminium_open_section
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
