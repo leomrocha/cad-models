@@ -89,6 +89,7 @@ BLIND_RIVET_SERIES = "CherryMAX CA-1011"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
+FLUSH_AIRCRAFT_SCREW_DRAWING = "MS24693K"
 PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
@@ -1620,6 +1621,8 @@ def aircraft_screw(dimensions, size, length_code, standard):
     if str(length_code) not in row["length_sizes"]:
         raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
     variant = row["length_sizes"][str(length_code)]
+    if standard == FLUSH_AIRCRAFT_SCREW_DRAWING:
+        return flush_aircraft_screw(row, result, variant, length_code)
     length = positive_number(variant["length_in"], "Under-head length (in)") * MM_PER_INCH
     grip = positive_number(variant["grip_in"], "Grip (in)") * MM_PER_INCH
     diameter = positive_number(row["body_diameter_in"], "Grip diameter (in)") * MM_PER_INCH
@@ -1639,6 +1642,37 @@ def aircraft_screw(dimensions, size, length_code, standard):
                   surface_finish=row["surface_finish"], datum="Head bearing plane Z = 0 mm",
                   representation="Structural pan-head screw with simplified type I cross recess and thread envelope")
     return f'units("mm")\nfastener = {head} | union(revolve({shaft}, segs=64)){recess}\n', result
+
+
+def flush_aircraft_screw(row, result, variant, length_code):
+    length = positive_number(variant["length_in"], "Overall length (in)") * MM_PER_INCH
+    major = positive_number(row["thread_diameter_in"], "Thread nominal diameter (in)") * MM_PER_INCH
+    pitch = MM_PER_INCH / positive_number(row["threads_per_in"], "Threads per inch")
+    thread = positive_mm(major - 3 * math.sqrt(3) * pitch / 8, "Thread pitch diameter")
+    head = positive_number(row["head_diameter_in"], "Selected sharp head diameter (in)") * MM_PER_INCH
+    span = positive_mm(row["recess_span_mm"], "Cross recess span")
+    width = positive_mm(row["recess_width_mm"], "Cross recess arm width")
+    depth = positive_mm(row["recess_depth_mm"], "Cross recess depth")
+    height = (head - major) / (2 * math.tan(math.radians(50)))
+    thread_start = height + pitch
+    if not width < span < head or not depth < height < thread_start < length:
+        raise ValueError("The screw length must accommodate the countersunk head, recess and thread runout")
+    profile = [(head / 2, 0), (major / 2, height), (major / 2, thread_start),
+               (thread / 2, thread_start), (thread / 2, length)]
+    mouth = cross_outline(span / 2, width / 2)
+    floor = cross_outline(span / 4, width / 4)
+    # Continue the taper above the face so the boolean opens the entire recess.
+    overshoot = depth / 10
+    entry = [(x * 1.05, y * 1.05) for x, y in mouth]
+    cavity = [(-overshoot, entry), (depth, floor)]
+    result.update(length_mm=length, length_code=length_code, part_number=variant["designation"],
+                  head_height_mm=height, head_diameter_mm=head, countersink_angle_deg=100,
+                  pitch_mm=pitch, pitch_diameter_mm=thread, thread_start_mm=thread_start,
+                  thread_class=row["thread_class"], material=row["material"], surface_finish=row["surface_finish"],
+                  recess_type="cross", recess_span_mm=span, recess_width_mm=width, recess_depth_mm=depth,
+                  datum="Head top Z = 0 mm, tip along +Z",
+                  representation="100-degree flat countersunk machine screw with a simplified cross recess and smooth thread envelope")
+    return f'units("mm")\nfastener = revolve({profile}, segs=64) | cut(loft({cavity}, segs=12))\n', result
 
 
 def precision_dowel(dimensions, size, standard):
@@ -1974,7 +2008,7 @@ def main():
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
-        "aircraft-screw": (AIRCRAFT_SCREW_DRAWING,),
+        "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "nutplate": (NUTPLATE_DRAWING,),

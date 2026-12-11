@@ -378,3 +378,7 @@ The staged catalogue uses disposable IDs for the 86 new proposals and links the 
 ### Item 4.7 continuation. Flush shear blind rivet
 
 Generated one CR3214-4-03 unset sleeve at the 0.287 in drawing length from the theoretical head plane. The generator supports the reviewed grip dash numbers. Independent IFC readback verified that the representative and dash 04 both have closed annular meshes, a Ø0.126 in shank, a 100° cone extrapolating to Ø0.192 in, and a selected 0.004 in face setback within the drawing range. The local geometry uses a selected sleeve bore and a sharp cone-to-shank transition. The stem, collar, anvil and installed shape remain outside the sleeve model. [Cherry Aerospace CR3214 Rev AB, Tables I and III](https://www.cherryaerospace.com/docs/stdpg/cmax/CR3214.pdf)
+
+### Item 4.7 continuation. 100° flat cross-recess machine screw
+
+Generated one MS24693-C272 representative and verified the C273 length using the same generator. IFC readback verified closed solids, the 100° cone, the open cross recess, and overall lengths of 0.500 in and 0.625 in. The published recipe supports five 10-32 UNF-2A lengths. The model uses a selected Ø0.372 in sharp head within the drawing limits, one pitch of unthreaded runout, a simplified recess and a smooth pitch-diameter thread envelope. [MS24693K, Tables I and II](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)

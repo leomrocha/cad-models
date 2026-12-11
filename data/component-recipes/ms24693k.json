@@ -1,0 +1,24 @@
+{
+  "standard": "MS24693K",
+  "sizes": {
+    "10-32 CRES": {
+      "thread_diameter_in": 0.190,
+      "threads_per_in": 32,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.372,
+      "recess_span_mm": 4.8,
+      "recess_width_mm": 1.1,
+      "recess_depth_mm": 1.4,
+      "material": "Corrosion-resistant steel",
+      "surface_finish": "Cleaned and descaled",
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp head diameter within limits; cross recess is a CAD approximation.",
+      "length_sizes": {
+        "270": {"designation": "MS24693-C270", "length_in": 0.375},
+        "271": {"designation": "MS24693-C271", "length_in": 0.437},
+        "272": {"designation": "MS24693-C272", "length_in": 0.500},
+        "273": {"designation": "MS24693-C273", "length_in": 0.625},
+        "274": {"designation": "MS24693-C274", "length_in": 0.750}
+      }
+    }
+  }
+}
