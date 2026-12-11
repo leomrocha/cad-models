@@ -35,6 +35,7 @@ TAB_WASHER_STANDARD = "DIN 93:1974-07"
 INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
 INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
+HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -396,6 +397,7 @@ def bored_component(dimensions, size, standard):
             WASHER_STANDARD: "Normal series",
             LARGE_WASHER_STANDARD: "Large series",
             INCH_WASHER_STANDARD: "Type A",
+            HARDENED_WASHER_STANDARD: "Hardened circular",
         }[standard]
         result.update(outside_diameter_mm=width, series=series,
                       representation=f"{series} plain washer envelope")
@@ -564,7 +566,8 @@ def main():
         "double-end-stud": (STUD_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
-        "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
+        "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
+                         HARDENED_WASHER_STANDARD),
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():

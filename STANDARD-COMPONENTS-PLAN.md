@@ -163,3 +163,7 @@ Generated one M8 [ISO 10511:2025](https://www.iso.org/standard/86036.html) envel
 ### Item 4.2 continuation. Long-tab locking washer
 
 Generated one M8 flat blank from the historical [DIN 93:1974-07](https://www.dinmedia.de/en/standard/din-93/685547) series. Readback verified the 8.4 mm bore, 0.75 mm thickness, 22 mm circular body, 8 mm tab width, 20 mm bore-to-tip distance and 4 mm tangent root fillets. The package describes the blank before forming.
+
+### Item 4.2 continuation. Extra-thick hardened washer
+
+Generated one nominal 1/2-inch extra-thick circular washer from [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html). Independently checked the closed mesh and the converted 27.0002 mm outside diameter, 13.4874 mm bore and 7.9375 mm thickness. The CAD represents dimensions. The ASTM material and hardness requirements remain source specifications.
