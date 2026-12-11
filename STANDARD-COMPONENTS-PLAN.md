@@ -269,3 +269,7 @@ Generated one 160 mm representative for each of the circular, square, hexagonal 
 | Square | 20 × 20 mm | EN 10059:2003, Table 1, [nominal square section range](https://ws-stahl.eu/products/rolled-and-forged-bar-steel/) |
 | Hexagonal | 19 mm across flats | [EN 10061:2003 nominal sections](https://uyarcelik.com/en/our-products/hot-rolled-steels/hot-rolled-hexagonal-steel/) |
 | Flat | 40 × 8 mm | [EN 10058:2018](https://www.dinmedia.de/de/norm/din-en-10058/293454414), [40 × 8 mm section entry](https://terboinox.com/en/product/stainless-steel/bars/flat-bars) |
+
+### Item 4.5 continuation. Hot-finished structural hollow sections
+
+Generated one 240 mm representative for each of CHS 48.3 × 3.2, SHS 50 × 50 × 4 and RHS 90 × 50 × 4. IFC readback verified closed wall meshes, open bores, outside dimensions, cut length and end annulus areas. Square and rectangular sections use the calculation radii of 1.5 times the wall outside and one wall thickness inside. These radii define the nominal calculation sections. [EN 10210-2:2019](https://www.dinmedia.de/en/standard/din-en-10210-2/306846700), [Celsius section tables](https://www.tatasteel.com/media/14622/celsius-overview-brochure-all.pdf)
