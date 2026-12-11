@@ -326,3 +326,7 @@ Generated a 3/4-10 UNC Grade 36 rod at a selected overall length of 18 in, with 
 ### Item 4.6 continuation. HV structural bolting assembly
 
 Generated an M16 × 60 bolt, 27 mm AF × 13 mm nut and two Ø17 × Ø30 × 4 mm chamfered washers as separate IFC parts. Readback verified closed part meshes, 32 mm grip between washers, 40 mm clamp between head and nut, the 28 mm bolt thread region and washer chamfers. The grip argument locates the nut and washer within the selected dimensional table. The bolt uses a smooth pitch-diameter envelope and the nut uses a clearance bore. [EN 14399-4:2015](https://www.dinmedia.de/en/standard/din-en-14399-4/207944502), [EN 14399-6:2015](https://www.dinmedia.de/en/standard/din-en-14399-6/207944614), [PGB dimension tables](https://pgbeuecommerce.blob.core.windows.net/cmsfiles/downloads/brochures/hv_manual_en.pdf)
+
+### Item 4.6 continuation. Straight reinforcement bar
+
+Generated one nominal Ø12 mm B500B representative at 160 mm cut length with selected Ø11.6 mm core, 0.65 mm rib height and 8 mm axial rib pitch. IFC readback verified closed topology, cut planes, core and the skewed rib period. A separate 6,000 mm export verified the nominal circular mode. The continuous slanted CAD ribs approximate the visible surface. Stock rib rows, markings and relative rib area require a measured or detailed supplier section. [BS 4449:2005+A3:2016](https://www.normsplash.com/Samples/BSI/114736252/BS-4449-2005-A3-2016-en.pdf), [Çebitaş rib limits](https://www.cebitas.com.tr/downloads/BS-4449-B500B-2.pdf)

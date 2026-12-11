@@ -82,6 +82,7 @@ COACH_SCREW_STANDARD = "DIN 571:2016-12"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
+REBAR_STANDARD = "BS 4449:2005+A3:2016"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -1438,6 +1439,48 @@ def hv_assembly(dimensions, size, length, grip):
     return script, result
 
 
+def rebar(dimensions, size, length, ribs):
+    row, result = dimension_row(dimensions, REBAR_STANDARD, size, metric_thread=False)
+    nominal = result["diameter_mm"]
+    result.update(length_mm=length, nominal_area_mm2=positive_mm(row["nominal_area_mm2"], "Nominal area"),
+                  grade=row["grade"], datum="Bar axis along +Z, square cut at Z = 0 mm")
+    if not ribs:
+        result.update(representation="Straight reinforcing bar with nominal circular section")
+        return f'units("mm")\ncomponent = cyl({nominal / 2}, {length}, segs=64, z0=0)\n', result
+    core = positive_mm(row["cad_core_mm"], "CAD core diameter") / 2
+    height = positive_mm(row["cad_rib_height_mm"], "CAD rib height")
+    pitch = positive_mm(row["cad_rib_pitch_mm"], "CAD rib spacing")
+    crest_width = positive_mm(row["cad_rib_crest_mm"], "CAD rib crest width")
+    slope = positive_number(row["cad_rib_slope_deg"], "CAD rib flank angle")
+    skew = positive_number(row["cad_rib_skew"], "Axial rib skew per transverse millimetre")
+    if not core < nominal / 2 < core + height or not 0 < slope < 90:
+        raise ValueError("The nominal diameter must fall between the core and rib crest diameters")
+    root_half = crest_width / 2 + height / math.tan(math.radians(slope))
+    radius = core + height
+    if 2 * root_half >= pitch:
+        raise ValueError("Rib flanks must fit within one pitch")
+    margin = radius * skew + pitch
+    profile = [(core, -margin)]
+    for i in range(math.ceil((length + margin) / pitch) + 1):
+        middle = i * pitch
+        profile.extend([(core, middle - root_half), (radius, middle - crest_width / 2),
+                        (radius, middle + crest_width / 2), (core, middle + root_half)])
+    end = profile[-1][1] + margin
+    profile.append((core, end))
+    corners = [(x,y,z + x * skew) for z in (-margin,end)
+               for y in (-radius,radius) for x in (-radius,radius)]
+    script = (
+        'units("mm")\n'
+        f"component = revolve({profile}, segs=48)"
+        f' | deform("lattice", corners={corners})'
+        f" | intersect(box({4 * radius}, {4 * radius}, {length}, z0=0))\n"
+    )
+    result.update(core_diameter_mm=2 * core, rib_height_mm=height, rib_pitch_mm=pitch,
+                  rib_crest_mm=crest_width, rib_slope_deg=slope, rib_axial_skew=skew,
+                  representation="Straight reinforcing bar with selected continuous slanted CAD ribs")
+    return script, result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1675,6 +1718,7 @@ def main():
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
+        "rebar": (REBAR_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1696,6 +1740,9 @@ def main():
         if name == "hv-assembly":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
+        if name == "rebar":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
         component.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -1728,6 +1775,9 @@ def main():
                     positive_mm(args.length_mm, "Bolt length"),
                     positive_mm(args.grip_mm, "Grip between washers"),
                 )
+            elif args.command == "rebar":
+                script, result = rebar(dimensions, args.size,
+                                       positive_mm(args.length_mm, "Bar length"), args.ribs)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
