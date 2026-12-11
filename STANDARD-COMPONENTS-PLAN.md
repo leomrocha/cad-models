@@ -250,3 +250,7 @@ Generated one INA LR203NPPU representative. IFC readback verified the Ø17 mm bo
 ### Item 4.4 continuation. Closed linear ball bush
 
 Generated one THK LM20UU mounting envelope. IFC readback verified its Ø20 mm shaft opening, Ø32 mm outside diameter, 42 mm overall width and both Ø30.5 × 1.6 mm retaining grooves across a 30.5 mm outside span. The generator uses the THK LM series drawing and treats [ISO 10285:2007](https://www.iso.org/standard/32465.html) as the reference for boundary dimensions and tolerances. [THK catalogue, Model LM](https://tech.thk.com/en/products/pdf/en_a04_042.pdf)
+
+### Item 4.4 continuation. Top-mounted guide rail
+
+Generated one 180 mm HGR15R representative and used a separate 132 mm minimum-length output for verification. Both closed IFC meshes retained their 15 × 15 mm section, three Ø4.5 mm clearance holes, Ø7.5 mm counterbores 5.3 mm deep and 60 mm pitch. The symmetric end margins changed from 30 to 6 mm. Each allowed cut length uses the largest symmetric hole count that fits the documented margins. The rectangular rail envelope preserves the mounting dimensions. Raceways need a detailed section drawing. [HIWIN assembly instructions, §12.4.1](https://www.hiwin.pl/medias/sys_master/hiwinDocumentMedia/h9e/h99/14745346342942/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true#page=90)

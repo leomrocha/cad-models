@@ -59,6 +59,7 @@ BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
+GUIDE_RAIL_SERIES = "HIWIN HG R"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -68,7 +69,9 @@ PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
-LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + ("parallel-key",)
+LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
+    "parallel-key", "guide-rail",
+)
 
 
 def positive_number(value, label):
@@ -81,24 +84,26 @@ def positive_mm(value, label):
     return positive_number(value, f"{label} (mm)")
 
 
-def dimension_row(dimensions, standard, size, *, metric_thread=True):
+def sourced_row(dimensions, standard, size):
     if dimensions["standard"] != standard:
         raise ValueError(f"Expected dimension data for {standard}")
     if size not in dimensions["sizes"]:
-        raise ValueError(f"Unsupported thread designation: {size}")
+        raise ValueError(f"Unsupported designation: {size}")
     row = dimensions["sizes"][size]
     if not isinstance(row["source"], str) or not row["source"].strip():
         raise ValueError(f"{size} requires a dimension source")
+    return row, {"standard": standard, "size": size, "source": row["source"]}
+
+
+def dimension_row(dimensions, standard, size, *, metric_thread=True):
+    row, result = sourced_row(dimensions, standard, size)
     grade = row.get("grade")
     if metric_thread and standard.startswith("ISO ") and grade not in ("A", "B"):
         raise ValueError(f"{size} requires ISO product grade A or B")
     diameter = positive_mm(row["diameter_mm"], "Thread diameter")
     if metric_thread and standard.startswith("ISO ") and size != f"M{diameter:g}":
         raise ValueError(f"Thread diameter {diameter:g} mm does not match {size}")
-    return row, {
-        "standard": standard, "size": size, "grade": grade,
-        "source": row["source"], "diameter_mm": diameter,
-    }
+    return row, {**result, "grade": grade, "diameter_mm": diameter}
 
 
 def button_profile(radius, top_radius, height, arc_radius):
@@ -860,6 +865,41 @@ def linear_bush(dimensions, size, standard):
     return script, result
 
 
+def guide_rail(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Rail width")
+    height = positive_mm(row["height_mm"], "Rail height")
+    bore = positive_mm(row["bore_mm"], "Mounting clearance diameter")
+    counterbore = positive_mm(row["counterbore_mm"], "Counterbore diameter")
+    depth = positive_mm(row["counterbore_depth_mm"], "Counterbore depth")
+    pitch = positive_mm(row["pitch_mm"], "Hole pitch")
+    min_end = positive_mm(row["min_end_mm"], "Minimum end distance")
+    max_end = positive_mm(row["max_end_mm"], "Maximum end distance")
+    minimum = positive_mm(row["min_length_mm"], "Minimum rail length")
+    maximum = positive_mm(row["max_symmetric_length_mm"], "Maximum symmetric rail length")
+    if not bore < counterbore < width or depth >= height or pitch <= counterbore:
+        raise ValueError("The mounting holes and counterbores must fit the rail")
+    if not counterbore / 2 < min_end <= max_end or not minimum <= length <= maximum:
+        raise ValueError("Length or end distances are outside the symmetric rail range")
+    intervals = math.floor((length - 2 * min_end) / pitch)
+    end = (length - intervals * pitch) / 2
+    if intervals < 0 or end > max_end:
+        raise ValueError("Length does not admit a symmetric mounting pattern")
+    positions = [end + i * pitch for i in range(intervals + 1)]
+    script = f'units("mm")\ncomponent = box({length}, {width}, {height}, z0=0) | move({length / 2},0,0)'
+    for x in positions:
+        script += (
+            f" | cut(cyl({bore / 2}, {height + 2}, segs=48, z0=-1) | move({x},0,0))"
+            f" | cut(cyl({counterbore / 2}, {depth + 1}, segs=48, z0={height - depth}) | move({x},0,0))"
+        )
+    result.update(length_mm=length, width_mm=width, height_mm=height, bore_mm=bore,
+                  counterbore_mm=counterbore, counterbore_depth_mm=depth, pitch_mm=pitch,
+                  end_distance_mm=end, mounting_positions_mm=positions,
+                  datum="Rail mounting plane Z = 0 mm, left end X = 0 mm",
+                  representation="Guide rail installation envelope with a symmetric counterbored mounting pattern")
+    return script + "\n", result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1083,6 +1123,7 @@ def main():
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES,),
+        "guide-rail": (GUIDE_RAIL_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1127,6 +1168,8 @@ def main():
                     build = bearing_roller
                 elif args.command == "parallel-key":
                     build = parallel_key
+                elif args.command == "guide-rail":
+                    build = guide_rail
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
