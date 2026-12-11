@@ -59,6 +59,7 @@ BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
+SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
 ROUND_BAR_STANDARD = "EN 10060:2003"
@@ -1053,6 +1054,41 @@ def linear_bush(dimensions, size, standard):
                   groove_outside_span_mm=span, datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation="Closed linear ball bush mounting envelope with two retaining grooves")
     return script, result
+
+
+def spherical_plain_bearing(dimensions, size, standard, tilt=0):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_mm(row["bore_mm"], "Bearing bore") / 2
+    outside = positive_mm(row["outside_diameter_mm"], "Bearing outside diameter") / 2
+    inner_half = positive_mm(row["inner_width_mm"], "Inner ring width") / 2
+    outer_half = positive_mm(row["outer_width_mm"], "Outer ring width") / 2
+    race = positive_mm(row["raceway_diameter_mm"], "Spherical raceway diameter") / 2
+    tilt_limit = positive_number(row["tilt_limit_deg"], "Catalogue tilt limit (degrees)")
+    if not math.isfinite(tilt) or abs(tilt) > tilt_limit:
+        raise ValueError(f"Tilt must stay within ±{tilt_limit:g} degrees")
+    clearance = 0.02
+    if not outer_half < inner_half < race or race + clearance >= outside:
+        raise ValueError("The spherical raceway must fit the ring diameters and widths")
+    if math.hypot(bore, inner_half) >= race:
+        raise ValueError("The inner spherical ring must clear the bore at both faces")
+
+    def race_points(radius, half_width):
+        axial = [half_width * i / 32 for i in range(-32, 33)]
+        return [(math.sqrt(radius ** 2 - z ** 2), z) for z in axial]
+
+    inner = [(bore, -inner_half), *race_points(race, inner_half), (bore, inner_half), (bore, -inner_half)]
+    outer = [(outside, -outer_half), (outside, outer_half),
+             *reversed(race_points(race + clearance, outer_half)), (outside, -outer_half)]
+    result.update(bore_mm=2 * bore, outside_diameter_mm=2 * outside, inner_width_mm=2 * inner_half,
+                  outer_width_mm=2 * outer_half, raceway_diameter_mm=2 * race, tilt_deg=tilt,
+                  catalogue_tilt_limit_deg=tilt_limit, cad_radial_clearance_mm=clearance,
+                  material=row["material"], datum="Common spherical centre at the origin, outer ring axis along Z",
+                  representation="Two separate spherical plain bearing rings with nominal spherical interfaces")
+    return (
+        'units("mm")\n'
+        f"outer_ring = revolve({outer}, segs=96)\n"
+        f"inner_ring = revolve({inner}, segs=96) | rot(0,{tilt},0)\n"
+    ), result
 
 
 def guide_rail(dimensions, size, length, standard):
@@ -2269,6 +2305,7 @@ def main():
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES,),
+        "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
@@ -2307,6 +2344,8 @@ def main():
     for name, options in standards.items():
         component = commands.add_parser(name, help=f"Generate an IFC for {' or '.join(options)}")
         component.add_argument("--size", required=True, help="Designation in the dimension file")
+        if name == "spherical-plain-bearing":
+            component.add_argument("--tilt-deg", type=float, default=0, help="Inner ring tilt about Y")
         if name in LENGTH_COMMANDS:
             length = component.add_mutually_exclusive_group(required=True)
             length.add_argument("--length-mm", type=float)
@@ -2388,6 +2427,8 @@ def main():
                 script, result = aircraft_screw(dimensions, args.size, args.length_code, standard)
             elif args.command == "beveled-washer":
                 script, result = beveled_washer(dimensions, args.size, standard)
+            elif args.command == "spherical-plain-bearing":
+                script, result = spherical_plain_bearing(dimensions, args.size, standard, args.tilt_deg)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
