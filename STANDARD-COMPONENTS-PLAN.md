@@ -183,3 +183,5 @@ Generated one type A Ø6 × 30 mm [ISO 2339:1986](https://www.iso.org/standard/7
 ### Item 4.3 continuation. Headed clevis pin with split-pin hole
 
 Generated one type B Ø8 × 40 mm [ISO 2341:1986](https://www.iso.org/standard/7178.html) representative. IFC readback verified a 40 mm under-head length, Ø14 × 3 mm head, and Ø2 mm through-hole 3.5 mm from the shank end. The mesh was closed around both hole openings. The generator also accepts a reviewed type A row for a pin without the split-pin hole.
+
+Generated and verified one Type A Ø8 × 40 mm representative as well. The Type A model has the same head and shank dimensions and a closed mesh without a through-hole. Both types have separate local drafts because the split-pin interface differs.
