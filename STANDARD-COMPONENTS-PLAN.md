@@ -342,3 +342,7 @@ Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent I
 ### Item 4.7 continuation. Airframe and close-tolerance hex bolts
 
 Generated undrilled AN3-10A and NAS6204-10 representatives. IFC readback verified closed meshes, both 0.625 in grips, 1.031 and 0.995 in under-head lengths, 0.1875 and 0.2490 in body diameters, and hex dimensions. The thread geometry uses smooth pitch-diameter envelopes. The receipts distinguish UNF-3A and UNJF-3A and carry the selected material and finish descriptions. [NASM3THRU20](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207526), [AN3-10A drawing](https://www.airfasco.com/drawings/AN/AN3-AN20/AN3/pdf/A/AN3-10A.pdf), [NAS6203 through NAS6220 Rev 10](https://www.aaestore.com.au/media/specs/NAS6203_THRU_NAS6220.pdf)
+
+### Item 4.7 continuation. Structural cross-recess pan screw
+
+Generated MS27039-1-13 from the public F revision. IFC readback verified a closed mesh, 0.844 in under-head length, 0.375 in grip, Ø0.365 in head, and the tapered cross recess. The model uses selected crown and recess profiles within the nominal envelope and a smooth 10-32 UNF-3A thread region. [MS27039F drawing](https://www.aaestore.com.au/media/specs/MS27039.pdf), [NASM27039 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207474)

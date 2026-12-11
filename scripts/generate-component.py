@@ -88,6 +88,7 @@ FLUSH_RIVET_DRAWING = "MS20426L"
 BLIND_RIVET_SERIES = "CherryMAX CA-1011"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
+AIRCRAFT_SCREW_DRAWING = "MS27039F"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -1590,6 +1591,32 @@ def aircraft_bolt(dimensions, size, grip_code, standard):
     return script, result
 
 
+def aircraft_screw(dimensions, size, length_code, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if str(length_code) not in row["length_sizes"]:
+        raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
+    variant = row["length_sizes"][str(length_code)]
+    length = positive_number(variant["length_in"], "Under-head length (in)") * MM_PER_INCH
+    grip = positive_number(variant["grip_in"], "Grip (in)") * MM_PER_INCH
+    diameter = positive_number(row["body_diameter_in"], "Grip diameter (in)") * MM_PER_INCH
+    major = positive_number(row["thread_diameter_in"], "Thread nominal diameter (in)") * MM_PER_INCH
+    pitch = MM_PER_INCH / positive_number(row["threads_per_in"], "Threads per inch")
+    height = positive_number(row["head_height_in"], "Head height (in)") * MM_PER_INCH
+    minor = positive_mm(major - 3 * math.sqrt(3) * pitch / 8, "Thread pitch diameter")
+    if grip >= length or minor >= diameter:
+        raise ValueError("The grip must leave room for a narrower threaded portion")
+    head, recess, recess_data = pan_head(row, height)
+    shaft = [(diameter / 2, -height / 3), (diameter / 2, grip),
+             (minor / 2, grip), (minor / 2, length)]
+    result.update(recess_data)
+    result.update(length_mm=length, length_code=length_code, part_number=variant["designation"],
+                  grip_mm=grip, body_diameter_mm=diameter, pitch_mm=pitch, pitch_diameter_mm=minor,
+                  head_height_mm=height, thread_class=row["thread_class"], material=row["material"],
+                  surface_finish=row["surface_finish"], datum="Head bearing plane Z = 0 mm",
+                  representation="Structural pan-head screw with simplified type I cross recess and thread envelope")
+    return f'units("mm")\nfastener = {head} | union(revolve({shaft}, segs=64)){recess}\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1831,6 +1858,7 @@ def main():
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
+        "aircraft-screw": (AIRCRAFT_SCREW_DRAWING,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1857,6 +1885,8 @@ def main():
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
         if name == "solid-rivet":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
+        if name == "aircraft-screw":
+            component.add_argument("--length-code", type=int, required=True, help="Length dash number from the drawing")
         if name in ("blind-rivet", "aircraft-bolt"):
             component.add_argument("--grip-code", type=int, required=True, help="Grip dash number from the series")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
@@ -1868,7 +1898,8 @@ def main():
             result = {
                 "standard": dimensions["standard"],
                 "sizes": {
-                    size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes")
+                    size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
+                                                   "length_sizes")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -1901,6 +1932,8 @@ def main():
                 script, result = blind_rivet(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-bolt":
                 script, result = aircraft_bolt(dimensions, args.size, args.grip_code, standard)
+            elif args.command == "aircraft-screw":
+                script, result = aircraft_screw(dimensions, args.size, args.length_code, standard)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
