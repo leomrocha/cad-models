@@ -273,3 +273,15 @@ Generated one 160 mm representative for each of the circular, square, hexagonal 
 ### Item 4.5 continuation. Hot-finished structural hollow sections
 
 Generated one 240 mm representative for each of CHS 48.3 × 3.2, SHS 50 × 50 × 4 and RHS 90 × 50 × 4. IFC readback verified closed wall meshes, open bores, outside dimensions, cut length and end annulus areas. Square and rectangular sections use the calculation radii of 1.5 times the wall outside and one wall thickness inside. These radii define the nominal calculation sections. [EN 10210-2:2019](https://www.dinmedia.de/en/standard/din-en-10210-2/306846700), [Celsius section tables](https://www.tatasteel.com/media/14622/celsius-overview-brochure-all.pdf)
+
+### Item 4.5 continuation. Open structural steel sections
+
+Generated one 300 mm representative each for an equal angle, tee, parallel channel, narrow-flange I-section and wide-flange H-section. IFC readback verified closed meshes, nominal bounds and cut length. CAD cap areas differ from the rounded published values by at most 0.26%. The tee includes the documented 2% flange and stem slopes.
+
+| Designation | Key section dimensions | Drawing and dimensions |
+|---|---|---|
+| L 50 × 50 × 5 | 7 mm root and 3.5 mm toe radii | [EN 10056-1:2017 angle table](https://sections.arcelormittal.com/repository2/Sections/Sections_MB_ArcelorMittal_FR_EN_DE.pdf#page=108) |
+| T 50 | 50 × 50 mm, 6 mm nominal flange and stem, 6 mm root | [EN 10055:1995 tee drawing](https://www.eurometals-steel.de/images/em_pdfs/T-Bars.pdf) |
+| UPE 100 | 100 × 55 mm, 4.5 mm web, 7.5 mm flange, 10 mm root | [EN 10365:2017 UPE section table](https://orangebook.arcelormittal.com/node/253) |
+| IPE 100 | 100 × 55 mm, 4.1 mm web, 5.7 mm flange, 7 mm root | [EN 10365:2017 IPE section table](https://orangebook.arcelormittal.com/index.php/node/232) |
+| HE 100 A | 96 × 100 mm, 5 mm web, 8 mm flange, 12 mm root | [EN 10365:2017 HE section table](https://orangebook.arcelormittal.com/node/16) |

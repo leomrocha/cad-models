@@ -67,6 +67,10 @@ HEX_BAR_STANDARD = "EN 10061:2003"
 FLAT_BAR_STANDARD = "EN 10058:2018"
 BAR_STANDARDS = (ROUND_BAR_STANDARD, SQUARE_BAR_STANDARD, HEX_BAR_STANDARD, FLAT_BAR_STANDARD)
 STEEL_TUBE_STANDARD = "EN 10210-2:2019"
+STEEL_ANGLE_STANDARD = "EN 10056-1:2017"
+STEEL_TEE_STANDARD = "EN 10055:1995"
+STEEL_BEAM_STANDARD = "EN 10365:2017"
+OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STANDARD)
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -77,7 +81,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
                 "coiled-spring-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
-    "parallel-key", "guide-rail", "steel-bar", "steel-tube",
+    "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
 )
 
 
@@ -1022,6 +1026,93 @@ def steel_tube(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = {outer} | cut({inner})\n', result
 
 
+def filleted_outline(vertices, radii):
+    profile, setbacks = [], []
+    for i, ((x, y), radius) in enumerate(zip(vertices, radii, strict=True)):
+        if radius == 0:
+            profile.append((x, y))
+            setbacks.append(0)
+            continue
+        px, py = vertices[i - 1]
+        nx, ny = vertices[(i + 1) % len(vertices)]
+        previous = math.hypot(px - x, py - y)
+        following = math.hypot(nx - x, ny - y)
+        ax, ay = (px - x) / previous, (py - y) / previous
+        bx, by = (nx - x) / following, (ny - y) / following
+        turn = math.atan2(ay * bx - ax * by, -ax * bx - ay * by)
+        if not 0 < abs(turn) < math.pi:
+            raise ValueError("A fillet requires two adjoining non-collinear edges")
+        inset = radius * math.tan(abs(turn) / 2)
+        scale = radius / math.sin(abs(turn))
+        cx, cy = x + (ax + bx) * scale, y + (ay + by) * scale
+        start = math.atan2(y + inset * ay - cy, x + inset * ax - cx)
+        for step in range(17):
+            angle = start + turn * step / 16
+            profile.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
+        setbacks.append(inset)
+    for i, point in enumerate(vertices):
+        if setbacks[i - 1] + setbacks[i] >= math.dist(vertices[i - 1], point):
+            raise ValueError("Adjacent fillet tangencies must leave room on the profile edge")
+    return profile
+
+
+def steel_open_section(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Section width")
+    height = positive_mm(row["height_mm"], "Section depth")
+    web = positive_mm(row["web_mm"], "Web or leg thickness")
+    flange = positive_mm(row["flange_mm"], "Flange or leg thickness")
+    root = positive_mm(row["root_radius_mm"], "Root radius")
+    if web >= width or flange >= height:
+        raise ValueError("Web and flange must fit within the section")
+    b, h, w = width / 2, height / 2, web / 2
+    f = h - flange
+    if standard == STEEL_ANGLE_STANDARD:
+        form = "Angle"
+        toe = positive_mm(row["toe_radius_mm"], "Toe radius")
+        x, y = -b + web, -h + flange
+        vertices = [(-b,-h), (b,-h), (b,y), (x,y), (x,h), (-b,h)]
+        radii = [0,0,toe,root,toe,0]
+        result.update(toe_radius_mm=toe)
+    elif standard == STEEL_TEE_STANDARD:
+        form = "Tee"
+        toe = positive_mm(row["toe_radius_mm"], "Flange toe radius")
+        tip = positive_mm(row["tip_radius_mm"], "Stem tip radius")
+        slope = positive_number(row["slope_ratio"], "Flange and stem slope ratio")
+        if slope >= 0.1:
+            raise ValueError("Expected a tee slope below ten percent")
+        tip_x = w - slope * h
+        junction_x = (w + slope * f - slope ** 2 * b / 2) / (1 - slope ** 2)
+        junction_y = f + slope * (junction_x - b / 2)
+        toe_y = f + slope * b / 2
+        if not 0 < tip_x < junction_x < b or not -h < junction_y < toe_y < h:
+            raise ValueError("The tapered stem and flange must fit the section")
+        vertices = [(-b,h), (b,h), (b,toe_y), (junction_x,junction_y), (tip_x,-h),
+                    (-tip_x,-h), (-junction_x,junction_y), (-b,toe_y)]
+        radii = [0,0,toe,root,tip,tip,root,toe]
+        result.update(toe_radius_mm=toe, tip_radius_mm=tip, slope_ratio=slope)
+    else:
+        if f <= 0:
+            raise ValueError("Opposed flanges must leave room for the web")
+        form = row["form"]
+        if form == "UPE":
+            x = -b + web
+            vertices = [(-b,-h), (b,-h), (b,-f), (x,-f), (x,f), (b,f), (b,h), (-b,h)]
+            radii = [0,0,0,root,root,0,0,0]
+        elif form in ("IPE", "HE"):
+            vertices = [(-b,-h), (b,-h), (b,-f), (w,-f), (w,f), (b,f),
+                        (b,h), (-b,h), (-b,f), (-w,f), (-w,-f), (-b,-f)]
+            radii = [0,0,0,root,root,0,0,0,0,root,root,0]
+        else:
+            raise ValueError(f"Unknown parallel-flange steel section: {form}")
+    profile = filleted_outline(vertices, radii)
+    result.update(length_mm=length, width_mm=width, height_mm=height, web_mm=web,
+                  flange_mm=flange, root_radius_mm=root, form=form,
+                  datum="Section bounding box centered in X and Y, cut end at Z = 0 mm",
+                  representation=f"{form} hot-rolled steel section with nominal radii and square cut ends")
+    return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1249,6 +1340,7 @@ def main():
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
         "steel-tube": (STEEL_TUBE_STANDARD,),
+        "steel-open-section": OPEN_STEEL_STANDARDS,
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1299,6 +1391,8 @@ def main():
                     build = steel_bar
                 elif args.command == "steel-tube":
                     build = steel_tube
+                elif args.command == "steel-open-section":
+                    build = steel_open_section
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
