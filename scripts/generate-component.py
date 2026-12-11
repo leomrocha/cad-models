@@ -27,6 +27,7 @@ STUD_STANDARD = "DIN 938:2012-12"
 BOLT_STANDARD = "ISO 4014:2022"
 NUT_STANDARD = "ISO 4032:2023"
 FLANGE_NUT_STANDARD = "ISO 4161:2012"
+CASTLE_NUT_STANDARD = "DIN 935-1:2013-08"
 WASHER_STANDARD = "ISO 7089:2000"
 LARGE_WASHER_STANDARD = "ISO 7093-1:2000"
 INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
@@ -374,7 +375,7 @@ def headless_fastener(dimensions, size, length, standard):
 def bored_component(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
-    if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD):
+    if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, INCH_NUT_STANDARD):
         width = positive_mm(row["across_flats_mm"], "Width across flats")
         pitch = positive_mm(row["pitch_mm"], "Thread pitch")
         bore = positive_mm(result["diameter_mm"] - 5 * math.sqrt(3) * pitch / 8,
@@ -412,6 +413,24 @@ def bored_component(dimensions, size, standard):
         result.update(flange_diameter_mm=2 * flange_radius, flange_angle_deg=angle,
                       flange_edge_thickness_mm=flange_thickness,
                       representation="Hex body, tapered plain flange and smooth basic minor-diameter bore")
+    elif standard == CASTLE_NUT_STANDARD:
+        crown_diameter = positive_mm(row["crown_diameter_mm"], "Crown diameter")
+        base_height = positive_mm(row["base_height_mm"], "Hex body height")
+        slot_width = positive_mm(row["slot_width_mm"], "Slot width")
+        if not bore < crown_diameter <= width or base_height >= height or slot_width >= bore:
+            raise ValueError("The slotted crown must fit over the hex body and leave slot teeth")
+        overlap = base_height / 4
+        slot_depth = height - base_height
+        slot = f"box({2 * crown_diameter}, {slot_width}, {slot_depth + 1}, z0={base_height})"
+        body = (
+            f"cyl({radius:.16g}, {base_height}, segs=6, z0=0)"
+            f" | union(cyl({crown_diameter / 2}, {slot_depth + overlap}, segs=64, "
+            f"z0={base_height - overlap}))"
+            f" | cut({slot}) | cut({slot} | rot(0,0,60)) | cut({slot} | rot(0,0,120))"
+        )
+        result.update(crown_diameter_mm=crown_diameter, base_height_mm=base_height,
+                      slot_width_mm=slot_width, slot_count=6,
+                      representation="Hex body, six-slot cylindrical crown and smooth minor-diameter bore")
     script = (
         'units("mm")\n'
         f'component = {body}'
@@ -475,7 +494,7 @@ def main():
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
-        "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD),
+        "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
     }
     for name, options in standards.items():

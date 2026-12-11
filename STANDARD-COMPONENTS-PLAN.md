@@ -151,3 +151,7 @@ Generated one M5 × 20 mm representative from [ISO 14583:2011](https://www.iso.o
 ### Item 4.2 continuation. Double-end stud
 
 Generated one M8 × 40 mm [DIN 938:2012-12](https://www.dinmedia.de/en/standard/din-938/165944518) stud. IFC readback confirmed 8 mm metal-end engagement, 18 mm plain shank, 22 mm nut-end thread region and 48 mm overall length. The smooth ends represent the basic pitch diameter. The dimension data use the historical series supported by the available technical drawing. The current [DIN 938:2025-08](https://www.dinmedia.de/en/standard/din-938/392482848) edition requires its own series check.
+
+### Item 4.2 continuation. Castle nut
+
+Generated one M12 [DIN 935-1:2013-08](https://www.dinmedia.de/en/standard/din-935-1/179665200) representative with six 3.50 mm slots, a 16 mm cylindrical crown and a 15 mm overall height. IFC readback verified all three opposing slot pairs, geometry closure and the 18 mm wrench interface. The package and intake draft passed their local checks.
