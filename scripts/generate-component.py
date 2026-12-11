@@ -1554,15 +1554,23 @@ def blind_rivet(dimensions, size, grip_code, standard):
         height = positive_number(row["head_height_in"], "Head height (in)") * MM_PER_INCH
         profile = rounded_rivet_head(head, height) + [(shank,0), (shank,length)]
         datum = "Head bearing face Z = 0 mm, unset tail along +Z"
-    elif row["head"] == "flush":
-        height = (head - shank) / math.tan(math.radians(50))
-        if height >= length:
+    elif row["head"] in ("flush", "flush shear"):
+        slope = math.tan(math.radians(50))
+        cone_end = (head - shank) / slope
+        setback = 0
+        if "head_setback_in" in row:
+            setback = positive_number(row["head_setback_in"], "Head setback (in)") * MM_PER_INCH
+        if not setback < cone_end < length:
             raise ValueError("The countersunk cone must leave room for the sleeve")
-        profile = [(head,0), (shank,height), (shank,length)]
+        if setback:
+            result.update(theoretical_head_diameter_mm=2 * head, head_setback_mm=setback)
+            head -= setback * slope
+        height = cone_end - setback
+        profile = [(head,setback), (shank,cone_end), (shank,length)]
         result.update(countersink_angle_deg=100)
-        datum = "Head top Z = 0 mm, unset tail along +Z"
+        datum = "Theoretical head plane Z = 0 mm, unset tail along +Z" if setback else "Head top Z = 0 mm, unset tail along +Z"
     else:
-        raise ValueError("Expected a universal or flush blind rivet head")
+        raise ValueError("Expected a universal, flush or flush shear blind rivet head")
     script = (
         'units("mm")\n'
         f"component = revolve({profile}, segs=64)"
