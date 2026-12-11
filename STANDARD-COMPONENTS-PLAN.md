@@ -209,3 +209,7 @@ Generated one 5 × 6.5 mm [DIN 6888:2022-03](https://www.dinmedia.de/en/standard
 ### Item 4.3 continuation. External and internal retaining rings
 
 Generated one 20 mm external [DIN 471:2011-04](https://www.dinmedia.de/en/standard/din-471/138166354) and one 20 mm internal [DIN 472:2017-06](https://www.dinmedia.de/en/standard/din-472/272887139) representative. Both IFC outputs reopened as closed meshes with two through-holes and an open gap. Readback checked the external ring's 18.5 mm free bore and 1.2 mm thickness and the internal ring's 21.5 mm free outside diameter and 1.0 mm thickness. Their size records include 19 × 1.30 mm shaft and 21 × 1.10 mm housing groove diameters and widths. The ear dimensions, rim eccentricity and free gaps are selected CAD geometry. Support for the 2026 editions requires a separate dataset check.
+
+### Item 4.4. Steel bearing ball
+
+Generated one nominal Ø6.350 mm [ISO 3290-1:2014](https://www.iso.org/standard/60132.html) representative. IFC readback verified a centered closed mesh, 6.350 mm bounds in all three axes and the nominal vertex radius. Ball gauge and precision grade are distinct source attributes. The representative carries the nominal size only.

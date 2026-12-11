@@ -46,6 +46,7 @@ PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
 EXTERNAL_RING_STANDARD = "DIN 471:2011-04"
 INTERNAL_RING_STANDARD = "DIN 472:2017-06"
+BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -645,6 +646,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard == BEARING_BALL_STANDARD:
+        return bearing_ball(dimensions, size, standard)
     if standard == WOODRUFF_KEY_STANDARD:
         return woodruff_key(dimensions, size, standard)
     if standard in (EXTERNAL_RING_STANDARD, INTERNAL_RING_STANDARD):
@@ -720,6 +723,14 @@ def bored_component(dimensions, size, standard):
     )
     result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
     return script, result
+
+
+def bearing_ball(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    radius = result["diameter_mm"] / 2
+    result.update(ball_grade=row.get("ball_grade"), datum="Ball centre X = Y = Z = 0 mm",
+                  representation="Nominal steel bearing ball with tessellated spherical surface")
+    return f'units("mm")\ncomponent = sphere({radius}, segs=96, rings=48)\n', result
 
 
 def retaining_ring(dimensions, size, standard):
@@ -896,6 +907,7 @@ def main():
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
         "external-retaining-ring": (EXTERNAL_RING_STANDARD,),
         "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
+        "bearing-ball": (BEARING_BALL_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
