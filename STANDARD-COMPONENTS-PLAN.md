@@ -179,3 +179,7 @@ Generated one type A Ø6 × 30 mm representative from [ISO 8734:1997](https://ww
 ### Item 4.3 continuation. Taper pin
 
 Generated one type A Ø6 × 30 mm [ISO 2339:1986](https://www.iso.org/standard/7174.html) representative. IFC readback measured the 30 mm tip-to-tip length, 0.8 mm crown allowances, 6.000 mm and 6.568 mm cone shoulder diameters, and a 1:50 diameter taper. Each crown uses a spherical envelope that joins its cone shoulder and end datum.
+
+### Item 4.3 continuation. Headed clevis pin with split-pin hole
+
+Generated one type B Ø8 × 40 mm [ISO 2341:1986](https://www.iso.org/standard/7178.html) representative. IFC readback verified a 40 mm under-head length, Ø14 × 3 mm head, and Ø2 mm through-hole 3.5 mm from the shank end. The mesh was closed around both hole openings. The generator also accepts a reviewed type A row for a pin without the split-pin hole.

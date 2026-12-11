@@ -38,13 +38,14 @@ INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 TAPER_PIN_STANDARD = "ISO 2339:1986"
+CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin")
+PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
 
 
@@ -395,6 +396,8 @@ def pin_component(dimensions, size, length, standard):
     radius = result["diameter_mm"] / 2
     if standard == TAPER_PIN_STANDARD:
         return taper_pin(row, result, radius, length)
+    if standard == CLEVIS_PIN_STANDARD:
+        return clevis_pin(row, result, radius, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
     angle = positive_number(row["chamfer_angle_deg"], "End chamfer angle to axis (deg)")
     if 2 * chamfer >= length or angle >= 90:
@@ -432,6 +435,35 @@ def taper_pin(row, result, radius, length):
                   datum="Small-end crown tip Z = 0 mm, nominal diameter at the cone shoulder",
                   representation="Unhardened taper pin with 1:50 diameter taper and spherical crown envelopes")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
+def clevis_pin(row, result, radius, length):
+    head = positive_mm(row["head_diameter_mm"], "Head diameter")
+    height = positive_mm(row["head_height_mm"], "Head height")
+    chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
+    tip_radius = positive_mm(radius - chamfer * math.tan(math.pi / 6), "Tip radius")
+    if head <= 2 * radius or chamfer >= length:
+        raise ValueError("The clevis pin must have a wider head and room for the tip chamfer")
+    pin_type = row["pin_type"]
+    if pin_type not in ("A", "B"):
+        raise ValueError("Expected clevis pin type A or B")
+    profile = [(head / 2, -height), (head / 2, 0), (radius, 0),
+               (radius, length - chamfer), (tip_radius, length)]
+    shape = f"component = revolve({profile}, segs=64)"
+    if pin_type == "B":
+        hole = positive_mm(row["split_hole_mm"], "Split-pin hole diameter")
+        offset = positive_mm(row["hole_end_distance_mm"], "Hole axis to shank end")
+        center = length - offset
+        if hole >= 2 * radius or center - hole / 2 <= 0 or offset <= hole / 2:
+            raise ValueError("The split-pin hole must fit through the shank")
+        shape += (f" | cut(cyl({hole / 2}, {4 * radius}, segs=64, z0={-2 * radius})"
+                  f" | rot(0,90,0) | move(0,0,{center}))")
+        result.update(split_hole_mm=hole, hole_end_distance_mm=offset, hole_axis_from_head_mm=center)
+    result.update(length_mm=length, pin_type=pin_type, head_diameter_mm=head, head_height_mm=height,
+                  chamfer_length_mm=chamfer, chamfer_angle_deg=30,
+                  datum="Under-head bearing plane Z = 0 mm, shank along +Z",
+                  representation=f"Headed clevis pin type {pin_type} with nominal shank and head envelope")
+    return f'units("mm")\n{shape}\n', result
 
 
 def bored_component(dimensions, size, standard):
@@ -625,6 +657,7 @@ def main():
         "double-end-stud": (STUD_STANDARD,),
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "taper-pin": (TAPER_PIN_STANDARD,),
+        "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
