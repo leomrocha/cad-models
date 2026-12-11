@@ -1,0 +1,25 @@
+{
+  "standard": "MS35333K",
+  "sizes": {
+    "MS35333-39": {
+      "bore_in": 0.200,
+      "outside_diameter_in": 0.373,
+      "thickness_in": 0.0225,
+      "cad_tooth_count": 10,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Cadmium or zinc plated",
+      "source": "MS35333K Table I and Type A drawing. Teeth use selected geometry for assembly CAD; see ASME B18.21.1 section 3.2."
+    },
+    "MS35333-40": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 0.469,
+      "thickness_in": 0.0255,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Cadmium or zinc plated",
+      "source": "MS35333K Table I and Type A drawing. Teeth use selected geometry for assembly CAD; see ASME B18.21.1 section 3.2."
+    }
+  }
+}
