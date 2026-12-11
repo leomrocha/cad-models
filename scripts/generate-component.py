@@ -463,7 +463,8 @@ def headless_fastener(dimensions, size, length, standard):
     return f'units("mm")\n{script}\n', result
 
 
-def anchor_rod(dimensions, size, length, projection_thread, embedment_thread):
+def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
+               hook_length=None, inside_bend_radius=None):
     row, result = sourced_row(dimensions, ANCHOR_ROD_STANDARD, size)
     diameter = positive_number(row["diameter_in"], "Rod diameter (in)") * MM_PER_INCH
     tpi = positive_number(row["threads_per_in"], "Threads per inch")
@@ -478,15 +479,45 @@ def anchor_rod(dimensions, size, length, projection_thread, embedment_thread):
     pitch = MM_PER_INCH / tpi
     radius = diameter / 2
     thread_radius = positive_mm(radius - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
+    result.update(length_mm=total, length_in=length, diameter_mm=diameter, pitch_mm=pitch,
+                  pitch_diameter_mm=2 * thread_radius, thread_class=row["thread_class"], grade=grade,
+                  projection_thread_in=projection_thread, embedment_thread_in=embedment_thread)
+    if hook_length is not None or inside_bend_radius is not None:
+        if embedment_thread:
+            raise ValueError("The right-angle hook has a plain embedded leg")
+        if hook_length is None or inside_bend_radius is None:
+            raise ValueError("Supply both the inside hook length and inside bend radius")
+        return bent_anchor_rod(result, total, top, radius, thread_radius, hook_length, inside_bend_radius)
     profile = [(radius,bottom), (radius,total-top), (thread_radius,total-top), (thread_radius,total)]
     if bottom:
         profile[:0] = [(thread_radius,0), (thread_radius,bottom)]
-    result.update(length_mm=total, length_in=length, diameter_mm=diameter, pitch_mm=pitch,
-                  pitch_diameter_mm=2 * thread_radius, thread_class=row["thread_class"], grade=grade,
-                  projection_thread_in=projection_thread, embedment_thread_in=embedment_thread,
-                  datum="Embedded end Z = 0 mm, projecting end along +Z",
+    result.update(datum="Embedded end Z = 0 mm, projecting end along +Z",
                   representation="Straight anchor rod with smooth pitch-diameter end thread envelopes")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
+def bent_anchor_rod(result, length, thread_length, radius, thread_radius, hook_length, inside_bend_radius):
+    hook = positive_number(hook_length, "Inside hook length (in)") * MM_PER_INCH
+    inside = positive_number(inside_bend_radius, "Inside bend radius (in)") * MM_PER_INCH
+    shoulder = length - thread_length
+    if hook <= inside or shoulder <= inside:
+        raise ValueError("The hook and plain shank must extend past the bend tangent points")
+    centerline = inside + radius
+    angles = [math.pi * i / 64 for i in range(33)]
+    path = [(0, 0, shoulder)] + [
+        (centerline * (1 - math.cos(a)), 0, inside - centerline * math.sin(a)) for a in angles
+    ] + [(hook + radius, 0, -radius)]
+    section = [(radius * math.cos(math.tau * i / 64), radius * math.sin(math.tau * i / 64))
+               for i in range(64)]
+    overlap = min((shoulder - inside) / 2, radius / 2)
+    result.update(hook_length_in=hook_length, inside_bend_radius_in=inside_bend_radius, bend_angle_deg=90,
+                  datum="Inside hook face Z = 0 mm, projection along +Z and hook leg along +X",
+                  representation="Right-angle anchor rod with a circular bend and smooth pitch-diameter projection")
+    return (
+        'units("mm")\n'
+        f"component = sweep({section}, {path})"
+        f" | union(cyl({thread_radius}, {thread_length + overlap}, segs=64, z0={shoulder - overlap}))\n"
+    ), result
 
 
 def pin_component(dimensions, size, length, standard):
@@ -2174,9 +2205,12 @@ def main():
             if name == "hex-bolt":
                 length.add_argument("--length-in", type=float)
         if name == "anchor-rod":
-            component.add_argument("--length-in", type=float, required=True)
+            component.add_argument("--length-in", type=float, required=True,
+                                   help="Overall length for a straight rod or length to the inside of a hook")
             component.add_argument("--projection-thread-in", type=float, required=True)
             component.add_argument("--embedment-thread-in", type=float)
+            component.add_argument("--hook-length-in", type=float, help="Inside length of a 90-degree hook")
+            component.add_argument("--inside-bend-radius-in", type=float)
         if name == "hv-assembly":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
@@ -2216,6 +2250,7 @@ def main():
                     positive_number(args.length_in, "Rod length (in)"),
                     positive_number(args.projection_thread_in, "Projected thread length (in)"),
                     embedded,
+                    hook_length=args.hook_length_in, inside_bend_radius=args.inside_bend_radius_in,
                 )
             elif args.command == "hv-assembly":
                 script, result = hv_assembly(
