@@ -470,3 +470,7 @@ Generated one SKF SI 20 ES representative with a Ø20 mm bore, Ø54 mm eye, 77 m
 ### Item 4.4 continuation. Male spherical rod end
 
 Generated one SKF SA 20 ES representative with a Ø20 mm bore, Ø54 mm eye, 78 mm end-to-eye-centre distance and 43 mm M20 × 1.5 external thread region. The same generator supports SA 25 ES and adjusts inner-ring tilt. Independent IFC readback at +6° and −7° verified two closed parts, the eye and shank dimensions, the pitch-diameter attachment and housing-to-ring separation. The model uses a simplified housing transition. [SKF SA ES drawings and tables](https://www.skf.com/binaries/pub12/Images/0901d19680154a05-06116_1-EN_tcm_12-122020.pdf#page=180), [ISO 12240-4:1998](https://www.iso.org/standard/24246.html)
+
+### Item 4.3 continuation. Set screw shaft collar
+
+Generated one Ganter GN 705-20-A collar with a Ø20 mm bore, Ø32 mm outside diameter, 14 mm width and a separate M6 × 8 slotted cone-point screw. The local recipe covers five sizes. IFC readback verified two closed parts for every size, the collar and screw dimensions, the radial bore, the cone point, the slot and screw clearance. The CLI controls the screw tip's distance from the shaft bore. Threads use smooth envelopes, and the collar chamfer is selected CAD geometry. [Ganter GN 705 engineering drawing](https://live-katalog.ganternorm.com/pdf/ganter/EN/705.pdf?dispositiontype=attachment), [DIN 705:2019-03](https://www.dinmedia.de/de/norm/din-705/299486658), [ISO 7434:2024](https://www.iso.org/standard/80080.html)

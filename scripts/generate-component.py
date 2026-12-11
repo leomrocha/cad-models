@@ -64,6 +64,7 @@ FLANGED_LINEAR_BUSH_SERIES = "SAMICK LMF UU"
 SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 FEMALE_ROD_END_SERIES = "SKF SI ES"
 MALE_ROD_END_SERIES = "SKF SA ES"
+SHAFT_COLLAR_SERIES = "Ganter GN 705 A"
 SPHERICAL_RADIAL_CLEARANCE_MM = 0.02
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -1213,6 +1214,47 @@ def flanged_linear_bush(dimensions, size, standard):
                   datum="Counterbored flange face Z = 0 mm, sleeve extends along +Z",
                   representation="Round-flange linear ball bushing mounting envelope with four counterbored holes")
     return f'units("mm")\ncomponent = revolve({profile}, segs=96){cuts}\n', result
+
+
+def shaft_collar(dimensions, size, standard, tip_clearance):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_mm(row["bore_mm"], "Shaft bore") / 2
+    outside = positive_mm(row["outside_diameter_mm"], "Collar outside diameter") / 2
+    width = positive_mm(row["width_mm"], "Collar width")
+    edge = positive_mm(row["cad_chamfer_mm"], "Selected collar chamfer")
+    screw_d = positive_mm(row["screw_diameter_mm"], "Set screw diameter")
+    pitch = positive_mm(row["screw_pitch_mm"], "Set screw pitch")
+    length = positive_mm(row["screw_length_mm"], "Set screw length")
+    slot_width = positive_mm(row["slot_width_mm"], "Slot width")
+    slot_depth = positive_mm(row["slot_depth_mm"], "Slot depth")
+    point = positive_mm(row["point_diameter_mm"], "Point diameter") / 2
+    screw = positive_mm(screw_d - 3 * math.sqrt(3) * pitch / 8, "Set screw pitch diameter") / 2
+    hole = screw + 0.02
+    if not math.isfinite(tip_clearance) or not 0 <= tip_clearance < outside - bore - pitch:
+        raise ValueError("The screw tip must clear the shaft while leaving room for thread engagement")
+    if not point < screw < width / 2 or not hole < width / 2 - edge or bore >= outside - edge:
+        raise ValueError("The chamfer and screw hole must fit inside the collar wall")
+    cone_length = screw - point
+    if slot_width >= 2 * screw or slot_depth + cone_length >= length:
+        raise ValueError("The slot and conical point must leave a cylindrical thread region")
+
+    rim = [(bore,0), (outside,0), (outside,width-edge), (outside-edge,width),
+           (bore,width), (bore,0)]
+    screw_profile = [(screw,0), (screw,length-cone_length), (point,length)]
+    tip_x = bore + tip_clearance
+    result.update(bore_mm=2 * bore, outside_diameter_mm=2 * outside, width_mm=width, screw_diameter_mm=screw_d,
+                  screw_length_mm=length, screw_pitch_mm=pitch, threaded_hole_mm=2 * hole, slot_width_mm=slot_width,
+                  slot_depth_mm=slot_depth, point_diameter_mm=2 * point, tip_clearance_mm=tip_clearance,
+                  datum="Collar bore along Z, screw enters the collar along −X at mid-width",
+                  representation="Solid shaft collar with a separate slotted cone-point set screw and smooth thread envelopes")
+    return (
+        'units("mm")\n'
+        f"collar = revolve({rim}, segs=96)"
+        f" | cut(cyl({hole}, {outside + 1}, segs=64, z0=0) | rot(0,90,0) | move(0,0,{width / 2}))\n"
+        f"adjusting_screw = revolve({screw_profile}, segs=64)"
+        f" | cut(box({2 * screw + 2}, {slot_width}, {slot_depth + 0.5}, z0=-0.5))"
+        f" | rot(0,-90,0) | move({tip_x + length},0,{width / 2})\n"
+    ), result
 
 
 def guide_rail(dimensions, size, length, standard):
@@ -2431,6 +2473,7 @@ def main():
         "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, FLANGED_LINEAR_BUSH_SERIES),
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "rod-end": (FEMALE_ROD_END_SERIES, MALE_ROD_END_SERIES),
+        "shaft-collar": (SHAFT_COLLAR_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
@@ -2471,6 +2514,9 @@ def main():
         component.add_argument("--size", required=True, help="Designation in the dimension file")
         if name in ("spherical-plain-bearing", "rod-end"):
             component.add_argument("--tilt-deg", type=float, default=0, help="Inner ring tilt about Y")
+        if name == "shaft-collar":
+            component.add_argument("--tip-clearance-mm", type=float, default=0.1,
+                                   help="Distance from the working bore to the screw tip")
         if name in LENGTH_COMMANDS:
             length = component.add_mutually_exclusive_group(required=True)
             length.add_argument("--length-mm", type=float)
@@ -2556,6 +2602,8 @@ def main():
                 script, result = spherical_plain_bearing(dimensions, args.size, standard, args.tilt_deg)
             elif args.command == "rod-end":
                 script, result = rod_end(dimensions, args.size, standard, args.tilt_deg)
+            elif args.command == "shaft-collar":
+                script, result = shaft_collar(dimensions, args.size, standard, args.tip_clearance_mm)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
