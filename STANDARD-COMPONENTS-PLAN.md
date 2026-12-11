@@ -382,3 +382,7 @@ Generated one CR3214-4-03 unset sleeve at the 0.287 in drawing length from the t
 ### Item 4.7 continuation. 100° flat cross-recess machine screw
 
 Generated one MS24693-C272 representative and verified the C273 length using the same generator. IFC readback verified closed solids, the 100° cone, the open cross recess, and overall lengths of 0.500 in and 0.625 in. The published recipe supports five 10-32 UNF-2A lengths. The model uses a selected Ø0.372 in sharp head within the drawing limits, one pitch of unthreaded runout, a simplified recess and a smooth pitch-diameter thread envelope. [MS24693K, Tables I and II](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)
+
+### Item 4.7 continuation. High-strength countersunk washer
+
+Generated one MS20002C4 representative with a 45° chamfer for the bolt fillet. IFC readback verified a closed annulus, Ø0.531 in outside diameter, Ø0.256 in bore, Ø0.339 in chamfer mouth and 0.078 in thickness. The checked-in recipe covers 14 washer sizes with the drawing's nominal outside diameters and thicknesses and midpoints for the bore and chamfer diameters. [MS20002E sheet 1](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS20002E.pdf), [NASM20002 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208048)

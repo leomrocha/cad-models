@@ -92,6 +92,7 @@ AIRCRAFT_SCREW_DRAWING = "MS27039F"
 FLUSH_AIRCRAFT_SCREW_DRAWING = "MS24693K"
 PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
+COUNTERSUNK_WASHER_DRAWING = "MS20002E"
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 MM_PER_INCH = 25.4
@@ -739,6 +740,8 @@ def bored_component(dimensions, size, standard):
         return bearing_envelope(dimensions, size, standard)
     if standard == WRAPPED_BUSH_STANDARD:
         return wrapped_bush(dimensions, size, standard)
+    if standard == COUNTERSUNK_WASHER_DRAWING:
+        return countersunk_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
         return track_roller(dimensions, size, standard)
     if standard == LINEAR_BUSH_SERIES:
@@ -1675,6 +1678,25 @@ def flush_aircraft_screw(row, result, variant, length_code):
     return f'units("mm")\nfastener = revolve({profile}, segs=64) | cut(loft({cavity}, segs=12))\n', result
 
 
+def countersunk_washer(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    outer = positive_number(row["outside_diameter_in"], "Outside diameter (in)") * MM_PER_INCH / 2
+    throat = positive_number(row["bore_in"], "Bore (in)") * MM_PER_INCH / 2
+    mouth = positive_number(row["mouth_in"], "Chamfer mouth (in)") * MM_PER_INCH / 2
+    height = positive_number(row["thickness_in"], "Thickness (in)") * MM_PER_INCH
+    depth = mouth - throat
+    if not throat < mouth < outer or depth >= height:
+        raise ValueError("The 45-degree chamfer must leave a straight bore and a bearing face")
+    tool = [(mouth, -1), (mouth, 0), (throat, depth), (throat, height + 1)]
+    result.update(outside_diameter_mm=2 * outer, bore_mm=2 * throat, mouth_diameter_mm=2 * mouth,
+                  thickness_mm=height, chamfer_depth_mm=depth, chamfer_angle_deg=45,
+                  material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Chamfered bolt-head face Z = 0 mm, opposite bearing face along +Z",
+                  representation="High-strength washer with a single 45-degree bolt-fillet relief")
+    return (f'units("mm")\ncomponent = cyl({outer}, {height}, segs=64, z0=0)'
+            f' | cut(revolve({tool}, segs=64))\n'), result
+
+
 def precision_dowel(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     length = positive_number(row["length_in"], "Pin length (in)") * MM_PER_INCH
@@ -2016,6 +2038,7 @@ def main():
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
+        "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():

@@ -1,0 +1,131 @@
+{
+  "standard": "MS20002E",
+  "sizes": {
+    "MS20002C4": {
+      "outside_diameter_in": 0.531,
+      "bore_in": 0.256,
+      "mouth_in": 0.339,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C5": {
+      "outside_diameter_in": 0.593,
+      "bore_in": 0.319,
+      "mouth_in": 0.401,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C6": {
+      "outside_diameter_in": 0.687,
+      "bore_in": 0.383,
+      "mouth_in": 0.489,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C7": {
+      "outside_diameter_in": 0.781,
+      "bore_in": 0.446,
+      "mouth_in": 0.55,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C8": {
+      "outside_diameter_in": 0.875,
+      "bore_in": 0.5095,
+      "mouth_in": 0.612,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C9": {
+      "outside_diameter_in": 0.968,
+      "bore_in": 0.5735,
+      "mouth_in": 0.677,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C10": {
+      "outside_diameter_in": 1.062,
+      "bore_in": 0.637,
+      "mouth_in": 0.775,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C12": {
+      "outside_diameter_in": 1.25,
+      "bore_in": 0.7635,
+      "mouth_in": 0.9,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C14": {
+      "outside_diameter_in": 1.437,
+      "bore_in": 0.8905,
+      "mouth_in": 1.025,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C16": {
+      "outside_diameter_in": 1.625,
+      "bore_in": 1.0175,
+      "mouth_in": 1.15,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C18": {
+      "outside_diameter_in": 1.875,
+      "bore_in": 1.1425,
+      "mouth_in": 1.275,
+      "thickness_in": 0.078,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C20": {
+      "outside_diameter_in": 2.125,
+      "bore_in": 1.2675,
+      "mouth_in": 1.437,
+      "thickness_in": 0.094,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C22": {
+      "outside_diameter_in": 2.313,
+      "bore_in": 1.3925,
+      "mouth_in": 1.562,
+      "thickness_in": 0.094,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    },
+    "MS20002C24": {
+      "outside_diameter_in": 2.5,
+      "bore_in": 1.5175,
+      "mouth_in": 1.687,
+      "thickness_in": 0.094,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plate, type II, class 2",
+      "source": "MS20002E sheet 1. Selected midpoints of the bore and chamfer mouth diameter limits."
+    }
+  }
+}
