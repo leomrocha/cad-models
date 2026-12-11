@@ -41,6 +41,7 @@ TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
+PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
 PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
@@ -120,7 +121,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
-                "coiled-spring-pin", "split-pin")
+                "coiled-spring-pin", "parallel-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
@@ -609,6 +610,8 @@ def pin_component(dimensions, size, length, standard):
         return slotted_pin(row, result, length)
     if standard == COILED_PIN_STANDARD:
         return coiled_pin(row, result, length)
+    if standard == PARALLEL_GROOVED_PIN_STANDARD:
+        return parallel_grooved_pin(row, result, length)
     if standard == SPLIT_PIN_STANDARD:
         return split_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
@@ -741,6 +744,58 @@ def coiled_pin(row, result, length):
                   datum="First end face Z = 0 mm, coil axis along +Z",
                   representation="Free-state coiled strip with simplified spiral and trimmed lead-ins")
     return script, result
+
+
+def parallel_grooved_pin(row, result, length):
+    diameter = result["diameter_mm"]
+    radius = diameter / 2
+    expanded = positive_mm(row["expanded_diameter_mm"], "Expanded steel diameter") / 2
+    nose = positive_mm(row["nose_length_mm"], "Insertion nose length")
+    pilot = positive_mm(row["pilot_length_mm"], "Insertion pilot length")
+    tail = positive_mm(row["tail_length_mm"], "Rear crown length")
+    root = positive_mm(radius - positive_mm(row["cad_groove_depth_mm"], "Selected groove depth"), "Groove root radius")
+    if not radius < expanded or not nose < pilot < length - tail or nose >= diameter:
+        raise ValueError("The expansion, pilot and rear crown must fit within the grooved pin")
+
+    flank = math.radians(35)
+    flank_length = math.sqrt(expanded ** 2 - (root * math.sin(flank)) ** 2) - root * math.cos(flank)
+    lip_x, lip_y = root + flank_length * math.cos(flank), flank_length * math.sin(flank)
+    lip_angle = math.atan2(lip_y, lip_x)
+    shoulder = 2 * lip_angle
+    sector = math.tau / 3
+    if 2 * shoulder >= sector:
+        raise ValueError("The three groove shoulders must leave cylindrical lands")
+    outline = []
+    for index in range(3):
+        direction = index * sector
+        outline.extend((r * math.cos(direction + angle), r * math.sin(direction + angle))
+                       for r, angle in ((expanded, -lip_angle), (root, 0), (expanded, lip_angle)))
+        for step in range(17):
+            angle = direction + shoulder + (sector - 2 * shoulder) * step / 16
+            outline.append((radius * math.cos(angle), radius * math.sin(angle)))
+
+    nose_radius = math.sqrt(nose * (2 * diameter - nose))
+    angle = math.degrees(math.atan2(expanded - nose_radius, pilot - nose))
+    if not 15 <= angle <= 30:
+        raise ValueError("The insertion lead-in must form a 15 to 30 degree angle to the pin axis")
+    # Keep the facets of the trimming solid clear of the expanded groove lips.
+    trim_segments = 32
+    trim = expanded / math.cos(math.pi / trim_segments) + 0.002
+    rear_curve = (trim ** 2 + tail ** 2) / (2 * tail)
+    profile = [(math.sqrt(z * (2 * diameter - z)), z) for z in (nose * i / 6 for i in range(7))]
+    profile.append((trim, pilot))
+    profile.extend((math.sqrt(z * (2 * rear_curve - z)), length - z)
+                   for z in (tail * i / 6 for i in range(6, -1, -1)))
+    result.update(length_mm=length, expanded_diameter_mm=2 * expanded, nose_length_mm=nose,
+                  pilot_length_mm=pilot, tail_length_mm=tail, lead_in_angle_deg=angle,
+                  groove_count=3, groove_angle_deg=70, cad_groove_depth_mm=radius - root,
+                  material="Steel", datum="Insertion crown tip Z = 0 mm, opposite crown tip Z = length",
+                  representation="Full-length parallel grooved steel pin with raised lips, a tapered pilot and rounded ends")
+    return (
+        'units("mm")\n'
+        f"component = extrude2d({outline}, -1, {length + 1})"
+        f" | intersect(revolve({profile}, segs={trim_segments}) | rot(0,0,0.7))\n"
+    ), result
 
 
 def split_pin(row, result, length):
@@ -2555,6 +2610,7 @@ def main():
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
+        "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
