@@ -69,6 +69,7 @@ NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
 BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
                      TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
 BEARING_LOCKNUT_STANDARD = "DIN 981:2009-06"
+CLIP_LOCKNUT_STANDARD = "GOST 8530-90"
 BEARING_LOCKWASHER_STANDARD = "DIN 5406:2011-04"
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
@@ -2434,26 +2435,49 @@ def bearing_locknut(dimensions, size, standard):
     height = positive_mm(row["width_mm"], "Axial width")
     slot_width = positive_mm(row["slot_width_mm"], "Slot width")
     slot_depth = positive_mm(row["slot_depth_mm"], "Slot depth")
-    bore = thread / 2 - 3 * math.sqrt(3) * pitch / 16
+    with_clip = standard == CLIP_LOCKNUT_STANDARD
+    bore = thread / 2 - (pitch / 4 if with_clip else 3 * math.sqrt(3) * pitch / 16)
     floor = outer - slot_depth
     chamfer_height = (outer - face) * math.tan(math.radians(30))
     if not 0 < bore < thread / 2 < face < outer or not 0 < chamfer_height < height:
         raise ValueError("The bore, clamp face and outside diameter must fit within the nut section")
+    slot_count = 8 if with_clip else 4
     if floor <= thread / 2 or slot_width / 2 >= floor or math.hypot(floor, slot_width / 2) >= outer:
-        raise ValueError("The four locating slots must fit within the outer rim")
+        raise ValueError("The locating slots must fit within the outer rim")
 
     section = [(bore, 0), (outer, 0), (outer, height - chamfer_height), (face, height), (bore, height), (bore, 0)]
-    script = f'units("mm")\ncomponent = revolve({section}, segs=120)'
+    segments = 160 if with_clip else 120
+    script = f'units("mm")\ncomponent = revolve({section}, segs={segments})'
     cutter_span = 2 * slot_depth
-    for angle in (0, 90, 180, 270):
+    angles = range(0, 360, 360 // slot_count)
+    for angle in angles:
         script += (f" | cut(box({cutter_span}, {slot_width}, {3 * height}, z0={-height})"
                    f" | move({floor + cutter_span / 2},0,0) | rot(0,0,{angle}))")
     result.update(thread_diameter_mm=thread, thread_pitch_mm=pitch, bore_mm=2 * bore,
                   outside_diameter_mm=2 * outer, clamp_face_diameter_mm=2 * face,
                   width_mm=height, slot_width_mm=slot_width, slot_depth_mm=slot_depth,
-                  slot_count=4, chamfer_deg=30, mating_lockwasher=row["mating_lockwasher"],
-                  datum="Back face Z = 0 mm, clamp face along +Z, one slot centered on +X",
-                  representation="Four-slot KM bearing locknut with a smooth pitch-diameter thread envelope")
+                  slot_count=slot_count, chamfer_deg=30,
+                  datum="Back face Z = 0 mm, clamp face along +Z, one slot centered on +X")
+    if with_clip:
+        hole_circle = positive_mm(row["clip_hole_circle_mm"], "Clip-hole pitch diameter") / 2
+        hole_diameter = positive_mm(row["clip_thread_diameter_mm"], "Clip thread diameter")
+        hole_pitch = positive_mm(row["clip_thread_pitch_mm"], "Clip thread pitch")
+        hole_depth = positive_mm(row["clip_thread_length_mm"], "Usable clip thread length")
+        hole_radius = hole_diameter / 2 - 3 * math.sqrt(3) * hole_pitch / 16
+        if (not 0 < hole_radius or not thread / 2 < hole_circle - hole_radius
+                or hole_circle + hole_radius >= floor or hole_depth >= height):
+            raise ValueError("The blind clip-hole envelopes must fit between the bore and the slot floors")
+        for angle in angles:
+            script += (f" | cut(cyl({hole_radius},{hole_depth + 1},segs=32,z0=-1)"
+                       f" | move({hole_circle},0,0) | rot(0,0,{angle}))")
+        result.update(clip_hole_count=8, clip_hole_circle_mm=2 * hole_circle,
+                      clip_thread_diameter_mm=hole_diameter, clip_thread_pitch_mm=hole_pitch,
+                      clip_thread_length_mm=hole_depth, clip_hole_envelope_mm=2 * hole_radius,
+                      mating_clip=row["mating_clip"],
+                      representation="Eight-slot HM bearing locknut with pitch-diameter envelopes and flat-bottom blind clip holes")
+    else:
+        result.update(mating_lockwasher=row["mating_lockwasher"],
+                      representation="Four-slot KM bearing locknut with a smooth pitch-diameter thread envelope")
     return script + "\n", result
 
 
@@ -2992,7 +3016,7 @@ def main():
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
-        "bearing-locknut": (BEARING_LOCKNUT_STANDARD,),
+        "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
         "bearing-lockwasher": (BEARING_LOCKWASHER_STANDARD,),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
