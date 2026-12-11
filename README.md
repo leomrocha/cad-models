@@ -30,6 +30,15 @@ propose a model or subject. Include the affected entry or search query and any
 supporting evidence. See the [contribution guide](CONTRIBUTING.md) for model
 sources, redistribution, preview images, and proposed changes.
 
+## Generate a standard component
+
+The headless Sculta generator accepts a reviewed size dataset and the
+parameters for the requested component. It writes one IFC and prints a
+JSON receipt with the resolved dimensions and free-space checks. Use the
+[example recipes](data/component-recipes/README.md) to generate a component
+from a fresh checkout. The [implementation plan](STANDARD-COMPONENTS-PLAN.md)
+records the other component families, dimensional sources and geometry checks.
+
 ## Search from an agent or script
 
 Run these commands from the repository root. SQLite uses Python's standard

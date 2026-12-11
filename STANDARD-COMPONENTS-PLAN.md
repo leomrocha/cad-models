@@ -368,3 +368,9 @@ Generated MS21047L3 with a 0.688 in rivet pattern, two Ø0.1005 in rivet holes, 
 The 80 mm SPAX-S range endpoint produced a 9.8 MB IFC and exceeded the initial 8 MiB per-file export limit. The limit is now 32 MiB, with 64 MiB reserved above the 20 GB floor before writing. The retried export reopened as a closed mesh at 80 mm and retained the nominal head diameter.
 
 Added four [checked recipes from publicly released drawings](data/component-recipes/README.md) to the repository so a fresh checkout can generate the two solid rivet types, the straight precision dowel and the structural pan screw. Each was exercised through the documented CLI with the Sculta IFC add-on and independently reopened. The broader local review set includes its dimension inputs for reproduction. Review of redistribution terms for that set remains with catalogue intake.
+
+### Item 5. Catalogue intake and build verification
+
+The local review index is `_local/standard-components/REVIEW.md`. It links 86 new proposals and four existing-entry improvements to their IFC, isometric preview, companion and checked intake form. All 90 representative packages have closed IFC meshes. Independent readback also passed for 110 generated parameter variations. The lowest free space recorded in the representative receipts was 25.52 GB after export.
+
+The staged catalogue uses disposable IDs for the 86 new proposals and links the four improvements to their existing IDs. The build, sync and Jekyll checks passed in that isolated catalogue. SQLite and DuckDB returned identical results for all 90 proposals. The generated routes use the catalogue's raw asset URL convention and the site output contains zero CAD, image or database copies. Final catalogue IDs, approval of the remaining dimension inputs for redistribution and publication go through maintainer review.
