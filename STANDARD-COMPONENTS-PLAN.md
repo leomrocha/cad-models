@@ -362,3 +362,7 @@ Generated MS21042-3 with a selected Ø0.310 in base, 0.2475 in hex flats, 0.172 
 ### Item 4.7 continuation. Fixed two-lug nutplate
 
 Generated MS21047L3 with a 0.688 in rivet pattern, two Ø0.1005 in rivet holes, a selected Ø0.174 in smooth bore and a 0.250 in overall height. IFC readback verified a single closed part with all three holes, the boss diameter and external bounds. The lug contour and thickness are selected CAD geometry. The receipt records the steel, cadmium finish and dry-film lubricant designation. [MS21047F drawing](https://www.abbottaerospace.com/downloads/ms21047-nut-self-locking-plate-two-lug-low-height-steel-125-ksi-ftu-450f/), [BILD engineering dimensions](https://bildindustries.com/wp-content/uploads/2024/07/MS21047.pdf), [NASM21047 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=206798)
+
+### Item 5. Range verification
+
+The 80 mm SPAX-S range endpoint produced a 9.8 MB IFC and exceeded the initial 8 MiB per-file export limit. The limit is now 32 MiB, with 64 MiB reserved above the 20 GB floor before writing. The retried export reopened as a closed mesh at 80 mm and retained the nominal head diameter.
