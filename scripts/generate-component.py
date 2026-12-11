@@ -46,6 +46,8 @@ TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
 HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
 REVERSE_TAPER_GROOVED_PIN_STANDARD = "ISO 8741:1997"
 CENTRE_GROOVED_PIN_STANDARD = "ISO 8742:1997"
+HALF_CENTRE_GROOVED_PIN_STANDARD = "ISO 8743:1997"
+CENTRE_GROOVED_PIN_STANDARDS = (CENTRE_GROOVED_PIN_STANDARD, HALF_CENTRE_GROOVED_PIN_STANDARD)
 TAPER_GROOVED_PIN_STANDARDS = (TAPER_GROOVED_PIN_STANDARD, HALF_TAPER_GROOVED_PIN_STANDARD,
                               REVERSE_TAPER_GROOVED_PIN_STANDARD)
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
@@ -619,7 +621,7 @@ def pin_component(dimensions, size, length, standard):
         return coiled_pin(row, result, length)
     if standard == PARALLEL_GROOVED_PIN_STANDARD:
         return parallel_grooved_pin(row, result, length)
-    if standard in TAPER_GROOVED_PIN_STANDARDS or standard == CENTRE_GROOVED_PIN_STANDARD:
+    if standard in TAPER_GROOVED_PIN_STANDARDS or standard in CENTRE_GROOVED_PIN_STANDARDS:
         return lofted_grooved_pin(row, result, length, standard)
     if standard == SPLIT_PIN_STANDARD:
         return split_pin(row, result, length)
@@ -846,7 +848,7 @@ def lofted_grooved_pin(row, result, length, standard):
     front = [(radius * math.cos(math.tau * i / segments), radius * math.sin(math.tau * i / segments))
              for i in range(segments)]
     reverse = standard == REVERSE_TAPER_GROOVED_PIN_STANDARD
-    centre = standard == CENTRE_GROOVED_PIN_STANDARD
+    centre = standard in CENTRE_GROOVED_PIN_STANDARDS
     half_length = standard in (HALF_TAPER_GROOVED_PIN_STANDARD, REVERSE_TAPER_GROOVED_PIN_STANDARD)
     if half_length and end >= length / 4:
         raise ValueError("Both crowns must leave room for the half-length groove")
@@ -873,10 +875,14 @@ def lofted_grooved_pin(row, result, length, standard):
         result.update(groove_peak_z_mm=peak_z, groove_end_z_mm=length - end,
                       representation="Reverse-taper grooved steel pin with a plain insertion half and closed grooves")
     if centre:
-        groove_length = length / 3
-        if end >= groove_length:
+        middle_half = standard == HALF_CENTRE_GROOVED_PIN_STANDARD
+        groove_length = length / (2 if middle_half else 3)
+        start_ratio = 0.5 if middle_half else 1
+        start_z = start_ratio * groove_length
+        stop_z = start_z + groove_length
+        if end >= start_z:
             raise ValueError("Both crowns must clear the centre grooves")
-        stations.extend(((groove_length, front), (2 * groove_length, front)))
+        stations.extend(((start_z, front), (stop_z, front)))
         for index in range(1, 8):
             fraction = index / 8
             expansion = math.sin(math.pi * fraction) ** 2
@@ -885,10 +891,11 @@ def lofted_grooved_pin(row, result, length, standard):
                 r = math.hypot(x, y)
                 scale = (radius + expansion * (r - radius)) / r
                 profile.append((x * scale, y * scale))
-            stations.append(((1 + fraction) * groove_length, profile))
-        result.update(groove_start_z_mm=groove_length, groove_length_mm=groove_length,
-                      groove_peak_z_mm=length / 2, groove_end_z_mm=2 * groove_length,
-                      representation="Centre-grooved steel pin with three closed grooves over the middle third")
+            stations.append(((start_ratio + fraction) * groove_length, profile))
+        span = "half" if middle_half else "third"
+        result.update(groove_start_z_mm=start_z, groove_length_mm=groove_length,
+                      groove_peak_z_mm=length / 2, groove_end_z_mm=stop_z,
+                      representation=f"Centre-grooved steel pin with three closed grooves over the middle {span}")
     return f'units("mm")\ncomponent = loft({stations}, segs={segments}, align=false)\n', result
 
 
@@ -2706,7 +2713,7 @@ def main():
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "taper-grooved-pin": TAPER_GROOVED_PIN_STANDARDS,
-        "centre-grooved-pin": (CENTRE_GROOVED_PIN_STANDARD,),
+        "centre-grooved-pin": CENTRE_GROOVED_PIN_STANDARDS,
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
