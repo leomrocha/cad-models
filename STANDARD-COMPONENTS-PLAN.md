@@ -436,3 +436,7 @@ Generated one System HR M16 × 80 assembly. The recipe supports three bolt lengt
 ### Item 4.6 continuation. Square beveled structural washer
 
 Generated one ASTM F436 nominal 3/4 in square beveled washer with 1.75 in sides, a Ø13/16 in bore, 5/16 in mean thickness and a 1:6 bearing-face slope. The local recipe covers nine inch sizes. IFC readback at the representative and range endpoints verified a closed part, the cylindrical hole normal to the flat bearing face, the side lengths and both thickness extremes. The model uses a smooth bore and square edges. [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html), [Coburn-Myers engineering drawing](https://www.coburnmyers.com/uploads/f436%20hardened%20washers.pdf#page=2)
+
+### Item 4.6 continuation. Shape 21 U-bar reinforcement
+
+Generated one BS 8666 Shape 21 U-bar with a nominal Ø12 mm B500B section, outside dimensions A = 300 mm, B = 240 mm and C = 250 mm, and 24 mm inside bend radii. The local recipe supports four bar diameters and checks general-bend end projections and straight spacing between bends. The output receipt records the schedule length separately from the analytic centreline length of the modeled nominal section. IFC readback at H12 and H20 verified the outside dimensions, both 90° bends, end sections and closed topology. [BS 8666:2020](https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759), [Collins shape diagrams](https://rebar.co.uk/bs-8666-2020/), [Collins bend dimension tables](https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8)

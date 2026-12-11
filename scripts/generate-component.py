@@ -82,6 +82,7 @@ COACH_SCREW_STANDARD = "DIN 571:2016-12"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
+BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
@@ -553,6 +554,38 @@ def shear_stud(dimensions, size, length, standard):
                   datum="Steel plate contact plane Z = 0 mm, head top at the installed length",
                   representation="Installed headed shear stud with a simplified conical weld collar")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
+def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    diameter = positive_mm(row["diameter_mm"], "Nominal bar diameter")
+    inside = positive_mm(row["inside_radius_mm"], "Scheduling bend radius")
+    end_projection = positive_mm(row["end_projection_mm"], "Minimum end projection")
+    minimum_width = positive_mm(row["bend_spacing_mm"], "Minimum width between bends")
+    radius = diameter / 2
+    centerline = inside + radius
+    tangent = inside + diameter
+    crossbar = width - 2 * tangent
+    minimum_leg = max(end_projection, tangent + max(5 * diameter, 90))
+    if min(leg_a, leg_c) < minimum_leg:
+        raise ValueError(f"Both legs must be at least {minimum_leg:g} mm")
+    if width < minimum_width or crossbar < 4 * diameter:
+        raise ValueError(f"The width must be at least {max(minimum_width, 2 * tangent + 4 * diameter):g} mm")
+    angles = [math.pi * i / 64 for i in range(33)]
+    path = [(radius, 0, leg_a)]
+    path.extend((tangent - centerline * math.cos(a), 0, tangent - centerline * math.sin(a)) for a in angles)
+    path.extend((width - tangent + centerline * math.sin(a), 0, tangent - centerline * math.cos(a)) for a in angles)
+    path.append((width - radius, 0, leg_c))
+    section = [(radius * math.cos(math.tau * i / 64), radius * math.sin(math.tau * i / 64))
+               for i in range(64)]
+    schedule_length = leg_a + width + leg_c - inside - 2 * diameter
+    centreline_length = leg_a + leg_c - 2 * tangent + crossbar + math.pi * centerline
+    result.update(shape_code="21", leg_a_mm=leg_a, width_b_mm=width, leg_c_mm=leg_c, diameter_mm=diameter,
+                  inside_bend_radius_mm=inside, bend_angle_deg=90, straight_between_bends_mm=crossbar,
+                  schedule_length_mm=schedule_length, geometric_centreline_mm=centreline_length, grade=row["grade"],
+                  datum="Outside bottom at Z = 0 mm, outside left at X = 0 mm",
+                  representation="Shape 21 U-bar with a nominal round section and two quarter-circle bends")
+    return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
 def pin_component(dimensions, size, length, standard):
@@ -2250,6 +2283,7 @@ def main():
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
+        "u-rebar": (BENT_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "hr-assembly": (HR_ASSEMBLY_STANDARD,),
         "rebar": (REBAR_STANDARD,),
@@ -2291,6 +2325,10 @@ def main():
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
+        if name == "u-rebar":
+            component.add_argument("--leg-a-mm", type=float, required=True)
+            component.add_argument("--width-b-mm", type=float, required=True)
+            component.add_argument("--leg-c-mm", type=float, required=True)
         if name == "solid-rivet":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         if name == "aircraft-screw":
@@ -2336,6 +2374,10 @@ def main():
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
                                        positive_mm(args.length_mm, "Bar length"), args.ribs)
+            elif args.command == "u-rebar":
+                script, result = u_rebar(dimensions, args.size, positive_mm(args.leg_a_mm, "Leg A"),
+                                         positive_mm(args.width_b_mm, "Width B"), positive_mm(args.leg_c_mm, "Leg C"),
+                                         standard)
             elif args.command == "solid-rivet":
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command == "blind-rivet":
