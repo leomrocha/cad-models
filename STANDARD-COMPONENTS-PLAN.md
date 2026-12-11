@@ -197,3 +197,7 @@ Generated one nominal Ø6 × 30 mm [ISO 8750:2007](https://www.iso.org/standard/
 ### Item 4.3 continuation. Split pin
 
 Generated one nominal 2 × 20 mm [ISO 1234:1997](https://www.iso.org/standard/20000.html) representative that pairs with the 2 mm clevis cross-hole geometry. IFC readback checked its 20 and 22 mm legs, 3.40 mm eye width, 4 mm eye setback, leg gap and closed mesh. The unformed CAD envelope uses a simplified constant-depth section.
+
+### Item 4.3 continuation. Parallel keys
+
+Generated one nominal 8 × 7 × 28 mm representative for each [DIN 6885-1:2021-11](https://www.dinmedia.de/en/standard/din-6885-1/346315269) form A, B and AB. IFC readback checked all rectangular dimensions, closure and the round, square or mixed ends for each form. The size records carry the 4.0 mm shaft and 3.3 mm hub nominal keyway depths. The models represent the nominal envelopes with square section edges.

@@ -42,6 +42,7 @@ CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
+PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -50,7 +51,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "split-pin")
-LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
+LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ("parallel-key",)
 
 
 def positive_number(value, label):
@@ -576,6 +577,43 @@ def split_pin(row, result, length):
     return script, result
 
 
+def keyway_depths(row):
+    return {
+        "shaft_keyway_depth_mm": positive_mm(row["shaft_keyway_depth_mm"], "Shaft keyway depth"),
+        "hub_keyway_depth_mm": positive_mm(row["hub_keyway_depth_mm"], "Hub keyway depth"),
+    }
+
+
+def parallel_key(dimensions, size, length, standard):
+    if dimensions["standard"] != standard or size not in dimensions["sizes"]:
+        raise ValueError(f"{standard} size {size} is unavailable")
+    row = dimensions["sizes"][size]
+    check_length(row, size, length, "mm")
+    width = positive_mm(row["width_mm"], "Key width")
+    height = positive_mm(row["height_mm"], "Key height")
+    if length <= width or row["form"] not in ("A", "B", "AB"):
+        raise ValueError("Expected form A, B or AB and length greater than key width")
+    radius = width / 2
+    half_length = length / 2
+    profile = [(-radius, -half_length), (radius, -half_length)]
+    if row["form"] == "A":
+        profile = [(radius * math.cos(math.pi + i * math.pi / 32),
+                    -half_length + radius + radius * math.sin(math.pi + i * math.pi / 32))
+                   for i in range(33)]
+    if row["form"] in ("A", "AB"):
+        profile.extend((radius * math.cos(i * math.pi / 32),
+                        half_length - radius + radius * math.sin(i * math.pi / 32))
+                       for i in range(33))
+    else:
+        profile.extend([(radius, half_length), (-radius, half_length)])
+    return f'units("mm")\ncomponent = extrude2d({profile}, 0, {height})\n', {
+        "standard": standard, "size": size, "form": row["form"], "source": row["source"],
+        "width_mm": width, "height_mm": height, "length_mm": length, **keyway_depths(row),
+        "datum": "Key centered about X and Y, bottom Z = 0 mm, length along Y",
+        "representation": f"Deep-pattern parallel key form {row['form']} with nominal plan and height",
+    }
+
+
 def bored_component(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
@@ -771,6 +809,7 @@ def main():
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "split-pin": (SPLIT_PIN_STANDARD,),
+        "parallel-key": (PARALLEL_KEY_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -811,6 +850,8 @@ def main():
                 length = positive_number(raw_length, f"Length ({units})")
                 if args.command in PIN_COMMANDS:
                     build = pin_component
+                elif args.command == "parallel-key":
+                    build = parallel_key
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
