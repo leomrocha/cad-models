@@ -770,8 +770,8 @@ def parallel_grooved_pin(row, result, length):
         direction = index * sector
         outline.extend((r * math.cos(direction + angle), r * math.sin(direction + angle))
                        for r, angle in ((expanded, -lip_angle), (root, 0), (expanded, lip_angle)))
-        for step in range(17):
-            angle = direction + shoulder + (sector - 2 * shoulder) * step / 16
+        for step in range(13):
+            angle = direction + shoulder + (sector - 2 * shoulder) * step / 12
             outline.append((radius * math.cos(angle), radius * math.sin(angle)))
 
     nose_radius = math.sqrt(nose * (2 * diameter - nose))
@@ -779,13 +779,13 @@ def parallel_grooved_pin(row, result, length):
     if not 15 <= angle <= 30:
         raise ValueError("The insertion lead-in must form a 15 to 30 degree angle to the pin axis")
     # Keep the facets of the trimming solid clear of the expanded groove lips.
-    trim_segments = 32
+    trim_segments = 24
     trim = expanded / math.cos(math.pi / trim_segments) + 0.002
     rear_curve = (trim ** 2 + tail ** 2) / (2 * tail)
-    profile = [(math.sqrt(z * (2 * diameter - z)), z) for z in (nose * i / 6 for i in range(7))]
+    profile = [(math.sqrt(z * (2 * diameter - z)), z) for z in (nose * i / 4 for i in range(5))]
     profile.append((trim, pilot))
     profile.extend((math.sqrt(z * (2 * rear_curve - z)), length - z)
-                   for z in (tail * i / 6 for i in range(6, -1, -1)))
+                   for z in (tail * i / 4 for i in range(4, -1, -1)))
     result.update(length_mm=length, expanded_diameter_mm=2 * expanded, nose_length_mm=nose,
                   pilot_length_mm=pilot, tail_length_mm=tail, lead_in_angle_deg=angle,
                   groove_count=3, groove_angle_deg=70, cad_groove_depth_mm=radius - root,
@@ -794,7 +794,7 @@ def parallel_grooved_pin(row, result, length):
     return (
         'units("mm")\n'
         f"component = extrude2d({outline}, -1, {length + 1})"
-        f" | intersect(revolve({profile}, segs={trim_segments}) | rot(0,0,0.7))\n"
+        f" | intersect(revolve({profile}, segs={trim_segments}) | rot(0,0,0.9))\n"
     ), result
 
 
