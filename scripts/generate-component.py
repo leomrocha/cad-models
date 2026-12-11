@@ -482,6 +482,9 @@ def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
     result.update(length_mm=total, length_in=length, diameter_mm=diameter, pitch_mm=pitch,
                   pitch_diameter_mm=2 * thread_radius, thread_class=row["thread_class"], grade=grade,
                   projection_thread_in=projection_thread, embedment_thread_in=embedment_thread)
+    head = row.get("head")
+    if head and (embedment_thread or hook_length is not None or inside_bend_radius is not None):
+        raise ValueError("A headed anchor uses a plain embedded head and one projecting thread")
     if hook_length is not None or inside_bend_radius is not None:
         if embedment_thread:
             raise ValueError("The right-angle hook has a plain embedded leg")
@@ -489,6 +492,17 @@ def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
             raise ValueError("Supply both the inside hook length and inside bend radius")
         return bent_anchor_rod(result, total, top, radius, thread_radius, hook_length, inside_bend_radius)
     profile = [(radius,bottom), (radius,total-top), (thread_radius,total-top), (thread_radius,total)]
+    if head:
+        flats = positive_number(head["across_flats_in"], "Head width across flats (in)") * MM_PER_INCH
+        height = positive_number(head["height_in"], "Head height (in)") * MM_PER_INCH
+        if flats <= diameter:
+            raise ValueError("The hex head must be wider than the rod")
+        profile[0] = (radius, -height / 2)
+        result.update(head_flats_mm=flats, head_height_mm=height, overall_length_mm=total + height,
+                      datum="Head bearing plane Z = 0 mm, projecting end along +Z",
+                      representation="Heavy hex headed anchor rod with a smooth pitch-diameter projection")
+        return (f'units("mm")\ncomponent = cyl({flats / math.sqrt(3)}, {height}, segs=6, z0={-height})'
+                f' | union(revolve({profile}, segs=64))\n'), result
     if bottom:
         profile[:0] = [(thread_radius,0), (thread_radius,bottom)]
     result.update(datum="Embedded end Z = 0 mm, projecting end along +Z",

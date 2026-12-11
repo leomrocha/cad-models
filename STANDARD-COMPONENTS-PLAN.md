@@ -420,3 +420,7 @@ Generated one Grade 36, 3/4–10 UNC right-angle anchor rod at an inside shank l
 ### Item 5 continuation. Washer and anchor rod catalogue verification
 
 The staged catalogue contains 99 proposals, comprising 95 additions and four changes to existing records. Independent IFC readback passed for all representatives and 177 parameter variations. A separate check exported all 53 new washer size selections and measured their source-bound geometry. The build, sync and Jekyll site checks passed. SQLite and DuckDB returned identical results for the 99 proposals. All 99 routes and raw asset paths matched, and the site output contained zero CAD, image or database copies.
+
+### Item 4.6 continuation. Heavy hex headed anchor rod
+
+Generated one ASTM F1554 Grade 36, 3/4–10 UNC heavy hex headed anchor rod. The 18 in representative has a 4 in projecting thread region. The 24 in check uses a 5 in thread region. IFC readback verified both under-head lengths, the bearing datum, body and pitch-diameter regions, and the 1.231 in width across flats and 0.469 in head height. The model uses a sharp-edged head and a smooth thread envelope. [ASTM F1554-20 section 10.7](https://store.astm.org/standards/f1554), [ASME B18.2.1-2010 Table 3](https://ssmalloys.com/wp-content/uploads/2024/10/ASME-B18.2.1.pdf#page=16)
