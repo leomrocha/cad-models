@@ -213,3 +213,7 @@ Generated one 20 mm external [DIN 471:2011-04](https://www.dinmedia.de/en/standa
 ### Item 4.4. Steel bearing ball
 
 Generated one nominal Ø6.350 mm [ISO 3290-1:2014](https://www.iso.org/standard/60132.html) representative. IFC readback verified a centered closed mesh, 6.350 mm bounds in all three axes and the nominal vertex radius. Ball gauge and precision grade are distinct source attributes. The representative carries the nominal size only.
+
+### Item 4.4 continuation. Steel cylindrical roller
+
+Generated one nominal Ø4 × 6 mm [ISO 12297-1:2021](https://www.iso.org/standard/76434.html) representative. IFC readback checked the closed mesh and both 0.30 mm circular corner profiles, selected within the dimension limits. The rolling surface is a nominal cylinder.
