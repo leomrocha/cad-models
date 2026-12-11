@@ -47,6 +47,7 @@ HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
 REVERSE_TAPER_GROOVED_PIN_STANDARD = "ISO 8741:1997"
 CENTRE_GROOVED_PIN_STANDARD = "ISO 8742:1997"
 HALF_CENTRE_GROOVED_PIN_STANDARD = "ISO 8743:1997"
+ROUND_HEAD_GROOVED_PIN_STANDARD = "ISO 8746:1997"
 CENTRE_GROOVED_PIN_STANDARDS = (CENTRE_GROOVED_PIN_STANDARD, HALF_CENTRE_GROOVED_PIN_STANDARD)
 TAPER_GROOVED_PIN_STANDARDS = (TAPER_GROOVED_PIN_STANDARD, HALF_TAPER_GROOVED_PIN_STANDARD,
                               REVERSE_TAPER_GROOVED_PIN_STANDARD)
@@ -130,7 +131,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
-                "centre-grooved-pin", "split-pin")
+                "centre-grooved-pin", "round-head-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
@@ -607,7 +608,7 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
     return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
-def pin_component(dimensions, size, length, standard):
+def pin_component(dimensions, size, length, standard, *, point_form="A"):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
@@ -623,6 +624,8 @@ def pin_component(dimensions, size, length, standard):
         return parallel_grooved_pin(row, result, length)
     if standard in TAPER_GROOVED_PIN_STANDARDS or standard in CENTRE_GROOVED_PIN_STANDARDS:
         return lofted_grooved_pin(row, result, length, standard)
+    if standard == ROUND_HEAD_GROOVED_PIN_STANDARD:
+        return round_head_grooved_pin(row, result, length, point_form)
     if standard == SPLIT_PIN_STANDARD:
         return split_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
@@ -897,6 +900,50 @@ def lofted_grooved_pin(row, result, length, standard):
                       groove_peak_z_mm=length / 2, groove_end_z_mm=stop_z,
                       representation=f"Centre-grooved steel pin with three closed grooves over the middle {span}")
     return f'units("mm")\ncomponent = loft({stations}, segs={segments}, align=false)\n', result
+
+
+def round_head_grooved_pin(row, result, length, point_form):
+    radius = result["diameter_mm"] / 2
+    expanded = positive_mm(row["expanded_diameter_mm"], "Expanded steel diameter") / 2
+    head = positive_mm(row["head_diameter_mm"], "Round head diameter") / 2
+    height = positive_mm(row["head_height_mm"], "Round head height")
+    point = positive_mm(row["point_length_mm"], "Point length")
+    if not radius < expanded < min(1.15 * radius, head) or height >= head or length <= 2.5 * point:
+        raise ValueError("The head, full grooves and point must fit within the selected pin")
+    if point_form not in ("A", "B"):
+        raise ValueError("Expected round-head grooved pin point form A or B")
+
+    segments = 120
+    grooved, groove_depth = taper_grooved_section(radius, expanded, segments // 3)
+    plain = [(radius * math.cos(math.tau * i / segments), radius * math.sin(math.tau * i / segments))
+             for i in range(segments)]
+    stations = [(-min(height, point) / 4, plain), (point / 2, plain), (point, grooved)]
+    if point_form == "A":
+        slope = math.tan(math.radians(20))
+        tip = positive_mm(radius - point * slope, "Chamfer point radius")
+        transition = (radius + tip) / 2 / radius
+        stations.extend(((length - point, grooved),
+                         (length - point / 2, [(x * transition, y * transition) for x, y in plain])))
+        point_shape = "chamfer point"
+    else:
+        tip = positive_mm(radius - point / 4, "Pilot radius")
+        pilot = [(x * tip / radius, y * tip / radius) for x, y in plain]
+        stations.extend(((length - 1.5 * point, grooved), (length - 1.25 * point, plain),
+                         (length - point, pilot)))
+        point_shape = "pilot point"
+    stations.append((length, [(x * tip / radius, y * tip / radius) for x, y in plain]))
+    sphere = (head ** 2 + height ** 2) / (2 * height)
+    dome = [(math.sqrt(z * (2 * sphere - z)), z - height) for z in (height * i / 16 for i in range(17))]
+    result.update(length_mm=length, expanded_diameter_mm=2 * expanded, head_diameter_mm=2 * head,
+                  head_height_mm=height, head_radius_mm=sphere, point_length_mm=point,
+                  point_form=point_form, point_diameter_mm=2 * tip, groove_count=3, groove_angle_deg=70,
+                  cad_max_groove_depth_mm=groove_depth, material="Steel",
+                  datum="Under-head bearing plane Z = 0 mm, point at Z = length",
+                  representation=f"Round-head grooved steel pin with a {point_shape}")
+    return (
+        'units("mm")\n'
+        f"component = revolve({dome}, segs=120) | union(loft({stations}, segs={segments}, align=false))\n"
+    ), result
 
 
 def split_pin(row, result, length):
@@ -2714,6 +2761,7 @@ def main():
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "taper-grooved-pin": TAPER_GROOVED_PIN_STANDARDS,
         "centre-grooved-pin": CENTRE_GROOVED_PIN_STANDARDS,
+        "round-head-grooved-pin": (ROUND_HEAD_GROOVED_PIN_STANDARD,),
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
@@ -2774,6 +2822,9 @@ def main():
         if name == "shaft-collar":
             component.add_argument("--tip-clearance-mm", type=float, default=0.1,
                                    help="Distance from the working bore to the screw tip")
+        if name == "round-head-grooved-pin":
+            component.add_argument("--point-form", choices=("A", "B"), default="A",
+                                   help="A for chamfer point or B for pilot point")
         if name in LENGTH_COMMANDS:
             length = component.add_mutually_exclusive_group(required=True)
             length.add_argument("--length-mm", type=float)
@@ -2863,6 +2914,9 @@ def main():
                 script, result = shaft_collar(dimensions, args.size, standard, args.tip_clearance_mm)
             elif args.command == "clamp-collar":
                 script, result = clamp_collar(dimensions, args.size, standard)
+            elif args.command == "round-head-grooved-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                               standard, point_form=args.point_form)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
