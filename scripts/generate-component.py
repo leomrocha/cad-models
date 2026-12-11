@@ -69,6 +69,7 @@ NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
 BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
                      TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
 BEARING_LOCKNUT_STANDARD = "DIN 981:2009-06"
+BEARING_LOCKWASHER_STANDARD = "DIN 5406:2011-04"
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
@@ -2456,6 +2457,60 @@ def bearing_locknut(dimensions, size, standard):
     return script + "\n", result
 
 
+def bearing_lockwasher(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_mm(row["bore_mm"], "Bore diameter") / 2
+    root = positive_mm(row["outer_tab_root_diameter_mm"], "Outer-tab root diameter") / 2
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    thickness = positive_mm(row["thickness_mm"], "Sheet thickness")
+    inner_width = positive_mm(row["inner_tab_width_mm"], "Inner-tab width")
+    outer_width = positive_mm(row["outer_tab_width_mm"], "Outer-tab width")
+    inside_span = positive_mm(row["inner_tab_clear_span_mm"], "Clear span under inner tab")
+    angle = row["outer_tab_angle_deg"]
+    count = row["outer_tab_count"]
+    if angle != 25 or type(count) is not int or count < 3 or count % 2 == 0:
+        raise ValueError("An MB lockwasher requires 25-degree outer tabs in an odd count")
+    inner_tip = inside_span - bore
+    if not 0 < inner_tip < bore < root < outer or math.hypot(inner_tip, inner_width / 2) >= bore:
+        raise ValueError("The bore, inward tab and outer diameter must fit within the washer")
+    half_width = outer_width / 2
+    if half_width >= root * math.sin(math.pi / count):
+        raise ValueError("The outer tabs must fit between adjacent bend lines")
+
+    hinge = root
+    tip = math.sqrt(outer ** 2 - half_width ** 2)
+    slope = math.radians(angle)
+    rise = (tip - hinge) * math.tan(slope)
+    start = hinge - thickness
+    if start <= bore or tip - thickness * math.sin(slope) <= hinge:
+        raise ValueError("The outer tabs require room for their thickness and bend")
+    # Include a short overlap inside the ring so the tab exports as one solid.
+    # The tab section uses -Z before rotation about X.
+    tab = [(start, -thickness / 10), (hinge, 0), (tip, -rise),
+           (tip - thickness * math.sin(slope), -rise - thickness * math.cos(slope)),
+           (hinge - thickness * math.tan(slope / 2), -thickness), (start, -9 * thickness / 10)]
+    inner_end = bore + (root - bore) / 2
+    segments = 2 * count * math.ceil(60 / count)
+    script = (
+        'units("mm")\n'
+        f"component = cyl({root},{thickness},segs={segments},z0=0)"
+        f" | cut(cyl({bore},{3 * thickness},segs={segments},z0={-thickness}))"
+        f" | union(box({inner_end - inner_tip},{inner_width},{thickness},z0=0)"
+        f" | move({(inner_tip + inner_end) / 2},0,0))"
+    )
+    for index in range(count):
+        phase = (index + 0.5) * 360 / count
+        script += (f" | union(extrude2d({tab},{-half_width},{half_width})"
+                   f" | rot(-90,0,0) | rot(0,0,{phase}))")
+    result.update(bore_mm=2 * bore, outer_tab_root_diameter_mm=2 * root, outside_diameter_mm=2 * outer,
+                  thickness_mm=thickness, inner_tab_width_mm=inner_width, outer_tab_width_mm=outer_width,
+                  inner_tab_clear_span_mm=inside_span, outer_tab_count=count, outer_tab_angle_deg=angle,
+                  mating_locknut=row["mating_locknut"],
+                  datum="Flat ring underside Z = 0 mm, inner tab on +X, outer tabs inclined toward +Z",
+                  representation="Free-state MB bearing lockwasher with a straight inner tab and idealized outer bends")
+    return script + "\n", result
+
+
 def disc_spring(dimensions, size, standard, deflection):
     row, result = sourced_row(dimensions, standard, size)
     inner = positive_mm(row["bore_mm"], "Spring bore diameter") / 2
@@ -2938,6 +2993,7 @@ def main():
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD,),
+        "bearing-lockwasher": (BEARING_LOCKWASHER_STANDARD,),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
@@ -3048,6 +3104,8 @@ def main():
                 script, result = disc_spring(dimensions, args.size, standard, args.deflection_mm)
             elif args.command == "bearing-locknut":
                 script, result = bearing_locknut(dimensions, args.size, standard)
+            elif args.command == "bearing-lockwasher":
+                script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
