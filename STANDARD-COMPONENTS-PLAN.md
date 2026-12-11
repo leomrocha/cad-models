@@ -185,3 +185,7 @@ Generated one type A Ø6 × 30 mm [ISO 2339:1986](https://www.iso.org/standard/7
 Generated one type B Ø8 × 40 mm [ISO 2341:1986](https://www.iso.org/standard/7178.html) representative. IFC readback verified a 40 mm under-head length, Ø14 × 3 mm head, and Ø2 mm through-hole 3.5 mm from the shank end. The mesh was closed around both hole openings. The generator also accepts a reviewed type A row for a pin without the split-pin hole.
 
 Generated and verified one Type A Ø8 × 40 mm representative as well. The Type A model has the same head and shank dimensions and a closed mesh without a through-hole. Both types have separate local drafts because the split-pin interface differs.
+
+### Item 4.3 continuation. Heavy slotted spring pin
+
+Generated one nominal Ø6 × 30 mm representative from [ISO 8752:2009](https://www.iso.org/standard/40658.html). IFC readback checked the 6.40 mm free outside diameter, 1.20 mm main wall, selected 1.00 mm open slot, both lead-ins and closed material boundary. The generator represents the uninstalled geometry. Fit and spring response use the specified mating and material conditions.

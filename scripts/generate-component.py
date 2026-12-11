@@ -39,13 +39,14 @@ HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
+SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin")
+PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
 
 
@@ -398,6 +399,8 @@ def pin_component(dimensions, size, length, standard):
         return taper_pin(row, result, radius, length)
     if standard == CLEVIS_PIN_STANDARD:
         return clevis_pin(row, result, radius, length)
+    if standard == SLOTTED_PIN_STANDARD:
+        return slotted_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
     angle = positive_number(row["chamfer_angle_deg"], "End chamfer angle to axis (deg)")
     if 2 * chamfer >= length or angle >= 90:
@@ -464,6 +467,30 @@ def clevis_pin(row, result, radius, length):
                   datum="Under-head bearing plane Z = 0 mm, shank along +Z",
                   representation=f"Headed clevis pin type {pin_type} with nominal shank and head envelope")
     return f'units("mm")\n{shape}\n', result
+
+
+def slotted_pin(row, result, length):
+    free_od = positive_mm(row["free_od_mm"], "Free outside diameter")
+    wall = positive_mm(row["wall_mm"], "Wall thickness")
+    end_od = positive_mm(row["end_od_mm"], "Lead-in diameter")
+    chamfer = positive_mm(row["chamfer_length_mm"], "Lead-in length")
+    slot = positive_mm(row["slot_width_mm"], "Free slot width")
+    inner = free_od - 2 * wall
+    if not slot < inner < end_od < result["diameter_mm"] < free_od or 2 * chamfer >= length:
+        raise ValueError("The slot, lead-ins and wall must fit within the free pin envelope")
+    profile = [(end_od / 2, 0), (free_od / 2, chamfer),
+               (free_od / 2, length - chamfer), (end_od / 2, length)]
+    script = (
+        'units("mm")\n'
+        f"component = revolve({profile}, segs=64)"
+        f" | cut(cyl({inner / 2}, {length + 2}, segs=64, z0=-1))"
+        f" | cut(box({free_od}, {slot}, {length + 2}, z0=-1) | move({free_od / 2},0,0))\n"
+    )
+    result.update(length_mm=length, free_od_mm=free_od, end_od_mm=end_od, wall_mm=wall,
+                  slot_width_mm=slot, chamfer_length_mm=chamfer,
+                  datum="First end face Z = 0 mm, slot opening along +X",
+                  representation="Free-state heavy slotted spring pin with longitudinal opening and two lead-ins")
+    return script, result
 
 
 def bored_component(dimensions, size, standard):
@@ -658,6 +685,7 @@ def main():
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "taper-pin": (TAPER_PIN_STANDARD,),
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
+        "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
