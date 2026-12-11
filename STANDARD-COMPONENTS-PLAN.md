@@ -334,3 +334,7 @@ Generated one nominal Ø12 mm B500B representative at 160 mm cut length with sel
 ### Item 4.7. Universal and flush solid rivets
 
 Generated MS20470AD4-6 and MS20426AD4-6 from the last public MS drawings. IFC readback verified closed meshes, Ø0.125 in shanks, the 0.375 in length at the respective head datums, Ø0.250 in universal and Ø0.225 in flush head diameters, and the 100° flush cone. The universal head uses a rounded envelope at a selected 0.059 in height, and the models record the AD alloy code without head markings. The current NASM documents are listed in ASSIST. [MS20470H drawing](https://www.aaestore.com.au/media/specs/MS20470.pdf), [MS20426L drawing](https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MS20426L.pdf), [NASM20470](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=203891), [NASM20426](https://quicksearch.dla.mil/qaDocDetails.aspx?ident_number=203883)
+
+### Item 4.7 continuation. Universal and flush blind rivets
+
+Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent IFC readbacks verified closed annular meshes, the 0.224 in sleeve dimension, Ø0.126 in shank and the Ø0.250 in universal or Ø0.225 in flush head. The receipt records the grip band and mounting hole range. Sleeve opening is selected CAD geometry. Stem, lock collar and set geometry require their own source drawings. [Cherry Aerospace CA-1011, pages 9 and 10](https://www.cherryaerospace.com/docs/catalogs/CA-1011.pdf#page=9)
