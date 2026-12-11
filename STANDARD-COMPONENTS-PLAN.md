@@ -201,3 +201,7 @@ Generated one nominal 2 × 20 mm [ISO 1234:1997](https://www.iso.org/standard/20
 ### Item 4.3 continuation. Parallel keys
 
 Generated one nominal 8 × 7 × 28 mm representative for each [DIN 6885-1:2021-11](https://www.dinmedia.de/en/standard/din-6885-1/346315269) form A, B and AB. IFC readback checked all rectangular dimensions, closure and the round, square or mixed ends for each form. The size records carry the 4.0 mm shaft and 3.3 mm hub nominal keyway depths. The models represent the nominal envelopes with square section edges.
+
+### Item 4.3 continuation. Woodruff key
+
+Generated one 5 × 6.5 mm [DIN 6888:2022-03](https://www.dinmedia.de/en/standard/din-6888/349192507) representative. IFC readback verified a closed mesh, 5 mm width, 6.5 mm height, Ø16 mm parent disk and 15.716 mm chord. The nominal row A keyway depths are 4.5 mm in the shaft and 2.2 mm in the hub.

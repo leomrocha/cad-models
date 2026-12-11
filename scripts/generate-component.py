@@ -43,6 +43,7 @@ SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
 PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
+WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -614,7 +615,36 @@ def parallel_key(dimensions, size, length, standard):
     }
 
 
+def woodruff_key(dimensions, size, standard):
+    if dimensions["standard"] != standard or size not in dimensions["sizes"]:
+        raise ValueError(f"{standard} size {size} is unavailable")
+    row = dimensions["sizes"][size]
+    width = positive_mm(row["width_mm"], "Key width")
+    height = positive_mm(row["height_mm"], "Key height")
+    diameter = positive_mm(row["disk_diameter_mm"], "Disk diameter")
+    radius = diameter / 2
+    if height > radius:
+        raise ValueError("This Woodruff key profile requires height no greater than the disk radius")
+    half_angle = math.acos(1 - height / radius)
+    profile = []
+    for step in range(65):
+        angle = half_angle * (step / 32 - 1)
+        profile.append((radius * math.sin(angle), radius * (1 - math.cos(angle))))
+    return (
+        f'units("mm")\ncomponent = extrude2d({profile}, {-width / 2}, {width / 2}) | rot(90,0,0)\n',
+        {
+            "standard": standard, "size": size, "source": row["source"], "width_mm": width,
+            "height_mm": height, "disk_diameter_mm": diameter,
+            "chord_mm": 2 * radius * math.sin(half_angle), **keyway_depths(row),
+            "datum": "Circular segment bottom Z = 0 mm, width centered along Y",
+            "representation": "Woodruff key with nominal circular segment and straight thickness",
+        },
+    )
+
+
 def bored_component(dimensions, size, standard):
+    if standard == WOODRUFF_KEY_STANDARD:
+        return woodruff_key(dimensions, size, standard)
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
     if standard == TAB_WASHER_STANDARD:
@@ -810,6 +840,7 @@ def main():
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
+        "woodruff-key": (WOODRUFF_KEY_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
