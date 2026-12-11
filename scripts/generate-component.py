@@ -65,6 +65,7 @@ SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 FEMALE_ROD_END_SERIES = "SKF SI ES"
 MALE_ROD_END_SERIES = "SKF SA ES"
 SHAFT_COLLAR_SERIES = "Ganter GN 705 A"
+CLAMP_COLLAR_SERIES = "Ganter GN 706.2 ST"
 SPHERICAL_RADIAL_CLEARANCE_MM = 0.02
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -1254,6 +1255,78 @@ def shaft_collar(dimensions, size, standard, tip_clearance):
         f"adjusting_screw = revolve({screw_profile}, segs=64)"
         f" | cut(box({2 * screw + 2}, {slot_width}, {slot_depth + 0.5}, z0=-0.5))"
         f" | rot(0,-90,0) | move({tip_x + length},0,{width / 2})\n"
+    ), result
+
+
+def clamp_collar(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_mm(row["bore_mm"], "Shaft bore") / 2
+    outside = positive_mm(row["outside_diameter_mm"], "Collar outside diameter") / 2
+    width = positive_mm(row["width_mm"], "Collar width")
+    slot = positive_mm(row["slot_width_mm"], "Clamping slot height")
+    protrusion = float(row["max_head_protrusion_mm"])
+    screw_d = positive_mm(row["screw_diameter_mm"], "Clamp screw diameter")
+    pitch = positive_mm(row["screw_pitch_mm"], "Clamp screw pitch")
+    length = positive_mm(row["cad_screw_length_mm"], "Selected screw length")
+    head = positive_mm(row["screw_head_diameter_mm"], "Screw head diameter") / 2
+    height = positive_mm(row["screw_head_height_mm"], "Screw head height")
+    socket = positive_mm(row["socket_flats_mm"], "Hex socket width across flats")
+    socket_depth = positive_mm(row["socket_depth_mm"], "Hex socket depth")
+    hole_type = row["threaded_hole"]
+    if hole_type not in ("through", "blind"):
+        raise ValueError("The clamp screw hole must be through or blind")
+    if not math.isfinite(protrusion) or protrusion < 0:
+        raise ValueError("Maximum screw protrusion must be finite and nonnegative")
+    if not 0 < socket / math.sqrt(3) < head or not socket_depth < height:
+        raise ValueError("The hex socket must fit inside the screw head")
+
+    screw = positive_mm(screw_d - 3 * math.sqrt(3) * pitch / 8, "Screw pitch diameter") / 2
+    thread_hole = screw + 0.02
+    clearance = screw_d / 2 + 0.2
+    counterbore = head + 0.08
+    offset = (outside + bore) / 2
+    if not thread_hole < clearance < counterbore < width / 2:
+        raise ValueError("The coaxial screw bores must fit within the collar width")
+    if not bore + clearance < offset < outside - slot / 2:
+        raise ValueError("The screw passage and the closed end of the slot must fit in the collar wall")
+    if offset + counterbore >= outside + protrusion:
+        raise ValueError("The clamp wall is too narrow to seat the screw head")
+    seat = math.sqrt((outside + protrusion) ** 2 - (offset + counterbore) ** 2) - height - 0.15
+    lower_lip = seat + slot / 2
+    depth = length + 0.6 if hole_type == "blind" else seat + outside + 1
+    if not seat > slot / 2 or not length > lower_lip + pitch:
+        raise ValueError("The screw must seat above the slot and engage the opposite lip")
+    if math.hypot(offset + screw, length - seat) >= outside:
+        raise ValueError("The screw tip must stay inside the collar outside diameter")
+    if hole_type == "blind" and math.hypot(offset + thread_hole, depth - seat) >= outside - 0.2:
+        raise ValueError("The blind hole bottom must stay inside the collar wall")
+
+    rim = [(bore, 0), (outside, 0), (outside, width), (bore, width), (bore, 0)]
+    half_slot = slot / 2
+    slot_profile = [(-outside - 1, -half_slot), (offset, -half_slot)]
+    for step in range(1, 24):
+        angle = math.pi * (step / 24 - 0.5)
+        slot_profile.append((offset + half_slot * math.cos(angle), half_slot * math.sin(angle)))
+    slot_profile.extend(((offset, half_slot), (-outside - 1, half_slot)))
+    axis = f" | rot(90,0,0) | move({-offset},{seat},{width / 2})"
+    result.update(bore_mm=2 * bore, outside_diameter_mm=2 * outside, width_mm=width, slot_width_mm=slot,
+                  max_head_protrusion_mm=protrusion, screw_diameter_mm=screw_d, screw_pitch_mm=pitch,
+                  screw_length_mm=length, screw_head_diameter_mm=2 * head, screw_head_height_mm=height,
+                  socket_flats_mm=socket, socket_depth_mm=socket_depth, threaded_hole=hole_type,
+                  screw_seat_y_mm=seat, screw_axis_offset_mm=offset, threaded_hole_depth_from_seat_mm=depth,
+                  threaded_hole_diameter_mm=2 * thread_hole,
+                  datum="Bore along Z, open slot toward −X, screw enters along −Y at mid-width",
+                  representation="One-piece clamp collar with a separate hex socket screw and smooth thread envelopes")
+    return (
+        'units("mm")\n'
+        f"collar = revolve({rim}, segs=96)"
+        f" | cut(extrude2d({slot_profile}, -1, {width + 1}))"
+        f" | cut(cyl({counterbore}, {outside + 1}, segs=32, z0={-outside - 1}){axis})"
+        f" | cut(cyl({clearance}, {seat + 1}, segs=32, z0=-1){axis})"
+        f" | cut(cyl({thread_hole}, {depth - seat}, segs=32, z0={seat}){axis})\n"
+        f"clamping_screw = revolve({[(head, -height), (head, 0), (screw, 0), (screw, length)]}, segs=32)"
+        f" | cut(cyl({socket / math.sqrt(3)}, {socket_depth + 0.5}, segs=6, z0={-height - 0.5}))"
+        f"{axis}\n"
     ), result
 
 
@@ -2474,6 +2547,7 @@ def main():
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "rod-end": (FEMALE_ROD_END_SERIES, MALE_ROD_END_SERIES),
         "shaft-collar": (SHAFT_COLLAR_SERIES,),
+        "clamp-collar": (CLAMP_COLLAR_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
@@ -2604,6 +2678,8 @@ def main():
                 script, result = rod_end(dimensions, args.size, standard, args.tilt_deg)
             elif args.command == "shaft-collar":
                 script, result = shaft_collar(dimensions, args.size, standard, args.tip_clearance_mm)
+            elif args.command == "clamp-collar":
+                script, result = clamp_collar(dimensions, args.size, standard)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
