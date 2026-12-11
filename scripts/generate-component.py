@@ -86,6 +86,8 @@ REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
 BLIND_RIVET_SERIES = "CherryMAX CA-1011"
+AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
+CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -1557,6 +1559,37 @@ def blind_rivet(dimensions, size, grip_code, standard):
     return script, result
 
 
+def aircraft_bolt(dimensions, size, grip_code, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if str(grip_code) not in row["grip_sizes"]:
+        raise ValueError(f"{size} does not have a reviewed grip dash number {grip_code}")
+    variant = row["grip_sizes"][str(grip_code)]
+    grip = positive_number(variant["grip_in"], "Nominal grip (in)") * MM_PER_INCH
+    length = positive_number(variant["length_in"], "Under-head length (in)") * MM_PER_INCH
+    diameter = positive_number(row["body_diameter_in"], "Grip diameter (in)") * MM_PER_INCH
+    nominal = positive_number(row["thread_diameter_in"], "Thread nominal diameter (in)") * MM_PER_INCH
+    pitch = MM_PER_INCH / positive_number(row["threads_per_in"], "Threads per inch")
+    flats = positive_number(row["head_flats_in"], "Head width across flats (in)") * MM_PER_INCH
+    height = positive_number(row["head_height_in"], "Head height (in)") * MM_PER_INCH
+    thread = positive_mm(nominal - 3 * math.sqrt(3) * pitch / 8, "Pitch-diameter envelope")
+    if grip >= length or not thread < diameter < flats:
+        raise ValueError("The grip and head must fit the threaded bolt envelope")
+    shaft = [(diameter / 2, -height / 2), (diameter / 2, grip),
+             (thread / 2, grip), (thread / 2, length)]
+    script = (
+        'units("mm")\n'
+        f"component = cyl({flats / math.sqrt(3)}, {height}, segs=6, z0={-height})"
+        f" | union(revolve({shaft}, segs=64))\n"
+    )
+    result.update(length_mm=length, grip_mm=grip, grip_code=grip_code, part_number=variant["designation"],
+                  body_diameter_mm=diameter, pitch_mm=pitch, pitch_diameter_mm=thread,
+                  head_flats_mm=flats, head_height_mm=height, thread_class=row["thread_class"],
+                  material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Head bearing plane Z = 0 mm, grip and threaded end along +Z",
+                  representation="Undrilled hex-head aircraft bolt with sized grip and smooth thread envelope")
+    return script, result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1797,6 +1830,7 @@ def main():
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
+        "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1823,8 +1857,8 @@ def main():
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
         if name == "solid-rivet":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
-        if name == "blind-rivet":
-            component.add_argument("--grip-code", type=int, required=True, help="Maximum grip dash number")
+        if name in ("blind-rivet", "aircraft-bolt"):
+            component.add_argument("--grip-code", type=int, required=True, help="Grip dash number from the series")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
         component.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -1865,6 +1899,8 @@ def main():
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command == "blind-rivet":
                 script, result = blind_rivet(dimensions, args.size, args.grip_code, standard)
+            elif args.command == "aircraft-bolt":
+                script, result = aircraft_bolt(dimensions, args.size, args.grip_code, standard)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"

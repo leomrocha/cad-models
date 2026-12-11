@@ -338,3 +338,7 @@ Generated MS20470AD4-6 and MS20426AD4-6 from the last public MS drawings. IFC re
 ### Item 4.7 continuation. Universal and flush blind rivets
 
 Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent IFC readbacks verified closed annular meshes, the 0.224 in sleeve dimension, Ø0.126 in shank and the Ø0.250 in universal or Ø0.225 in flush head. The receipt records the grip band and mounting hole range. Sleeve opening is selected CAD geometry. Stem, lock collar and set geometry require their own source drawings. [Cherry Aerospace CA-1011, pages 9 and 10](https://www.cherryaerospace.com/docs/catalogs/CA-1011.pdf#page=9)
+
+### Item 4.7 continuation. Airframe and close-tolerance hex bolts
+
+Generated undrilled AN3-10A and NAS6204-10 representatives. IFC readback verified closed meshes, both 0.625 in grips, 1.031 and 0.995 in under-head lengths, 0.1875 and 0.2490 in body diameters, and hex dimensions. The thread geometry uses smooth pitch-diameter envelopes. The receipts distinguish UNF-3A and UNJF-3A and carry the selected material and finish descriptions. [NASM3THRU20](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207526), [AN3-10A drawing](https://www.airfasco.com/drawings/AN/AN3-AN20/AN3/pdf/A/AN3-10A.pdf), [NAS6203 through NAS6220 Rev 10](https://www.aaestore.com.au/media/specs/NAS6203_THRU_NAS6220.pdf)
