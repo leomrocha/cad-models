@@ -1,0 +1,35 @@
+{
+  "standard": "MS27039F",
+  "sizes": {
+    "1 alloy steel": {
+      "body_diameter_in": 0.1875,
+      "thread_diameter_in": 0.19,
+      "threads_per_in": 32,
+      "thread_class": "UNF-3A",
+      "head_height_in": 0.1275,
+      "head_diameter_mm": 9.271,
+      "crown_radius_mm": 11,
+      "recess_span_mm": 5.8,
+      "recess_width_mm": 1.1,
+      "recess_depth_mm": 1.8,
+      "recess_type": "H",
+      "recess_number": 2,
+      "material": "Alloy steel",
+      "surface_finish": "Cadmium plated",
+      "source": "MS27039F Table I dimensions and Table II lengths. Selected crown and approximate type I cross profile.",
+      "length_sizes": {
+        "13": {
+          "designation": "MS27039-1-13",
+          "length_in": 0.844,
+          "grip_in": 0.375
+        },
+        "14": {
+          "designation": "MS27039-1-14",
+          "length_in": 0.906,
+          "grip_in": 0.438
+        }
+      },
+      "source_url": "https://www.aaestore.com.au/media/specs/MS27039.pdf"
+    }
+  }
+}

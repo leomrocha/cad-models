@@ -366,3 +366,5 @@ Generated MS21047L3 with a 0.688 in rivet pattern, two Ø0.1005 in rivet holes, 
 ### Item 5. Range verification
 
 The 80 mm SPAX-S range endpoint produced a 9.8 MB IFC and exceeded the initial 8 MiB per-file export limit. The limit is now 32 MiB, with 64 MiB reserved above the 20 GB floor before writing. The retried export reopened as a closed mesh at 80 mm and retained the nominal head diameter.
+
+Added four [checked recipes from publicly released drawings](data/component-recipes/README.md) to the repository so a fresh checkout can generate the two solid rivet types, the straight precision dowel and the structural pan screw. Each was exercised through the documented CLI with the Sculta IFC add-on and independently reopened. The broader local review set includes its dimension inputs for reproduction. Review of redistribution terms for that set remains with catalogue intake.

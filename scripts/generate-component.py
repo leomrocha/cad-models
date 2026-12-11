@@ -127,7 +127,10 @@ def sourced_row(dimensions, standard, size):
     row = dimensions["sizes"][size]
     if not isinstance(row["source"], str) or not row["source"].strip():
         raise ValueError(f"{size} requires a dimension source")
-    return row, {"standard": standard, "size": size, "source": row["source"]}
+    result = {"standard": standard, "size": size, "source": row["source"]}
+    if "source_url" in row:
+        result["source_url"] = row["source_url"]
+    return row, result
 
 
 def dimension_row(dimensions, standard, size, *, metric_thread=True):

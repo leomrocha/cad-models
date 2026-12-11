@@ -1,0 +1,25 @@
+{
+  "standard": "MS20426L",
+  "sizes": {
+    "AD4": {
+      "diameter_in": 0.125,
+      "head_diameter_in": 0.225,
+      "length_codes": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        16,
+        20
+      ],
+      "alloy": "2117-T4",
+      "surface_finish": null,
+      "source": "MS20426L Table I, AD4 the length dash table, 100-degree countersink. Height derived from nominal major and shank diameters.",
+      "source_url": "https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MS20426L.pdf"
+    }
+  }
+}
