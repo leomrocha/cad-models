@@ -119,6 +119,7 @@ AIRCRAFT_WASHER_STANDARD = "NAS1149"
 COUNTERSUNK_WASHER_DRAWING = "MS20002E"
 SPRING_WASHER_DRAWING = "MS35338L"
 CONICAL_WASHER_STANDARD = "DIN 6796:2009-08"
+DISC_SPRING_STANDARD = "DIN EN 16983:2017-09"
 INTERNAL_TOOTH_WASHER_DRAWING = "MS35333K"
 EXTERNAL_TOOTH_WASHER_DRAWING = "MS35335H"
 DUAL_TOOTH_WASHER_DRAWING = "MS45904C"
@@ -2422,6 +2423,47 @@ def conical_washer(dimensions, size, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
+def disc_spring(dimensions, size, standard, deflection):
+    row, result = sourced_row(dimensions, standard, size)
+    inner = positive_mm(row["bore_mm"], "Spring bore diameter") / 2
+    outer = positive_mm(row["outside_diameter_mm"], "Spring outside diameter") / 2
+    thickness = positive_mm(row["stock_thickness_mm"], "Thickness normal to the cone")
+    free_height = positive_mm(row["free_height_mm"], "Free spring height")
+    travel = positive_mm(row["cone_height_mm"], "Free cone height")
+    span = outer - inner
+    if not thickness < free_height < span or not math.isclose(free_height, thickness + travel, abs_tol=1e-8):
+        raise ValueError("The disc spring requires consistent thickness, diameters and cone height")
+    if not math.isfinite(deflection) or not 0 <= deflection <= travel:
+        raise ValueError(f"Disc spring deflection must be between 0 and {travel:g} mm")
+
+    height = thickness + (travel - deflection)
+    slope = 0.0
+    if deflection < travel:
+        # The end faces are normal to the cone. Depth and radial offset follow
+        # from resolving the normal stock thickness into axial and radial components.
+        lower, upper = 0.0, math.pi / 4
+        for _ in range(48):
+            slope = (lower + upper) / 2
+            offset = thickness * math.sin(slope)
+            estimated = (span - offset) * math.tan(slope) + thickness * math.cos(slope)
+            if estimated < height:
+                lower = slope
+            else:
+                upper = slope
+    radial_offset = thickness * math.sin(slope)
+    axial_thickness = thickness * math.cos(slope)
+    profile = [(outer - radial_offset, 0), (outer, axial_thickness),
+               (inner + radial_offset, height), (inner, height - axial_thickness),
+               (outer - radial_offset, 0)]
+    result.update(bore_mm=2 * inner, outside_diameter_mm=2 * outer, stock_thickness_mm=thickness,
+                  free_height_mm=free_height, cone_height_mm=travel, overall_height_mm=height,
+                  deflection_mm=deflection, cone_slope_deg=math.degrees(slope),
+                  series=row["series"], article_number=row["article_number"], manufacturing_group=row["group"],
+                  material="Spring steel", datum="Lower outer bearing edge Z = 0 mm, inner edge raised in +Z",
+                  representation="Disc spring with parallel conical faces, sharp edges and geometric deflection")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=120)\n', result
+
+
 def tooth_washer(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_number(row["bore_in"], "Bore (in)") * MM_PER_INCH
@@ -2835,6 +2877,7 @@ def main():
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
+        "disc-spring": (DISC_SPRING_STANDARD,),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
@@ -2849,6 +2892,9 @@ def main():
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
+        if name == "disc-spring":
+            component.add_argument("--deflection-mm", type=float, default=0.0,
+                                   help="Reduce the free height by this geometric displacement")
         if name in LENGTH_COMMANDS:
             length = component.add_mutually_exclusive_group(required=True)
             length.add_argument("--length-mm", type=float)
@@ -2938,6 +2984,8 @@ def main():
                 script, result = shaft_collar(dimensions, args.size, standard, args.tip_clearance_mm)
             elif args.command == "clamp-collar":
                 script, result = clamp_collar(dimensions, args.size, standard)
+            elif args.command == "disc-spring":
+                script, result = disc_spring(dimensions, args.size, standard, args.deflection_mm)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
