@@ -572,3 +572,13 @@ The `disc-spring` command now also supports 12 DIN EN 16983 Group 3 sizes across
 ### Item 5 continuation. Group 3 disc spring catalogue verification
 
 The staged catalogue contains 122 proposals, comprising 118 additions and four improvements to existing records. A fresh audit verified the A125 representative and 11 additional sizes. The existing 121 representative IFC hashes matched the prior audit. The combined report covers 122 representatives and 571 variants. Catalogue build, sync and Jekyll site generation passed. Both search engines returned matching results for all 122 proposals. Generated routes and raw links matched their model packages, with zero copied CAD, image or database assets in the site output.
+
+### Item 4.4 continuation. Four-slot KM bearing locknut
+
+The `bearing-locknut` command implements the 21 SKF size rows from KM 0 through KM 20 for DIN 981:2009-06. One KM 5 represents the series. It has an M25 × 1.5 thread, a 38 mm outside diameter, a 32 mm clamp face, a 7 mm axial width and four 5 mm wide by 2 mm deep axial slots. The thread uses a smooth pitch-diameter bore and the body has the 30° clamp-face bevel. Headless Sculta exports reopened as single closed IFC solids at all 21 sizes. Independent readback verified both outside diameters, axial width, pitch-diameter bore, bevel and the location, depth and width of all four slots. The dimensional evidence is SKF Rolling Bearings table 16.5, page 1316. [DIN 981:2009-06](https://www.dinmedia.de/en/standard/din-981/116123795), [ISO 2982-2:2013, Figure 1](https://cdn.standards.iteh.ai/samples/60131/2bed11d72c124431904bc8505debd322/ISO-2982-2-2013.pdf#page=6)
+
+The next form is the MB lockwasher, with a straight inner tab for the shaft keyway and a ring of inclined outer tabs. Verify the inner tab width, tip-to-bore dimension, ring and tab diameters, sheet thickness, outer tab count and angle. For installed geometry, check one bent tab against the paired KM slot. [DIN 5406:2011-04](https://www.dinmedia.de/en/standard/din-5406/138095106), [ISO 2982-2:2013](https://www.iso.org/standard/60131.html)
+
+### Item 5 continuation. Bearing locknut catalogue verification
+
+The staged catalogue contains 123 proposals, comprising 119 additions and four improvements to existing records. A fresh audit verified the KM 5 and 20 other sizes. All 122 previously audited representative IFC files retained their hashes. The combined report covers 123 representatives and 591 variant checks. Catalogue build, sync and Jekyll site generation passed. SQLite and DuckDB returned identical results for 123 proposals. Generated routes and raw links matched their model packages, with zero copied CAD, image or database assets in the site output.

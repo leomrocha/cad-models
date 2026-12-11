@@ -68,6 +68,7 @@ TAPERED_BEARING_STANDARD = "ISO 355:2019"
 NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
 BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
                      TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
+BEARING_LOCKNUT_STANDARD = "DIN 981:2009-06"
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
@@ -2423,6 +2424,38 @@ def conical_washer(dimensions, size, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
+def bearing_locknut(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    thread = positive_mm(row["thread_diameter_mm"], "Nominal thread diameter")
+    pitch = positive_mm(row["thread_pitch_mm"], "Thread pitch")
+    face = positive_mm(row["clamp_face_diameter_mm"], "Clamp face diameter") / 2
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    height = positive_mm(row["width_mm"], "Axial width")
+    slot_width = positive_mm(row["slot_width_mm"], "Slot width")
+    slot_depth = positive_mm(row["slot_depth_mm"], "Slot depth")
+    bore = thread / 2 - 3 * math.sqrt(3) * pitch / 16
+    floor = outer - slot_depth
+    chamfer_height = (outer - face) * math.tan(math.radians(30))
+    if not 0 < bore < thread / 2 < face < outer or not 0 < chamfer_height < height:
+        raise ValueError("The bore, clamp face and outside diameter must fit within the nut section")
+    if floor <= thread / 2 or slot_width / 2 >= floor or math.hypot(floor, slot_width / 2) >= outer:
+        raise ValueError("The four locating slots must fit within the outer rim")
+
+    section = [(bore, 0), (outer, 0), (outer, height - chamfer_height), (face, height), (bore, height), (bore, 0)]
+    script = f'units("mm")\ncomponent = revolve({section}, segs=120)'
+    cutter_span = 2 * slot_depth
+    for angle in (0, 90, 180, 270):
+        script += (f" | cut(box({cutter_span}, {slot_width}, {3 * height}, z0={-height})"
+                   f" | move({floor + cutter_span / 2},0,0) | rot(0,0,{angle}))")
+    result.update(thread_diameter_mm=thread, thread_pitch_mm=pitch, bore_mm=2 * bore,
+                  outside_diameter_mm=2 * outer, clamp_face_diameter_mm=2 * face,
+                  width_mm=height, slot_width_mm=slot_width, slot_depth_mm=slot_depth,
+                  slot_count=4, chamfer_deg=30, mating_lockwasher=row["mating_lockwasher"],
+                  datum="Back face Z = 0 mm, clamp face along +Z, one slot centered on +X",
+                  representation="Four-slot KM bearing locknut with a smooth pitch-diameter thread envelope")
+    return script + "\n", result
+
+
 def disc_spring(dimensions, size, standard, deflection):
     row, result = sourced_row(dimensions, standard, size)
     inner = positive_mm(row["bore_mm"], "Spring bore diameter") / 2
@@ -2904,6 +2937,7 @@ def main():
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
+        "bearing-locknut": (BEARING_LOCKNUT_STANDARD,),
         "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
@@ -3012,6 +3046,8 @@ def main():
                 script, result = clamp_collar(dimensions, args.size, standard)
             elif args.command == "disc-spring":
                 script, result = disc_spring(dimensions, args.size, standard, args.deflection_mm)
+            elif args.command == "bearing-locknut":
+                script, result = bearing_locknut(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
