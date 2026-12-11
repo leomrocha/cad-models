@@ -23,6 +23,7 @@ SLOTTED_PAN_STANDARD = "ISO 1580:2011"
 HEXALOBULAR_PAN_STANDARD = "ISO 14583:2011"
 SET_SCREW_STANDARD = "ISO 4026:2003"
 ROD_STANDARD = "DIN 976-1:2016-09"
+STUD_STANDARD = "DIN 938:2012-12"
 BOLT_STANDARD = "ISO 4014:2022"
 NUT_STANDARD = "ISO 4032:2023"
 FLANGE_NUT_STANDARD = "ISO 4161:2012"
@@ -33,7 +34,7 @@ INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
-HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod")
+HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
@@ -332,6 +333,7 @@ def headless_fastener(dimensions, size, length, standard):
     pitch = positive_mm(row["pitch_mm"], "Thread pitch")
     script = f"fastener = cyl({radius}, {length}, segs=64, z0=0)"
     representation = "Smooth nominal diameter envelope of a Form A threaded rod"
+    datum = "Start face Z = 0 mm, opposite end along +Z"
     if standard == SET_SCREW_STANDARD:
         point_radius = positive_mm(row["point_diameter_mm"], "Flat point diameter") / 2
         flats = positive_mm(row["socket_flats_mm"], "Socket width across flats")
@@ -352,8 +354,20 @@ def headless_fastener(dimensions, size, length, standard):
         representation = "Flat-point set screw with hex recess and smooth nominal shaft"
         result.update(point_diameter_mm=2 * point_radius, point_angle_deg=angle,
                       socket_flats_mm=flats, socket_depth_mm=depth)
+    elif standard == STUD_STANDARD:
+        metal_end = positive_mm(row["metal_end_mm"], "Stud engagement length")
+        nut_end = positive_mm(row["nut_end_mm"][f"{length:g}"], "Nut-end thread length")
+        plain = positive_mm(length - nut_end, "Unthreaded shank length")
+        thread_radius = positive_mm(radius - 3 * math.sqrt(3) * pitch / 16, "Pitch radius")
+        profile = [(thread_radius, -metal_end), (thread_radius, 0), (radius, 0),
+                   (radius, plain), (thread_radius, plain), (thread_radius, length)]
+        script = f"fastener = revolve({profile}, segs=64)"
+        representation = "Double-end stud with smooth pitch-diameter ends and nominal plain shank"
+        datum = "Metal-end shoulder Z = 0 mm, nut end along +Z"
+        result.update(metal_end_mm=metal_end, nut_end_mm=nut_end, plain_length_mm=plain,
+                      overall_length_mm=length + metal_end, pitch_diameter_mm=2 * thread_radius)
     result.update(length_mm=length, pitch_mm=pitch, representation=representation,
-                  datum="Start face Z = 0 mm, opposite end along +Z")
+                  datum=datum)
     return f'units("mm")\n{script}\n', result
 
 
@@ -460,6 +474,7 @@ def main():
         "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
+        "double-end-stud": (STUD_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
     }

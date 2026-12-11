@@ -147,3 +147,7 @@ Generated one M5 × 20 mm representative from [ISO 1580:2011](https://www.iso.or
 ### Item 4.2 continuation. Hexalobular pan-head screw
 
 Generated one M5 × 20 mm representative from [ISO 14583:2011](https://www.iso.org/standard/56457.html). The No. 25 socket uses alternating tangent arcs between the 4.50 mm and 3.25 mm diameters in [ISO 10664:2014](https://www.iso.org/standard/63207.html). Readback confirmed the diameters, six lobes, closed geometry and shaft length. The 1.85 mm geometric cavity depth uses the crown apex as its datum. The catalogue draft records that geometry convention. The gauge check remains separate.
+
+### Item 4.2 continuation. Double-end stud
+
+Generated one M8 × 40 mm [DIN 938:2012-12](https://www.dinmedia.de/en/standard/din-938/165944518) stud. IFC readback confirmed 8 mm metal-end engagement, 18 mm plain shank, 22 mm nut-end thread region and 48 mm overall length. The smooth ends represent the basic pitch diameter. The dimension data use the historical series supported by the available technical drawing. The current [DIN 938:2025-08](https://www.dinmedia.de/en/standard/din-938/392482848) edition requires its own series check.
