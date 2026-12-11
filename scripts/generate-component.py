@@ -83,6 +83,7 @@ WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
+HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
@@ -389,7 +390,7 @@ def headed_fastener(dimensions, size, length, standard):
     overlap = height / 2
     plain_length = positive_mm(length - bearing_z, "Shaft length")
     thread = ""
-    if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD, HV_ASSEMBLY_STANDARD):
+    if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD, HV_ASSEMBLY_STANDARD, HR_ASSEMBLY_STANDARD):
         threaded_length = positive_mm(
             row["thread_length_mm"][f"{designation_length:g}"], "Thread length"
         )
@@ -1506,9 +1507,9 @@ def wood_screw(dimensions, size, length, standard):
     return script, result
 
 
-def hv_assembly(dimensions, size, length, grip):
-    row, _ = sourced_row(dimensions, HV_ASSEMBLY_STANDARD, size)
-    script, result = headed_fastener(dimensions, size, length, HV_ASSEMBLY_STANDARD)
+def structural_bolt_assembly(dimensions, size, length, grip, standard):
+    row, _ = sourced_row(dimensions, standard, size)
+    script, result = headed_fastener(dimensions, size, length, standard)
     diameter = result["diameter_mm"]
     nut_flats = positive_mm(row["nut_flats_mm"], "Nut width across flats")
     nut_height = positive_mm(row["nut_height_mm"], "Nut height")
@@ -1528,17 +1529,32 @@ def hv_assembly(dimensions, size, length, grip):
     outer = [(washer_od / 2 - e, 0), (washer_od / 2, e), (washer_od / 2, washer_h)]
     inner = [(washer_id / 2 + c, 0), (washer_id / 2, c), (washer_id / 2, washer_h + 1)]
     tool = [(washer_id / 2 + c, -1), *inner]
+    nut_base = clamp
+    hex_height = nut_height
+    bearing = ""
+    system = "HV"
+    if standard == HR_ASSEMBLY_STANDARD:
+        system = "HR"
+        bearing_diameter = positive_mm(row["nut_bearing_diameter_mm"], "Nut bearing diameter")
+        bearing_height = positive_mm(row["nut_bearing_height_mm"], "Nut bearing height")
+        if not diameter < bearing_diameter <= nut_flats or bearing_height >= nut_height:
+            raise ValueError("The HR bearing face must fit inside the hex nut")
+        nut_base += bearing_height
+        hex_height -= bearing_height
+        overlap = min(bearing_height, hex_height) / 2
+        bearing = f" | union(cyl({bearing_diameter / 2}, {bearing_height + overlap}, segs=64, z0={clamp}))"
+        result.update(nut_bearing_diameter_mm=bearing_diameter, nut_bearing_height_mm=bearing_height)
     script += (
         f"head_washer = revolve({outer}, segs=64) | cut(revolve({tool}, segs=64))\n"
         f"nut_washer = head_washer | rot(180,0,0) | move(0,0,{clamp})\n"
-        f"nut = cyl({nut_flats / math.sqrt(3)}, {nut_height}, segs=6, z0={clamp})"
+        f"nut = cyl({nut_flats / math.sqrt(3)}, {hex_height}, segs=6, z0={nut_base}){bearing}"
         f" | cut(cyl({diameter / 2}, {nut_height + 2}, segs=64, z0={clamp - 1}))\n"
     )
     result.update(grip_mm=grip, clamp_mm=clamp, clamp_range_mm=[low, high],
                   nut_flats_mm=nut_flats, nut_height_mm=nut_height, washer_bore_mm=washer_id,
                   washer_diameter_mm=washer_od, washer_thickness_mm=washer_h,
                   washer_inner_chamfer_mm=c, washer_outer_chamfer_mm=e,
-                  representation="HV bolt, clearance-bore nut and two separately modeled chamfered washers")
+                  representation=f"{system} bolt, clearance-bore nut and two separately modeled chamfered washers")
     return script, result
 
 
@@ -2214,6 +2230,7 @@ def main():
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
+        "hr-assembly": (HR_ASSEMBLY_STANDARD,),
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
@@ -2246,7 +2263,7 @@ def main():
             component.add_argument("--embedment-thread-in", type=float)
             component.add_argument("--hook-length-in", type=float, help="Inside length of a 90-degree hook")
             component.add_argument("--inside-bend-radius-in", type=float)
-        if name == "hv-assembly":
+        if name in ("hv-assembly", "hr-assembly"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
         if name == "rebar":
@@ -2287,11 +2304,12 @@ def main():
                     embedded,
                     hook_length=args.hook_length_in, inside_bend_radius=args.inside_bend_radius_in,
                 )
-            elif args.command == "hv-assembly":
-                script, result = hv_assembly(
+            elif args.command in ("hv-assembly", "hr-assembly"):
+                script, result = structural_bolt_assembly(
                     dimensions, args.size,
                     positive_mm(args.length_mm, "Bolt length"),
                     positive_mm(args.grip_mm, "Grip between washers"),
+                    standard,
                 )
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
