@@ -118,37 +118,48 @@ def round_pan_profile(diameter, crown, height):
     return profile
 
 
+def cross_outline(half_span, half_width):
+    a, b = half_span, half_width
+    return [(-b, -a), (b, -a), (b, -b), (a, -b), (a, b), (b, b),
+            (b, a), (-b, a), (-b, b), (-a, b), (-a, -b), (-b, -b)]
+
+
 def pan_head(row, height):
     diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
     crown = positive_mm(row["crown_radius_mm"], "Crown radius")
     span = positive_mm(row["recess_span_mm"], "Recess span")
     width = positive_mm(row["recess_width_mm"], "Recess arm width")
     depth = positive_mm(row["recess_depth_mm"], "Simplified cavity depth")
-    if row["recess_type"] != "H":
-        raise ValueError("The cross pan head currently supports type H")
+    drive = row["recess_type"]
+    if drive not in ("H", "Z"):
+        raise ValueError("Expected type H or Z cross recess")
     if not width < span < diameter or depth >= height:
         raise ValueError("The recess must fit within the pan head")
     profile = round_pan_profile(diameter, crown, height)
 
-    def cross(a, b):
-        return [(-b,-a),(b,-a),(b,-b),(a,-b),(a,b),(b,b),
-                (b,a),(-b,a),(-b,b),(-a,b),(-a,-b),(-b,-b)]
-
     # A tapered cross is a CAD representation of the drive. The standard
     # specifies penetration using a gauge, which is a separate measurement.
-    mouth = cross(span / 2, width / 2)
-    floor = cross(span / 4, width / 4)
+    mouth = cross_outline(span / 2, width / 2)
+    floor = cross_outline(span / 4, width / 4)
     cavity = [(-height - 1, mouth), (-height + depth, floor)]
-    return (
-        f"revolve({profile}, segs=64)",
-        f" | cut(loft({cavity}))",
-        {
-            "head_diameter_mm": diameter, "crown_radius_mm": crown,
-            "recess_type": "H", "recess_number": row["recess_number"],
-            "recess_span_mm": span, "recess_width_mm": width, "recess_depth_mm": depth,
-            "representation": "Rounded pan head, simplified tapered type H cross and smooth nominal shaft",
-        },
-    )
+    cut = f" | cut(loft({cavity}))"
+    metadata = {
+        "head_diameter_mm": diameter, "crown_radius_mm": crown,
+        "recess_type": drive, "recess_number": row["recess_number"],
+        "recess_span_mm": span, "recess_width_mm": width, "recess_depth_mm": depth,
+        "representation": f"Rounded pan head, simplified tapered type {drive} cross and smooth nominal shaft",
+    }
+    if drive == "Z":
+        diagonal_span = positive_mm(row["diagonal_span_mm"], "Secondary cross span")
+        diagonal_width = positive_mm(row["diagonal_width_mm"], "Secondary cross width")
+        diagonal_depth = positive_mm(row["diagonal_depth_mm"], "Secondary cross depth")
+        if not diagonal_width < min(diagonal_span, width) or diagonal_span >= diameter or diagonal_depth >= depth:
+            raise ValueError("The secondary cross must fit within the head and be shallower than the main cross")
+        diagonal = cross_outline(diagonal_span / 2, diagonal_width / 2)
+        cut += f" | cut(extrude2d({diagonal}, {-height - 1}, {-height + diagonal_depth}) | rot(0,0,45))"
+        metadata.update(diagonal_span_mm=diagonal_span, diagonal_width_mm=diagonal_width,
+                        diagonal_depth_mm=diagonal_depth)
+    return f"revolve({profile}, segs=64)", cut, metadata
 
 
 def slotted_pan_head(row, height):

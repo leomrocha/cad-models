@@ -167,3 +167,7 @@ Generated one M8 flat blank from the historical [DIN 93:1974-07](https://www.din
 ### Item 4.2 continuation. Extra-thick hardened washer
 
 Generated one nominal 1/2-inch extra-thick circular washer from [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html). Independently checked the closed mesh and the converted 27.0002 mm outside diameter, 13.4874 mm bore and 7.9375 mm thickness. The CAD represents dimensions. The ASTM material and hardness requirements remain source specifications.
+
+### Item 4.2 continuation. Type Z cross-recess pan-head screw
+
+Generated one M5 × 20 mm type Z representative from [ISO 7045:2011](https://www.iso.org/standard/57372.html) with the [ISO 4757](https://www.iso.org/standard/10742.html) drive family recorded. IFC readback verified closed geometry and separate principal and diagonal relief floors. The selected cavity geometry is a simplified CAD representation. Its dimensions do not qualify a driver gauge.
