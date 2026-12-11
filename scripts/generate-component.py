@@ -2427,12 +2427,29 @@ def disc_spring(dimensions, size, standard, deflection):
     row, result = sourced_row(dimensions, standard, size)
     inner = positive_mm(row["bore_mm"], "Spring bore diameter") / 2
     outer = positive_mm(row["outside_diameter_mm"], "Spring outside diameter") / 2
-    thickness = positive_mm(row["stock_thickness_mm"], "Thickness normal to the cone")
     free_height = positive_mm(row["free_height_mm"], "Free spring height")
-    travel = positive_mm(row["cone_height_mm"], "Free cone height")
-    span = outer - inner
+    with_flats = row["group"] == "3"
+    if with_flats:
+        nominal = positive_mm(row["nominal_stock_thickness_mm"], "Nominal stock thickness")
+        thickness = positive_mm(row["reduced_stock_thickness_mm"], "Reduced thickness normal to the cone")
+        nominal_cone = positive_mm(row["nominal_cone_height_mm"], "Nominal cone height")
+        flats = positive_mm(row["contact_flat_width_mm"], "Contact flat width")
+        if not thickness < nominal or not math.isclose(free_height, nominal + nominal_cone, abs_tol=1e-8):
+            raise ValueError("The reduced thickness and nominal cone height must fit the free height")
+        travel = free_height - thickness
+        representation = "Disc spring with opposed annular contact flats, reduced stock thickness and geometric deflection"
+        result.update(nominal_stock_thickness_mm=nominal, reduced_stock_thickness_mm=thickness,
+                      nominal_cone_height_mm=nominal_cone, contact_flat_width_mm=flats)
+    else:
+        thickness = positive_mm(row["stock_thickness_mm"], "Thickness normal to the cone")
+        travel = positive_mm(row["cone_height_mm"], "Free cone height")
+        flats = 0.0
+        representation = "Disc spring with parallel conical faces, sharp edges and geometric deflection"
+    span = outer - inner - 2 * flats
     if not thickness < free_height < span or not math.isclose(free_height, thickness + travel, abs_tol=1e-8):
         raise ValueError("The disc spring requires consistent thickness, diameters and cone height")
+    if math.isclose(deflection, travel, rel_tol=0, abs_tol=1e-12):
+        deflection = travel
     if not math.isfinite(deflection) or not 0 <= deflection <= travel:
         raise ValueError(f"Disc spring deflection must be between 0 and {travel:g} mm")
 
@@ -2452,15 +2469,24 @@ def disc_spring(dimensions, size, standard, deflection):
                 upper = slope
     radial_offset = thickness * math.sin(slope)
     axial_thickness = thickness * math.cos(slope)
-    profile = [(outer - radial_offset, 0), (outer, axial_thickness),
-               (inner + radial_offset, height), (inner, height - axial_thickness),
-               (outer - radial_offset, 0)]
+    if with_flats and slope > 0:
+        lower_break = outer - radial_offset - flats
+        upper_break = inner + radial_offset + flats
+        gradient = math.tan(slope)
+        profile = [(outer - radial_offset, 0), (outer, height - gradient * (outer - upper_break)),
+                   (upper_break, height), (inner + radial_offset, height),
+                   (inner, gradient * (lower_break - inner)), (lower_break, 0),
+                   (outer - radial_offset, 0)]
+    else:
+        profile = [(outer - radial_offset, 0), (outer, axial_thickness),
+                   (inner + radial_offset, height), (inner, height - axial_thickness),
+                   (outer - radial_offset, 0)]
     result.update(bore_mm=2 * inner, outside_diameter_mm=2 * outer, stock_thickness_mm=thickness,
                   free_height_mm=free_height, cone_height_mm=travel, overall_height_mm=height,
                   deflection_mm=deflection, cone_slope_deg=math.degrees(slope),
                   series=row["series"], article_number=row["article_number"], manufacturing_group=row["group"],
                   material="Spring steel", datum="Lower outer bearing edge Z = 0 mm, inner edge raised in +Z",
-                  representation="Disc spring with parallel conical faces, sharp edges and geometric deflection")
+                  representation=representation)
     return f'units("mm")\ncomponent = revolve({profile}, segs=120)\n', result
 
 
