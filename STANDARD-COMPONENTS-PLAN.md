@@ -452,3 +452,7 @@ Generated one SKF GE 20 ES representative with separate inner and outer rings, a
 ### Item 4.4 continuation. Open linear ball bearing mounting envelope
 
 Generated one SKF LBCF 20 A open sleeve. The local recipe covers seven SKF diameters. Using the catalogue bore chord and opening angle locates both straight opening faces. IFC readback at 12, 20 and 50 mm verified a closed solid, the open sector, sleeve diameters and length, and the internal span between grooves. Groove depth and width are selected for CAD. Ball rows are recorded as catalogue metadata. [SKF LBCF engineering catalogue, page 28](https://assets.rs-online.com/v1700505195/Datasheets/3568267ce04b93d04753b92fa98656e2.pdf#page=28), [ISO 10285:2007](https://www.iso.org/standard/32465.html)
+
+### Item 4.4 continuation. Round-flange linear ball bushing
+
+Generated one SAMICK LMF20UU mounting envelope with a Ø20 mm working bore, Ø32 × 42 mm sleeve envelope and Ø54 × 8 mm flange. Four Ø5.5 mm through-holes and Ø9.5 × 5.2 mm counterbores use a Ø43 mm bolt circle. The local recipe covers four designations. Independent IFC readback verified all four closed solids, the bore and the four mounting holes at both counterbore depths. The bore represents the shaft interface. Internals and seals are outside the mounting envelope. [SAMICK LMF engineering catalogue, page 77](https://www.bearing.co.il/wp-content/uploads/2025/02/SAMICK-Linear-Bushing-Linear-Motion-System.pdf#page=77)

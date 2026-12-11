@@ -60,6 +60,7 @@ WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
 OPEN_LINEAR_BUSH_SERIES = "SKF LBCF A"
+FLANGED_LINEAR_BUSH_SERIES = "SAMICK LMF UU"
 SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -859,6 +860,8 @@ def bored_component(dimensions, size, standard):
         return track_roller(dimensions, size, standard)
     if standard in (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES):
         return linear_bush(dimensions, size, standard)
+    if standard == FLANGED_LINEAR_BUSH_SERIES:
+        return flanged_linear_bush(dimensions, size, standard)
     if standard == GUIDE_BLOCK_SERIES:
         return guide_block(dimensions, size, standard)
     if standard == BEARING_BALL_STANDARD:
@@ -1114,6 +1117,34 @@ def spherical_plain_bearing(dimensions, size, standard, tilt=0):
         f"outer_ring = revolve({outer}, segs=96)\n"
         f"inner_ring = revolve({inner}, segs=96) | rot(0,{tilt},0)\n"
     ), result
+
+
+def flanged_linear_bush(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_mm(row["bore_mm"], "Working bore") / 2
+    sleeve = positive_mm(row["sleeve_diameter_mm"], "Sleeve diameter") / 2
+    flange = positive_mm(row["flange_diameter_mm"], "Flange diameter") / 2
+    length = positive_mm(row["length_mm"], "Overall length")
+    height = positive_mm(row["flange_thickness_mm"], "Flange thickness")
+    pitch = positive_mm(row["bolt_circle_mm"], "Bolt circle diameter") / 2
+    hole = positive_mm(row["hole_diameter_mm"], "Mounting clearance bore") / 2
+    recess = positive_mm(row["counterbore_mm"], "Counterbore diameter") / 2
+    depth = positive_mm(row["counterbore_depth_mm"], "Counterbore depth")
+    if not bore < sleeve < pitch - recess < pitch + recess < flange:
+        raise ValueError("The flange holes must clear the sleeve and fit inside the flange")
+    if not hole < recess or not depth < height < length:
+        raise ValueError("Each counterbore must bottom inside the flange above its through-hole")
+    profile = [(bore, 0), (flange, 0), (flange, height), (sleeve, height),
+               (sleeve, length), (bore, length), (bore, 0)]
+    centers = [(pitch, 0), (0, pitch), (-pitch, 0), (0, -pitch)]
+    tool = [(recess, -1), (recess, depth), (hole, depth), (hole, height + 1)]
+    cuts = "".join(f" | cut(revolve({tool}, segs=48) | move({x},{y},0))" for x, y in centers)
+    result.update(bore_mm=2 * bore, sleeve_diameter_mm=2 * sleeve, flange_diameter_mm=2 * flange,
+                  length_mm=length, flange_thickness_mm=height, bolt_circle_mm=2 * pitch,
+                  hole_diameter_mm=2 * hole, counterbore_mm=2 * recess, counterbore_depth_mm=depth,
+                  datum="Counterbored flange face Z = 0 mm, sleeve extends along +Z",
+                  representation="Round-flange linear ball bushing mounting envelope with four counterbored holes")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96){cuts}\n', result
 
 
 def guide_rail(dimensions, size, length, standard):
@@ -2329,7 +2360,7 @@ def main():
         "bearing-envelope": BEARING_STANDARDS,
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
-        "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES),
+        "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, FLANGED_LINEAR_BUSH_SERIES),
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
