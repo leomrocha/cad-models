@@ -217,3 +217,7 @@ Generated one nominal Ø6.350 mm [ISO 3290-1:2014](https://www.iso.org/standard/
 ### Item 4.4 continuation. Steel cylindrical roller
 
 Generated one nominal Ø4 × 6 mm [ISO 12297-1:2021](https://www.iso.org/standard/76434.html) representative. IFC readback checked the closed mesh and both 0.30 mm circular corner profiles, selected within the dimension limits. The rolling surface is a nominal cylinder.
+
+### Item 4.4 continuation. Rounded-end needle roller
+
+Generated one nominal Ø3 × 13.8 mm [ISO 3096:2018](https://www.iso.org/standard/67519.html) representative from its preferred length series. IFC readback checked closure, nominal diameter and length, and the two selected hemispherical end envelopes.

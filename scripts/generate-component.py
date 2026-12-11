@@ -48,6 +48,7 @@ EXTERNAL_RING_STANDARD = "DIN 471:2011-04"
 INTERNAL_RING_STANDARD = "DIN 472:2017-06"
 BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 CYLINDRICAL_ROLLER_STANDARD = "ISO 12297-1:2021"
+NEEDLE_ROLLER_STANDARD = "ISO 3096:2018"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -56,7 +57,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "split-pin")
-ROLLER_COMMANDS = ("cylindrical-roller",)
+ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + ("parallel-key",)
 
 
@@ -739,6 +740,8 @@ def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
+    if standard == NEEDLE_ROLLER_STANDARD:
+        return rounded_needle(result, radius, length)
     corner = positive_mm(row["corner_mm"], "End corner radius")
     if corner >= radius or 2 * corner >= length:
         raise ValueError("Both corners must fit within the roller envelope")
@@ -750,6 +753,17 @@ def bearing_roller(dimensions, size, length, standard):
     result.update(length_mm=length, corner_mm=corner,
                   datum="First end face Z = 0 mm, roller axis along +Z",
                   representation="Cylindrical roller with circular edge breaks and nominal rolling surface")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def rounded_needle(result, radius, length):
+    if 2 * radius >= length:
+        raise ValueError("The rounded ends must leave room for the cylindrical rolling surface")
+    profile = crowned_pin_end(radius, radius, 0, 1)
+    profile.extend(reversed(crowned_pin_end(radius, radius, length, -1)))
+    result.update(length_mm=length, end_radius_mm=radius,
+                  datum="First end pole Z = 0 mm, opposite end along +Z",
+                  representation="Needle roller with nominal cylindrical rolling surface and hemispherical ends")
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
@@ -929,6 +943,7 @@ def main():
         "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
+        "needle-roller": (NEEDLE_ROLLER_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
