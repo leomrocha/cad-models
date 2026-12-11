@@ -73,6 +73,8 @@ STEEL_BEAM_STANDARD = "EN 10365:2017"
 OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STANDARD)
 ALIPLAST_SERIES = "Aliplast standard profiles 2021"
 T_SLOT_SERIES = "Alufab TS20-20M fit"
+SOLID_TIMBER_STANDARD = "EN 336:2013"
+GLULAM_STANDARD = "EN 14080:2013"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -84,7 +86,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
-    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot",
+    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section",
 )
 
 
@@ -1196,6 +1198,39 @@ def aluminium_t_slot(dimensions, size, length, standard):
     return script + "\n", result
 
 
+def timber_section(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Section width")
+    depth = positive_mm(row["depth_mm"], "Section depth")
+    area = width * depth
+    if standard == GLULAM_STANDARD:
+        lamella = positive_mm(row["lamella_mm"], "Nominal lamella thickness")
+        diagonal = positive_mm(row["chamfer_diagonal_mm"], "Diagonal chamfer face width")
+        edge = diagonal / math.sqrt(2)
+        if 2 * edge >= min(width, depth):
+            raise ValueError("The edge bevel must fit within the section")
+        lamella_count = round(depth / lamella)
+        if lamella_count < 2 or not math.isclose(lamella_count * lamella, depth, abs_tol=0.01):
+            raise ValueError("The depth must fit at least two full lamellae of this stock series")
+        x, y = width / 2, depth / 2
+        profile = [(-x,-y+edge), (-x+edge,-y), (x-edge,-y), (x,-y+edge),
+                   (x,y-edge), (x-edge,y), (-x+edge,y), (-x,y-edge)]
+        shape = f"extrude2d({profile}, 0, {length})"
+        area -= 2 * edge ** 2
+        result.update(strength_class=row["strength_class"], lamella_mm=lamella,
+                      lamella_count=lamella_count, chamfer_diagonal_mm=diagonal,
+                      representation="Glulam beam envelope with longitudinal chamfers and lamella metadata")
+    else:
+        finish = row["finish"]
+        if finish not in ("Sawn", "Planed"):
+            raise ValueError("Timber finish must be Sawn or Planed")
+        shape = f"box({width}, {depth}, {length}, z0=0)"
+        result.update(finish=finish, representation=f"{finish} rectangular timber with square cut ends")
+    result.update(length_mm=length, width_mm=width, depth_mm=depth, nominal_area_mm2=area,
+                  datum="Section centered in X and Y, cut end at Z = 0 mm")
+    return f'units("mm")\ncomponent = {shape}\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1427,6 +1462,7 @@ def main():
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),
         "aluminium-t-slot": (T_SLOT_SERIES,),
+        "timber-section": (SOLID_TIMBER_STANDARD, GLULAM_STANDARD),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1483,6 +1519,8 @@ def main():
                     build = aluminium_open_section
                 elif args.command == "aluminium-t-slot":
                     build = aluminium_t_slot
+                elif args.command == "timber-section":
+                    build = timber_section
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:

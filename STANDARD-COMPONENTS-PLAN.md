@@ -302,3 +302,7 @@ Generated six 160 mm Aliplast die-section representatives from its 2021 catalogu
 ### Item 4.5 continuation. Four-sided aluminium T-slot section
 
 Generated one 160 mm TS20-20M fit envelope. IFC readback verified a closed mesh with a through core bore, 20 × 20 mm external dimensions, four 5 mm openings, 11.5 mm pocket widths and a Ø4.3 mm core bore. The generator records the selected lip, shoulder and floor dimensions as inputs. Use the actual die cross-section for details of the web and fillets. [Alufab engineering catalogue, TS20-20M drawing](https://www.alufabinc.com/wp-content/uploads/2019/03/Metric-Extrusion-catalog.pdf#page=2)
+
+### Item 4.5 continuation. Sawn and planed timber and rectangular glulam
+
+Generated separate sawn 50 × 150 mm, planed 45 × 145 mm and GL24h 120 × 240 mm glulam profiles at 2,400 mm cut length. IFC readback verified nominal sections, length and closed meshes. The glulam model has four 4 mm diagonal chamfer faces and records its six 40 mm nominal laminations in metadata. [Swedish Wood nominal sections](https://www.swedishwood.com/wood-facts/choosing-wood/wood-grades/), [EN 336:2013](https://www.dinmedia.de/en/standard/din-en-336/186058741), [Schneider EN 14080 glulam dimensions and edge profile](https://www.schneider-holz.com/en/products/timber/glulam-glued-wood/glulam/)
