@@ -31,6 +31,7 @@ CASTLE_NUT_STANDARD = "DIN 935-1:2013-08"
 LOCK_NUT_STANDARD = "ISO 10511:2025"
 WASHER_STANDARD = "ISO 7089:2000"
 LARGE_WASHER_STANDARD = "ISO 7093-1:2000"
+TAB_WASHER_STANDARD = "DIN 93:1974-07"
 INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
 INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
@@ -376,6 +377,8 @@ def headless_fastener(dimensions, size, length, standard):
 def bored_component(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
+    if standard == TAB_WASHER_STANDARD:
+        return tab_washer(row, result, height)
     if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD):
         width = positive_mm(row["across_flats_mm"], "Width across flats")
@@ -441,6 +444,42 @@ def bored_component(dimensions, size, standard):
         f' | cut(cyl({bore / 2:.16g}, {1.5 * height:.16g}, segs=64, z0={-height / 4:.16g}))\n'
     )
     result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
+    return script, result
+
+
+def tab_washer(row, result, height):
+    diameter = positive_mm(row["outside_diameter_mm"], "Washer body diameter")
+    hole = positive_mm(row["bore_mm"], "Bore diameter")
+    width = positive_mm(row["tab_width_mm"], "Tab width")
+    tip = positive_mm(row["tab_tip_mm"], "Bore center to tab tip")
+    fillet = positive_mm(row["tab_root_radius_mm"], "Tab root radius")
+    radius = diameter / 2
+    half_width = width / 2
+    if hole >= diameter or half_width >= radius:
+        raise ValueError("The bore and tab must fit within the washer body")
+    center_y = half_width + fillet
+    center_x = math.sqrt((radius + fillet) ** 2 - center_y ** 2)
+    if tip <= max(center_x, radius):
+        raise ValueError("The tab tip must extend beyond the root fillet and washer body")
+    junction = math.atan2(center_y, center_x)
+    upper = [(tip, half_width)]
+    for step in range(12):
+        angle = -math.pi / 2 + (junction - math.pi / 2) * step / 12
+        upper.append((center_x + fillet * math.cos(angle), center_y + fillet * math.sin(angle)))
+    body = []
+    for step in range(97):
+        angle = junction + (2 * math.pi - 2 * junction) * step / 96
+        body.append((radius * math.cos(angle), radius * math.sin(angle)))
+    profile = upper + body + [(x, -y) for x, y in reversed(upper)]
+    script = (
+        'units("mm")\n'
+        f"component = extrude2d({profile}, 0, {height})"
+        f" | cut(cyl({hole / 2}, {2 * height}, segs=64, z0={-height / 2}))\n"
+    )
+    result.update(outside_diameter_mm=diameter, bore_mm=hole, thickness_mm=height,
+                  tab_width_mm=width, tab_tip_mm=tip, tab_root_radius_mm=fillet,
+                  datum="Bore centre X = Y = 0 mm, lower face Z = 0 mm, tab along +X",
+                  representation="Flat long-tab locking washer before forming")
     return script, result
 
 
@@ -526,6 +565,7 @@ def main():
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
+        "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():
         component = commands.add_parser(name, help=f"Generate an IFC for {' or '.join(options)}")

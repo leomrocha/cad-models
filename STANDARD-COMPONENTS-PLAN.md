@@ -159,3 +159,7 @@ Generated one M12 [DIN 935-1:2013-08](https://www.dinmedia.de/en/standard/din-93
 ### Item 4.2 continuation. Thin prevailing-torque nut with insert
 
 Generated one M8 [ISO 10511:2025](https://www.iso.org/standard/86036.html) envelope with a 13 mm wrench interface and a 6.76 mm total height. The nut and insert are separate closed bodies. Readback checked their nesting dimensions. The selected collar and insert diameters model the manufacturer-defined region and do not establish prevailing torque.
+
+### Item 4.2 continuation. Long-tab locking washer
+
+Generated one M8 flat blank from the historical [DIN 93:1974-07](https://www.dinmedia.de/en/standard/din-93/685547) series. Readback verified the 8.4 mm bore, 0.75 mm thickness, 22 mm circular body, 8 mm tab width, 20 mm bore-to-tip distance and 4 mm tangent root fillets. The package describes the blank before forming.
