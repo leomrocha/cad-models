@@ -19,6 +19,7 @@ SOCKET_SCREW_STANDARD = "ISO 4762:2004"
 COUNTERSUNK_STANDARD = "ISO 10642:2019"
 BUTTON_STANDARD = "ISO 7380-1:2022"
 PAN_STANDARD = "ISO 7045:2011"
+SLOTTED_PAN_STANDARD = "ISO 1580:2011"
 SET_SCREW_STANDARD = "ISO 4026:2003"
 ROD_STANDARD = "DIN 976-1:2016-09"
 BOLT_STANDARD = "ISO 4014:2022"
@@ -33,7 +34,7 @@ MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
-                   "cross-pan-screw")
+                   "cross-pan-screw", "slotted-pan-screw")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS
 
 
@@ -136,6 +137,32 @@ def pan_head(row, height):
     )
 
 
+def slotted_pan_head(row, height):
+    diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
+    edge_radius = positive_mm(row["edge_radius_mm"], "Head edge radius")
+    slot_width = positive_mm(row["slot_width_mm"], "Slot width")
+    slot_depth = positive_mm(row["slot_depth_mm"], "Slot depth")
+    radius = diameter / 2
+    if not slot_width < diameter or edge_radius >= min(radius, height) or slot_depth >= height:
+        raise ValueError("The edge radius and slot must fit within the pan head")
+    profile = [(radius - edge_radius, -height)]
+    for step in range(1, 13):
+        angle = math.pi * step / 24
+        r = radius - edge_radius + edge_radius * math.sin(angle)
+        z = -height + edge_radius * (1 - math.cos(angle))
+        profile.append((r, z))
+    profile.append((radius, 0))
+    return (
+        f"revolve({profile}, segs=64)",
+        f" | cut(box({2 * diameter}, {slot_width}, {slot_depth + 1}, z0={-height - 1}))",
+        {
+            "head_diameter_mm": diameter, "edge_radius_mm": edge_radius,
+            "slot_width_mm": slot_width, "slot_depth_mm": slot_depth,
+            "representation": "Rounded pan head, straight machined slot and smooth nominal shaft",
+        },
+    )
+
+
 def headed_fastener(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size)
     length_in_inches = standard == INCH_BOLT_STANDARD
@@ -153,8 +180,9 @@ def headed_fastener(dimensions, size, length, standard):
     top_z = 0 if standard == COUNTERSUNK_STANDARD else -height
     bearing_z = top_z + height
     socket = ""
-    if standard == PAN_STANDARD:
-        head, socket, pan = pan_head(row, height)
+    if standard in (PAN_STANDARD, SLOTTED_PAN_STANDARD):
+        build_head = pan_head if standard == PAN_STANDARD else slotted_pan_head
+        head, socket, pan = build_head(row, height)
         width = pan["head_diameter_mm"]
         result.update(pan)
         representation = pan["representation"]
@@ -184,7 +212,7 @@ def headed_fastener(dimensions, size, length, standard):
         result["across_flats_mm"] = width
     if diameter >= width:
         raise ValueError("The screw shaft must fit within the head")
-    if standard != PAN_STANDARD:
+    if standard not in (PAN_STANDARD, SLOTTED_PAN_STANDARD):
         head = f"cyl({radius:.16g}, {height}, segs={segments}, z0={top_z})"
     if standard == COUNTERSUNK_STANDARD:
         head = f"revolve({[(radius, 0), (diameter / 2, height)]}, segs=64)"
@@ -361,6 +389,7 @@ def main():
         "socket-cap-screw": (SOCKET_SCREW_STANDARD,),
         "countersunk-screw": (COUNTERSUNK_STANDARD,), "button-screw": (BUTTON_STANDARD,),
         "cross-pan-screw": (PAN_STANDARD,),
+        "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),

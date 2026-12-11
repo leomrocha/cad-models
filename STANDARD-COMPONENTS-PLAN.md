@@ -139,3 +139,7 @@ Run `python scripts/generate-component.py --help` to see the supported commands 
 Generated one M5 × 20 mm pan-head screw for [ISO 7045:2011](https://www.iso.org/standard/57372.html). IfcOpenShell checked the closed mesh, bearing and shaft datums, 9.5 mm head diameter and cruciform cavity floor. The lofted cavity is a simplified type H drive representation. Gauge penetration under [ISO 4757:1983](https://www.iso.org/standard/10742.html) requires its own check. The local model, preview, companion and intake draft passed their package checks.
 
 Continue with the remaining drive types, studs and nut and washer forms. The historical ISO 10642 and ISO 4026 generators need their size grids and geometry compared with the [ISO 10642:2026](https://www.iso.org/standard/90795.html) and [ISO 4026:2026](https://www.iso.org/standard/88194.html) editions before advertising those editions.
+
+### Item 4.2 continuation. Slotted pan-head screw
+
+Generated one M5 × 20 mm representative from [ISO 1580:2011](https://www.iso.org/standard/57369.html). IFC readback passed for closed geometry, the 9.5 mm diameter and 3 mm head height, and the 1.30 mm wide by 1.20 mm deep slot. The slot width is a selected value within the published limits. The representative and intake draft are local.
