@@ -56,6 +56,7 @@ TAPERED_BEARING_STANDARD = "ISO 355:2019"
 NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
 BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
                      TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
+WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -658,6 +659,8 @@ def woodruff_key(dimensions, size, standard):
 def bored_component(dimensions, size, standard):
     if standard in BEARING_STANDARDS:
         return bearing_envelope(dimensions, size, standard)
+    if standard == WRAPPED_BUSH_STANDARD:
+        return wrapped_bush(dimensions, size, standard)
     if standard == BEARING_BALL_STANDARD:
         return bearing_ball(dimensions, size, standard)
     if standard == WOODRUFF_KEY_STANDARD:
@@ -761,6 +764,37 @@ def bearing_envelope(dimensions, size, standard):
                   manufacturer=row["manufacturer"], bearing_type=row["bearing_type"],
                   datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation="Annular bearing mounting envelope representing d, D and total width")
+    return script, result
+
+
+def wrapped_bush(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    bore = result.pop("diameter_mm")
+    outside = positive_mm(row["outside_diameter_mm"], "Sleeve outside diameter")
+    length = positive_mm(row["width_mm"], "Overall width")
+    if bore >= outside:
+        raise ValueError("The bore must be smaller than the sleeve outside diameter")
+    radius = outside / 2
+    profile = [(radius, 0), (radius, length)]
+    form = row["form"]
+    if form == "flanged":
+        flange = positive_mm(row["flange_diameter_mm"], "Flange diameter")
+        thickness = positive_mm(row["flange_thickness_mm"], "Flange thickness")
+        if flange <= outside or thickness >= length:
+            raise ValueError("The flange must be wider and shorter than the sleeve")
+        profile = [(flange / 2, 0), (flange / 2, thickness),
+                   (radius, thickness), (radius, length)]
+        result.update(flange_diameter_mm=flange, flange_thickness_mm=thickness)
+    elif form != "plain":
+        raise ValueError(f"Unknown wrapped bush form: {form}")
+    script = (
+        'units("mm")\n'
+        f"component = revolve({profile}, segs=96)"
+        f" | cut(cyl({bore / 2}, {3 * length}, segs=96, z0={-length}))\n"
+    )
+    result.update(bore_mm=bore, outside_diameter_mm=outside, width_mm=length, form=form,
+                  datum="Mounting end face Z = 0 mm, axis along +Z",
+                  representation=f"Nominal {form} installed bush envelope with closed joint and square edges")
     return script, result
 
 
@@ -984,6 +1018,7 @@ def main():
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
+        "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

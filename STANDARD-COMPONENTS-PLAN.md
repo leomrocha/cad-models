@@ -238,3 +238,7 @@ Generated six SKF representatives. Dimensions in millimetres are bore × outside
 | Cylindrical roller | NU 206 ECP | 30 × 62 × 16 | ISO 15:2017 |
 | Needle roller | NA 4904 | 20 × 37 × 17 | [ISO 1206:2023](https://www.iso.org/standard/85375.html) |
 | Tapered roller | 30205 J2/Q | 25 × 52 × 16.25 | [ISO 355:2019](https://www.iso.org/standard/73836.html) |
+
+### Item 4.4 continuation. Plain and flanged wrapped bushes
+
+Generated SKF PCM 202315 E and PCMF 202315 E representatives for the cylindrical and flanged forms covered by [ISO 3547-1:2018](https://www.iso.org/standard/70443.html). IFC readback verified closed annular meshes, Ø20 mm bore, Ø23 mm sleeve diameter and 15 mm overall width, plus the flanged form's Ø30 × 1.5 mm flange. The installed envelopes use square edges and a closed joint. [SKF plain bush drawing](https://www.tme.com/Document/5fbfcb303b5d1a3d74064097d2203a10/212.pdf), [SKF flanged bush drawing](https://www.tme.com/Document/d36fc3eafc7c6510a33ea2d15a916fc6/224.pdf)
