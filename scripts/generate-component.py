@@ -91,6 +91,7 @@ CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
 PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
+AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -723,6 +724,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard == AIRCRAFT_LOCKNUT_DRAWING:
+        return aircraft_locknut(dimensions, size, standard)
     if standard == PRECISION_DOWEL_DRAWING:
         return precision_dowel(dimensions, size, standard)
     if standard in BEARING_STANDARDS:
@@ -1649,6 +1652,37 @@ def precision_dowel(dimensions, size, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
+def aircraft_locknut(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    height = positive_number(row["height_in"], "Overall height (in)") * MM_PER_INCH
+    flats = positive_number(row["flats_in"], "Width across flats (in)") * MM_PER_INCH
+    ring = positive_number(row["ring_diameter_in"], "Ring base diameter (in)") * MM_PER_INCH / 2
+    ring_height = positive_number(row["cad_ring_height_in"], "CAD ring height (in)") * MM_PER_INCH
+    transition = positive_number(row["cad_transition_in"], "CAD shoulder height (in)") * MM_PER_INCH
+    bore = positive_number(row["cad_bore_in"], "CAD thread bore (in)") * MM_PER_INCH / 2
+    mouth = positive_number(row["entrance_diameter_in"], "Bore relief diameter (in)") * MM_PER_INCH / 2
+    relief = positive_number(row["relief_depth_in"], "Bore relief depth (in)") * MM_PER_INCH
+    if not bore < mouth < flats / 2 < flats / math.sqrt(3) < ring:
+        raise ValueError("The ring base and hex must fit around the relieved bore")
+    if not relief < ring_height < ring_height + transition < height:
+        raise ValueError("The shoulder and bore relief must fit within the nut height")
+    base = [(ring,0), (ring,ring_height), (flats / 2,ring_height + transition)]
+    tool = [(mouth,-1), (mouth,0), (bore,relief), (bore,height + 1)]
+    script = (
+        'units("mm")\n'
+        f"component = revolve({base}, segs=64)"
+        f" | union(cyl({flats / math.sqrt(3)}, {height - ring_height}, segs=6, z0={ring_height}))"
+        f" | cut(revolve({tool}, segs=64))\n"
+    )
+    result.update(height_mm=height, across_flats_mm=flats, ring_diameter_mm=2 * ring,
+                  ring_height_mm=ring_height, transition_mm=transition, bore_mm=2 * bore,
+                  entrance_diameter_mm=2 * mouth, relief_depth_mm=relief, thread_class=row["thread_class"],
+                  material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Ring base bearing face Z = 0 mm",
+                  representation="Reduced-height aircraft locknut envelope with ring base and relieved bore")
+    return script, result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1892,6 +1926,7 @@ def main():
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING,),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
+        "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

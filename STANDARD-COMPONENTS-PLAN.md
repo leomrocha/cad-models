@@ -354,3 +354,7 @@ Generated MS16555-29 at the 0.750 in length and selected Ø0.1252 in body diamet
 ### Item 4.7 continuation. Aircraft flat washer
 
 Generated NAS1149F0332P. IFC readback verified a closed annulus with 0.203 in bore, 0.438 in outside diameter and 0.032 in thickness. The thicker NAS1149F0363P is a separate size row of the same generator and needs no additional representative. [NAS1149 dimensional cross-reference](https://spenceraircraft.net/downloads/spencer_aircraft_reference_guide.pdf#page=34)
+
+### Item 4.7 continuation. Reduced-height ring-base locknut
+
+Generated MS21042-3 with a selected Ø0.310 in base, 0.2475 in hex flats, 0.172 in overall height and Ø0.205 in entrance relief. IFC readback verified those dimensions, a Ø0.174 in smooth bore and a closed mesh. The locknut shoulder and bore are fit geometry. The receipt carries the 10-32 UNJF-3B designation. [MS21042M drawing](https://www.abbottaerospace.com/downloads/ms21042m-nut-self-locking-450f-reduced-hexagon-reduced-height-ring-base-non-corrosion-resistant-steel/), [NASM21042 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=206413)
