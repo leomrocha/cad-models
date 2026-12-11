@@ -96,6 +96,8 @@ COUNTERSUNK_WASHER_DRAWING = "MS20002E"
 SPRING_WASHER_DRAWING = "MS35338L"
 INTERNAL_TOOTH_WASHER_DRAWING = "MS35333K"
 EXTERNAL_TOOTH_WASHER_DRAWING = "MS35335H"
+DUAL_TOOTH_WASHER_DRAWING = "MS45904C"
+TOOTH_WASHER_STANDARDS = (INTERNAL_TOOTH_WASHER_DRAWING, EXTERNAL_TOOTH_WASHER_DRAWING, DUAL_TOOTH_WASHER_DRAWING)
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 MM_PER_INCH = 25.4
@@ -747,7 +749,7 @@ def bored_component(dimensions, size, standard):
         return countersunk_washer(dimensions, size, standard)
     if standard == SPRING_WASHER_DRAWING:
         return spring_washer(dimensions, size, standard)
-    if standard in (INTERNAL_TOOTH_WASHER_DRAWING, EXTERNAL_TOOTH_WASHER_DRAWING):
+    if standard in TOOTH_WASHER_STANDARDS:
         return tooth_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
         return track_roller(dimensions, size, standard)
@@ -1745,38 +1747,48 @@ def tooth_washer(dimensions, size, standard):
         raise ValueError("The selected tooth twist must be less than 45 degrees")
 
     inner, outer = bore / 2, outside / 2
-    rim = (inner + outer) / 2
-    internal = standard == INTERNAL_TOOTH_WASHER_DRAWING
-    pitch_radius = inner if internal else rim
-    width = 0.45 * math.tau * pitch_radius / count
-    section = [(-width / 2, -thickness / 2), (width / 2, -thickness / 2),
-               (width / 2, thickness / 2), (-width / 2, thickness / 2)]
-    if internal:
-        start, tip = rim + (outer - rim) / 4, inner
-        rim_inner, rim_outer = rim, outer
-    else:
-        start = rim - (rim - inner) / 4
+    span = outer - inner
+    rim_inner, rim_outer, form = {
+        INTERNAL_TOOTH_WASHER_DRAWING: (inner + span / 2, outer, "Internal"),
+        EXTERNAL_TOOTH_WASHER_DRAWING: (inner, outer - span / 2, "External"),
+        DUAL_TOOTH_WASHER_DRAWING: (inner + span / 3, outer - span / 3, "Internal and external"),
+    }[standard]
+    root_overlap = (rim_outer - rim_inner) / 4
+    teeth = ""
+    if rim_inner > inner:
+        width = 0.45 * math.tau * inner / count
+        teeth += washer_teeth(rim_inner + root_overlap, inner, width, thickness, twist, count, 0)
+        result["cad_internal_tooth_width_mm"] = width
+    if rim_outer < outer:
+        width = 0.45 * math.tau * rim_outer / count
         angle = math.radians(twist)
         # Set the farthest corner of the twisted tip on the outside diameter.
         tangent_extent = (width * math.cos(angle) + thickness * math.sin(angle)) / 2
-        if math.hypot(rim, tangent_extent) >= outer:
+        if math.hypot(rim_outer, tangent_extent) >= outer:
             raise ValueError("The chosen tooth section must fit inside the outside diameter")
         tip = math.sqrt(outer ** 2 - tangent_extent ** 2)
-        rim_inner, rim_outer = inner, rim
-    path = [(start + (tip - start) * i / 6, 0, 0) for i in range(7)]
-    tooth = f"sweep({section}, {path}, twist={twist})"
-    teeth = "".join(f" | union({tooth} | rot(0,0,{360 * i / count}))" for i in range(count))
+        phase = 180 / count if rim_inner > inner else 0
+        teeth += washer_teeth(rim_outer - root_overlap, tip, width, thickness, twist, count, phase)
+        result["cad_external_tooth_width_mm"] = width
     result.update(bore_mm=bore, outside_diameter_mm=outside, thickness_mm=thickness,
-                  cad_tooth_count=count, cad_twist_deg=twist, cad_tooth_width_mm=width,
+                  cad_tooth_count=count, cad_twist_deg=twist,
                   material=row["material"], surface_finish=row["surface_finish"],
                   datum="Flat rim midplane Z = 0 mm",
-                  representation=f"{'Internal' if internal else 'External'}-tooth lock washer with uniformly twisted teeth of selected geometry")
+                  representation=f"{form} tooth lock washer with uniformly twisted teeth of selected geometry")
     return (
         'units("mm")\n'
         f"component = cyl({rim_outer}, {thickness}, segs=96, z0={-thickness / 2})"
         f" | cut(cyl({rim_inner}, {thickness + 2}, segs=96, z0={-thickness / 2 - 1}))"
         f"{teeth}\n"
     ), result
+
+
+def washer_teeth(start, tip, width, thickness, twist, count, phase):
+    section = [(-width / 2, -thickness / 2), (width / 2, -thickness / 2),
+               (width / 2, thickness / 2), (-width / 2, thickness / 2)]
+    path = [(start + (tip - start) * i / 6, 0, 0) for i in range(7)]
+    tooth = f"sweep({section}, {path}, twist={twist})"
+    return "".join(f" | union({tooth} | rot(0,0,{phase + 360 * i / count}))" for i in range(count))
 
 
 def precision_dowel(dimensions, size, standard):
@@ -2122,7 +2134,7 @@ def main():
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "spring-washer": (SPRING_WASHER_DRAWING,),
-        "tooth-washer": (INTERNAL_TOOTH_WASHER_DRAWING, EXTERNAL_TOOTH_WASHER_DRAWING),
+        "tooth-washer": TOOTH_WASHER_STANDARDS,
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():

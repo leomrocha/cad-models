@@ -21,6 +21,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS35338L](ms35338l.json) | `spring-washer` | `--size MS35338-44` |
 | [MS35333K](ms35333k.json) | `tooth-washer` | `--size MS35333-39` |
 | [MS35335H](ms35335h.json) | `tooth-washer` | `--size MS35335-33` |
+| [MS45904C](ms45904c.json) | `tooth-washer` | `--size MS45904-818` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

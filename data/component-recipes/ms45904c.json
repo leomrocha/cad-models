@@ -1,0 +1,255 @@
+{
+  "standard": "MS45904C",
+  "sizes": {
+    "MS45904-801": {
+      "bore_in": 0.119,
+      "outside_diameter_in": 0.4675,
+      "thickness_in": 0.0185,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-804": {
+      "bore_in": 0.1455,
+      "outside_diameter_in": 0.5025,
+      "thickness_in": 0.0255,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-807": {
+      "bore_in": 0.172,
+      "outside_diameter_in": 0.595,
+      "thickness_in": 0.031,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-808": {
+      "bore_in": 0.172,
+      "outside_diameter_in": 0.68,
+      "thickness_in": 0.031,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-809": {
+      "bore_in": 0.172,
+      "outside_diameter_in": 0.75,
+      "thickness_in": 0.031,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-810": {
+      "bore_in": 0.1995,
+      "outside_diameter_in": 0.595,
+      "thickness_in": 0.032,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-811": {
+      "bore_in": 0.1995,
+      "outside_diameter_in": 0.68,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-812": {
+      "bore_in": 0.1995,
+      "outside_diameter_in": 0.75,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-813": {
+      "bore_in": 0.1995,
+      "outside_diameter_in": 0.89,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-818": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 0.7425,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-819": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 0.89,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-820": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 0.975,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-821": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 1.0575,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-822": {
+      "bore_in": 0.326,
+      "outside_diameter_in": 0.8825,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-823": {
+      "bore_in": 0.326,
+      "outside_diameter_in": 0.975,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-824": {
+      "bore_in": 0.326,
+      "outside_diameter_in": 1.0575,
+      "thickness_in": 0.046,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-826": {
+      "bore_in": 0.391,
+      "outside_diameter_in": 0.975,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-827": {
+      "bore_in": 0.391,
+      "outside_diameter_in": 1.0575,
+      "thickness_in": 0.046,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-828": {
+      "bore_in": 0.391,
+      "outside_diameter_in": 1.1425,
+      "thickness_in": 0.046,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-829": {
+      "bore_in": 0.391,
+      "outside_diameter_in": 1.24,
+      "thickness_in": 0.046,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-834": {
+      "bore_in": 0.521,
+      "outside_diameter_in": 1.24,
+      "thickness_in": 0.051,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-836": {
+      "bore_in": 0.521,
+      "outside_diameter_in": 1.395,
+      "thickness_in": 0.056,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-837": {
+      "bore_in": 0.521,
+      "outside_diameter_in": 1.605,
+      "thickness_in": 0.063,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-842": {
+      "bore_in": 0.6515,
+      "outside_diameter_in": 1.395,
+      "thickness_in": 0.056,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS45904-843": {
+      "bore_in": 0.6515,
+      "outside_diameter_in": 1.605,
+      "thickness_in": 0.063,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Zinc-nickel plate, MIL-PRF-32647 Type K20",
+      "source": "MS45904C Table I, zinc-nickel. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    }
+  }
+}

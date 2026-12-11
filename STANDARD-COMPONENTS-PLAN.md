@@ -404,3 +404,7 @@ Generated one MS35333-39 representative and verified MS35333-40 using the same g
 ### Item 4.2 continuation. External-tooth lock washer
 
 Generated one MS35335-33 representative from revision H and checked both ends of the carbon-steel size range. The 14-size recipe uses nominal midpoints of the bore, tooth outside diameter and thickness limits. The generator locates the outside diameter at the outermost corners of the twisted tips. IFC readback verified one closed solid per checked size, the round bore, rim thickness and all 12 tooth tips. The drawing leaves tooth count to the supplier. [MS35335H, Table I and Figure 1](https://quicksearch.dla.mil/WMX/Default.aspx?token=5774636), [DLA revision status](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=42152)
+
+### Item 4.2 continuation. Internal and external tooth lock washer
+
+Generated one MS45904-818 representative from the zinc-nickel series of MS45904C. The recipe covers all 25 current dash numbers listed in Table I. Sculta adds two staggered rows to a single rim. IFC readback at the representative and two size endpoints verified one closed solid, the rim thickness, the bore and outside diameter, and both rows of 12 twisted teeth. The tooth shape, twist and count are selected CAD geometry. [MS45904C, Table I and Figure 1](https://quicksearch.dla.mil/Transient/A7D455660BBA413B90662914EC3CB4D8.pdf)
