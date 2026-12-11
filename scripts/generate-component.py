@@ -63,6 +63,7 @@ OPEN_LINEAR_BUSH_SERIES = "SKF LBCF A"
 FLANGED_LINEAR_BUSH_SERIES = "SAMICK LMF UU"
 SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 FEMALE_ROD_END_SERIES = "SKF SI ES"
+MALE_ROD_END_SERIES = "SKF SA ES"
 SPHERICAL_RADIAL_CLEARANCE_MM = 0.02
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -1132,15 +1133,16 @@ def rod_end(dimensions, size, standard, tilt):
     inner, eye = spherical_ring_profiles(row, result, tilt)
     height = positive_mm(row["centre_height_mm"], "End face to eye centre")
     shoulder = positive_mm(row["shoulder_distance_mm"], "Eye centre to shank shoulder")
-    shank = positive_mm(row["shank_diameter_mm"], "Shank diameter") / 2
     thread = positive_mm(row["thread_diameter_mm"], "Thread nominal diameter")
+    female = standard == FEMALE_ROD_END_SERIES
+    shank = positive_mm(row["shank_diameter_mm"], "Shank diameter") / 2 if female else thread / 2
     pitch = positive_mm(row["thread_pitch_mm"], "Thread pitch")
     thread_length = positive_mm(row["thread_length_mm"], "Thread length")
     head = result["outside_diameter_mm"] / 2
     eye_half = result["outer_width_mm"] / 2
     race = result["raceway_diameter_mm"] / 2
     start = max(race + SPHERICAL_RADIAL_CLEARANCE_MM + 1, 0.65 * head)
-    if not start < min(shoulder, head) or not thread / 2 < shank < head or not shoulder < height - thread_length:
+    if not start < min(shoulder, head) or shank >= head or not shoulder < height - thread_length:
         raise ValueError("The transition and thread must fit between the eye and the shank end")
     neck = min(shank, math.sqrt(head ** 2 - start ** 2) * 0.7)
     stations = [(start, neck, eye_half), (shoulder, shank, shank)]
@@ -1148,28 +1150,39 @@ def rod_end(dimensions, size, standard, tilt):
         (z, [(a * math.cos(math.tau * i / 64), b * math.sin(math.tau * i / 64)) for i in range(64)])
         for z, a, b in stations
     ]
-    flats = positive_mm(row["wrench_flats_mm"], "Wrench size")
-    flats_length = positive_mm(row["wrench_length_mm"], "Wrench flat length")
-    if not thread < flats < 2 * shank or flats_length >= thread_length:
-        raise ValueError("Both wrench flats must fit within the internally threaded shank")
-    minor = positive_mm(thread - 5 * math.sqrt(3) * pitch / 8, "Internal thread minor diameter")
     overlap = min((height - shoulder) / 4, (shoulder - start) / 4)
-    segment = f"cyl({shank}, {height - shoulder + overlap}, segs=64, z0={shoulder - overlap}) | rot(90,0,0)"
-    bore = f"cyl({minor / 2}, {thread_length + 1}, segs=64, z0=0) | rot(-90,0,0) | move(0,{-height - 1},0)"
-    stop = -height + (flats_length - 1) / 2
-    cutters = "".join(
-        f" | cut(box({2 * shank + 2}, {flats_length + 1}, {shank + 1}, z0={z}) | move(0,{stop},0))"
-        for z in (flats / 2, -flats / 2 - shank - 1)
-    )
+    if female:
+        flats = positive_mm(row["wrench_flats_mm"], "Wrench size")
+        flats_length = positive_mm(row["wrench_length_mm"], "Wrench flat length")
+        if not thread < flats < 2 * shank or flats_length >= thread_length:
+            raise ValueError("Both wrench flats must fit within the internally threaded shank")
+        minor = positive_mm(thread - 5 * math.sqrt(3) * pitch / 8, "Internal thread minor diameter")
+        segment = f"cyl({shank}, {height - shoulder + overlap}, segs=64, z0={shoulder - overlap}) | rot(90,0,0)"
+        bore = f"cyl({minor / 2}, {thread_length + 1}, segs=64, z0=0) | rot(-90,0,0) | move(0,{-height - 1},0)"
+        stop = -height + (flats_length - 1) / 2
+        cuts = f" | cut({bore})" + "".join(
+            f" | cut(box({2 * shank + 2}, {flats_length + 1}, {shank + 1}, z0={z}) | move(0,{stop},0))"
+            for z in (flats / 2, -flats / 2 - shank - 1)
+        )
+        result.update(thread_minor_diameter_mm=minor, wrench_flats_mm=flats, wrench_length_mm=flats_length)
+        attachment = "Female rod end with simplified housing transition, blind thread envelope and separate inner ring"
+    else:
+        pitch_diameter = positive_mm(thread - 3 * math.sqrt(3) * pitch / 8, "External thread pitch diameter")
+        plain_end = height - thread_length
+        profile = [(shank, shoulder - overlap), (shank, plain_end),
+                   (pitch_diameter / 2, plain_end), (pitch_diameter / 2, height)]
+        segment = f"revolve({profile}, segs=64) | rot(90,0,0)"
+        cuts = ""
+        result.update(thread_pitch_diameter_mm=pitch_diameter)
+        attachment = "Male rod end with simplified housing transition, smooth external thread envelope and separate inner ring"
     result.update(centre_height_mm=height, shoulder_distance_mm=shoulder, shank_diameter_mm=2 * shank,
                   thread_diameter_mm=thread, thread_pitch_mm=pitch, thread_length_mm=thread_length,
-                  thread_minor_diameter_mm=minor, wrench_flats_mm=flats, wrench_length_mm=flats_length,
                   datum="Eye centre at the origin, head axis along Z and shank along −Y",
-                  representation="Female rod end with simplified housing transition, blind thread envelope and separate inner ring")
+                  representation=attachment)
     return (
         'units("mm")\n'
         f"housing = revolve({eye}, segs=96) | union(loft({sections}, segs=64) | rot(90,0,0))"
-        f" | union({segment}) | cut({bore}){cutters}\n"
+        f" | union({segment}){cuts}\n"
         f"inner_ring = revolve({inner}, segs=96) | rot(0,{tilt},0)\n"
     ), result
 
@@ -2417,7 +2430,7 @@ def main():
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, FLANGED_LINEAR_BUSH_SERIES),
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
-        "rod-end": (FEMALE_ROD_END_SERIES,),
+        "rod-end": (FEMALE_ROD_END_SERIES, MALE_ROD_END_SERIES),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
