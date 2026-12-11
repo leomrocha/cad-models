@@ -93,6 +93,7 @@ FLUSH_AIRCRAFT_SCREW_DRAWING = "MS24693K"
 PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
 COUNTERSUNK_WASHER_DRAWING = "MS20002E"
+SPRING_WASHER_DRAWING = "MS35338L"
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 MM_PER_INCH = 25.4
@@ -742,6 +743,8 @@ def bored_component(dimensions, size, standard):
         return wrapped_bush(dimensions, size, standard)
     if standard == COUNTERSUNK_WASHER_DRAWING:
         return countersunk_washer(dimensions, size, standard)
+    if standard == SPRING_WASHER_DRAWING:
+        return spring_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
         return track_roller(dimensions, size, standard)
     if standard == LINEAR_BUSH_SERIES:
@@ -1697,6 +1700,34 @@ def countersunk_washer(dimensions, size, standard):
             f' | cut(revolve({tool}, segs=64))\n'), result
 
 
+def spring_washer(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    bore = positive_number(row["bore_in"], "Selected bore diameter (in)") * MM_PER_INCH
+    width = positive_number(row["width_in"], "Radial section width (in)") * MM_PER_INCH
+    thickness = positive_number(row["thickness_in"], "Section thickness (in)") * MM_PER_INCH
+    outside_max = positive_number(row["outside_max_in"], "Maximum outside diameter (in)") * MM_PER_INCH
+    if bore + 2 * width >= outside_max:
+        raise ValueError("The chosen section must fit between the bore and the maximum outside diameter")
+    radius = (bore + width) / 2
+    gap = math.radians(6)
+    rise = 1.1 * thickness
+    arc = math.tau - gap
+    angles = [gap / 2 + arc * index / 96 for index in range(97)]
+    path = [(radius * math.cos(angle), radius * math.sin(angle), rise * index / 96)
+            for index, angle in enumerate(angles)]
+    # Compensate for the helix's torsion in Sculta's parallel-transport frame
+    # so the washer section stays radial as it travels around the axis.
+    twist = math.degrees(rise / math.hypot(radius, rise / arc))
+    section = [(-width / 2, -thickness / 2), (width / 2, -thickness / 2),
+               (width / 2, thickness / 2), (-width / 2, thickness / 2)]
+    result.update(bore_mm=bore, outside_diameter_max_mm=outside_max, section_width_mm=width,
+                  section_thickness_mm=thickness, cad_opening_deg=math.degrees(gap), cad_end_rise_mm=rise,
+                  material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Uncompressed washer around Z, lower cut-end centre at Z = 0 mm",
+                  representation="Split helical spring washer with a rectangular section and selected free opening")
+    return f'units("mm")\ncomponent = sweep({section}, {path}, twist={twist})\n', result
+
+
 def precision_dowel(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     length = positive_number(row["length_in"], "Pin length (in)") * MM_PER_INCH
@@ -2039,6 +2070,7 @@ def main():
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
+        "spring-washer": (SPRING_WASHER_DRAWING,),
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():

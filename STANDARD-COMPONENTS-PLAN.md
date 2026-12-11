@@ -386,3 +386,7 @@ Generated one MS24693-C272 representative and verified the C273 length using the
 ### Item 4.7 continuation. High-strength countersunk washer
 
 Generated one MS20002C4 representative with a 45° chamfer for the bolt fillet. IFC readback verified a closed annulus, Ø0.531 in outside diameter, Ø0.256 in bore, Ø0.339 in chamfer mouth and 0.078 in thickness. The checked-in recipe covers 14 washer sizes with the drawing's nominal outside diameters and thicknesses and midpoints for the bore and chamfer diameters. [MS20002E sheet 1](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS20002E.pdf), [NASM20002 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208048)
+
+### Item 4.2 continuation. Split helical spring washer
+
+Generated one MS35338-44 representative and verified MS35338-46 through the same recipe. Sculta sweeps the section around the split helix with a twist correction to hold the section radial. IFC readback verified a single closed solid for each size, including both cut-end sections, the opening, the axial rise and the drawing's diameter limits. The free-state opening is selected at 6°, the end rise is 1.1 times the section thickness and the section is rectangular. Those CAD choices describe geometry for assembly views. [MS35338L, Table I](https://globalsupplyinc.com/wp-content/uploads/2020/07/MS35338L.pdf), [NASM35338 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=211830)

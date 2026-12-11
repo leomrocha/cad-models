@@ -1,6 +1,6 @@
 # Standard component generation recipes
 
-The JSON files here provide a small set of dimension inputs derived from publicly released military drawings. Each selects one nominal section, with the verified length or part options listed in the file. The generator converts those inputs to Sculta geometry and exports IFC using the headless Sculta IFC add-on.
+The JSON files here provide a small set of dimension inputs derived from publicly released military drawings. Each lists reviewed nominal sections and length or part options. The generator converts those inputs to Sculta geometry and exports IFC using the headless Sculta IFC add-on.
 
 Run from the repository root with Python 3 and `sculta-ifc` available on your path. Use `--sculta-ifc` to supply a different executable path. The destination directory must exist and have room for the export above the 20 GB free-space floor.
 
@@ -18,6 +18,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS27039F](ms27039f.json) | `aircraft-screw` | `--size '1 alloy steel' --length-code 13` |
 | [MS24693K](ms24693k.json) | `aircraft-screw` | `--size '10-32 CRES' --length-code 272` |
 | [MS20002E](ms20002e.json) | `countersunk-washer` | `--size MS20002C4` |
+| [MS35338L](ms35338l.json) | `spring-washer` | `--size MS35338-44` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

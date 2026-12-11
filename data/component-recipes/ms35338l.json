@@ -1,0 +1,23 @@
+{
+  "standard": "MS35338L",
+  "sizes": {
+    "MS35338-44": {
+      "bore_in": 0.256,
+      "width_in": 0.111,
+      "thickness_in": 0.067,
+      "outside_max_in": 0.487,
+      "material": "Carbon steel",
+      "surface_finish": "Cadmium or zinc plated",
+      "source": "MS35338L Table I and requirement 4. Selected section dimensions within limits; free gap, rise and rectangular section are CAD approximations."
+    },
+    "MS35338-46": {
+      "bore_in": 0.381,
+      "width_in": 0.145,
+      "thickness_in": 0.099,
+      "outside_max_in": 0.680,
+      "material": "Carbon steel",
+      "surface_finish": "Cadmium or zinc plated",
+      "source": "MS35338L Table I and requirement 4. Selected section dimensions within limits; free gap, rise and rectangular section are CAD approximations."
+    }
+  }
+}
