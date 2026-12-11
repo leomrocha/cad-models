@@ -66,6 +66,7 @@ FEMALE_ROD_END_SERIES = "SKF SI ES"
 MALE_ROD_END_SERIES = "SKF SA ES"
 SHAFT_COLLAR_SERIES = "Ganter GN 705 A"
 CLAMP_COLLAR_SERIES = "Ganter GN 706.2 ST"
+SPLIT_CLAMP_COLLAR_SERIES = "Ganter GN 707.2 ST"
 SPHERICAL_RADIAL_CLEARANCE_MM = 0.02
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -1260,6 +1261,7 @@ def shaft_collar(dimensions, size, standard, tip_clearance):
 
 def clamp_collar(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
+    split = standard == SPLIT_CLAMP_COLLAR_SERIES
     bore = positive_mm(row["bore_mm"], "Shaft bore") / 2
     outside = positive_mm(row["outside_diameter_mm"], "Collar outside diameter") / 2
     width = positive_mm(row["width_mm"], "Collar width")
@@ -1287,8 +1289,8 @@ def clamp_collar(dimensions, size, standard):
     offset = (outside + bore) / 2
     if not thread_hole < clearance < counterbore < width / 2:
         raise ValueError("The coaxial screw bores must fit within the collar width")
-    if not bore + clearance < offset < outside - slot / 2:
-        raise ValueError("The screw passage and the closed end of the slot must fit in the collar wall")
+    if not bore + clearance < offset or slot / 2 >= outside - offset:
+        raise ValueError("The screw passage and the clamping slot must fit within the collar")
     if offset + counterbore >= outside + protrusion:
         raise ValueError("The clamp wall is too narrow to seat the screw head")
     seat = math.sqrt((outside + protrusion) ** 2 - (offset + counterbore) ** 2) - height - 0.15
@@ -1303,31 +1305,53 @@ def clamp_collar(dimensions, size, standard):
 
     rim = [(bore, 0), (outside, 0), (outside, width), (bore, width), (bore, 0)]
     half_slot = slot / 2
-    slot_profile = [(-outside - 1, -half_slot), (offset, -half_slot)]
-    for step in range(1, 24):
-        angle = math.pi * (step / 24 - 0.5)
-        slot_profile.append((offset + half_slot * math.cos(angle), half_slot * math.sin(angle)))
-    slot_profile.extend(((offset, half_slot), (-outside - 1, half_slot)))
-    axis = f" | rot(90,0,0) | move({-offset},{seat},{width / 2})"
+    axes = [
+        f" | rot(90,0,0) | move({x},{seat},{width / 2})"
+        for x in ((-offset, offset) if split else (-offset,))
+    ]
     result.update(bore_mm=2 * bore, outside_diameter_mm=2 * outside, width_mm=width, slot_width_mm=slot,
                   max_head_protrusion_mm=protrusion, screw_diameter_mm=screw_d, screw_pitch_mm=pitch,
                   screw_length_mm=length, screw_head_diameter_mm=2 * head, screw_head_height_mm=height,
                   socket_flats_mm=socket, socket_depth_mm=socket_depth, threaded_hole=hole_type,
                   screw_seat_y_mm=seat, screw_axis_offset_mm=offset, threaded_hole_depth_from_seat_mm=depth,
-                  threaded_hole_diameter_mm=2 * thread_hole,
-                  datum="Bore along Z, open slot toward −X, screw enters along −Y at mid-width",
-                  representation="One-piece clamp collar with a separate hex socket screw and smooth thread envelopes")
-    return (
-        'units("mm")\n'
-        f"collar = revolve({rim}, segs=96)"
-        f" | cut(extrude2d({slot_profile}, -1, {width + 1}))"
+                  threaded_hole_diameter_mm=2 * thread_hole)
+    body = f"revolve({rim}, segs=96)"
+    head_cuts = "".join(
         f" | cut(cyl({counterbore}, {outside + 1}, segs=32, z0={-outside - 1}){axis})"
-        f" | cut(cyl({clearance}, {seat + 1}, segs=32, z0=-1){axis})"
-        f" | cut(cyl({thread_hole}, {depth - seat}, segs=32, z0={seat}){axis})\n"
-        f"clamping_screw = revolve({[(head, -height), (head, 0), (screw, 0), (screw, length)]}, segs=32)"
+        f" | cut(cyl({clearance}, {seat + 1}, segs=32, z0=-1){axis})" for axis in axes
+    )
+    thread_cuts = "".join(
+        f" | cut(cyl({thread_hole}, {depth - seat}, segs=32, z0={seat}){axis})" for axis in axes
+    )
+    screw_shape = (
+        f"revolve({[(head, -height), (head, 0), (screw, 0), (screw, length)]}, segs=32)"
         f" | cut(cyl({socket / math.sqrt(3)}, {socket_depth + 0.5}, segs=6, z0={-height - 0.5}))"
-        f"{axis}\n"
-    ), result
+    )
+    if split:
+        mask_width = outside - half_slot + 1
+        mask = f"box({2 * outside + 2}, {mask_width}, {width + 2}, z0=-1)"
+        mask_offset = half_slot + mask_width / 2
+        result.update(datum="Bore along Z, halves split across Y = 0, screws enter along −Y at mid-width",
+                      representation="Two-piece clamp collar with two hex socket screws and smooth thread envelopes")
+        script = (
+            f"upper_half = {body} | intersect({mask} | move(0,{mask_offset},0)){head_cuts}\n"
+            f"lower_half = {body} | intersect({mask} | move(0,{-mask_offset},0)){thread_cuts}\n"
+            f"left_screw = {screw_shape}{axes[0]}\n"
+            f"right_screw = {screw_shape}{axes[1]}\n"
+        )
+    else:
+        slot_profile = [(-outside - 1, -half_slot), (offset, -half_slot)]
+        for step in range(1, 24):
+            angle = math.pi * (step / 24 - 0.5)
+            slot_profile.append((offset + half_slot * math.cos(angle), half_slot * math.sin(angle)))
+        slot_profile.extend(((offset, half_slot), (-outside - 1, half_slot)))
+        result.update(datum="Bore along Z, open slot toward −X, screw enters along −Y at mid-width",
+                      representation="One-piece clamp collar with a separate hex socket screw and smooth thread envelopes")
+        script = (
+            f"collar = {body} | cut(extrude2d({slot_profile}, -1, {width + 1})){head_cuts}{thread_cuts}\n"
+            f"clamping_screw = {screw_shape}{axes[0]}\n"
+        )
+    return 'units("mm")\n' + script, result
 
 
 def guide_rail(dimensions, size, length, standard):
@@ -2547,7 +2571,7 @@ def main():
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "rod-end": (FEMALE_ROD_END_SERIES, MALE_ROD_END_SERIES),
         "shaft-collar": (SHAFT_COLLAR_SERIES,),
-        "clamp-collar": (CLAMP_COLLAR_SERIES,),
+        "clamp-collar": (CLAMP_COLLAR_SERIES, SPLIT_CLAMP_COLLAR_SERIES),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
