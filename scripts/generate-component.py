@@ -57,6 +57,7 @@ NEEDLE_BEARING_STANDARD = "ISO 1206:2023"
 BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
                      TAPERED_BEARING_STANDARD, NEEDLE_BEARING_STANDARD)
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
+TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -661,6 +662,8 @@ def bored_component(dimensions, size, standard):
         return bearing_envelope(dimensions, size, standard)
     if standard == WRAPPED_BUSH_STANDARD:
         return wrapped_bush(dimensions, size, standard)
+    if standard == TRACK_ROLLER_SERIES:
+        return track_roller(dimensions, size, standard)
     if standard == BEARING_BALL_STANDARD:
         return bearing_ball(dimensions, size, standard)
     if standard == WOODRUFF_KEY_STANDARD:
@@ -795,6 +798,33 @@ def wrapped_bush(dimensions, size, standard):
     result.update(bore_mm=bore, outside_diameter_mm=outside, width_mm=length, form=form,
                   datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation=f"Nominal {form} installed bush envelope with closed joint and square edges")
+    return script, result
+
+
+def track_roller(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    bore = result.pop("diameter_mm")
+    outside = positive_mm(row["outside_diameter_mm"], "Maximum outside diameter")
+    width = positive_mm(row["width_mm"], "Roller width")
+    crown = positive_mm(row["crown_radius_mm"], "Crown radius")
+    if crown <= width / 2:
+        raise ValueError("The crown radius must exceed half the roller width")
+    profile = []
+    for step in range(25):
+        axial = width * step / 24
+        offset = axial - width / 2
+        sag = offset ** 2 / (crown + math.sqrt(crown ** 2 - offset ** 2))
+        profile.append((outside / 2 - sag, axial))
+    if profile[0][0] <= bore / 2:
+        raise ValueError("The crowned outer surface must clear the bore")
+    script = (
+        'units("mm")\n'
+        f"component = revolve({profile}, segs=96)"
+        f" | cut(cyl({bore / 2}, {3 * width}, segs=96, z0={-width}))\n"
+    )
+    result.update(bore_mm=bore, outside_diameter_mm=outside, width_mm=width,
+                  crown_radius_mm=crown, datum="Mounting end face Z = 0 mm, crown at mid-width",
+                  representation="Yoke-type track roller envelope with crowned running surface")
     return script, result
 
 
@@ -1019,6 +1049,7 @@ def main():
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
+        "track-roller": (TRACK_ROLLER_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

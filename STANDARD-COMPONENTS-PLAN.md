@@ -242,3 +242,7 @@ Generated six SKF representatives. Dimensions in millimetres are bore × outside
 ### Item 4.4 continuation. Plain and flanged wrapped bushes
 
 Generated SKF PCM 202315 E and PCMF 202315 E representatives for the cylindrical and flanged forms covered by [ISO 3547-1:2018](https://www.iso.org/standard/70443.html). IFC readback verified closed annular meshes, Ø20 mm bore, Ø23 mm sleeve diameter and 15 mm overall width, plus the flanged form's Ø30 × 1.5 mm flange. The installed envelopes use square edges and a closed joint. [SKF plain bush drawing](https://www.tme.com/Document/5fbfcb303b5d1a3d74064097d2203a10/212.pdf), [SKF flanged bush drawing](https://www.tme.com/Document/d36fc3eafc7c6510a33ea2d15a916fc6/224.pdf)
+
+### Item 4.4 continuation. Crowned yoke track roller
+
+Generated one INA LR203NPPU representative. IFC readback verified the Ø17 mm bore, Ø47 mm maximum outside diameter, 12 mm width, R500 mm axial crown and closed annular topology. The model represents the mounting and running surfaces as one envelope. [Schaeffler track roller drawing and dimension table](https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/catalogue_1/downloads_6/prg_us_us.pdf#page=84)
