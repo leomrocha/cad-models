@@ -193,3 +193,7 @@ Generated one nominal Ø6 × 30 mm representative from [ISO 8752:2009](https://w
 ### Item 4.3 continuation. Standard-duty coiled spring pin
 
 Generated one nominal Ø6 × 30 mm [ISO 8750:2007](https://www.iso.org/standard/40660.html) representative. IFC readback checked the 6.40 mm free diameter, 5.85 mm trimmed lead-ins, and 0.50 mm strip thickness at the mid-length seam. The CAD uses a 2.25-turn spiral and selected 0.03 mm radial clearance between adjacent layers. The closed mesh represents free geometry.
+
+### Item 4.3 continuation. Split pin
+
+Generated one nominal 2 × 20 mm [ISO 1234:1997](https://www.iso.org/standard/20000.html) representative that pairs with the 2 mm clevis cross-hole geometry. IFC readback checked its 20 and 22 mm legs, 3.40 mm eye width, 4 mm eye setback, leg gap and closed mesh. The unformed CAD envelope uses a simplified constant-depth section.

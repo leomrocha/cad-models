@@ -41,6 +41,7 @@ TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
+SPLIT_PIN_STANDARD = "ISO 1234:1997"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -48,7 +49,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
-                "coiled-spring-pin")
+                "coiled-spring-pin", "split-pin")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
 
 
@@ -405,6 +406,8 @@ def pin_component(dimensions, size, length, standard):
         return slotted_pin(row, result, length)
     if standard == COILED_PIN_STANDARD:
         return coiled_pin(row, result, length)
+    if standard == SPLIT_PIN_STANDARD:
+        return split_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
     angle = positive_number(row["chamfer_angle_deg"], "End chamfer angle to axis (deg)")
     if 2 * chamfer >= length or angle >= 90:
@@ -534,6 +537,42 @@ def coiled_pin(row, result, length):
                   turns=turns, coil_gap_mm=gap, chamfer_length_mm=chamfer,
                   datum="First end face Z = 0 mm, coil axis along +Z",
                   representation="Free-state coiled strip with simplified spiral and trimmed lead-ins")
+    return script, result
+
+
+def split_pin(row, result, length):
+    span = positive_mm(row["leg_span_mm"], "Leg span")
+    clearance = positive_mm(row["leg_gap_mm"], "Gap between unformed legs")
+    depth = positive_mm(row["strip_depth_mm"], "Simplified section depth")
+    head = positive_mm(row["head_width_mm"], "Eye width")
+    setback = positive_mm(row["head_length_mm"], "Eye end to length datum")
+    extension = positive_mm(row["leg_extension_mm"], "Long-leg extension")
+    envelope = math.hypot(span, depth)
+    if not clearance < span < head or envelope >= result["diameter_mm"] or setback <= head / 2:
+        raise ValueError("The two legs must fit within the selected split-pin hole")
+    radius = head / 2
+    inner = radius - (span - clearance) / 2
+    center_z = -setback + radius
+    outer_arc = [(radius * math.cos(-math.pi * i / 32),
+                  center_z + radius * math.sin(-math.pi * i / 32)) for i in range(33)]
+    inner_arc = [(inner * math.cos(math.pi + math.pi * i / 32),
+                  center_z + inner * math.sin(math.pi + math.pi * i / 32)) for i in range(33)]
+    outline = (
+        [(span / 2, length + extension), (span / 2, 0)]
+        + outer_arc
+        + [(-span / 2, 0), (-span / 2, length), (-clearance / 2, length), (-clearance / 2, 0)]
+        + inner_arc
+        + [(clearance / 2, 0), (clearance / 2, length + extension)]
+    )
+    script = (
+        'units("mm")\n'
+        f"component = extrude2d({outline}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n"
+    )
+    result.update(length_mm=length, leg_extension_mm=extension, leg_span_mm=span, leg_gap_mm=clearance,
+                  strip_depth_mm=depth, head_width_mm=head, head_length_mm=setback,
+                  leg_envelope_diameter_mm=envelope,
+                  datum="Eye-to-leg transition Z = 0 mm, unformed legs along +Z",
+                  representation="Unformed split pin with eye, unequal legs and simplified constant-depth section")
     return script, result
 
 
@@ -731,6 +770,7 @@ def main():
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
+        "split-pin": (SPLIT_PIN_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
