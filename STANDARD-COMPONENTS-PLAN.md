@@ -1,0 +1,141 @@
+# Standard component library implementation plan
+
+## Catalogue and generator scope
+
+Index one generated example per distinct component type. Choose representative sizes from the reviewed data. A distinct type has a different characteristic form or interface, such as an external hex head, countersunk head, internal drive, flanged bushing, tapered roller bearing or I-section. Use one example per distinct head or other defining variant when it helps users identify and select the type. Reuse an existing entry when it represents the same type and meets the evidence and delivery requirements.
+
+The generator covers the supported size series. Diameter, length, pitch and other size options are inputs. Changing a length or diameter within the same type leaves the catalogue entry count unchanged. A catalogue companion links to the generator and shows the exact command for its representative component.
+
+## Local free-space requirement
+
+Maintain at least 20 GB (20,000,000,000 available bytes) on each filesystem used for model output or scratch files. Before every new model, check both locations and reserve room for that model's writes above the floor. Keep scratch files on a filesystem that passes the check. Check again after generation and stop the batch if the next model cannot fit while preserving the floor. Apply the same rule to qualification fixtures. Report the checked paths and available space with the generation result.
+
+## 1. Inventory catalogue entries and locate sources
+
+1. Search the local catalogue for the families in section 4. Record existing IDs, represented geometry, source references and candidates for reuse. Check the existing standard fastener workflow and its source data before creating new tooling.
+2. Locate primary sources. The publisher portals below are starting points for research.
+
+   | Source | Subject |
+   | --- | --- |
+   | [ISO](https://www.iso.org/standards.html) and [AFNOR](https://www.boutique.afnor.org/) | Metric threads, fasteners, pins and bearings. French and European standards for steel, aluminium, timber and construction products. |
+   | [ASME](https://www.asme.org/codes-standards) | Inch threads and inch-series fasteners and pins. |
+   | [SAE International](https://www.sae.org/standards) and [Aerospace Industries Association](https://www.aia-aerospace.org/) | SAE aerospace and NAS component definitions. |
+   | [DLA ASSIST Quick Search](https://quicksearch.dla.mil/) | US military and federal standard drawings, specifications and supersession records. |
+   | Original manufacturer engineering drawings and section tables | Dimensions tied to a manufacturer series, including bearing internals, linear guide interfaces and aluminium T-slot sections. |
+
+3. For each family, record the governing edition, table or drawing location, units, datums, dimensional limits, supported designations and allowed parameter combinations. Identify which features are defined by the standard and which require a separate drawing. Check terms for redistribution of dimension data, CAD assets and accompanying material before preparing a public draft.
+4. Finish the source record for the first family before writing its generator. Carry out the same source check at the start of each later family. The output is a source inventory and a defined, verifiable set of supported designations.
+
+## 2. Qualify the headless modeling workflow
+
+1. Use the 3dmodeling Sculta workflow and the Sculta IFC plugin. Pin the tool revisions and accept executable paths through caller configuration so the catalogue generator can run outside the development machine.
+2. Generate a Sculta script and run the plugin headlessly to export IFC. Reopen the result in an independent reader. Check units, dimensions, topology and representation. Qualify a solid CAD export separately for use cases requiring analytic solid geometry.
+3. Record the invocation, tool revisions and measured checks. The output is a repeatable, headless generation and readback command.
+
+## 3. Implement the generator interface
+
+1. Implement a command that lists supported families and options, then generates a requested component directly to a caller-specified path. Accept the family, standard edition or series, and only the parameters applicable to that family. Use explicit units for dimensional inputs.
+2. Keep sourced size data separate from geometry procedures. Resolve and validate the parameter combination before launching Sculta. Use a standard designation to derive features fixed by the standard. Use free dimensions where the source allows them, such as cut length for a stock section.
+3. Record the resolved dimensions, units, source references, geometry detail and tool revisions alongside the output. Describe simplified features explicitly, such as a smooth thread envelope with pitch in metadata or a bearing with standardized mounting dimensions.
+4. Verify the command through its public entry point with valid and invalid inputs. Check that failing validation or export leaves no partial CAD output. The output is callable code with reproducible commands.
+
+## 4. Implement component families in this order
+
+Complete one family before starting the next. Within each family, review the source, implement the supported series, verify the generated geometry, and prepare representative catalogue entries.
+
+| Order | Families and types | Generator inputs and checks |
+| --- | --- | --- |
+| 4.1 | External hex bolts and screws, hex nuts and plain washers | Thread designation, bolt or screw length and washer series. Check length datums, across-flats dimensions, thread envelope, thicknesses and mating clearances. Start with metric series and add inch series from ASME sources. |
+| 4.2 | Socket-head cap, countersunk, button-head, pan-head and set screws, studs and threaded rod. Flange, prevailing-torque and castellated nuts. Large-series, hardened and locking washers. | Product and drive designation, diameter and length. Check head form, recess geometry, length datum and threaded length. Include slot, cross recess, hex socket and internal hexalobular variants where sourced. |
+| 4.3 | Cylindrical dowel, taper, clevis, slotted and coiled spring, and split pins. Parallel and Woodruff keys. Internal and external retaining rings. | Series, diameter or section, and length. Check tapers, slots, cross holes and mating grooves or keyways where defined. |
+| 4.4 | Bearing balls, cylindrical rollers, needle rollers and tapered rollers. Deep-groove, angular-contact, thrust, cylindrical-roller, needle-roller and tapered-roller bearings. Plain and flanged bushes, track rollers, linear bearings and guides. | Nominal size or series designation. Check rolling-element geometry and mounting dimensions. Use original drawings for any detailed internals or rail and carriage geometry. |
+| 4.5 | Round, square, hexagonal and flat bar. Round, square and rectangular tube. Steel angles, channels, tees, I and H sections. Aluminium angles, channels, tees, tubes and documented T-slot profiles. Sawn and planed rectangular timber and rectangular glulam. | Section designation and cut length. Check walls, voids, radii, width, depth and cross-sectional area where sourced. |
+| 4.6 | Smooth and ring-shank nails, construction staples, wood screws, coach screws, anchor rods, structural bolting assemblies and reinforcement bars. | Product designation, size and length. Check heads, points, anchorage, engagement lengths and represented bar geometry. |
+| 4.7 | Solid and blind rivets, aerospace bolts and screws, close-tolerance pins and bolts, washers, self-locking nuts and nutplates. | Full part designation and allowed grip or length. Check hole interfaces, head and shank dimensions, and designation-coded material and finish. |
+
+## 5. Verify and deliver each family
+
+1. Validate every supported designation against the source data. Reopen representative exports at the ends of the supported range and at geometry rule transitions. Test that changing the length of a length-controlled component changes the intended feature and preserves its other defining dimensions.
+2. Prepare a catalogue intake draft with its affected catalogue IDs, evidence and checks. Package each representative CAD file, Markdown companion and available preview assets according to [CONTRIBUTING.md](CONTRIBUTING.md). Use one file for identical asset bytes and keep source-project paths out of portable code and catalogue records.
+3. Run the catalogue build and sync checks. Verify the representative entries in SQLite and DuckDB, check the exact raw asset paths, and confirm the generated site contains zero CAD or image copies. Keep final ID assignment and publication with the maintainer.
+
+## Execution log
+
+### Item 1. Catalogue and source inventory in progress
+
+Local catalogue searches on 2026-12-11 found these starting references:
+
+| Family | Reference | Use in the implementation |
+| --- | --- | --- |
+| External hex screws | `iso-4017-m6x20` and `c137-iso-4017-m4x25-screw-proposed-class-8-8` | Compare existing nominal models before choosing one representative. The c137 companion identifies ISO 4017:2022 tables 1 and 2, the bearing-face datum and the nominal shaft representation. |
+| Countersunk screws | `c126-iso-10642-m12x70-screw-proposed-class-10-9` and `c160-iso-10642-m8x20-inner-retainer-screw` | Check reuse when implementing the countersunk family. |
+| Bearings | `c122-skf-sy-25-tf-mounting-reference` and `c123-skf-sy-30-tf-mounting-reference` | Existing manufacturer-series mounting references. Keep their source scope when comparing bearing geometry. |
+| Profiles | `fixture-tube` and `model-93` | Existing rectangular-tube cross-section fixture and manufacturer aluminium profile. Review the evidence before reusing either model. |
+
+The existing 3dmodeling ISO 4017 procedure defines checks for pitch, allowable length, head height, across flats and across corners. It provides a validation reference for the Sculta generator. The catalogue companion provides a source locator for checking the dimensional tables. Complete the first family source record by reviewing those tables, obtaining the allowed series and recording the redistribution terms.
+
+The first delivery has four primary standard locators:
+
+| Component | Primary source | Evidence for implementation |
+| --- | --- | --- |
+| Hexagon head screw | [ISO 4017:2022](https://www.iso.org/standard/72585.html), [preview with dimension tables](https://cdn.standards.iteh.ai/samples/72585/1179998ddd594550a909d6e13c416f3e/ISO-4017-2022.pdf) | Figure 1 defines the geometry convention. Grade, size and length depend on the dimension tables. The permitted lengths use stepped boundaries in the table layout. Read those boundaries from the page image, since extracted text loses them. |
+| Hexagon head bolt | [ISO 4014:2022](https://www.iso.org/standard/72579.html) | Obtain the length and threaded-length rules for the supported grade and size series. |
+| Regular hexagon nut | [ISO 4032:2023](https://www.iso.org/standard/75016.html) | Style 1. Obtain the thread, height and wrench dimensions for the supported series. |
+| Normal-series plain washer | [ISO 7089:2000](https://www.iso.org/standard/13666.html) | Obtain bore, outside diameter and thickness. Existing catalogue companions C144, C146 and C147 provide product-specific comparison evidence. |
+
+[ISO's copyright and licensing terms](https://www.iso.org/copyright.html) govern reproduction of its publications. Keep the public generator interface separate from the input dimension data so a user can supply a lawfully obtained dataset. Review redistribution terms before including a sourced table in a catalogue draft.
+
+The ISO 4017 preview was downloaded to the ignored local research directory and tables 1 and 2 were reviewed visually. Selected combinations from those tables serve as local regression inputs for the first generator. [FreeCAD Fasteners Workbench](https://github.com/shaise/FreeCAD_FastenersWB) is a candidate for reusable dimension data. Check file-level provenance and compare its supported combinations against the applicable ISO edition before adopting any rows.
+
+### Item 2. Headless toolchain qualified on the plate fixture
+
+- Built Sculta IFC add-on revision `5b075d0280682400b69322c868c58f74aacca20e` with Sculta revision `00e82449f6bc806a746f0d839e329c84250fed1c`. Both source checkouts were preserved. The build, Cargo cache, and export scratch directory are inside the ignored project work directory.
+- IfcOpenShell 0.9.0 read the IFC4X3_ADD2 output in millimetres. It measured a closed 40 × 24 × 6 mm plate mesh with an 8 mm through-bore and a closed 11 × 7 × 3 mm marker mesh at Z = 13 mm.
+- CadQuery 2.8.0 reopened the separate Sculta STEP export as two valid solids. The plate bore reopened as one cylindrical surface. This STEP check covers the plate fixture.
+- Available space on the shared destination and scratch filesystem was 33.12 GB before and after each fixture export. The separate `/tmp` mount had 16.39 GB available, so the build and exports used a project-local scratch directory.
+
+### Items 3 and 4.1. First generator working with local validation data
+
+`scripts/generate-component.py` currently supports a nominal hexagon head screw envelope with a smooth shaft. It runs on Linux, stages the IFC on the destination filesystem, and prints resolved dimensions and free-space measurements as JSON. It checks free space before export, caps the export file size, and uses an atomic link to publish a completed IFC without overwriting an existing file.
+
+```sh
+python scripts/generate-component.py --dimensions reviewed-iso4017.json list
+python scripts/generate-component.py --dimensions reviewed-iso4017.json hex-screw \
+  --size M6 --length-mm 30 --sculta-ifc sculta-ifc --out example.ifc
+```
+
+The dimension JSON has a top-level `standard` value of `ISO 4017:2022` and a `sizes` object keyed by thread designation. Each size record supplies `grade`, `source`, `diameter_mm`, `pitch_mm`, `across_flats_mm`, `head_height_mm` and `lengths_mm`. The output is a fit envelope for assembly CAD. The source pitch is metadata, and the head, bearing face and thread-end details are simplified.
+
+IfcOpenShell independently checked four generated IFC files across two diameters and two lengths per diameter. It verified closed meshes, bearing-face position, tip position, shaft diameter, head height and across flats. The first three cases also checked across corners. An unsupported length and a simulated free-space value of 19,999,999,999 bytes both stopped generation before an output file was created. A repeated output path was rejected and the existing file hash matched. All validation models are local.
+
+The local intake draft proposes reviewing existing record `iso-4017-m6x20` as the single catalogue representative for this type. Its structure passed the repository intake check. Complete the dimension dataset, record its redistribution terms and check the representative entry's evidence before changing the catalogue.
+
+An isolated catalogue build and sync passed for the existing snapshot. SQLite and DuckDB returned the same representative ID and tags. The generated catalogue used the exact raw asset paths and the sync output contained zero CAD or image copies.
+
+### Items 4.1 and 4.2. Eleven local representative packages
+
+| Component type | Designation | Generator command | Independent IFC readback |
+| --- | --- | --- | --- |
+| External hex screw | ISO 4017:2022 | `hex-screw` | Under-head length, shaft diameter, head height and flats |
+| Part-threaded hex bolt | ISO 4014:2022 | `hex-bolt` | Under-head length, plain and threaded lengths, both shaft diameters and head flats |
+| Regular hex nut | ISO 4032:2023 | `hex-nut` | Height, flats and minor-diameter bore |
+| Normal-series plain washer | ISO 7089:2000 | `plain-washer` | Thickness, outside diameter and bore |
+| Cylindrical socket cap screw | ISO 4762:2004 | `socket-cap-screw` | Head, hex recess, shaft and under-head length |
+| Hex socket countersunk screw | ISO 10642:2019 | `countersunk-screw` | Overall length, physical head diameter, 90° cone and hex recess |
+| Hex socket button screw | ISO 7380-1:2022 | `button-screw` | Dome profile, head height, hex recess and shaft |
+| Flat-point set screw | ISO 4026:2003 | `flat-point-set-screw` | Overall length, flat-point diameter, taper and hex recess |
+| Form A threaded rod | DIN 976-1:2016-09 | `threaded-rod` | Overall length and nominal thread envelope diameter |
+| Large-series plain washer | ISO 7093-1:2000 | `plain-washer` | Thickness, outside diameter and bore |
+| Hexagon flange nut | ISO 4161:2012 | `hex-nut` | Total height, flange diameter and thickness, wrench flats and bore |
+
+Each local package has one closed-mesh IFC, an isometric PNG, a companion with the regeneration command, a generation receipt and a checked intake draft. The local packages use validation datasets and remain in the ignored working directory, pending dataset provenance and redistribution review.
+
+The generator also produced and independently checked an inch-series hex cap screw, finished hex nut and Type A narrow washer. The local inch cases use [ASME B18.2.1-2012](https://www.asme.org/codes-standards/find-codes-standards/b18-2-1-square-hex-heavy-hex-askew-head-bolts-hex-heavy-hex-hex-flange-lobed-head-lag-screws), [ASME B18.2.2-2022](https://www.asme.org/codes-standards/find-codes-standards/b18-2-2-nuts-general-applications-machine-screw-nuts-hex-square-hex-flange-coupling-nuts) and [ASME B18.21.1-2009](https://www.asme.org/codes-standards/find-codes-standards/b18-21-1-washers-helical-spring-lock-tooth-lock-plain-washers). For the inch cap screw, choose `hex-bolt --length-in`. Store the selected designations in `lengths_in` and use the inch designation as the key in `thread_length_mm`. Geometry values and IFC outputs use millimetres. Wrong-unit input was rejected before generation. The inch cases are validation files for the existing types.
+
+Run `python scripts/generate-component.py --help` to see the supported commands and `python scripts/generate-component.py --dimensions FILE list` for the size designations available in a specific dataset. Geometry-specific fields appear alongside the size and source in each representative's generation receipt.
+
+### Item 4.2 continuation. Type H pan-head screw
+
+Generated one M5 × 20 mm pan-head screw for [ISO 7045:2011](https://www.iso.org/standard/57372.html). IfcOpenShell checked the closed mesh, bearing and shaft datums, 9.5 mm head diameter and cruciform cavity floor. The lofted cavity is a simplified type H drive representation. Gauge penetration under [ISO 4757:1983](https://www.iso.org/standard/10742.html) requires its own check. The local model, preview, companion and intake draft passed their package checks.
+
+Continue with the remaining drive types, studs and nut and washer forms. The historical ISO 10642 and ISO 4026 generators need their size grids and geometry compared with the [ISO 10642:2026](https://www.iso.org/standard/90795.html) and [ISO 4026:2026](https://www.iso.org/standard/88194.html) editions before advertising those editions.

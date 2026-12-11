@@ -1,0 +1,413 @@
+#!/usr/bin/env python3
+"""Generate a standard component from a reviewed dimension file using Sculta IFC."""
+
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import resource
+import shutil
+import subprocess
+import tempfile
+
+
+MIN_FREE_BYTES = 20_000_000_000
+EXPORT_LIMIT_BYTES = 8 * 1024 * 1024
+SCREW_STANDARD = "ISO 4017:2022"
+SOCKET_SCREW_STANDARD = "ISO 4762:2004"
+COUNTERSUNK_STANDARD = "ISO 10642:2019"
+BUTTON_STANDARD = "ISO 7380-1:2022"
+PAN_STANDARD = "ISO 7045:2011"
+SET_SCREW_STANDARD = "ISO 4026:2003"
+ROD_STANDARD = "DIN 976-1:2016-09"
+BOLT_STANDARD = "ISO 4014:2022"
+NUT_STANDARD = "ISO 4032:2023"
+FLANGE_NUT_STANDARD = "ISO 4161:2012"
+WASHER_STANDARD = "ISO 7089:2000"
+LARGE_WASHER_STANDARD = "ISO 7093-1:2000"
+INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
+INCH_NUT_STANDARD = "ASME B18.2.2-2022"
+INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
+MM_PER_INCH = 25.4
+SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
+HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod")
+HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
+                   "cross-pan-screw")
+LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS
+
+
+def positive_number(value, label):
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{label} must be a positive finite number")
+    return value
+
+
+def positive_mm(value, label):
+    return positive_number(value, f"{label} (mm)")
+
+
+def dimension_row(dimensions, standard, size):
+    if dimensions["standard"] != standard:
+        raise ValueError(f"Expected dimension data for {standard}")
+    if size not in dimensions["sizes"]:
+        raise ValueError(f"Unsupported thread designation: {size}")
+    row = dimensions["sizes"][size]
+    if not isinstance(row["source"], str) or not row["source"].strip():
+        raise ValueError(f"{size} requires a dimension source")
+    grade = row.get("grade")
+    if standard.startswith("ISO ") and grade not in ("A", "B"):
+        raise ValueError(f"{size} requires ISO product grade A or B")
+    diameter = positive_mm(row["diameter_mm"], "Thread diameter")
+    if standard.startswith("ISO ") and size != f"M{diameter:g}":
+        raise ValueError(f"Thread diameter {diameter:g} mm does not match {size}")
+    return row, {
+        "standard": standard, "size": size, "grade": grade,
+        "source": row["source"], "diameter_mm": diameter,
+    }
+
+
+def button_profile(radius, top_radius, height, arc_radius):
+    run = radius - top_radius
+    chord = math.hypot(run, height)
+    if run <= 0 or chord >= 2 * arc_radius:
+        raise ValueError("The button head radius cannot connect the top land and bearing edge")
+    offset = math.sqrt(arc_radius ** 2 - (chord / 2) ** 2) / chord
+    center_r = (radius + top_radius) / 2 - height * offset
+    center_z = -height / 2 + run * offset
+    if center_r >= top_radius or center_z < 0:
+        raise ValueError("The specified button head profile must widen toward the bearing plane")
+    profile = [(top_radius, -height)]
+    for step in range(1, 16):
+        z = -height * (16 - step) / 16
+        r = center_r + math.sqrt(arc_radius ** 2 - (z - center_z) ** 2)
+        profile.append((r, z))
+    profile.append((radius, 0))
+    return profile
+
+
+def check_length(row, size, length, units):
+    allowed_lengths = [positive_number(item, f"Allowed length ({units})")
+                       for item in row[f"lengths_{units}"]]
+    if length not in allowed_lengths:
+        raise ValueError(f"Length {length:g} {units} is unsupported for {size}; allowed: {allowed_lengths}")
+
+
+def pan_head(row, height):
+    diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
+    crown = positive_mm(row["crown_radius_mm"], "Crown radius")
+    radius = diameter / 2
+    span = positive_mm(row["recess_span_mm"], "Recess span")
+    width = positive_mm(row["recess_width_mm"], "Recess arm width")
+    depth = positive_mm(row["recess_depth_mm"], "Simplified cavity depth")
+    if row["recess_type"] != "H":
+        raise ValueError("The cross pan head currently supports type H")
+    if not width < span < diameter or radius >= crown or depth >= height:
+        raise ValueError("The recess and crown must fit within the pan head")
+    side_z = -height + crown - math.sqrt(crown ** 2 - radius ** 2)
+    if side_z >= 0:
+        raise ValueError("The crown must fit within the head height")
+    profile = []
+    for step in range(1, 25):
+        r = radius * step / 24
+        z = -height + crown - math.sqrt(crown ** 2 - r ** 2)
+        profile.append((r, z))
+    profile.insert(0, (0, -height))
+    profile.append((radius, 0))
+
+    def cross(a, b):
+        return [(-b,-a),(b,-a),(b,-b),(a,-b),(a,b),(b,b),
+                (b,a),(-b,a),(-b,b),(-a,b),(-a,-b),(-b,-b)]
+
+    # A tapered cross is a CAD representation of the drive. The standard
+    # specifies penetration using a gauge, which is a separate measurement.
+    mouth = cross(span / 2, width / 2)
+    floor = cross(span / 4, width / 4)
+    cavity = [(-height - 1, mouth), (-height + depth, floor)]
+    return (
+        f"revolve({profile}, segs=64)",
+        f" | cut(loft({cavity}))",
+        {
+            "head_diameter_mm": diameter, "crown_radius_mm": crown,
+            "recess_type": "H", "recess_number": row["recess_number"],
+            "recess_span_mm": span, "recess_width_mm": width, "recess_depth_mm": depth,
+            "representation": "Rounded pan head, simplified tapered type H cross and smooth nominal shaft",
+        },
+    )
+
+
+def headed_fastener(dimensions, size, length, standard):
+    row, result = dimension_row(dimensions, standard, size)
+    length_in_inches = standard == INCH_BOLT_STANDARD
+    check_length(row, size, length, "in" if length_in_inches else "mm")
+    designation_length = length
+    if length_in_inches:
+        length *= MM_PER_INCH
+    diameter = result["diameter_mm"]
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    if standard == COUNTERSUNK_STANDARD:
+        width = positive_mm(row["head_diameter_mm"], "Physical head diameter")
+        height = positive_mm((width - diameter) / 2, "90-degree cone height")
+    else:
+        height = positive_mm(row["head_height_mm"], "Head height")
+    top_z = 0 if standard == COUNTERSUNK_STANDARD else -height
+    bearing_z = top_z + height
+    socket = ""
+    if standard == PAN_STANDARD:
+        head, socket, pan = pan_head(row, height)
+        width = pan["head_diameter_mm"]
+        result.update(pan)
+        representation = pan["representation"]
+    elif standard in SOCKET_STANDARDS:
+        width = positive_mm(row["head_diameter_mm"], "Head diameter")
+        radius, segments = width / 2, 64
+        socket_flats = positive_mm(row["socket_flats_mm"], "Socket width across flats")
+        socket_depth = positive_mm(row["socket_depth_mm"], "Socket depth")
+        socket_radius = socket_flats / math.sqrt(3)
+        socket_clearance = radius
+        if standard == COUNTERSUNK_STANDARD:
+            socket_clearance -= socket_depth
+        elif standard == BUTTON_STANDARD:
+            socket_clearance = positive_mm(row["top_land_diameter_mm"], "Top land diameter") / 2
+        if socket_radius >= socket_clearance or socket_depth >= height:
+            raise ValueError("The socket must fit within the head")
+        socket_margin = socket_depth / 4
+        socket = (f" | cut(cyl({socket_radius:.16g}, {socket_depth + socket_margin:.16g}, "
+                  f"segs=6, z0={top_z - socket_margin:.16g}))")
+        representation = "Cylindrical head with hex recess and smooth nominal shaft"
+        result.update(head_diameter_mm=width, socket_flats_mm=socket_flats,
+                      socket_depth_mm=socket_depth)
+    else:
+        width = positive_mm(row["across_flats_mm"], "Head width across flats")
+        radius, segments = width / math.sqrt(3), 6
+        representation = "Nominal fit envelope with a smooth shaft and straight hex head"
+        result["across_flats_mm"] = width
+    if diameter >= width:
+        raise ValueError("The screw shaft must fit within the head")
+    if standard != PAN_STANDARD:
+        head = f"cyl({radius:.16g}, {height}, segs={segments}, z0={top_z})"
+    if standard == COUNTERSUNK_STANDARD:
+        head = f"revolve({[(radius, 0), (diameter / 2, height)]}, segs=64)"
+        representation = "90-degree countersunk head with hex recess and smooth nominal shaft"
+        result["countersink_angle_deg"] = 90
+    elif standard == BUTTON_STANDARD:
+        arc_radius = positive_mm(row["dome_radius_mm"], "Dome profile radius")
+        profile = button_profile(radius, socket_clearance, height, arc_radius)
+        head = f"revolve({profile}, segs=64)"
+        representation = "Rounded button head with hex recess, flat top land and smooth nominal shaft"
+        result.update(dome_radius_mm=arc_radius, top_land_diameter_mm=2 * socket_clearance)
+    overlap = height / 2
+    plain_length = positive_mm(length - bearing_z, "Shaft length")
+    thread = ""
+    if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD):
+        threaded_length = positive_mm(
+            row["thread_length_mm"][f"{designation_length:g}"], "Thread length"
+        )
+        if threaded_length >= length:
+            raise ValueError("Threaded portion must be shorter than the bolt length")
+        plain_length = length - threaded_length
+        # Basic 60-degree thread profile. This cylinder represents the pitch diameter.
+        pitch_diameter = positive_mm(diameter - 3 * math.sqrt(3) * pitch / 8, "Pitch diameter")
+        thread_overlap = min(plain_length, threaded_length) / 4
+        thread = (f" | union(cyl({pitch_diameter / 2:.16g}, "
+                  f"{threaded_length + thread_overlap:.16g}, segs=64, "
+                  f"z0={plain_length - thread_overlap:.16g}))")
+        representation = "Straight hex head, nominal shank and smooth pitch-diameter threaded portion"
+        result.update(thread_length_mm=threaded_length, plain_length_mm=plain_length,
+                      pitch_diameter_mm=pitch_diameter)
+    script = (
+        'units("mm")\n'
+        f"fastener = {head}"
+        f" | union(cyl({diameter / 2}, {plain_length + overlap}, "
+        f"segs=64, z0={bearing_z - overlap}))"
+        f"{thread}{socket}\n"
+    )
+    datum = ("Physical head top Z = 0 mm, tip along +Z" if standard == COUNTERSUNK_STANDARD
+             else "Bearing plane Z = 0 mm, tip along +Z")
+    result.update(length_mm=length, pitch_mm=pitch, head_height_mm=height,
+                  representation=representation, datum=datum)
+    return script, result
+
+
+def headless_fastener(dimensions, size, length, standard):
+    row, result = dimension_row(dimensions, standard, size)
+    check_length(row, size, length, "mm")
+    radius = result["diameter_mm"] / 2
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    script = f"fastener = cyl({radius}, {length}, segs=64, z0=0)"
+    representation = "Smooth nominal diameter envelope of a Form A threaded rod"
+    if standard == SET_SCREW_STANDARD:
+        point_radius = positive_mm(row["point_diameter_mm"], "Flat point diameter") / 2
+        flats = positive_mm(row["socket_flats_mm"], "Socket width across flats")
+        depth = positive_mm(row["socket_depth_mm"][f"{length:g}"], "Socket depth")
+        angle = positive_number(row["point_angle_deg"][f"{length:g}"], "Point angle (deg)")
+        if point_radius >= radius or flats / math.sqrt(3) >= radius or angle >= 180:
+            raise ValueError("The point and socket must fit within the screw body")
+        taper = (radius - point_radius) / math.tan(math.radians(angle / 2))
+        if depth + taper >= length:
+            raise ValueError("The socket depth and point taper exceed the available length")
+        profile = [(radius, 0), (radius, length - taper), (point_radius, length)]
+        extension = depth / 4
+        script = (
+            f"fastener = revolve({profile}, segs=64)"
+            f" | cut(cyl({flats / math.sqrt(3):.16g}, {depth + extension}, "
+            f"segs=6, z0={-extension}))"
+        )
+        representation = "Flat-point set screw with hex recess and smooth nominal shaft"
+        result.update(point_diameter_mm=2 * point_radius, point_angle_deg=angle,
+                      socket_flats_mm=flats, socket_depth_mm=depth)
+    result.update(length_mm=length, pitch_mm=pitch, representation=representation,
+                  datum="Start face Z = 0 mm, opposite end along +Z")
+    return f'units("mm")\n{script}\n', result
+
+
+def bored_component(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size)
+    height = positive_mm(row["thickness_mm"], "Thickness")
+    if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD):
+        width = positive_mm(row["across_flats_mm"], "Width across flats")
+        pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+        bore = positive_mm(result["diameter_mm"] - 5 * math.sqrt(3) * pitch / 8,
+                           "Basic minor diameter")
+        radius, segments = width / math.sqrt(3), 6
+        result.update(across_flats_mm=width, pitch_mm=pitch,
+                      representation="Straight hex body and smooth basic minor-diameter bore")
+    else:
+        width = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+        bore = positive_mm(row["bore_mm"], "Clearance bore")
+        radius, segments = width / 2, 64
+        series = {
+            WASHER_STANDARD: "Normal series",
+            LARGE_WASHER_STANDARD: "Large series",
+            INCH_WASHER_STANDARD: "Type A",
+        }[standard]
+        result.update(outside_diameter_mm=width, series=series,
+                      representation=f"{series} plain washer envelope")
+    if bore >= width:
+        raise ValueError("The bore must be smaller than the body width")
+    body = f"cyl({radius:.16g}, {height}, segs={segments}, z0=0)"
+    if standard == FLANGE_NUT_STANDARD:
+        flange_radius = positive_mm(row["flange_diameter_mm"], "Flange diameter") / 2
+        flange_thickness = positive_mm(row["flange_edge_thickness_mm"], "Flange edge thickness")
+        angle = positive_number(row["flange_angle_deg"], "Flange slope (deg)")
+        if flange_radius <= radius or not 15 <= angle <= 30:
+            raise ValueError("Expected a wider flange and a slope from 15 to 30 degrees")
+        transition = flange_thickness + (flange_radius - radius) * math.tan(math.radians(angle))
+        if transition >= height:
+            raise ValueError("Flange transition must fit under the wrenching body")
+        profile = [(flange_radius, 0), (flange_radius, flange_thickness), (radius, transition)]
+        body = (f"revolve({profile}, segs=64)"
+                f" | union(cyl({radius:.16g}, {height - flange_thickness:.16g}, "
+                f"segs=6, z0={flange_thickness}))")
+        result.update(flange_diameter_mm=2 * flange_radius, flange_angle_deg=angle,
+                      flange_edge_thickness_mm=flange_thickness,
+                      representation="Hex body, tapered plain flange and smooth basic minor-diameter bore")
+    script = (
+        'units("mm")\n'
+        f'component = {body}'
+        f' | cut(cyl({bore / 2:.16g}, {1.5 * height:.16g}, segs=64, z0={-height / 4:.16g}))\n'
+    )
+    result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
+    return script, result
+
+
+def cap_export_file_size():
+    _, hard_limit = resource.getrlimit(resource.RLIMIT_FSIZE)
+    limit = EXPORT_LIMIT_BYTES if hard_limit == resource.RLIM_INFINITY else min(
+        hard_limit, EXPORT_LIMIT_BYTES
+    )
+    resource.setrlimit(resource.RLIMIT_FSIZE, (limit, hard_limit))
+
+
+def generate_ifc(script, exporter, output):
+    if output.suffix.lower() != ".ifc":
+        raise ValueError("Output path must end in .ifc")
+    if output.exists():
+        raise FileExistsError(f"Output already exists: {output}")
+    free = shutil.disk_usage(output.parent).free
+    if free < MIN_FREE_BYTES + 2 * EXPORT_LIMIT_BYTES:
+        raise OSError(
+            f"{output.parent} has {free:,} free bytes. "
+            f"Export needs {MIN_FREE_BYTES + 2 * EXPORT_LIMIT_BYTES:,} bytes before writing."
+        )
+    with tempfile.TemporaryDirectory(prefix=".component-", dir=output.parent) as scratch:
+        scratch_path = Path(scratch)
+        staged = scratch_path / "component.ifc"
+        process = subprocess.run(
+            [exporter, "export", "--script", "-", "--out", str(staged)],
+            text=True,
+            input=script,
+            env={**os.environ, "TMPDIR": scratch},
+            preexec_fn=cap_export_file_size,
+            check=False,
+        )
+        if process.returncode:
+            raise RuntimeError(f"Sculta IFC export failed with exit status {process.returncode}")
+        free_after_export = shutil.disk_usage(output.parent).free
+        if free_after_export < MIN_FREE_BYTES:
+            raise OSError("Free space fell below 20 GB during export")
+        # Publish on the same filesystem and fail if another run used the name.
+        output.hardlink_to(staged)
+    return {"path": str(output.parent), "before_bytes": free, "after_export_bytes": free_after_export}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dimensions", required=True, type=Path, help="Reviewed component size JSON")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="List supported sizes and lengths from the dimension file")
+    standards = {
+        "hex-screw": (SCREW_STANDARD,), "hex-bolt": (BOLT_STANDARD, INCH_BOLT_STANDARD),
+        "socket-cap-screw": (SOCKET_SCREW_STANDARD,),
+        "countersunk-screw": (COUNTERSUNK_STANDARD,), "button-screw": (BUTTON_STANDARD,),
+        "cross-pan-screw": (PAN_STANDARD,),
+        "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
+        "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD),
+        "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
+    }
+    for name, options in standards.items():
+        component = commands.add_parser(name, help=f"Generate an IFC for {' or '.join(options)}")
+        component.add_argument("--size", required=True, help="Designation in the dimension file")
+        if name in LENGTH_COMMANDS:
+            length = component.add_mutually_exclusive_group(required=True)
+            length.add_argument("--length-mm", type=float)
+            if name == "hex-bolt":
+                length.add_argument("--length-in", type=float)
+        component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
+        component.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    try:
+        dimensions = json.loads(args.dimensions.read_text(encoding="utf-8"))
+        if args.command == "list":
+            result = {
+                "standard": dimensions["standard"],
+                "sizes": {
+                    size: {key: row[key] for key in ("lengths_mm", "lengths_in") if key in row}
+                    for size, row in dimensions["sizes"].items()
+                },
+            }
+        else:
+            standard = dimensions["standard"]
+            if standard not in standards[args.command]:
+                raise ValueError(f"{args.command} requires {' or '.join(standards[args.command])}")
+            if args.command in LENGTH_COMMANDS:
+                inches = standard == INCH_BOLT_STANDARD
+                units = "in" if inches else "mm"
+                raw_length = getattr(args, "length_in", None) if inches else args.length_mm
+                if raw_length is None:
+                    raise ValueError(f"{standard} requires --length-{units}")
+                length = positive_number(raw_length, f"Length ({units})")
+                build = headed_fastener if args.command in HEADED_COMMANDS else headless_fastener
+                script, result = build(dimensions, args.size, length, standard)
+            else:
+                script, result = bored_component(dimensions, args.size, standard)
+            output = args.out.absolute()
+            result["free_space"] = generate_ifc(script, args.sculta_ifc, output)
+            result["output"] = str(output)
+        print(json.dumps(result, indent=2))
+    except (KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
+        parser.exit(2, f"{error}\n")
+
+
+if __name__ == "__main__":
+    main()
