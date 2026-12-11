@@ -80,6 +80,7 @@ RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
+ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -437,6 +438,32 @@ def headless_fastener(dimensions, size, length, standard):
     result.update(length_mm=length, pitch_mm=pitch, representation=representation,
                   datum=datum)
     return f'units("mm")\n{script}\n', result
+
+
+def anchor_rod(dimensions, size, length, projection_thread, embedment_thread):
+    row, result = sourced_row(dimensions, ANCHOR_ROD_STANDARD, size)
+    diameter = positive_number(row["diameter_in"], "Rod diameter (in)") * MM_PER_INCH
+    tpi = positive_number(row["threads_per_in"], "Threads per inch")
+    total = length * MM_PER_INCH
+    bottom = embedment_thread * MM_PER_INCH
+    top = projection_thread * MM_PER_INCH
+    if bottom + top >= total:
+        raise ValueError("Both threads must leave an unthreaded body shorter than the rod")
+    grade = row["grade"]
+    if grade not in (36, 55, 105):
+        raise ValueError("Expected ASTM F1554 grade 36, 55 or 105")
+    pitch = MM_PER_INCH / tpi
+    radius = diameter / 2
+    thread_radius = positive_mm(radius - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
+    profile = [(radius,bottom), (radius,total-top), (thread_radius,total-top), (thread_radius,total)]
+    if bottom:
+        profile[:0] = [(thread_radius,0), (thread_radius,bottom)]
+    result.update(length_mm=total, length_in=length, diameter_mm=diameter, pitch_mm=pitch,
+                  pitch_diameter_mm=2 * thread_radius, thread_class=row["thread_class"], grade=grade,
+                  projection_thread_in=projection_thread, embedment_thread_in=embedment_thread,
+                  datum="Embedded end Z = 0 mm, projecting end along +Z",
+                  representation="Straight anchor rod with smooth pitch-diameter end thread envelopes")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
 def pin_component(dimensions, size, length, standard):
@@ -1609,6 +1636,7 @@ def main():
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
+        "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1623,6 +1651,10 @@ def main():
             length.add_argument("--length-mm", type=float)
             if name == "hex-bolt":
                 length.add_argument("--length-in", type=float)
+        if name == "anchor-rod":
+            component.add_argument("--length-in", type=float, required=True)
+            component.add_argument("--projection-thread-in", type=float, required=True)
+            component.add_argument("--embedment-thread-in", type=float)
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
         component.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -1640,7 +1672,16 @@ def main():
             standard = dimensions["standard"]
             if standard not in standards[args.command]:
                 raise ValueError(f"{args.command} requires {' or '.join(standards[args.command])}")
-            if args.command in LENGTH_COMMANDS:
+            if args.command == "anchor-rod":
+                embedded = (0 if args.embedment_thread_in is None else
+                            positive_number(args.embedment_thread_in, "Embedded thread length (in)"))
+                script, result = anchor_rod(
+                    dimensions, args.size,
+                    positive_number(args.length_in, "Rod length (in)"),
+                    positive_number(args.projection_thread_in, "Projected thread length (in)"),
+                    embedded,
+                )
+            elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
                 raw_length = getattr(args, "length_in", None) if inches else args.length_mm

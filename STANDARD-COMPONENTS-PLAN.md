@@ -318,3 +318,7 @@ Generated a BeA 246 VZHZ staple with nominal 75 mm length, 74.5 mm basic length,
 ### Item 4.6 continuation. Countersunk wood screw and hex-head coach screw
 
 Generated a 5 × 50 mm SPAX-S countersunk T25 wood screw with a 32 mm nominal threaded portion and an 8 × 50 mm hex-head coach screw with a 30 mm nominal threaded portion. IFC readback verified closed meshes, head dimensions, root and crest diameters and pitches of 2.5 and 3.6 mm. Point length matched the nominal models within 0.002 mm. The models use Sculta's trapezoidal helical flanks, runouts, conical CAD points and a selected T25 recess depth. [SPAX geometry, ETA-12/0114 (2024), Annex A1](https://media.cdn.bauhaus/8dc8/m/4593692/1/QNG-ready_Nachweisdokument.pdf#page=27), [DIN 571:2016-12](https://www.dinmedia.de/en/standard/din-571/264089011)
+
+### Item 4.6 continuation. Straight anchor rod
+
+Generated a 3/4-10 UNC Grade 36 rod at a selected overall length of 18 in, with 4 in of projecting-end thread and 2 in of embedded-end thread. The generator accepts each threaded length separately. IFC readback verified the nominal body diameter, overall length, smooth pitch-diameter regions and closed topology for both one- and two-ended variants. An overlapping thread request failed validation before modeling. [ASTM F1554-20](https://store.astm.org/f1554-20.html), [ASME B1.1-2024](https://www.asme.org/wwwasmeorg/media/codes-standards/find-codes/c-t_b1_1_2024.pdf)
