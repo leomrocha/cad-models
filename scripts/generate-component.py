@@ -45,6 +45,7 @@ PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
 HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
 REVERSE_TAPER_GROOVED_PIN_STANDARD = "ISO 8741:1997"
+CENTRE_GROOVED_PIN_STANDARD = "ISO 8742:1997"
 TAPER_GROOVED_PIN_STANDARDS = (TAPER_GROOVED_PIN_STANDARD, HALF_TAPER_GROOVED_PIN_STANDARD,
                               REVERSE_TAPER_GROOVED_PIN_STANDARD)
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
@@ -126,7 +127,8 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
-                "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin", "split-pin")
+                "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
+                "centre-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
@@ -617,8 +619,8 @@ def pin_component(dimensions, size, length, standard):
         return coiled_pin(row, result, length)
     if standard == PARALLEL_GROOVED_PIN_STANDARD:
         return parallel_grooved_pin(row, result, length)
-    if standard in TAPER_GROOVED_PIN_STANDARDS:
-        return taper_grooved_pin(row, result, length, standard)
+    if standard in TAPER_GROOVED_PIN_STANDARDS or standard == CENTRE_GROOVED_PIN_STANDARD:
+        return lofted_grooved_pin(row, result, length, standard)
     if standard == SPLIT_PIN_STANDARD:
         return split_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
@@ -832,7 +834,7 @@ def taper_grooved_section(radius, expanded, samples_per_sector):
             for i in range(3) for r, angle in polar], radius - root
 
 
-def taper_grooved_pin(row, result, length, standard):
+def lofted_grooved_pin(row, result, length, standard):
     diameter = result["diameter_mm"]
     radius = diameter / 2
     expanded = positive_mm(row["expanded_diameter_by_length_mm"][f"{length:g}"], "Expanded steel diameter") / 2
@@ -840,14 +842,15 @@ def taper_grooved_pin(row, result, length, standard):
     if not radius < expanded < 1.15 * radius or not end < min(length / 2, radius):
         raise ValueError("The expanded grooves and both crowns must fit within the pin")
     segments = 120
-    rear, groove_depth = taper_grooved_section(radius, expanded, segments // 3)
+    grooved, groove_depth = taper_grooved_section(radius, expanded, segments // 3)
     front = [(radius * math.cos(math.tau * i / segments), radius * math.sin(math.tau * i / segments))
              for i in range(segments)]
     reverse = standard == REVERSE_TAPER_GROOVED_PIN_STANDARD
-    half_length = standard != TAPER_GROOVED_PIN_STANDARD
+    centre = standard == CENTRE_GROOVED_PIN_STANDARD
+    half_length = standard in (HALF_TAPER_GROOVED_PIN_STANDARD, REVERSE_TAPER_GROOVED_PIN_STANDARD)
     if half_length and end >= length / 4:
         raise ValueError("Both crowns must leave room for the half-length groove")
-    back_outline, back_radius = (front, radius) if reverse else (rear, expanded)
+    back_outline, back_radius = (front, radius) if reverse or centre else (grooved, expanded)
     stations = []
     for outline, limit, tip, direction in ((front, radius, 0, 1), (back_outline, back_radius, length, -1)):
         # A shallow spherical crown with a small flat at the axial datum.
@@ -866,9 +869,26 @@ def taper_grooved_pin(row, result, length, standard):
                       representation="Half-length taper-grooved steel pin with a plain insertion half and rounded ends")
     if reverse:
         peak_z = length / 2 + end
-        stations.append((peak_z, rear))
+        stations.append((peak_z, grooved))
         result.update(groove_peak_z_mm=peak_z, groove_end_z_mm=length - end,
                       representation="Reverse-taper grooved steel pin with a plain insertion half and closed grooves")
+    if centre:
+        groove_length = length / 3
+        if end >= groove_length:
+            raise ValueError("Both crowns must clear the centre grooves")
+        stations.extend(((groove_length, front), (2 * groove_length, front)))
+        for index in range(1, 8):
+            fraction = index / 8
+            expansion = math.sin(math.pi * fraction) ** 2
+            profile = []
+            for x, y in grooved:
+                r = math.hypot(x, y)
+                scale = (radius + expansion * (r - radius)) / r
+                profile.append((x * scale, y * scale))
+            stations.append(((1 + fraction) * groove_length, profile))
+        result.update(groove_start_z_mm=groove_length, groove_length_mm=groove_length,
+                      groove_peak_z_mm=length / 2, groove_end_z_mm=2 * groove_length,
+                      representation="Centre-grooved steel pin with three closed grooves over the middle third")
     return f'units("mm")\ncomponent = loft({stations}, segs={segments}, align=false)\n', result
 
 
@@ -2686,6 +2706,7 @@ def main():
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "taper-grooved-pin": TAPER_GROOVED_PIN_STANDARDS,
+        "centre-grooved-pin": (CENTRE_GROOVED_PIN_STANDARD,),
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
