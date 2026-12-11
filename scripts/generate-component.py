@@ -40,13 +40,15 @@ DOWEL_PIN_STANDARD = "ISO 8734:1997"
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
+COILED_PIN_STANDARD = "ISO 8750:2007"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin")
+PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
+                "coiled-spring-pin")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS
 
 
@@ -401,6 +403,8 @@ def pin_component(dimensions, size, length, standard):
         return clevis_pin(row, result, radius, length)
     if standard == SLOTTED_PIN_STANDARD:
         return slotted_pin(row, result, length)
+    if standard == COILED_PIN_STANDARD:
+        return coiled_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
     angle = positive_number(row["chamfer_angle_deg"], "End chamfer angle to axis (deg)")
     if 2 * chamfer >= length or angle >= 90:
@@ -490,6 +494,46 @@ def slotted_pin(row, result, length):
                   slot_width_mm=slot, chamfer_length_mm=chamfer,
                   datum="First end face Z = 0 mm, slot opening along +X",
                   representation="Free-state heavy slotted spring pin with longitudinal opening and two lead-ins")
+    return script, result
+
+
+def coiled_pin(row, result, length):
+    free_od = positive_mm(row["free_od_mm"], "Free outside diameter")
+    wall = positive_mm(row["wall_mm"], "Strip radial thickness")
+    end_od = positive_mm(row["end_od_mm"], "Lead-in diameter")
+    chamfer = positive_mm(row["chamfer_length_mm"], "Lead-in length")
+    turns = positive_number(row["turns"], "Coil turns")
+    gap = positive_mm(row["coil_gap_mm"], "Gap between coil layers")
+    radius = free_od / 2
+    step_radial = wall + gap
+    if not end_od < result["diameter_mm"] < free_od or 2 * chamfer >= length:
+        raise ValueError("The lead-ins must fit within the free pin envelope")
+    if not 1 < turns <= 4 or radius - turns * step_radial - wall <= 0:
+        raise ValueError("Coil turns and strip thickness must leave an open inner profile")
+    steps = math.ceil(turns * 96)
+    outside, inside = [], []
+    for step in range(steps + 1):
+        turn = turns * step / steps
+        theta = 2 * math.pi * turn
+        r = radius - turn * step_radial
+        x, y = math.cos(theta), math.sin(theta)
+        outside.append((r * x, r * y))
+        inside.append(((r - wall) * x, (r - wall) * y))
+    strip = outside + list(reversed(inside))
+    # Leave numerical clearance at the two cylindrical stations. The tube
+    # is otherwise trimmed by both lead-ins.
+    trim_radius = radius + 0.0001
+    limit = [(end_od / 2, -0.01), (end_od / 2, 0), (trim_radius, chamfer),
+             (trim_radius, length - chamfer), (end_od / 2, length), (end_od / 2, length + 0.01)]
+    script = (
+        'units("mm")\n'
+        f"component = extrude2d({strip}, 0, {length})"
+        f" | intersect(revolve({limit}, segs=96))\n"
+    )
+    result.update(length_mm=length, free_od_mm=free_od, end_od_mm=end_od, wall_mm=wall,
+                  turns=turns, coil_gap_mm=gap, chamfer_length_mm=chamfer,
+                  datum="First end face Z = 0 mm, coil axis along +Z",
+                  representation="Free-state coiled strip with simplified spiral and trimmed lead-ins")
     return script, result
 
 
@@ -686,6 +730,7 @@ def main():
         "taper-pin": (TAPER_PIN_STANDARD,),
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
+        "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

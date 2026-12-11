@@ -189,3 +189,7 @@ Generated and verified one Type A Ø8 × 40 mm representative as well. The Type 
 ### Item 4.3 continuation. Heavy slotted spring pin
 
 Generated one nominal Ø6 × 30 mm representative from [ISO 8752:2009](https://www.iso.org/standard/40658.html). IFC readback checked the 6.40 mm free outside diameter, 1.20 mm main wall, selected 1.00 mm open slot, both lead-ins and closed material boundary. The generator represents the uninstalled geometry. Fit and spring response use the specified mating and material conditions.
+
+### Item 4.3 continuation. Standard-duty coiled spring pin
+
+Generated one nominal Ø6 × 30 mm [ISO 8750:2007](https://www.iso.org/standard/40660.html) representative. IFC readback checked the 6.40 mm free diameter, 5.85 mm trimmed lead-ins, and 0.50 mm strip thickness at the mid-length seam. The CAD uses a 2.25-turn spiral and selected 0.03 mm radial clearance between adjacent layers. The closed mesh represents free geometry.
