@@ -358,3 +358,7 @@ Generated NAS1149F0332P. IFC readback verified a closed annulus with 0.203 in bo
 ### Item 4.7 continuation. Reduced-height ring-base locknut
 
 Generated MS21042-3 with a selected Ø0.310 in base, 0.2475 in hex flats, 0.172 in overall height and Ø0.205 in entrance relief. IFC readback verified those dimensions, a Ø0.174 in smooth bore and a closed mesh. The locknut shoulder and bore are fit geometry. The receipt carries the 10-32 UNJF-3B designation. [MS21042M drawing](https://www.abbottaerospace.com/downloads/ms21042m-nut-self-locking-450f-reduced-hexagon-reduced-height-ring-base-non-corrosion-resistant-steel/), [NASM21042 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=206413)
+
+### Item 4.7 continuation. Fixed two-lug nutplate
+
+Generated MS21047L3 with a 0.688 in rivet pattern, two Ø0.1005 in rivet holes, a selected Ø0.174 in smooth bore and a 0.250 in overall height. IFC readback verified a single closed part with all three holes, the boss diameter and external bounds. The lug contour and thickness are selected CAD geometry. The receipt records the steel, cadmium finish and dry-film lubricant designation. [MS21047F drawing](https://www.abbottaerospace.com/downloads/ms21047-nut-self-locking-plate-two-lug-low-height-steel-125-ksi-ftu-450f/), [BILD engineering dimensions](https://bildindustries.com/wp-content/uploads/2024/07/MS21047.pdf), [NASM21047 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=206798)

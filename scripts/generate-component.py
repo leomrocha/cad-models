@@ -92,6 +92,7 @@ AIRCRAFT_SCREW_DRAWING = "MS27039F"
 PRECISION_DOWEL_DRAWING = "MS16555C"
 AIRCRAFT_WASHER_STANDARD = "NAS1149"
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
+NUTPLATE_DRAWING = "MS21047F"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -724,6 +725,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard == NUTPLATE_DRAWING:
+        return nutplate(dimensions, size, standard)
     if standard == AIRCRAFT_LOCKNUT_DRAWING:
         return aircraft_locknut(dimensions, size, standard)
     if standard == PRECISION_DOWEL_DRAWING:
@@ -1683,6 +1686,42 @@ def aircraft_locknut(dimensions, size, standard):
     return script, result
 
 
+def nutplate(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    dimensions_mm = {
+        key: positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)") * MM_PER_INCH
+        for key in ("length", "width", "lug_width", "height", "base_thickness", "hole_pitch",
+                    "rivet_hole", "boss_diameter", "cad_bore", "cad_corner")
+    }
+    length, width, lug = (dimensions_mm[key] for key in ("length", "width", "lug_width"))
+    height, base = (dimensions_mm[key] for key in ("height", "base_thickness"))
+    pitch, hole = (dimensions_mm[key] for key in ("hole_pitch", "rivet_hole"))
+    boss, bore, corner = (dimensions_mm[key] for key in ("boss_diameter", "cad_bore", "cad_corner"))
+    if not bore < boss < width or not hole < lug < width or base >= height:
+        raise ValueError("The boss and mounting holes must fit the nutplate")
+    if boss + hole >= pitch or pitch + hole >= length or 2 * corner >= lug:
+        raise ValueError("The mounting holes and corner radii must fit the lugs")
+    x, y = length / 2, width / 2
+    h, g = pitch / 2, lug / 2
+    b = boss / 2
+    vertices = [(-x,-g), (-h,-g), (-b,-y), (b,-y), (h,-g), (x,-g),
+                (x,g), (h,g), (b,y), (-b,y), (-h,g), (-x,g)]
+    profile = filleted_outline(vertices, [corner] * len(vertices))
+    script = (
+        'units("mm")\n'
+        f"component = extrude2d({profile}, 0, {base})"
+        f" | union(cyl({boss / 2}, {height - base / 2}, segs=64, z0={base / 2}))"
+        f" | cut(cyl({bore / 2}, {height + 2}, segs=64, z0=-1))"
+    )
+    for lug_center in (-h, h):
+        script += f" | cut(cyl({hole / 2}, {base + 2}, segs=48, z0=-1) | move({lug_center},0,0))"
+    result.update({f"{key}_mm": value for key, value in dimensions_mm.items()},
+                  thread_class=row["thread_class"], material=row["material"], surface_finish=row["surface_finish"],
+                  datum="Mounting face Z = 0 mm, rivet hole line along X",
+                  representation="Fixed two-lug aircraft nutplate with a smooth center bore and two plain rivet holes")
+    return script + "\n", result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1927,6 +1966,7 @@ def main():
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING,),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
+        "nutplate": (NUTPLATE_DRAWING,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
