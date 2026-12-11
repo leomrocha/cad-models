@@ -28,6 +28,7 @@ BOLT_STANDARD = "ISO 4014:2022"
 NUT_STANDARD = "ISO 4032:2023"
 FLANGE_NUT_STANDARD = "ISO 4161:2012"
 CASTLE_NUT_STANDARD = "DIN 935-1:2013-08"
+LOCK_NUT_STANDARD = "ISO 10511:2025"
 WASHER_STANDARD = "ISO 7089:2000"
 LARGE_WASHER_STANDARD = "ISO 7093-1:2000"
 INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
@@ -375,7 +376,8 @@ def headless_fastener(dimensions, size, length, standard):
 def bored_component(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
-    if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, INCH_NUT_STANDARD):
+    if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
+                    INCH_NUT_STANDARD):
         width = positive_mm(row["across_flats_mm"], "Width across flats")
         pitch = positive_mm(row["pitch_mm"], "Thread pitch")
         bore = positive_mm(result["diameter_mm"] - 5 * math.sqrt(3) * pitch / 8,
@@ -396,6 +398,8 @@ def bored_component(dimensions, size, standard):
                       representation=f"{series} plain washer envelope")
     if bore >= width:
         raise ValueError("The bore must be smaller than the body width")
+    if standard == LOCK_NUT_STANDARD:
+        return insert_lock_nut(row, result, height, radius, width, bore)
     body = f"cyl({radius:.16g}, {height}, segs={segments}, z0=0)"
     if standard == FLANGE_NUT_STANDARD:
         flange_radius = positive_mm(row["flange_diameter_mm"], "Flange diameter") / 2
@@ -437,6 +441,31 @@ def bored_component(dimensions, size, standard):
         f' | cut(cyl({bore / 2:.16g}, {1.5 * height:.16g}, segs=64, z0={-height / 4:.16g}))\n'
     )
     result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
+    return script, result
+
+
+def insert_lock_nut(row, result, height, hex_radius, flats, bore):
+    base = positive_mm(row["base_height_mm"], "Hex body height")
+    collar = positive_mm(row["collar_diameter_mm"], "Collar diameter")
+    insert_od = positive_mm(row["insert_outside_diameter_mm"], "Insert outside diameter")
+    insert_id = positive_mm(row["insert_bore_mm"], "Insert bore")
+    if not bore <= insert_id < insert_od < collar <= flats or base >= height:
+        raise ValueError("The insert and collar must nest without blocking the metal bore")
+    insert_height = height - base
+    overlap = min(base, insert_height) / 4
+    script = (
+        'units("mm")\n'
+        f"nut = cyl({hex_radius:.16g}, {base}, segs=6, z0=0)"
+        f" | union(cyl({collar / 2}, {insert_height + overlap}, segs=64, z0={base - overlap}))"
+        f" | cut(cyl({bore / 2}, {2 * height}, segs=64, z0={-height / 2}))"
+        f" | cut(cyl({insert_od / 2}, {2 * insert_height}, segs=64, z0={base}))\n"
+        f"insert = cyl({insert_od / 2}, {insert_height}, segs=64, z0={base})"
+        f" | cut(cyl({insert_id / 2}, {2 * insert_height}, segs=64, z0={base - insert_height / 2}))\n"
+    )
+    result.update(thickness_mm=height, base_height_mm=base, collar_diameter_mm=collar,
+                  insert_outside_diameter_mm=insert_od, insert_bore_mm=insert_id, bore_mm=bore,
+                  representation="Thin prevailing-torque nut and separate non-metallic insert envelope",
+                  datum="Lower bearing plane Z = 0 mm")
     return script, result
 
 
@@ -494,7 +523,8 @@ def main():
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
-        "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, INCH_NUT_STANDARD),
+        "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
+                    INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),
     }
     for name, options in standards.items():

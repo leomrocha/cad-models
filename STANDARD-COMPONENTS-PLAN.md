@@ -155,3 +155,7 @@ Generated one M8 × 40 mm [DIN 938:2012-12](https://www.dinmedia.de/en/standard/
 ### Item 4.2 continuation. Castle nut
 
 Generated one M12 [DIN 935-1:2013-08](https://www.dinmedia.de/en/standard/din-935-1/179665200) representative with six 3.50 mm slots, a 16 mm cylindrical crown and a 15 mm overall height. IFC readback verified all three opposing slot pairs, geometry closure and the 18 mm wrench interface. The package and intake draft passed their local checks.
+
+### Item 4.2 continuation. Thin prevailing-torque nut with insert
+
+Generated one M8 [ISO 10511:2025](https://www.iso.org/standard/86036.html) envelope with a 13 mm wrench interface and a 6.76 mm total height. The nut and insert are separate closed bodies. Readback checked their nesting dimensions. The selected collar and insert diameters model the manufacturer-defined region and do not establish prevailing torque.
