@@ -58,6 +58,7 @@ PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
 EXTERNAL_RING_STANDARD = "DIN 471:2011-04"
 INTERNAL_RING_STANDARD = "DIN 472:2017-06"
+E_CLIP_STANDARD = "DIN 6799:2026-05"
 BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 CYLINDRICAL_ROLLER_STANDARD = "ISO 12297-1:2021"
 NEEDLE_ROLLER_STANDARD = "ISO 3096:2018"
@@ -2823,6 +2824,63 @@ def rounded_needle(result, radius, length):
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
+def e_clip(dimensions, size, standard, state):
+    row, result = sourced_row(dimensions, standard, size)
+    groove = positive_mm(row["groove_diameter_mm"], "Nominal groove diameter")
+    groove_width = positive_mm(row["groove_width_mm"], "Minimum groove width")
+    thickness = positive_mm(row["thickness_mm"], "Stock thickness")
+    free_od = positive_mm(row["free_od_mm"], "Free outside diameter")
+    free_gap = positive_mm(row["free_gap_mm"], "Free opening")
+    seated_limit = positive_mm(row["seated_od_limit_mm"], "Installed clearance diameter")
+    shaft_min = positive_mm(row["shaft_min_mm"], "Minimum shaft diameter")
+    shaft_max = positive_mm(row["shaft_max_mm"], "Maximum shaft diameter")
+    margin = positive_mm(row["edge_margin_mm"], "Minimum edge margin")
+    if not (free_gap < groove < shaft_min <= shaft_max and thickness < groove_width
+            and max(groove, math.sqrt(2) * free_gap) < free_od <= seated_limit):
+        raise ValueError("The clip and shaft groove require consistent opening, diameters and stock thickness")
+
+    groove_radius = groove / 2
+    # Select a small free-state interference for the nominal locating circle.
+    # Seated geometry is an assembly envelope with three nominal contacts.
+    free_radius = groove_radius - (groove - free_gap) / 8
+    locating = groove_radius if state == "seated" else free_radius
+    radius = min(seated_limit / 2, free_od / 2 + locating - free_radius)
+    open_angle = math.asin(free_gap / (2 * free_radius))
+    prong = (locating * math.cos(open_angle), locating * math.sin(open_angle))
+    outer_angle = math.pi / 4
+    shoulder = radius * math.cos(outer_angle)
+    lip_controls = [prong, ((prong[0] + shoulder) / 2, prong[1]),
+                    (1.2 * shoulder, 0.8 * shoulder), (shoulder, shoulder)]
+    lip = []
+    for index in range(13):
+        t = index / 12
+        weights = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+        lip.append(tuple(sum(weight * point[axis] for point, weight in zip(lip_controls, weights))
+                         for axis in (0, 1)))
+
+    outer = [(radius * math.cos(math.radians(degrees)), radius * math.sin(math.radians(degrees)))
+             for degrees in range(48, 315, 3)]
+    pocket_depth = (radius - locating) * 0.62
+    inner = []
+    for index in range(1, 61):
+        fraction = index / 60
+        angle = open_angle + (math.pi - open_angle) * fraction
+        # A shorter return to the rear contact forms the middle prong.
+        relief = min(fraction / 0.42, (1 - fraction) / 0.24, 1)
+        contact_radius = locating + pocket_depth * relief ** 2 * (3 - 2 * relief)
+        inner.append((contact_radius * math.cos(angle), contact_radius * math.sin(angle)))
+    profile = lip + outer + [(x, -y) for x, y in reversed(lip)]
+    profile += [(x, -y) for x, y in inner[:-1]] + list(reversed(inner))
+    result.update(state=state, groove_diameter_mm=groove, groove_width_mm=groove_width,
+                  thickness_mm=thickness, opening_mm=2 * prong[1], free_opening_mm=free_gap,
+                  outside_diameter_mm=2 * radius, installed_clearance_diameter_mm=seated_limit,
+                  shaft_diameter_range_mm=[shaft_min, shaft_max], groove_edge_margin_mm=margin,
+                  prong_locating_diameter_mm=2 * locating,
+                  datum="Groove axis X = Y = 0 mm, opening along +X, lower face Z = 0 mm",
+                  representation=f"Three-prong E-clip with an idealized {state}-state assembly outline")
+    return f'units("mm")\ncomponent = extrude2d({profile}, 0, {thickness})\n', result
+
+
 def retaining_ring(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     free_od_or_id = positive_mm(row["free_diameter_mm"], "Reference free diameter")
@@ -3002,6 +3060,7 @@ def main():
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
         "external-retaining-ring": (EXTERNAL_RING_STANDARD,),
         "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
+        "e-clip": (E_CLIP_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
@@ -3067,6 +3126,9 @@ def main():
         if name == "disc-spring":
             component.add_argument("--deflection-mm", type=float, default=0.0,
                                    help="Reduce the free height by this geometric displacement")
+        if name == "e-clip":
+            component.add_argument("--state", choices=("free", "seated"), default="free",
+                                   help="Choose the free outline or the nominal seated assembly envelope")
         if name in LENGTH_COMMANDS:
             length = component.add_mutually_exclusive_group(required=True)
             length.add_argument("--length-mm", type=float)
@@ -3162,6 +3224,8 @@ def main():
                 script, result = bearing_locknut(dimensions, args.size, standard)
             elif args.command == "bearing-locking-clip":
                 script, result = bearing_locking_clip(dimensions, args.size, standard)
+            elif args.command == "e-clip":
+                script, result = e_clip(dimensions, args.size, standard, args.state)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
