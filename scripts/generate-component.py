@@ -90,6 +90,7 @@ AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
 PRECISION_DOWEL_DRAWING = "MS16555C"
+AIRCRAFT_WASHER_STANDARD = "NAS1149"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -762,9 +763,12 @@ def bored_component(dimensions, size, standard):
             LARGE_WASHER_STANDARD: "Large series",
             INCH_WASHER_STANDARD: "Type A",
             HARDENED_WASHER_STANDARD: "Hardened circular",
+            AIRCRAFT_WASHER_STANDARD: "Aircraft flat",
         }[standard]
         result.update(outside_diameter_mm=width, series=series,
                       representation=f"{series} plain washer envelope")
+        if standard == AIRCRAFT_WASHER_STANDARD:
+            result.update(material=row["material"], surface_finish=row["surface_finish"])
     if bore >= width:
         raise ValueError("The bore must be smaller than the body width")
     if standard == LOCK_NUT_STANDARD:
@@ -1891,7 +1895,7 @@ def main():
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
-                         HARDENED_WASHER_STANDARD),
+                         HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
         "tab-washer": (TAB_WASHER_STANDARD,),
     }
     for name, options in standards.items():

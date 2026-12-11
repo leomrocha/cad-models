@@ -350,3 +350,7 @@ Generated MS27039-1-13 from the public F revision. IFC readback verified a close
 ### Item 4.7 continuation. Straight precision dowel
 
 Generated MS16555-29 at the 0.750 in length and selected Ø0.1252 in body diameter. IFC readback verified closed topology, Ø0.113 in lead-in face and the rounded end using a selected 0.025 in radius. The representative uses the carbon or alloy steel plain designation in Table II. [MS16555C, Tables I and II](https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MS16555C.pdf), [NASM16555 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208261)
+
+### Item 4.7 continuation. Aircraft flat washer
+
+Generated NAS1149F0332P. IFC readback verified a closed annulus with 0.203 in bore, 0.438 in outside diameter and 0.032 in thickness. The thicker NAS1149F0363P is a separate size row of the same generator and needs no additional representative. [NAS1149 dimensional cross-reference](https://spenceraircraft.net/downloads/spencer_aircraft_reference_guide.pdf#page=34)
