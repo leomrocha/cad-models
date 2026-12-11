@@ -78,6 +78,8 @@ GLULAM_STANDARD = "EN 14080:2013"
 WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
+COACH_SCREW_STANDARD = "DIN 571:2016-12"
+WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -90,6 +92,7 @@ ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
     "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail", "staple",
+    "wood-screw",
 )
 
 
@@ -1310,6 +1313,67 @@ def staple(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = extrude2d({profile}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n', result
 
 
+def wood_screw(dimensions, size, length, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    check_length(row, size, length, "mm")
+    crest = result["diameter_mm"] / 2
+    root = positive_mm(row["root_diameter_mm"], "Thread root diameter") / 2
+    shank = positive_mm(row["shank_diameter_mm"], "Plain shank diameter") / 2
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    threaded = positive_mm(row["thread_length_mm"][f"{length:g}"], "Nominal threaded length")
+    point = positive_mm(row["point_length_mm"], "CAD point length")
+    height = positive_mm(row["head_height_mm"], "Head height")
+    if not root < crest or not root <= shank <= crest or not point < threaded < length:
+        raise ValueError("The screw needs a plain shank, a thread above the core and a pointed end")
+    start = length - threaded
+    tip_start = length - point
+    turns = (tip_start - start) / pitch
+    if not 1 <= turns <= 100:
+        raise ValueError("Expected 1 to 100 complete or fractional turns in the model")
+    overlap = min(pitch / 8, height / 4)
+    recess = ""
+    if standard == COACH_SCREW_STANDARD:
+        flats = positive_mm(row["across_flats_mm"], "Head width across flats")
+        if flats <= 2 * shank:
+            raise ValueError("The hex head must be wider than the shank")
+        head = f"cyl({flats / math.sqrt(3)}, {height}, segs=6, z0={-height})"
+        plain_start = -overlap
+        result.update(across_flats_mm=flats, datum="Bearing plane Z = 0 mm, point along +Z")
+        form = "Hexagon head"
+    else:
+        diameter = positive_mm(row["head_diameter_mm"], "Countersunk head diameter")
+        depth = positive_mm(row["socket_depth_mm"], "Drive recess depth")
+        major = positive_mm(row["socket_major_mm"], "Drive major diameter")
+        minor = positive_mm(row["socket_minor_mm"], "Drive minor diameter")
+        radius = diameter / 2
+        land = max(0, height - (radius - shank))
+        under_radius = radius - (height - land)
+        if shank >= radius or not major / 2 < radius - max(0, depth - land) or depth >= height:
+            raise ValueError("The 90-degree head and drive must fit the given shank and head height")
+        profile = [(radius, 0), (under_radius, height)]
+        if land:
+            profile.insert(1, (radius, land))
+        head = f"revolve({profile}, segs=64)"
+        outline = hexalobular_profile(major, minor)
+        recess = f" | cut(extrude2d({outline}, {-overlap}, {depth}))"
+        plain_start = height - overlap
+        result.update(head_diameter_mm=diameter, socket_major_mm=major, socket_minor_mm=minor,
+                      socket_depth_mm=depth, socket_number=row["socket_number"],
+                      datum="Countersunk head top Z = 0 mm, point along +Z")
+        form = "90-degree flat countersunk head with hexalobular drive"
+    if start <= plain_start + overlap:
+        raise ValueError("The shank must extend past the head before the thread starts")
+    plain = f"cyl({shank}, {start - plain_start + overlap}, segs=64, z0={plain_start})"
+    thread = f"thread({root}, {crest}, {pitch}, {turns}, segs=64) | move(0,0,{start})"
+    tip = f"revolve({[(root, tip_start - overlap), (root, tip_start), (0, length)]}, segs=64)"
+    script = f'units("mm")\ncomponent = {head} | union({plain}) | union({thread}) | union({tip}){recess}\n'
+    result.update(length_mm=length, head_height_mm=height, shank_diameter_mm=2 * shank,
+                  root_diameter_mm=2 * root, pitch_mm=pitch, threaded_length_mm=threaded,
+                  point_length_mm=point,
+                  representation=f"{form}, helical thread with approximate flank profile and conical point")
+    return script, result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1544,6 +1608,7 @@ def main():
         "timber-section": (SOLID_TIMBER_STANDARD, GLULAM_STANDARD),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
+        "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1606,6 +1671,8 @@ def main():
                     build = nail
                 elif args.command == "staple":
                     build = staple
+                elif args.command == "wood-screw":
+                    build = wood_screw
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:

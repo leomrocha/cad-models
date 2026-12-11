@@ -314,3 +314,7 @@ Generated a Ø3.4 × 70 mm plain wire nail with a Ø7.7 mm round flat head and s
 ### Item 4.6 continuation. Wide-crown construction staple
 
 Generated a BeA 246 VZHZ staple with nominal 75 mm length, 74.5 mm basic length, 27.3 mm crown and 1.84 × 2.12 mm wire section. IFC readback verified both leg tips, external dimensions and closed topology. The CAD uses selected crown bend radii and simplified inward bevels. [ETA-15/0860, Annex 1.5](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=9), [BeA 246 technical manual](https://sc-journal.com/view/2234318/bea-246160-964e-manual-45/)
+
+### Item 4.6 continuation. Countersunk wood screw and hex-head coach screw
+
+Generated a 5 × 50 mm SPAX-S countersunk T25 wood screw with a 32 mm nominal threaded portion and an 8 × 50 mm hex-head coach screw with a 30 mm nominal threaded portion. IFC readback verified closed meshes, head dimensions, root and crest diameters and pitches of 2.5 and 3.6 mm. Point length matched the nominal models within 0.002 mm. The models use Sculta's trapezoidal helical flanks, runouts, conical CAD points and a selected T25 recess depth. [SPAX geometry, ETA-12/0114 (2024), Annex A1](https://media.cdn.bauhaus/8dc8/m/4593692/1/QNG-ready_Nachweisdokument.pdf#page=27), [DIN 571:2016-12](https://www.dinmedia.de/en/standard/din-571/264089011)
