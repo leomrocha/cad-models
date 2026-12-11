@@ -72,6 +72,7 @@ STEEL_TEE_STANDARD = "EN 10055:1995"
 STEEL_BEAM_STANDARD = "EN 10365:2017"
 OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STANDARD)
 ALIPLAST_SERIES = "Aliplast standard profiles 2021"
+T_SLOT_SERIES = "Alufab TS20-20M fit"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -83,7 +84,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
-    "aluminium-tube", "aluminium-open-section",
+    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot",
 )
 
 
@@ -1160,6 +1161,41 @@ def aluminium_open_section(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
 
 
+def aluminium_t_slot(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    side = positive_mm(row["side_mm"], "Section side")
+    mouth = positive_mm(row["mouth_mm"], "Slot opening")
+    pocket = positive_mm(row["pocket_mm"], "Slot pocket width")
+    bore = positive_mm(row["bore_mm"], "Core bore")
+    lip = positive_mm(row["lip_mm"], "Lip depth")
+    shoulder = positive_mm(row["pocket_shoulder_depth_mm"], "Pocket shoulder depth")
+    floor = positive_mm(row["pocket_floor_depth_mm"], "Pocket floor depth")
+    floor_width = positive_mm(row["pocket_floor_width_mm"], "Pocket floor width")
+    half = side / 2
+    if not 0 < lip < shoulder < floor < half - bore / 2:
+        raise ValueError("The slot must have a shoulder and leave room for the bore")
+    if not mouth < pocket < 2 * (half - shoulder):
+        raise ValueError("The slot shoulders must clear the adjacent slot")
+    if floor_width >= min(pocket, 2 * (half - floor)):
+        raise ValueError("The slot floors must clear adjacent slots")
+    a, b, c = mouth / 2, pocket / 2, floor_width / 2
+    z_pad = min(1, length)
+    notch = [(-a,half + 1), (-a,half - lip), (-b,half - lip), (-b,half - shoulder),
+             (-c,half - floor), (c,half - floor), (b,half - shoulder),
+             (b,half - lip), (a,half - lip), (a,half + 1)]
+    tool = f"extrude2d({notch}, {-z_pad}, {length + z_pad})"
+    script = f'units("mm")\ncomponent = box({side}, {side}, {length}, z0=0)'
+    for angle in (0, 90, 180, 270):
+        script += f" | cut({tool} | rot(0,0,{angle}))"
+    script += f" | cut(cyl({bore / 2}, {length + 2 * z_pad}, segs=96, z0={-z_pad}))"
+    result.update(length_mm=length, side_mm=side, mouth_mm=mouth, pocket_mm=pocket, bore_mm=bore,
+                  lip_mm=lip, pocket_shoulder_depth_mm=shoulder, pocket_floor_depth_mm=floor,
+                  pocket_floor_width_mm=floor_width, slot_count=4,
+                  datum="Section centered in X and Y, cut end at Z = 0 mm",
+                  representation="Four-slot aluminium mounting profile with selected lip and web geometry")
+    return script + "\n", result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1390,6 +1426,7 @@ def main():
         "steel-open-section": OPEN_STEEL_STANDARDS,
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),
+        "aluminium-t-slot": (T_SLOT_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1444,6 +1481,8 @@ def main():
                     build = steel_open_section
                 elif args.command == "aluminium-open-section":
                     build = aluminium_open_section
+                elif args.command == "aluminium-t-slot":
+                    build = aluminium_t_slot
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:

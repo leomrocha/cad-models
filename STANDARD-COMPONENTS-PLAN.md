@@ -298,3 +298,7 @@ Generated six 160 mm Aliplast die-section representatives from its 2021 catalogu
 | Round tube | M1.90242 | Ø60 × 2 |
 | Square tube | M1.90024 | 30 × 30 × 3 |
 | Rectangular tube | M1.90006 | 40 × 20 × 2 |
+
+### Item 4.5 continuation. Four-sided aluminium T-slot section
+
+Generated one 160 mm TS20-20M fit envelope. IFC readback verified a closed mesh with a through core bore, 20 × 20 mm external dimensions, four 5 mm openings, 11.5 mm pocket widths and a Ø4.3 mm core bore. The generator records the selected lip, shoulder and floor dimensions as inputs. Use the actual die cross-section for details of the web and fillets. [Alufab engineering catalogue, TS20-20M drawing](https://www.alufabinc.com/wp-content/uploads/2019/03/Metric-Extrusion-catalog.pdf#page=2)
