@@ -81,6 +81,7 @@ STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
+HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -365,7 +366,7 @@ def headed_fastener(dimensions, size, length, standard):
     overlap = height / 2
     plain_length = positive_mm(length - bearing_z, "Shaft length")
     thread = ""
-    if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD):
+    if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD, HV_ASSEMBLY_STANDARD):
         threaded_length = positive_mm(
             row["thread_length_mm"][f"{designation_length:g}"], "Thread length"
         )
@@ -1401,6 +1402,42 @@ def wood_screw(dimensions, size, length, standard):
     return script, result
 
 
+def hv_assembly(dimensions, size, length, grip):
+    row, _ = sourced_row(dimensions, HV_ASSEMBLY_STANDARD, size)
+    script, result = headed_fastener(dimensions, size, length, HV_ASSEMBLY_STANDARD)
+    diameter = result["diameter_mm"]
+    nut_flats = positive_mm(row["nut_flats_mm"], "Nut width across flats")
+    nut_height = positive_mm(row["nut_height_mm"], "Nut height")
+    washer_id = positive_mm(row["washer_bore_mm"], "Washer bore")
+    washer_od = positive_mm(row["washer_diameter_mm"], "Washer diameter")
+    washer_h = positive_mm(row["washer_thickness_mm"], "Washer thickness")
+    c = positive_mm(row["washer_inner_chamfer_mm"], "Washer inner chamfer")
+    e = positive_mm(row["washer_outer_chamfer_mm"], "Washer outer chamfer")
+    clamp = grip + 2 * washer_h
+    low, high = row["clamp_range_mm"][f"{length:g}"]
+    if not low <= clamp <= high or clamp + nut_height >= length:
+        raise ValueError(f"Grip must leave a clamping length of {low:g} to {high:g} mm plus the specified nut")
+    if not diameter < washer_id < washer_od or nut_flats <= diameter:
+        raise ValueError("The washers and nut must clear the bolt centerline")
+    if washer_id / 2 + c >= washer_od / 2 - e or max(c, e) >= washer_h:
+        raise ValueError("The washer chamfers must leave a bearing face")
+    outer = [(washer_od / 2 - e, 0), (washer_od / 2, e), (washer_od / 2, washer_h)]
+    inner = [(washer_id / 2 + c, 0), (washer_id / 2, c), (washer_id / 2, washer_h + 1)]
+    tool = [(washer_id / 2 + c, -1), *inner]
+    script += (
+        f"head_washer = revolve({outer}, segs=64) | cut(revolve({tool}, segs=64))\n"
+        f"nut_washer = head_washer | rot(180,0,0) | move(0,0,{clamp})\n"
+        f"nut = cyl({nut_flats / math.sqrt(3)}, {nut_height}, segs=6, z0={clamp})"
+        f" | cut(cyl({diameter / 2}, {nut_height + 2}, segs=64, z0={clamp - 1}))\n"
+    )
+    result.update(grip_mm=grip, clamp_mm=clamp, clamp_range_mm=[low, high],
+                  nut_flats_mm=nut_flats, nut_height_mm=nut_height, washer_bore_mm=washer_id,
+                  washer_diameter_mm=washer_od, washer_thickness_mm=washer_h,
+                  washer_inner_chamfer_mm=c, washer_outer_chamfer_mm=e,
+                  representation="HV bolt, clearance-bore nut and two separately modeled chamfered washers")
+    return script, result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1637,6 +1674,7 @@ def main():
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
+        "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1655,6 +1693,9 @@ def main():
             component.add_argument("--length-in", type=float, required=True)
             component.add_argument("--projection-thread-in", type=float, required=True)
             component.add_argument("--embedment-thread-in", type=float)
+        if name == "hv-assembly":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
         component.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -1680,6 +1721,12 @@ def main():
                     positive_number(args.length_in, "Rod length (in)"),
                     positive_number(args.projection_thread_in, "Projected thread length (in)"),
                     embedded,
+                )
+            elif args.command == "hv-assembly":
+                script, result = hv_assembly(
+                    dimensions, args.size,
+                    positive_mm(args.length_mm, "Bolt length"),
+                    positive_mm(args.grip_mm, "Grip between washers"),
                 )
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
