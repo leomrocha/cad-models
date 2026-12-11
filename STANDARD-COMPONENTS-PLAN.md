@@ -258,3 +258,14 @@ Generated one 180 mm HGR15R representative and used a separate 132 mm minimum-le
 ### Item 4.4 continuation. Flanged linear guide block
 
 Generated one HGW15CC envelope aligned with the HGR15R rail mounting plane. IFC readback verified a closed mesh with a 61.4 × 47 mm footprint, 24 mm installed height, 4.3 mm underside height, matching 15 mm rail channel and four holes on a 30 × 38 mm pattern. The M5 mounting interfaces use selected Ø4.2 mm smooth cores. The CAD is an installation envelope with a simplified exterior. [HIWIN HGW/QHW guide block dimensions](https://www.hiwin.pl/medias/sys_master/hiwinDocumentMedia/h9e/h99/14745346342942/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true#page=76)
+
+### Item 4.5. Hot-rolled solid steel bars
+
+Generated one 160 mm representative for each of the circular, square, hexagonal and flat forms. IFC readback verified closed solid meshes, nominal sections, cap areas and cut length. A separate 275 mm check preserved the flat bar's 40 × 8 mm section. The 96-sided round mesh approximates the circular area, and the polygonal sections use nominal sharp corners.
+
+| Form | Nominal section | Source |
+|---|---|---|
+| Round | Ø20 mm | [EN 10060:2003](https://www.dinmedia.de/en/standard/din-en-10060/63765830), Table 1 |
+| Square | 20 × 20 mm | EN 10059:2003, Table 1, [nominal square section range](https://ws-stahl.eu/products/rolled-and-forged-bar-steel/) |
+| Hexagonal | 19 mm across flats | [EN 10061:2003 nominal sections](https://uyarcelik.com/en/our-products/hot-rolled-steels/hot-rolled-hexagonal-steel/) |
+| Flat | 40 × 8 mm | [EN 10058:2018](https://www.dinmedia.de/de/norm/din-en-10058/293454414), [40 × 8 mm section entry](https://terboinox.com/en/product/stainless-steel/bars/flat-bars) |

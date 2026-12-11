@@ -61,6 +61,11 @@ TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
+ROUND_BAR_STANDARD = "EN 10060:2003"
+SQUARE_BAR_STANDARD = "EN 10059:2003"
+HEX_BAR_STANDARD = "EN 10061:2003"
+FLAT_BAR_STANDARD = "EN 10058:2018"
+BAR_STANDARDS = (ROUND_BAR_STANDARD, SQUARE_BAR_STANDARD, HEX_BAR_STANDARD, FLAT_BAR_STANDARD)
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -71,7 +76,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
                 "coiled-spring-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
-    "parallel-key", "guide-rail",
+    "parallel-key", "guide-rail", "steel-bar",
 )
 
 
@@ -939,6 +944,32 @@ def guide_block(dimensions, size, standard):
     return script + "\n", result
 
 
+def steel_bar(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if standard == ROUND_BAR_STANDARD:
+        diameter = positive_mm(row["diameter_mm"], "Bar diameter")
+        shape = f"cyl({diameter / 2}, {length}, segs=96, z0=0)"
+        result.update(diameter_mm=diameter, nominal_area_mm2=math.pi * diameter ** 2 / 4)
+        section = "Round"
+    elif standard == HEX_BAR_STANDARD:
+        flats = positive_mm(row["across_flats_mm"], "Bar width across flats")
+        shape = f"cyl({flats / math.sqrt(3)}, {length}, segs=6, z0=0)"
+        result.update(across_flats_mm=flats, nominal_area_mm2=math.sqrt(3) * flats ** 2 / 2)
+        section = "Hexagonal"
+    else:
+        width = positive_mm(row["width_mm"], "Bar width")
+        is_square = standard == SQUARE_BAR_STANDARD
+        depth = width if is_square else positive_mm(row["thickness_mm"], "Flat bar thickness")
+        if depth > width:
+            raise ValueError("Flat bar thickness cannot exceed the width")
+        shape = f"box({width}, {depth}, {length}, z0=0)"
+        result.update(width_mm=width, thickness_mm=depth, nominal_area_mm2=width * depth)
+        section = "Square" if is_square else "Flat"
+    result.update(length_mm=length, datum="Section centered in X and Y, cut end at Z = 0 mm",
+                  representation=f"{section} hot-rolled steel bar with nominal section and square cut ends")
+    return f'units("mm")\ncomponent = {shape}\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1164,6 +1195,7 @@ def main():
         "linear-bush": (LINEAR_BUSH_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
+        "steel-bar": BAR_STANDARDS,
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1210,6 +1242,8 @@ def main():
                     build = parallel_key
                 elif args.command == "guide-rail":
                     build = guide_rail
+                elif args.command == "steel-bar":
+                    build = steel_bar
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
