@@ -416,3 +416,7 @@ Generated one DIN 6796 M10 free-state representative from the Böllhoff engineer
 ### Item 4.6 continuation. Right-angle anchor rod
 
 Generated one Grade 36, 3/4–10 UNC right-angle anchor rod at an inside shank length of 18 in, an inside hook length of 3 in, a 1.5 in inside bend radius and a 4 in projecting thread region. The caller supplies both hook dimensions. IFC readback at 18 in and 24 in verified a single closed part, the inside datum lengths, the hook end section, the bend radius and the smooth pitch-diameter projection. The model uses a circular bend section at the nominal shank diameter. [ASTM F1554-20](https://store.astm.org/standards/f1554), [ASTM F1554-17, Figure 1 length datums](https://www.boltnuts.net/wp-content/uploads/2021/04/ASTM-F1554-2017-Anchor-Bolt.pdf#page=5)
+
+### Item 5 continuation. Washer and anchor rod catalogue verification
+
+The staged catalogue contains 99 proposals, comprising 95 additions and four changes to existing records. Independent IFC readback passed for all representatives and 177 parameter variations. A separate check exported all 53 new washer size selections and measured their source-bound geometry. The build, sync and Jekyll site checks passed. SQLite and DuckDB returned identical results for the 99 proposals. All 99 routes and raw asset paths matched, and the site output contained zero CAD, image or database copies.
