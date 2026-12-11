@@ -44,6 +44,8 @@ COILED_PIN_STANDARD = "ISO 8750:2007"
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
 PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
+EXTERNAL_RING_STANDARD = "DIN 471:2011-04"
+INTERNAL_RING_STANDARD = "DIN 472:2017-06"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -645,6 +647,8 @@ def woodruff_key(dimensions, size, standard):
 def bored_component(dimensions, size, standard):
     if standard == WOODRUFF_KEY_STANDARD:
         return woodruff_key(dimensions, size, standard)
+    if standard in (EXTERNAL_RING_STANDARD, INTERNAL_RING_STANDARD):
+        return retaining_ring(dimensions, size, standard)
     row, result = dimension_row(dimensions, standard, size)
     height = positive_mm(row["thickness_mm"], "Thickness")
     if standard == TAB_WASHER_STANDARD:
@@ -715,6 +719,55 @@ def bored_component(dimensions, size, standard):
         f' | cut(cyl({bore / 2:.16g}, {1.5 * height:.16g}, segs=64, z0={-height / 4:.16g}))\n'
     )
     result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
+    return script, result
+
+
+def retaining_ring(dimensions, size, standard):
+    row, result = dimension_row(dimensions, standard, size, metric_thread=False)
+    free_od_or_id = positive_mm(row["free_diameter_mm"], "Reference free diameter")
+    height = positive_mm(row["thickness_mm"], "Thickness")
+    width = positive_mm(row["back_width_mm"], "Ring width opposite gap")
+    eccentricity = positive_mm(row["eccentricity_mm"], "Selected rim eccentricity")
+    gap = positive_mm(row["gap_mm"], "Selected free gap")
+    x = positive_mm(row["ear_center_x_mm"], "Selected ear centre X")
+    y = positive_mm(row["ear_center_y_mm"], "Selected ear centre |Y|")
+    ear = positive_mm(row["ear_radius_mm"], "Selected ear radius")
+    hole = positive_mm(row["tool_hole_mm"], "Tool hole diameter")
+    if hole / 2 >= ear or y - hole / 2 <= gap / 2 or 2 * eccentricity >= width:
+        raise ValueError("The plier holes and gap must leave material on both retaining-ring ears")
+    radius = free_od_or_id / 2
+    cutter_z = -height
+    cutter_length = 3 * height
+    if standard == EXTERNAL_RING_STANDARD:
+        outer = f"cyl({radius + width - eccentricity}, {height}, segs=96,z0=0) | move({-eccentricity},0,0)"
+        inner = f"cyl({radius}, {cutter_length}, segs=96,z0={cutter_z})"
+        representation = "Uninstalled external retaining ring with modeled ears and groove reference dimensions"
+        reference_feature = "inside"
+    else:
+        outer = f"cyl({radius}, {height}, segs=96,z0=0)"
+        inner_radius = positive_mm(radius - width + eccentricity, "Inner arc radius")
+        inner = (f"cyl({inner_radius}, {cutter_length}, segs=96,z0={cutter_z})"
+                 f" | move({eccentricity},0,0)")
+        representation = "Uninstalled internal retaining ring with modeled ears and groove reference dimensions"
+        reference_feature = "outside"
+    script = f'units("mm")\ncomponent = {outer} | cut({inner})'
+    for location in (-y, y):
+        script += f" | union(cyl({ear}, {height}, segs=48, z0=0) | move({x},{location},0))"
+    if standard == EXTERNAL_RING_STANDARD:
+        script += f" | cut({inner})"
+    for location in (-y, y):
+        script += (f" | cut(cyl({hole / 2}, {cutter_length}, segs=48, z0={cutter_z})"
+                   f" | move({x},{location},0))")
+    extent = 2 * (radius + width + ear)
+    script += f" | cut(box({extent}, {gap}, {cutter_length}, z0={cutter_z}) | move({extent / 2},0,0))\n"
+    result.update(
+        free_diameter_mm=free_od_or_id, reference_feature=reference_feature, thickness_mm=height,
+        back_width_mm=width, eccentricity_mm=eccentricity, gap_mm=gap, tool_hole_mm=hole,
+        groove_diameter_mm=positive_mm(row["groove_diameter_mm"], "Groove diameter"),
+        groove_width_mm=positive_mm(row["groove_width_mm"], "Groove width"),
+        datum="Ring centre X = Y = 0 mm, lower face Z = 0 mm, gap along +X",
+        representation=representation,
+    )
     return script, result
 
 
@@ -841,6 +894,8 @@ def main():
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
+        "external-retaining-ring": (EXTERNAL_RING_STANDARD,),
+        "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
