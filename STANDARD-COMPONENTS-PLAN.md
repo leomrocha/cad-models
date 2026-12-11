@@ -381,7 +381,7 @@ Generated one CR3214-4-03 unset sleeve at the 0.287 in drawing length from the t
 
 ### Item 4.7 continuation. 100° flat cross-recess machine screw
 
-Generated one MS24693-C272 representative and verified the C273 length using the same generator. IFC readback verified closed solids, the 100° cone, the open cross recess, and overall lengths of 0.500 in and 0.625 in. The published recipe supports five 10-32 UNF-2A lengths. The model uses a selected Ø0.372 in sharp head within the drawing limits, one pitch of unthreaded runout, a simplified recess and a smooth pitch-diameter thread envelope. [MS24693K, Tables I and II](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)
+Generated one MS24693-C272 representative and verified the C273 length using the same generator. IFC readback verified closed solids, the 100° cone, the open cross recess, and overall lengths of 0.500 in and 0.625 in. The checked-in recipe supports five 10-32 UNF-2A lengths. The model uses a selected Ø0.372 in sharp head within the drawing limits, one pitch of unthreaded runout, a simplified recess and a smooth pitch-diameter thread envelope. [MS24693K, Tables I and II](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)
 
 ### Item 4.7 continuation. High-strength countersunk washer
 
@@ -390,3 +390,9 @@ Generated one MS20002C4 representative with a 45° chamfer for the bolt fillet. 
 ### Item 4.2 continuation. Split helical spring washer
 
 Generated one MS35338-44 representative and verified MS35338-46 through the same recipe. Sculta sweeps the section around the split helix with a twist correction to hold the section radial. IFC readback verified a single closed solid for each size, including both cut-end sections, the opening, the axial rise and the drawing's diameter limits. The free-state opening is selected at 6°, the end rise is 1.1 times the section thickness and the section is rectangular. Those CAD choices describe geometry for assembly views. [MS35338L, Table I](https://globalsupplyinc.com/wp-content/uploads/2020/07/MS35338L.pdf), [NASM35338 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=211830)
+
+### Item 5 continuation. Verification after four new hardware types
+
+The draft catalogue now contains 94 proposals, comprising 90 additions and four changes to existing records. All 94 representative packages and 127 generated parameter variants passed independent IFC readback. The build, sync and Jekyll site checks passed. SQLite and DuckDB returned identical results for the 94 drafts. All 94 routes, the exact raw CAD, companion and preview paths, and zero CAD, image or database copies in the site output were verified. Each new generator rejected an unsupported size or dash number without creating an IFC.
+
+For the next locking washer form, MS35333K establishes the internal-tooth washer diameter and thickness limits and illustrates two acceptable forms. It refers to ASME B18.21.1 for the underlying requirements. Source a dimensioned tooth profile and forming geometry before claiming coverage beyond the mounting envelope. [MS35333K, Table I and drawing](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS35333K.pdf), [NASM35333 adoption](https://quicksearch.dla.mil/qaDocDetails.aspx?ident_number=211831)
