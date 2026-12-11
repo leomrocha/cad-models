@@ -77,6 +77,7 @@ SOLID_TIMBER_STANDARD = "EN 336:2013"
 GLULAM_STANDARD = "EN 14080:2013"
 WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
+STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -88,7 +89,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
-    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail",
+    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail", "staple",
 )
 
 
@@ -1284,6 +1285,31 @@ def nail(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
+def staple(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    check_length(row, size, length, "mm")
+    crown = positive_mm(row["crown_mm"], "Outside crown width")
+    wire = positive_mm(row["wire_width_mm"], "Wire width in crown plane")
+    depth = positive_mm(row["wire_depth_mm"], "Wire depth")
+    length_basic = positive_mm(row["basic_lengths_mm"][f"{length:g}"], "Basic staple length")
+    radius = positive_mm(row["outer_bend_radius_mm"], "CAD outer bend radius")
+    point = positive_mm(row["point_bevel_mm"], "CAD point bevel length")
+    half = crown / 2
+    inside = half - wire
+    if not wire < radius < half or length_basic - point <= radius:
+        raise ValueError("Both staple legs, crown bends and tip bevels must fit the nominal envelope")
+    profile = filleted_outline(
+        [(-half,0), (half,0), (half,length_basic-point), (inside,length_basic),
+         (inside,wire), (-inside,wire), (-inside,length_basic), (-half,length_basic-point)],
+        [radius,radius,0,0,radius-wire,radius-wire,0,0],
+    )
+    result.update(length_mm=length, basic_length_mm=length_basic, crown_mm=crown, wire_width_mm=wire,
+                  wire_depth_mm=depth, outer_bend_radius_mm=radius, point_bevel_mm=point,
+                  datum="Crown outside contacts Z = 0 mm, legs along +Z",
+                  representation="U-shaped construction staple with CAD bend radii and inward bevels")
+    return f'units("mm")\ncomponent = extrude2d({profile}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1517,6 +1543,7 @@ def main():
         "aluminium-t-slot": (T_SLOT_SERIES,),
         "timber-section": (SOLID_TIMBER_STANDARD, GLULAM_STANDARD),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
+        "staple": (STAPLE_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1577,6 +1604,8 @@ def main():
                     build = timber_section
                 elif args.command == "nail":
                     build = nail
+                elif args.command == "staple":
+                    build = staple
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:

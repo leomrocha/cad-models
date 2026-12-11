@@ -310,3 +310,7 @@ Generated separate sawn 50 × 150 mm, planed 45 × 145 mm and GL24h 120 × 240 m
 ### Item 4.6. Smooth and ring-shank nails
 
 Generated a Ø3.4 × 70 mm plain wire nail with a Ø7.7 mm round flat head and selected 0.9 mm head thickness. Also generated a CNA4.0 × 40 type 1 ring-shank nail with a 38.5 mm under-head length, Ø7 mm head, tapered neck and 25 mm ringed region. IFC readback verified the lengths, head and shank dimensions, ring crests and mesh closure. The CNA uses a selected 1.25 mm ring pitch and a conical approximation of the documented pyramid point. [EN 10230-1:1999](https://www.dinmedia.de/en/standard/din-en-10230-1/26047032), [ETA-04/0013, Annex A](https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10)
+
+### Item 4.6 continuation. Wide-crown construction staple
+
+Generated a BeA 246 VZHZ staple with nominal 75 mm length, 74.5 mm basic length, 27.3 mm crown and 1.84 × 2.12 mm wire section. IFC readback verified both leg tips, external dimensions and closed topology. The CAD uses selected crown bend radii and simplified inward bevels. [ETA-15/0860, Annex 1.5](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=9), [BeA 246 technical manual](https://sc-journal.com/view/2234318/bea-246160-964e-manual-45/)
