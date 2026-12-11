@@ -59,6 +59,7 @@ BEARING_STANDARDS = (RADIAL_BEARING_STANDARD, THRUST_BEARING_STANDARD,
 WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
+OPEN_LINEAR_BUSH_SERIES = "SKF LBCF A"
 SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 GUIDE_RAIL_SERIES = "HIWIN HG R"
 GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
@@ -856,7 +857,7 @@ def bored_component(dimensions, size, standard):
         return tooth_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
         return track_roller(dimensions, size, standard)
-    if standard == LINEAR_BUSH_SERIES:
+    if standard in (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES):
         return linear_bush(dimensions, size, standard)
     if standard == GUIDE_BLOCK_SERIES:
         return guide_block(dimensions, size, standard)
@@ -1034,7 +1035,11 @@ def linear_bush(dimensions, size, standard):
     width = positive_mm(row["width_mm"], "Sleeve width")
     groove_diameter = positive_mm(row["groove_diameter_mm"], "Groove diameter")
     groove_width = positive_mm(row["groove_width_mm"], "Groove width")
-    span = positive_mm(row["groove_outside_span_mm"], "Outside span of grooves")
+    if standard == OPEN_LINEAR_BUSH_SERIES:
+        groove_inner_span = positive_mm(row["groove_inside_span_mm"], "Inner span of grooves")
+        span = groove_inner_span + 2 * groove_width
+    else:
+        span = positive_mm(row["groove_outside_span_mm"], "Outside span of grooves")
     if not bore < groove_diameter < outside or not 2 * groove_width < span < width:
         raise ValueError("Both grooves must fit within the sleeve and clear the bore")
     end = (width - span) / 2
@@ -1053,6 +1058,26 @@ def linear_bush(dimensions, size, standard):
                   groove_diameter_mm=groove_diameter, groove_width_mm=groove_width,
                   groove_outside_span_mm=span, datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation="Closed linear ball bush mounting envelope with two retaining grooves")
+    if standard == OPEN_LINEAR_BUSH_SERIES:
+        slot = positive_mm(row["slot_width_mm"], "Minimum opening width at the nominal bore")
+        angle = positive_number(row["opening_angle_deg"], "Opening angle (degrees)")
+        if slot >= bore or angle >= 180:
+            raise ValueError("The opening must leave a cylindrical sleeve sector")
+        slope = math.tan(math.radians(angle / 2))
+        half_slot = slot / 2
+        # The catalogue gives the angle between the two side faces and the
+        # bore chord. Fit both by locating the apex inside the bore.
+        apex = math.sqrt((bore / 2) ** 2 - half_slot ** 2) - half_slot / slope
+        if abs(apex) >= bore / 2:
+            raise ValueError("The opening faces must meet inside the bore")
+        reach = outside + 1
+        limit = slope * (reach - apex)
+        cutter = [(apex, 0), (reach, -limit), (reach, limit)]
+        script = script.rstrip() + f" | cut(extrude2d({cutter}, -1, {width + 1}))\n"
+        result.update(groove_inside_span_mm=groove_inner_span, slot_width_mm=slot, opening_angle_deg=angle,
+                      catalogue_ball_rows=row["catalogue_ball_rows"],
+                      datum="Mounting end face Z = 0 mm, opening along +X",
+                      representation="Open linear ball bearing mounting envelope with two retaining grooves")
     return script, result
 
 
@@ -2304,7 +2329,7 @@ def main():
         "bearing-envelope": BEARING_STANDARDS,
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
-        "linear-bush": (LINEAR_BUSH_SERIES,),
+        "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES),
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
