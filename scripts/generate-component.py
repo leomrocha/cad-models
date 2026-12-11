@@ -83,6 +83,8 @@ WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
+UNIVERSAL_RIVET_DRAWING = "MS20470H"
+FLUSH_RIVET_DRAWING = "MS20426L"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -1481,6 +1483,38 @@ def rebar(dimensions, size, length, ribs):
     return script, result
 
 
+def solid_rivet(dimensions, size, length_code, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if length_code not in row["length_codes"]:
+        raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
+    shank = positive_number(row["diameter_in"], "Shank diameter (in)") * MM_PER_INCH / 2
+    head = positive_number(row["head_diameter_in"], "Head diameter (in)") * MM_PER_INCH / 2
+    length = length_code * MM_PER_INCH / 16
+    if shank >= head or length <= 0:
+        raise ValueError("The head must be wider than the shank and length must be positive")
+    if standard == UNIVERSAL_RIVET_DRAWING:
+        height = positive_number(row["head_height_in"], "Head height (in)") * MM_PER_INCH
+        profile = [(head * math.sin(math.pi / 2 * step / 24),
+                    -height * math.cos(math.pi / 2 * step / 24))
+                   for step in range(24)]
+        profile.extend([(head,0), (shank,0), (shank,length)])
+        description = "Universal-head solid rivet with a rounded nominal head envelope"
+        datum = "Head bearing face Z = 0 mm, unset tail along +Z"
+    else:
+        height = (head - shank) / math.tan(math.radians(50))
+        if height >= length:
+            raise ValueError("The countersunk head must leave an unset shank")
+        profile = [(head,0), (shank,height), (shank,length)]
+        result.update(countersink_angle_deg=100)
+        description = "100-degree countersunk solid rivet with a nominal sharp head edge"
+        datum = "Head top Z = 0 mm, unset tail along +Z"
+    result.update(length_mm=length, length_code=length_code, part_number=f"{standard[:-1]}{size}-{length_code}",
+                  head_height_mm=height, head_diameter_mm=2 * head, diameter_mm=2 * shank,
+                  alloy=row["alloy"], surface_finish=row.get("surface_finish"),
+                  datum=datum, representation=description)
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1719,6 +1753,7 @@ def main():
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "rebar": (REBAR_STANDARD,),
+        "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
@@ -1743,6 +1778,8 @@ def main():
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
+        if name == "solid-rivet":
+            component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
         component.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
@@ -1752,7 +1789,7 @@ def main():
             result = {
                 "standard": dimensions["standard"],
                 "sizes": {
-                    size: {key: row[key] for key in ("lengths_mm", "lengths_in") if key in row}
+                    size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes") if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
             }
@@ -1778,6 +1815,8 @@ def main():
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
                                        positive_mm(args.length_mm, "Bar length"), args.ribs)
+            elif args.command == "solid-rivet":
+                script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
