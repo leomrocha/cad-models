@@ -20,6 +20,7 @@ COUNTERSUNK_STANDARD = "ISO 10642:2019"
 BUTTON_STANDARD = "ISO 7380-1:2022"
 PAN_STANDARD = "ISO 7045:2011"
 SLOTTED_PAN_STANDARD = "ISO 1580:2011"
+HEXALOBULAR_PAN_STANDARD = "ISO 14583:2011"
 SET_SCREW_STANDARD = "ISO 4026:2003"
 ROD_STANDARD = "DIN 976-1:2016-09"
 BOLT_STANDARD = "ISO 4014:2022"
@@ -34,7 +35,8 @@ MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
-                   "cross-pan-screw", "slotted-pan-screw")
+                   "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
+PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS
 
 
@@ -94,17 +96,10 @@ def check_length(row, size, length, units):
         raise ValueError(f"Length {length:g} {units} is unsupported for {size}; allowed: {allowed_lengths}")
 
 
-def pan_head(row, height):
-    diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
-    crown = positive_mm(row["crown_radius_mm"], "Crown radius")
+def round_pan_profile(diameter, crown, height):
     radius = diameter / 2
-    span = positive_mm(row["recess_span_mm"], "Recess span")
-    width = positive_mm(row["recess_width_mm"], "Recess arm width")
-    depth = positive_mm(row["recess_depth_mm"], "Simplified cavity depth")
-    if row["recess_type"] != "H":
-        raise ValueError("The cross pan head currently supports type H")
-    if not width < span < diameter or radius >= crown or depth >= height:
-        raise ValueError("The recess and crown must fit within the pan head")
+    if radius >= crown:
+        raise ValueError("The crown radius must exceed the head radius")
     side_z = -height + crown - math.sqrt(crown ** 2 - radius ** 2)
     if side_z >= 0:
         raise ValueError("The crown must fit within the head height")
@@ -115,6 +110,20 @@ def pan_head(row, height):
         profile.append((r, z))
     profile.insert(0, (0, -height))
     profile.append((radius, 0))
+    return profile
+
+
+def pan_head(row, height):
+    diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
+    crown = positive_mm(row["crown_radius_mm"], "Crown radius")
+    span = positive_mm(row["recess_span_mm"], "Recess span")
+    width = positive_mm(row["recess_width_mm"], "Recess arm width")
+    depth = positive_mm(row["recess_depth_mm"], "Simplified cavity depth")
+    if row["recess_type"] != "H":
+        raise ValueError("The cross pan head currently supports type H")
+    if not width < span < diameter or depth >= height:
+        raise ValueError("The recess must fit within the pan head")
+    profile = round_pan_profile(diameter, crown, height)
 
     def cross(a, b):
         return [(-b,-a),(b,-a),(b,-b),(a,-b),(a,b),(b,b),
@@ -163,6 +172,62 @@ def slotted_pan_head(row, height):
     )
 
 
+def hexalobular_profile(outside_diameter, inside_diameter):
+    outside_radius = outside_diameter / 2
+    inside_radius = inside_diameter / 2
+    lobe_radius = 0.1 * outside_diameter
+    lobe_center = outside_radius - lobe_radius
+    half_sector = math.pi / 6
+    projected_center = lobe_center * math.cos(half_sector)
+    # Solve external tangency between adjacent lobe and valley circles.
+    denominator = 2 * (lobe_radius - inside_radius + projected_center)
+    if denominator <= 0 or inside_radius >= outside_radius:
+        raise ValueError("Expected distinct hexalobular diameters compatible with tangent arcs")
+    valley_radius = (lobe_center ** 2 + inside_radius ** 2 - 2 * projected_center * inside_radius
+                     - lobe_radius ** 2) / denominator
+    positive_mm(valley_radius, "Valley radius")
+    valley_center = inside_radius + valley_radius
+    junction = math.atan2(valley_center * math.sin(half_sector),
+                          valley_center * math.cos(half_sector) - lobe_center)
+    profile = []
+    for lobe in range(6):
+        direction = lobe * 2 * half_sector
+        x = lobe_center * math.cos(direction)
+        y = lobe_center * math.sin(direction)
+        for step in range(16):
+            angle = direction + junction * (step / 8 - 1)
+            profile.append((x + lobe_radius * math.cos(angle), y + lobe_radius * math.sin(angle)))
+        direction += half_sector
+        x = valley_center * math.cos(direction)
+        y = valley_center * math.sin(direction)
+        for step in range(16):
+            angle = direction + math.pi + (junction - half_sector) * (1 - step / 8)
+            profile.append((x + valley_radius * math.cos(angle), y + valley_radius * math.sin(angle)))
+    return profile
+
+
+def hexalobular_pan_head(row, height):
+    diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
+    crown = positive_mm(row["crown_radius_mm"], "Crown radius")
+    outside = positive_mm(row["socket_major_mm"], "Socket major diameter")
+    inside = positive_mm(row["socket_minor_mm"], "Socket minor diameter")
+    depth = positive_mm(row["socket_depth_mm"], "Socket depth from crown apex")
+    if outside >= diameter or depth >= height:
+        raise ValueError("The hexalobular recess must fit within the pan head")
+    profile = round_pan_profile(diameter, crown, height)
+    cutter = hexalobular_profile(outside, inside)
+    return (
+        f"revolve({profile}, segs=64)",
+        f" | cut(extrude2d({cutter}, {-height - 1}, {-height + depth}))",
+        {
+            "head_diameter_mm": diameter, "crown_radius_mm": crown,
+            "socket_major_mm": outside, "socket_minor_mm": inside, "socket_depth_mm": depth,
+            "socket_number": row["socket_number"],
+            "representation": "Rounded pan head, tangent-arc hexalobular recess and smooth nominal shaft",
+        },
+    )
+
+
 def headed_fastener(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size)
     length_in_inches = standard == INCH_BOLT_STANDARD
@@ -180,8 +245,11 @@ def headed_fastener(dimensions, size, length, standard):
     top_z = 0 if standard == COUNTERSUNK_STANDARD else -height
     bearing_z = top_z + height
     socket = ""
-    if standard in (PAN_STANDARD, SLOTTED_PAN_STANDARD):
-        build_head = pan_head if standard == PAN_STANDARD else slotted_pan_head
+    if standard in PAN_HEADS:
+        build_head = {
+            PAN_STANDARD: pan_head, SLOTTED_PAN_STANDARD: slotted_pan_head,
+            HEXALOBULAR_PAN_STANDARD: hexalobular_pan_head,
+        }[standard]
         head, socket, pan = build_head(row, height)
         width = pan["head_diameter_mm"]
         result.update(pan)
@@ -212,7 +280,7 @@ def headed_fastener(dimensions, size, length, standard):
         result["across_flats_mm"] = width
     if diameter >= width:
         raise ValueError("The screw shaft must fit within the head")
-    if standard not in (PAN_STANDARD, SLOTTED_PAN_STANDARD):
+    if standard not in PAN_HEADS:
         head = f"cyl({radius:.16g}, {height}, segs={segments}, z0={top_z})"
     if standard == COUNTERSUNK_STANDARD:
         head = f"revolve({[(radius, 0), (diameter / 2, height)]}, segs=64)"
@@ -390,6 +458,7 @@ def main():
         "countersunk-screw": (COUNTERSUNK_STANDARD,), "button-screw": (BUTTON_STANDARD,),
         "cross-pan-screw": (PAN_STANDARD,),
         "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
+        "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD),

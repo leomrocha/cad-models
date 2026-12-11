@@ -143,3 +143,7 @@ Continue with the remaining drive types, studs and nut and washer forms. The his
 ### Item 4.2 continuation. Slotted pan-head screw
 
 Generated one M5 × 20 mm representative from [ISO 1580:2011](https://www.iso.org/standard/57369.html). IFC readback passed for closed geometry, the 9.5 mm diameter and 3 mm head height, and the 1.30 mm wide by 1.20 mm deep slot. The slot width is a selected value within the published limits. The representative and intake draft are local.
+
+### Item 4.2 continuation. Hexalobular pan-head screw
+
+Generated one M5 × 20 mm representative from [ISO 14583:2011](https://www.iso.org/standard/56457.html). The No. 25 socket uses alternating tangent arcs between the 4.50 mm and 3.25 mm diameters in [ISO 10664:2014](https://www.iso.org/standard/63207.html). Readback confirmed the diameters, six lobes, closed geometry and shaft length. The 1.85 mm geometric cavity depth uses the crown apex as its datum. The catalogue draft records that geometry convention. The gauge check remains separate.
