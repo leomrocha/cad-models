@@ -43,6 +43,7 @@ SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
 PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
+HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
 SPLIT_PIN_STANDARD = "ISO 1234:1997"
 PARALLEL_KEY_STANDARD = "DIN 6885-1:2021-11"
 WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
@@ -613,8 +614,8 @@ def pin_component(dimensions, size, length, standard):
         return coiled_pin(row, result, length)
     if standard == PARALLEL_GROOVED_PIN_STANDARD:
         return parallel_grooved_pin(row, result, length)
-    if standard == TAPER_GROOVED_PIN_STANDARD:
-        return taper_grooved_pin(row, result, length)
+    if standard in (TAPER_GROOVED_PIN_STANDARD, HALF_TAPER_GROOVED_PIN_STANDARD):
+        return taper_grooved_pin(row, result, length, half_length=standard == HALF_TAPER_GROOVED_PIN_STANDARD)
     if standard == SPLIT_PIN_STANDARD:
         return split_pin(row, result, length)
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
@@ -828,7 +829,7 @@ def taper_grooved_section(radius, expanded, samples_per_sector):
             for i in range(3) for r, angle in polar], radius - root
 
 
-def taper_grooved_pin(row, result, length):
+def taper_grooved_pin(row, result, length, *, half_length):
     diameter = result["diameter_mm"]
     radius = diameter / 2
     expanded = positive_mm(row["expanded_diameter_by_length_mm"][f"{length:g}"], "Expanded steel diameter") / 2
@@ -851,6 +852,12 @@ def taper_grooved_pin(row, result, length):
                   groove_count=3, groove_angle_deg=70, cad_max_groove_depth_mm=groove_depth,
                   material="Steel", datum="Insertion crown tip Z = 0 mm, opposite crown tip Z = length",
                   representation="Full-length taper-grooved steel pin with progressive grooves and rounded ends")
+    if half_length:
+        if end >= length / 4:
+            raise ValueError("Both crowns must leave room for the half-length groove")
+        stations.append((length / 2, front))
+        result.update(groove_start_z_mm=length / 2,
+                      representation="Half-length taper-grooved steel pin with a plain insertion half and rounded ends")
     return f'units("mm")\ncomponent = loft({stations}, segs={segments}, align=false)\n', result
 
 
@@ -2667,7 +2674,7 @@ def main():
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
-        "taper-grooved-pin": (TAPER_GROOVED_PIN_STANDARD,),
+        "taper-grooved-pin": (TAPER_GROOVED_PIN_STANDARD, HALF_TAPER_GROOVED_PIN_STANDARD),
         "split-pin": (SPLIT_PIN_STANDARD,),
         "parallel-key": (PARALLEL_KEY_STANDARD,),
         "woodruff-key": (WOODRUFF_KEY_STANDARD,),
