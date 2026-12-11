@@ -89,6 +89,7 @@ BLIND_RIVET_SERIES = "CherryMAX CA-1011"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
+PRECISION_DOWEL_DRAWING = "MS16555C"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -721,6 +722,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard == PRECISION_DOWEL_DRAWING:
+        return precision_dowel(dimensions, size, standard)
     if standard in BEARING_STANDARDS:
         return bearing_envelope(dimensions, size, standard)
     if standard == WRAPPED_BUSH_STANDARD:
@@ -1617,6 +1620,31 @@ def aircraft_screw(dimensions, size, length_code, standard):
     return f'units("mm")\nfastener = {head} | union(revolve({shaft}, segs=64)){recess}\n', result
 
 
+def precision_dowel(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    length = positive_number(row["length_in"], "Pin length (in)") * MM_PER_INCH
+    diameter = positive_number(row["diameter_in"], "Actual pin diameter (in)") * MM_PER_INCH
+    radius = diameter / 2
+    crown = positive_number(row["crown_radius_in"], "End crown radius (in)") * MM_PER_INCH
+    point = positive_number(row["point_diameter_in"], "Lead-in point diameter (in)") * MM_PER_INCH / 2
+    angle = positive_number(row["point_angle_deg"], "Lead-in angle (deg)")
+    if crown >= radius or point >= radius or angle >= 90:
+        raise ValueError("Both pin end treatments must fit within the shank diameter")
+    lead = (radius - point) / math.tan(math.radians(angle))
+    if crown + lead >= length:
+        raise ValueError("Both pin end treatments must fit the length")
+    profile = [(radius - crown + crown * math.sin(math.pi / 2 * step / 16),
+                crown * (1 - math.cos(math.pi / 2 * step / 16)))
+               for step in range(17)]
+    profile.extend([(radius,length - lead), (point,length)])
+    result.update(length_mm=length, diameter_mm=diameter, point_diameter_mm=2 * point,
+                  crown_radius_mm=crown, point_angle_deg=angle, material=row["material"],
+                  surface_finish=row["surface_finish"],
+                  datum="Rounded end face Z = 0 mm, tapered lead-in along +Z",
+                  representation="Straight precision dowel with rounded crown and flat tapered lead-in")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1859,6 +1887,7 @@ def main():
         "blind-rivet": (BLIND_RIVET_SERIES,),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING,),
+        "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

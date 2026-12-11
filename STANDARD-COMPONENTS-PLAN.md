@@ -346,3 +346,7 @@ Generated undrilled AN3-10A and NAS6204-10 representatives. IFC readback verifie
 ### Item 4.7 continuation. Structural cross-recess pan screw
 
 Generated MS27039-1-13 from the public F revision. IFC readback verified a closed mesh, 0.844 in under-head length, 0.375 in grip, Ø0.365 in head, and the tapered cross recess. The model uses selected crown and recess profiles within the nominal envelope and a smooth 10-32 UNF-3A thread region. [MS27039F drawing](https://www.aaestore.com.au/media/specs/MS27039.pdf), [NASM27039 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207474)
+
+### Item 4.7 continuation. Straight precision dowel
+
+Generated MS16555-29 at the 0.750 in length and selected Ø0.1252 in body diameter. IFC readback verified closed topology, Ø0.113 in lead-in face and the rounded end using a selected 0.025 in radius. The representative uses the carbon or alloy steel plain designation in Table II. [MS16555C, Tables I and II](https://www.ibiblio.org/apollo/Documents/assist.dla.mil/MS16555C.pdf), [NASM16555 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208261)
