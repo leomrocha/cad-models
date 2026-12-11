@@ -1,0 +1,145 @@
+{
+  "standard": "MS35335H",
+  "sizes": {
+    "MS35335-29": {
+      "bore_in": 0.119,
+      "outside_diameter_in": 0.2525,
+      "thickness_in": 0.015,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-30": {
+      "bore_in": 0.1455,
+      "outside_diameter_in": 0.3125,
+      "thickness_in": 0.019,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-31": {
+      "bore_in": 0.172,
+      "outside_diameter_in": 0.373,
+      "thickness_in": 0.0205,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-32": {
+      "bore_in": 0.1995,
+      "outside_diameter_in": 0.4025,
+      "thickness_in": 0.021,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-33": {
+      "bore_in": 0.2615,
+      "outside_diameter_in": 0.502,
+      "thickness_in": 0.0255,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-34": {
+      "bore_in": 0.326,
+      "outside_diameter_in": 0.599,
+      "thickness_in": 0.031,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-35": {
+      "bore_in": 0.391,
+      "outside_diameter_in": 0.682,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-36": {
+      "bore_in": 0.456,
+      "outside_diameter_in": 0.75,
+      "thickness_in": 0.036,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-37": {
+      "bore_in": 0.5215,
+      "outside_diameter_in": 0.89,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-38": {
+      "bore_in": 0.586,
+      "outside_diameter_in": 0.9725,
+      "thickness_in": 0.041,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-39": {
+      "bore_in": 0.652,
+      "outside_diameter_in": 1.0575,
+      "thickness_in": 0.046,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-40": {
+      "bore_in": 0.7815,
+      "outside_diameter_in": 1.24,
+      "thickness_in": 0.051,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-41": {
+      "bore_in": 0.912,
+      "outside_diameter_in": 1.395,
+      "thickness_in": 0.056,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    },
+    "MS35335-42": {
+      "bore_in": 1.0425,
+      "outside_diameter_in": 1.605,
+      "thickness_in": 0.063,
+      "cad_tooth_count": 12,
+      "cad_twist_deg": 25,
+      "material": "Carbon steel",
+      "surface_finish": "Mechanically deposited zinc, ASTM B695 class 5",
+      "source": "MS35335H Table I, carbon steel zinc plate. Midpoints of dimensional limits. Type A teeth use selected geometry for assembly CAD."
+    }
+  }
+}
