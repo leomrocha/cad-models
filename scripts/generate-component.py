@@ -60,6 +60,7 @@ WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
 GUIDE_RAIL_SERIES = "HIWIN HG R"
+GUIDE_BLOCK_SERIES = "HIWIN HGW CC"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -672,6 +673,8 @@ def bored_component(dimensions, size, standard):
         return track_roller(dimensions, size, standard)
     if standard == LINEAR_BUSH_SERIES:
         return linear_bush(dimensions, size, standard)
+    if standard == GUIDE_BLOCK_SERIES:
+        return guide_block(dimensions, size, standard)
     if standard == BEARING_BALL_STANDARD:
         return bearing_ball(dimensions, size, standard)
     if standard == WOODRUFF_KEY_STANDARD:
@@ -900,6 +903,42 @@ def guide_rail(dimensions, size, length, standard):
     return script + "\n", result
 
 
+def guide_block(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    width = positive_mm(row["width_mm"], "Block width")
+    length = positive_mm(row["length_mm"], "Block length")
+    height = positive_mm(row["height_mm"], "Installed height")
+    clearance = positive_mm(row["underside_height_mm"], "Underside height")
+    rail_width = positive_mm(row["rail_width_mm"], "Rail envelope width")
+    rail_height = positive_mm(row["rail_height_mm"], "Rail envelope height")
+    along = positive_mm(row["along_pitch_mm"], "Mounting pitch along travel")
+    across = positive_mm(row["across_pitch_mm"], "Mounting pitch across travel")
+    hole = positive_mm(row["hole_core_mm"], "Mounting thread core diameter")
+    half_wall = (width - across) / 2
+    if not clearance < rail_height < height or not rail_width + hole < across < width - hole:
+        raise ValueError("The rail channel and mounting holes must fit across the block")
+    if not hole < along < length - hole:
+        raise ValueError("The mounting holes must fit along the block")
+    wall = positive_mm(row.get("mounting_edge_mm", half_wall), "Mounting row edge offset")
+    if not math.isclose(wall, half_wall, abs_tol=0.01):
+        raise ValueError("The block requires symmetric mounting rows")
+    script = (
+        'units("mm")\n'
+        f"component = box({length}, {width}, {height - clearance}, z0={clearance})"
+        f" | cut(box({length + 2}, {rail_width}, {rail_height + 1}, z0=-1))"
+    )
+    for x in (-along / 2, along / 2):
+        for y in (-across / 2, across / 2):
+            script += f" | cut(cyl({hole / 2}, {height + 2}, segs=48, z0=-1) | move({x},{y},0))"
+    result.update(length_mm=length, width_mm=width, height_mm=height, underside_height_mm=clearance,
+                  rail_width_mm=rail_width, rail_height_mm=rail_height,
+                  along_pitch_mm=along, across_pitch_mm=across, hole_core_mm=hole,
+                  mounting_thread=row["mounting_thread"],
+                  datum="Rail mounting plane Z = 0 mm, block centered in X and Y",
+                  representation="Guide block installation envelope with rail channel and smooth mounting cores")
+    return script + "\n", result
+
+
 def bearing_roller(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -1124,6 +1163,7 @@ def main():
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES,),
         "guide-rail": (GUIDE_RAIL_SERIES,),
+        "guide-block": (GUIDE_BLOCK_SERIES,),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,

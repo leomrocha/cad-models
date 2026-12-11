@@ -254,3 +254,7 @@ Generated one THK LM20UU mounting envelope. IFC readback verified its Ø20 mm sh
 ### Item 4.4 continuation. Top-mounted guide rail
 
 Generated one 180 mm HGR15R representative and used a separate 132 mm minimum-length output for verification. Both closed IFC meshes retained their 15 × 15 mm section, three Ø4.5 mm clearance holes, Ø7.5 mm counterbores 5.3 mm deep and 60 mm pitch. The symmetric end margins changed from 30 to 6 mm. Each allowed cut length uses the largest symmetric hole count that fits the documented margins. The rectangular rail envelope preserves the mounting dimensions. Raceways need a detailed section drawing. [HIWIN assembly instructions, §12.4.1](https://www.hiwin.pl/medias/sys_master/hiwinDocumentMedia/h9e/h99/14745346342942/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true#page=90)
+
+### Item 4.4 continuation. Flanged linear guide block
+
+Generated one HGW15CC envelope aligned with the HGR15R rail mounting plane. IFC readback verified a closed mesh with a 61.4 × 47 mm footprint, 24 mm installed height, 4.3 mm underside height, matching 15 mm rail channel and four holes on a 30 × 38 mm pattern. The M5 mounting interfaces use selected Ø4.2 mm smooth cores. The CAD is an installation envelope with a simplified exterior. [HIWIN HGW/QHW guide block dimensions](https://www.hiwin.pl/medias/sys_master/hiwinDocumentMedia/h9e/h99/14745346342942/HIWIN%20ASSEMBLY%20INSTRUCTIONS%20LINEAR%20GUIDEWAY/HIWIN-ASSEMBLY-INSTRUCTIONS-LINEAR-GUIDEWAY.PDF?attachment=true#page=76)
