@@ -81,6 +81,7 @@ STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
+SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
@@ -113,7 +114,7 @@ ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
     "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail", "staple",
-    "wood-screw",
+    "wood-screw", "shear-stud",
 )
 
 
@@ -532,6 +533,25 @@ def bent_anchor_rod(result, length, thread_length, radius, thread_radius, hook_l
         f"component = sweep({section}, {path})"
         f" | union(cyl({thread_radius}, {thread_length + overlap}, segs=64, z0={shoulder - overlap}))\n"
     ), result
+
+
+def shear_stud(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    check_length(row, size, length, "mm")
+    shank = positive_mm(row["diameter_mm"], "Stud diameter") / 2
+    head = positive_mm(row["head_diameter_mm"], "Head diameter") / 2
+    thickness = positive_mm(row["head_height_mm"], "Head thickness")
+    collar = positive_mm(row["collar_diameter_mm"], "Approximate weld collar diameter") / 2
+    collar_height = positive_mm(row["collar_height_mm"], "Approximate weld collar height")
+    if not shank < min(head, collar) or collar_height + thickness >= length:
+        raise ValueError("The head and weld collar must leave a straight stud shank")
+    shoulder = length - thickness
+    profile = [(collar, 0), (shank, collar_height), (shank, shoulder), (head, shoulder), (head, length)]
+    result.update(length_mm=length, diameter_mm=2 * shank, head_diameter_mm=2 * head, head_height_mm=thickness,
+                  collar_diameter_mm=2 * collar, collar_height_mm=collar_height, material=row["material"],
+                  datum="Steel plate contact plane Z = 0 mm, head top at the installed length",
+                  representation="Installed headed shear stud with a simplified conical weld collar")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
 def pin_component(dimensions, size, length, standard):
@@ -2192,6 +2212,7 @@ def main():
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
+        "shear-stud": (SHEAR_STUD_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
@@ -2294,6 +2315,8 @@ def main():
                     build = pin_component
                 elif args.command in ROLLER_COMMANDS:
                     build = bearing_roller
+                elif args.command == "shear-stud":
+                    build = shear_stud
                 elif args.command == "parallel-key":
                     build = parallel_key
                 elif args.command == "guide-rail":

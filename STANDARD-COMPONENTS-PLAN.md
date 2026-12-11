@@ -424,3 +424,7 @@ The staged catalogue contains 99 proposals, comprising 95 additions and four cha
 ### Item 4.6 continuation. Heavy hex headed anchor rod
 
 Generated one ASTM F1554 Grade 36, 3/4–10 UNC heavy hex headed anchor rod. The 18 in representative has a 4 in projecting thread region. The 24 in check uses a 5 in thread region. IFC readback verified both under-head lengths, the bearing datum, body and pitch-diameter regions, and the 1.231 in width across flats and 0.469 in head height. The model uses a sharp-edged head and a smooth thread envelope. [ASTM F1554-20 section 10.7](https://store.astm.org/standards/f1554), [ASME B18.2.1-2010 Table 3](https://ssmalloys.com/wp-content/uploads/2024/10/ASME-B18.2.1.pdf#page=16)
+
+### Item 4.6 continuation. Installed SD1 shear stud
+
+Generated one Ø22 × 125 mm installed SD1 stud with a Ø35 × 10 mm head and an approximate Ø29 × 6 mm conical weld collar. The local recipe covers 36 diameter and length combinations in the reviewed Bolte steel series. IFC readback verified closed geometry, the installed length measured from the plate contact plane to the head top, head and shank dimensions, and the collar at the representative and two additional selections. The model represents the stud after welding. The collar profile is simplified and the plate is a separate component. [ISO 13918:2017](https://www.iso.org/standard/67251.html), [Bolte SD1 technical dimensions](https://www.bolte.gmbh/download/Welding_studs_drawn_arc_ceramic_ferrule.pdf#page=9), [ETA-11/0120](https://www.dibt.de/en/service/approval-download/detail/eta-110120)
