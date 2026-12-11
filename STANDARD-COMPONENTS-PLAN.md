@@ -175,3 +175,7 @@ Generated one M5 × 20 mm type Z representative from [ISO 7045:2011](https://www
 ### Item 4.3. Hardened parallel dowel pin
 
 Generated one type A Ø6 × 30 mm representative from [ISO 8734:1997](https://www.iso.org/standard/20002.html). IFC readback verified the closed geometry, 6 mm nominal shank diameter, 30 mm end-to-end length, and 1.2 mm chamfers at 15° to the pin axis. The m6 tolerance designation is input metadata. The preview, regeneration companion and intake draft passed their local checks.
+
+### Item 4.3 continuation. Taper pin
+
+Generated one type A Ø6 × 30 mm [ISO 2339:1986](https://www.iso.org/standard/7174.html) representative. IFC readback measured the 30 mm tip-to-tip length, 0.8 mm crown allowances, 6.000 mm and 6.568 mm cone shoulder diameters, and a 1:50 diameter taper. Each crown uses a spherical envelope that joins its cone shoulder and end datum.
