@@ -1296,3 +1296,13 @@ The `steel-tube` command now generates all 142 square hollow sections in EN 1021
 ### Item 5 continuation. EN 10219-2 square hollow section catalogue verification
 
 The staged catalogue contains 173 proposals. All 173 representative IFC hashes matched. The combined geometry audit covers 173 representatives and 9073 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 173 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add cold-formed rectangular hollow steel sections
+
+Use all EN 10219-2:2019 Table B.3 rectangular side and wall combinations. Reuse the Annex A.3 calculation corner radii and check the printed width and thickness values against the theoretical area. Use one representative to show the distinctly rounded cold-formed rectangular section. [Annex A.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=15), [Table B.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=32)
+
+The `steel-tube` command now generates all 163 EN 10219-2:2019 Table B.3 rectangular hollow sections, from 40 × 20 through 400 × 300 mm. The draft representative is RHS 150 × 100 × 10 × 240 mm, with 25 mm outside and 15 mm inside radii. Independent IFC readback at 100 and 6500 mm verified both outside sides, wall, corner radii, both end areas, length and closed topology around an open bore for all 163 designations. All nominal areas and theoretical masses were within 0.6% of the rounded table values. [Table B.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=32)
+
+### Item 5 continuation. EN 10219-2 rectangular hollow section catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9399 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
