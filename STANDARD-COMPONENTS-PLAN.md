@@ -1768,3 +1768,9 @@ Sculta IFC readback verified 81 cases across all 27 supported NPS and class pair
 Use the SI 45° and 90° rows in Table 6.1-1 for 27 NPS and class pairs. Preserve the centre-to-bottom dimension and its tolerance, the socket depth and bores, and the body wall. Generate concentric socket collars with a selected circular body bend. Join intersecting outside collars and fill the casting between them at the inside of the bend. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [elbow sketches and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19)
 
 Sculta IFC readback verified 162 nominal and dimensional-boundary cases. Checks covered both end faces, the two socket bottoms, the bore and wall at the bend, volume and closed topology. Stage one NPS 1 Class 3000 90° elbow.
+
+### Item 4.5 continuation. Generate ASME B16.11 equal-end socket-weld tees
+
+Use the SI tee rows in Table 6.1-1 for 27 NPS and class pairs. Preserve the three socket depths and bores, the common centre-to-bottom dimension and its tolerance, and the body wall. Join the cylindrical body bores and taper the outside of each branch to its collar. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [tee sketch and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19)
+
+Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks covered all three end faces and shoulders, socket and body bores, outside dimensions, volume and closed topology. Stage one NPS 1 Class 3000 tee.

@@ -64,6 +64,7 @@ BUTT_WELD_CAP_STANDARD = "ASME B16.9-2024 Table 6.1-10"
 SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
 SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
+SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2809,6 +2810,59 @@ def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None,
         representation="Socket-weld elbow with flat shoulders, selected circular bend and tapered collars",
     )
     return script, mesh, result
+
+
+def socket_weld_tee(dimensions, size, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
+                    center_to_bottom=None):
+    row, result = sourced_row(dimensions, SOCKET_WELD_TEE_STANDARD, size)
+    end = socket_weld_end(row, size, socket_bore, socket_depth, socket_wall)
+    nominal, tolerance = row["center_to_bottom_mm"], row["center_to_bottom_tolerance_mm"]
+    bottom = nominal if center_to_bottom is None else positive_mm(center_to_bottom, "Centre to socket bottom")
+    if not nominal - tolerance <= bottom <= nominal + tolerance:
+        raise ValueError(f"{size} tee centre-to-bottom is {nominal:g} ± {tolerance:g} mm")
+    lower, upper = row["body_bore_range_mm"]
+    body = (lower + upper) / 2 if body_bore is None else positive_mm(body_bore, "Body bore")
+    if not lower <= body <= upper:
+        raise ValueError(f"{size} permits body bores from {lower:g} to {upper:g} mm")
+    body_r, wall = body / 2, row["body_wall_min_mm"]
+    body_outer = body_r + wall
+    depth = end["socket_depth_mm"]
+    entrance = bottom + depth
+    collar, socket_r = end["outside_diameter_mm"] / 2, end["socket_bore_mm"] / 2
+    if not body_r < socket_r < bottom or not body_outer < min(collar, bottom) or collar >= entrance:
+        raise ValueError("The intersecting body bores and outside rims must clear the opposite socket ends")
+    transition = bottom - min(wall, (bottom - body_outer) / 2)
+
+    outer = [(0, collar), (depth, collar), (entrance - transition, body_outer)]
+    inner = [(0, socket_r), (depth + 1, socket_r), (depth + 1, body_r)]
+    run = double_ended_weld_profile(entrance, outer)
+    run_bore = double_ended_weld_profile(entrance + 1, inner)
+    branch = [(0, 0), (body_outer, 0), (body_outer, transition), (collar, bottom),
+              (collar, entrance), (0, entrance)]
+    branch_bore = [(0, 0), (body_r, 0), (body_r, bottom), (socket_r, bottom),
+                   (socket_r, entrance + 1), (0, entrance + 1)]
+    web = ""
+    if collar >= bottom:
+        outline = [(-bottom, 0), (bottom, 0), (bottom, bottom), (-bottom, bottom)]
+        web = f" | union(extrude2d({outline},{-wall / 3},{wall / 3}))"
+    scripts = []
+    for phase in (0, 1.875, .9375):
+        rotation = f"rot(0,0,{phase}) | rot(-90,0,0)"
+        scripts.append(
+            'units("mm")\n'
+            f"component = revolve({run},segs=96) | rot(0,90,0)"
+            f" | union(revolve({branch},segs=96) | {rotation}){web}"
+            f" | cut(revolve({run_bore},segs=96) | rot(0,90,0))"
+            f" | cut(revolve({branch_bore},segs=96) | {rotation})\n"
+        )
+    result.update(
+        **end, body_bore_mm=body, body_bore_range_mm=row["body_bore_range_mm"], body_wall_mm=wall,
+        body_outside_diameter_mm=2 * body_outer, center_to_bottom_mm=bottom, center_to_bottom_nominal_mm=nominal,
+        center_to_bottom_tolerance_mm=tolerance, center_to_end_mm=entrance, joined_collars=bool(web),
+        datum="Run along X and branch along +Y. Socket axes intersect at the origin",
+        representation="Equal socket-weld tee with flat socket shoulders and tapered forged collars",
+    )
+    return tuple(scripts), result
 
 
 def fabric_bar_positions(dimension, pitch, overhangs, radius, label):
@@ -7319,6 +7373,7 @@ def main():
         "socket-weld-coupling": (SOCKET_WELD_COUPLING_STANDARD,),
         "socket-weld-cap": (SOCKET_WELD_CAP_STANDARD,),
         "socket-weld-elbow": (SOCKET_WELD_ELBOW_STANDARD,),
+        "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -7429,7 +7484,7 @@ def main():
         if name == "butt-weld-cap":
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
             component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
-        if name in ("socket-weld-coupling", "socket-weld-cap", "socket-weld-elbow"):
+        if name in ("socket-weld-coupling", "socket-weld-cap", "socket-weld-elbow", "socket-weld-tee"):
             component.add_argument("--socket-bore-mm", type=float, help="Defaults to the socket bore tolerance midpoint")
             component.add_argument("--socket-depth-mm", type=float, help="Defaults to the minimum depth")
             component.add_argument("--socket-wall-mm", type=float, help="Defaults to the minimum average socket wall")
@@ -7439,10 +7494,11 @@ def main():
             component.add_argument("--laying-length-mm", type=float, help="Laying length E or F within the table tolerance")
         if name == "socket-weld-cap":
             component.add_argument("--end-wall-mm", type=float, help="Defaults to the minimum end wall")
-        if name == "socket-weld-elbow":
-            component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
+        if name in ("socket-weld-elbow", "socket-weld-tee"):
             component.add_argument("--body-bore-mm", type=float, help="Defaults to the fitting bore tolerance midpoint")
             component.add_argument("--center-to-bottom-mm", type=float, help="Centre to socket shoulder within table tolerance")
+        if name == "socket-weld-elbow":
+            component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
             component.add_argument("--bend-radius-mm", type=float, help="Optional circular bending radius within the available span")
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
@@ -7602,7 +7658,7 @@ def main():
                            ("socket_bore_range_mm", "socket_depth_min_mm", "socket_wall_average_min_mm", "end_wall_min_mm")}
                     for size, row in dimensions["sizes"].items()
                 }
-            if dimensions["standard"] == SOCKET_WELD_ELBOW_STANDARD:
+            if dimensions["standard"] in (SOCKET_WELD_ELBOW_STANDARD, SOCKET_WELD_TEE_STANDARD):
                 result["sizes"] = {
                     size: {name: row[name] for name in
                            ("socket_bore_range_mm", "body_bore_range_mm", "body_wall_min_mm", "socket_depth_min_mm",
@@ -7745,6 +7801,11 @@ def main():
                 script, obj_mesh, result = socket_weld_elbow(
                     dimensions, args.size, args.angle_deg, args.socket_bore_mm, args.body_bore_mm, args.socket_depth_mm,
                     args.socket_wall_mm, args.center_to_bottom_mm, args.bend_radius_mm,
+                )
+            elif args.command == "socket-weld-tee":
+                script, result = socket_weld_tee(
+                    dimensions, args.size, args.socket_bore_mm, args.body_bore_mm, args.socket_depth_mm,
+                    args.socket_wall_mm, args.center_to_bottom_mm,
                 )
             elif args.command == "clt-panel":
                 script, result = clt_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
