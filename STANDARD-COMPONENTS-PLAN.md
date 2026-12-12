@@ -1186,3 +1186,13 @@ The `steel-open-section` command now generates 230 documented steel angles, incl
 ### Item 5 continuation. EN 10056-1 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6319 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand equal-flange steel tees
+
+Use the EN 10055:1995 technical drawing and size schedule for T30 through T140. Check the stem and flange tapers, the three radii and nominal areas. Connect the existing T50 draft to the tracked recipe. [DIN EN 10055:1995-12](https://www.dinmedia.de/en/standard/din-en-10055/2689665), [Eurometals dimensioned table](https://eurometals-steel.de/images/em_pdfs/EUROMETALS-Catalogue.pdf#page=19)
+
+The `steel-open-section` command now generates all ten sizes in the sourced Eurometals equal-flange tee schedule, from T30 to T140, with a caller-selected cut length. The 300 mm T50 draft regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback verified all ten sizes at 100 and 6500 mm lengths, checking the two 2% slopes, the root, flange toe and stem tip radii and the section areas. The maximum measured area deviation was 0.331% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [Eurometals dimensioned table](https://eurometals-steel.de/images/em_pdfs/EUROMETALS-Catalogue.pdf#page=19)
+
+### Item 5 continuation. EN 10055 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6339 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
