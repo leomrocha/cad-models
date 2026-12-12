@@ -1,0 +1,53 @@
+{
+  "standard": "IEC 60715:2017 Annex A top-hat steel mounting rails",
+  "standard_url": "https://webstore.iec.ch/en/publication/29026",
+  "maximum_stock_length_mm": 2000,
+  "sizes": {
+    "TH 15-5.5": {
+      "width_mm": 15,
+      "height_mm": 5.5,
+      "body_width_mm": 10.5,
+      "wall_mm": 1,
+      "inside_bend_radius_mm": 0.2,
+      "inside_lip_bend_radius_mm": 0.5,
+      "lip_tip_thickness_mm": 1,
+      "lip_taper_angle_deg": null,
+      "source": "IEC 60715:2017 Annex A.2 Figure A.1. The model selects the largest stated inside bend radii and nominal 1 mm wall.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_406610.png",
+      "slots": {
+        "12 x 4.2": {
+          "length_mm": 12,
+          "width_mm": 4.2,
+          "pitch_mm": 20,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=15"
+        }
+      }
+    },
+    "TH 35-15 2.3 mm": {
+      "width_mm": 35,
+      "height_mm": 15,
+      "body_width_mm": 24,
+      "wall_mm": 2.3,
+      "inside_bend_radius_mm": 1.2,
+      "lip_tip_thickness_mm": 1,
+      "lip_taper_angle_deg": 15,
+      "continuous_lip_taper": true,
+      "source": "IEC 60715:2017 Annex A.3 Figure A.3, with the Phoenix Contact 1201798 nominal 2.3 mm web.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_637996.png",
+      "product_drawing_url": "https://datasheet.ersaelectronics.com/static/datasheets/phoenix-contact/phoenix-contact-1201798.pdf#page=3",
+      "slots": {}
+    },
+    "TH 75-25": {
+      "width_mm": 75,
+      "height_mm": 25,
+      "body_width_mm": 50,
+      "wall_mm": 3,
+      "inside_bend_radius_mm": 3,
+      "lip_tip_thickness_mm": 3,
+      "lip_taper_angle_deg": null,
+      "source": "IEC 60715:2017 Annex A.4 Figure A.5.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_460173.png",
+      "slots": {}
+    }
+  }
+}

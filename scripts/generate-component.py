@@ -156,6 +156,7 @@ BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
 DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
+IEC_TOP_HAT_RAIL_SERIES = "IEC 60715:2017 Annex A top-hat steel mounting rails"
 C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
@@ -3399,26 +3400,36 @@ def top_hat_rail_outline(row):
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
     inner_bend = row["inside_bend_radius_mm"]
     outer_bend = inner_bend + wall
+    lip_bend = row.get("inside_lip_bend_radius_mm", inner_bend)
     tip_height = height - row["lip_tip_thickness_mm"]
     underside = height - wall
     if row["lip_taper_angle_deg"] is None:
         bevel_vertices, bevel_radii = [], []
     else:
-        rise = tip_height - underside
-        begin = flange - rise / math.tan(math.radians(row["lip_taper_angle_deg"]))
-        bevel_vertices, bevel_radii = [(begin, underside)], [0]
+        slope = math.tan(math.radians(row["lip_taper_angle_deg"]))
+        if row.get("continuous_lip_taper", False):
+            underside = tip_height - (flange - body) * slope
+            bevel_vertices, bevel_radii = [], []
+        else:
+            begin = flange - (tip_height - underside) / slope
+            bevel_vertices, bevel_radii = [(begin, underside)], [0]
     profile = [
         (-flange, height), (wall - body, height), (wall - body, wall), (body - wall, wall),
         (body - wall, height), (flange, height), (flange, tip_height), *bevel_vertices,
         (body, underside), (body, 0), (-body, 0), (-body, underside),
         *((-x, y) for x, y in bevel_vertices), (-flange, tip_height),
     ]
-    radii = [0, outer_bend, inner_bend, inner_bend, outer_bend, 0, 0, *bevel_radii,
-             inner_bend, outer_bend, outer_bend, inner_bend, *bevel_radii, 0]
-    return filleted_outline(profile, radii), dict(
+    radii = [0, lip_bend + wall, inner_bend, inner_bend, lip_bend + wall, 0, 0, *bevel_radii,
+             lip_bend, outer_bend, outer_bend, lip_bend, *bevel_radii, 0]
+    section = dict(
         body_width_mm=2 * body, inside_bend_radius_mm=inner_bend, outside_bend_radius_mm=outer_bend,
         lip_tip_thickness_mm=row["lip_tip_thickness_mm"], lip_taper_angle_deg=row["lip_taper_angle_deg"],
     )
+    if "inside_lip_bend_radius_mm" in row:
+        section.update(inside_lip_bend_radius_mm=lip_bend, outside_lip_bend_radius_mm=lip_bend + wall)
+    if row.get("continuous_lip_taper", False):
+        section["continuous_lip_taper"] = True
+    return filleted_outline(profile, radii), section
 
 
 def channel_rail_side(half_width, opening_edge, height, wall, inner, return_depth):
@@ -3476,7 +3487,10 @@ def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None
             representation = "Steel G 32 mounting rail with staggered lips and optional full mounting slots"
     else:
         outline, section = top_hat_rail_outline(row)
-        representation = "Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots"
+        if standard == DIN_RAIL_SERIES:
+            representation = "Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots"
+        else:
+            representation = "Steel Annex A top-hat mounting rail with rounded bends"
     script = f'extrude2d({outline}, 0, {length})'
     centers = []
     if slot_pattern is None:
@@ -6846,7 +6860,7 @@ def main():
         "clt-panel": (CLT_PANEL_SERIES,),
         "lvl-panel": (LVL_PANEL_SERIES,),
         "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
-        "din-rail": (DIN_RAIL_SERIES, C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES),
+        "din-rail": (DIN_RAIL_SERIES, IEC_TOP_HAT_RAIL_SERIES, C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7138,7 +7152,7 @@ def main():
                                                                          "transverse_diameter_mm", "transverse_pitch_mm")}
                                   for size, row in dimensions["sizes"].items()
                               })
-            if dimensions["standard"] in (DIN_RAIL_SERIES, G_SECTION_RAIL_SERIES):
+            if dimensions["standard"] in (DIN_RAIL_SERIES, IEC_TOP_HAT_RAIL_SERIES, G_SECTION_RAIL_SERIES):
                 result.update(
                     maximum_stock_length_mm=dimensions["maximum_stock_length_mm"],
                     sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "wall_mm", "slots")}

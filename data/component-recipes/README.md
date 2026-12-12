@@ -98,6 +98,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 14374 Metsä Kerto LVL Q-panels](metsa-en14374-kerto-lvl-q-panels.json) | `lvl-panel` | `--size 39 --length-mm 2000 --width-mm 900 --layered` or `--size '21 II-I-II' --length-mm 2400 --width-mm 1200` |
 | [BS 4483:2025 welded reinforcement fabrics](bs4483-2025-welded-fabrics.json) | `welded-reinforcement-fabric` | `--size B785` or `--size B785 --length-mm 4600 --width-mm 2200 --longitudinal-overhangs-mm 112 88` |
 | [IEC 60715 TH 35 manufacturer mounting rails](iec60715-2017-th35-rails.json) | `din-rail` | `--size 'TH 35-7.5' --length-mm 100 --slot-pattern '15 x 6.2'` or `--size 'TH 35-15' --length-mm 2000` |
+| [IEC 60715 Annex A top-hat mounting rails](iec60715-2017-annex-a-top-hat-rails.json) | `din-rail` | `--size 'TH 15-5.5' --length-mm 160 --slot-pattern '12 x 4.2'` or `--size 'TH 35-15 2.3 mm' --length-mm 160` or `--size 'TH 75-25' --length-mm 160` |
 | [IEC 60715 C-section mounting rails](iec60715-2017-c-section-rails.json) | `din-rail` | `--size 'C 40' --length-mm 160` |
 | [IEC 60715 G 32 mounting rails](iec60715-2017-g-section-rails.json) | `din-rail` | `--size 'G 32' --length-mm 100 --slot-pattern '15 x 6.2'` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
