@@ -161,6 +161,7 @@ C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
+OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
 MOUNTED_INSERT_SEAT_CLEARANCE_MM = 0.05
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
@@ -1536,8 +1537,8 @@ def bored_component(dimensions, size, standard, *, washer_form=None):
         return bearing_envelope(dimensions, size, standard)
     if standard == PILLOW_BLOCK_SERIES:
         return pillow_block(dimensions, size)
-    if standard == SQUARE_FLANGED_BEARING_SERIES:
-        return square_flanged_bearing(dimensions, size)
+    if standard in (SQUARE_FLANGED_BEARING_SERIES, OVAL_FLANGED_BEARING_SERIES):
+        return flanged_bearing(dimensions, size, standard)
     if standard == WRAPPED_BUSH_STANDARD:
         return wrapped_bush(dimensions, size, standard)
     if standard == COUNTERSUNK_WASHER_DRAWING:
@@ -2759,10 +2760,22 @@ def pillow_block(dimensions, size):
     return script, result
 
 
-def square_flanged_bearing(dimensions, size):
-    row, result = sourced_row(dimensions, SQUARE_FLANGED_BEARING_SERIES, size)
+def oval_flange_outline(half_spacing, lobe_radius, ear_radius):
+    a = math.acos((lobe_radius - ear_radius) / half_spacing)
+    arcs = [
+        (half_spacing, ear_radius, -a, a),
+        (0, lobe_radius, a, math.pi - a),
+        (-half_spacing, ear_radius, math.pi - a, math.pi + a),
+        (0, lobe_radius, math.pi + a, 2 * math.pi - a),
+    ]
+    return [(x + r * math.cos(angle), r * math.sin(angle)) for x, r, start, end in arcs
+            for angle in (start + (end - start) * i / 32 for i in range(33))]
+
+
+def flanged_bearing(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
     bearing = dimensions["insert_bearings"][row["insert_bearing"]]
-    side, spacing, hole_diameter = (row[k] for k in ("flange_side_mm", "bolt_centres_mm", "bolt_hole_diameter_mm"))
+    spacing, hole_diameter = (row[k] for k in ("bolt_centres_mm", "bolt_hole_diameter_mm"))
     housing_depth, plate_depth = (row[k] for k in ("housing_depth_mm", "flange_thickness_mm"))
     recess_radius, recess_depth = row["mounting_recess_diameter_mm"] / 2, dimensions["mounting_recess_depth_mm"]
     bore, locking_face = row["bore_mm"], row["locking_face_from_mount_mm"]
@@ -2771,21 +2784,33 @@ def square_flanged_bearing(dimensions, size):
     outer_r = bearing["outer_ring_diameter_mm"] / 2
     inner_r = bearing["inner_ring_diameter_mm"] / 2
     hole_radius, half_spacing = hole_diameter / 2, spacing / 2
-    corner = (side - spacing) / 2
+    if standard == SQUARE_FLANGED_BEARING_SERIES:
+        width = row["flange_side_mm"]
+        corner = (width - spacing) / 2
+        flange = rounded_rectangle(width, width, corner)
+        cut_centers = [(x, y, 0) for x in (-half_spacing, half_spacing) for y in (-half_spacing, half_spacing)]
+        bolt_inner_r = math.sqrt(2) * half_spacing - hole_radius
+        form = "square flange"
+        holes = "four"
+    else:
+        width = row["flange_width_mm"]
+        corner = (row["flange_length_mm"] - spacing) / 2
+        flange = oval_flange_outline(half_spacing, width / 2, corner)
+        cut_centers = [(-half_spacing, 0, 0), (half_spacing, 0, 0)]
+        bolt_inner_r = half_spacing - hole_radius
+        form = "oval flange"
+        holes = "two"
     seat_gap = MOUNTED_INSERT_SEAT_CLEARANCE_MM
-    bolt_inner_r = math.sqrt(2) * half_spacing - hole_radius
     if not (0 < hole_radius < corner and 0 < recess_depth < plate_depth < housing_depth < locking_face
             and 0 < bore / 2 < inner_r < outer_r
             and recess_depth + half_outer < seat_axis < housing_depth - half_outer
             and outer_r + seat_gap < recess_radius < bolt_inner_r):
         raise ValueError(f"{size} has incompatible housing, bolt or insert dimensions")
 
-    hub_base_r = min(side / 2 - .25, bolt_inner_r - .5, recess_radius + plate_depth / 5)
+    hub_base_r = min(width / 2 - .25, bolt_inner_r - .5, recess_radius + plate_depth / 5)
     hub_front_r = min(hub_base_r, outer_r + plate_depth * .4)
     housing_front = [(hub_base_r, plate_depth * .75), (hub_base_r, plate_depth), (hub_front_r, housing_depth)]
-    flange = rounded_rectangle(side, side, corner)
     seat, insert = mounted_insert_shapes(bearing, bore, -housing_depth, housing_depth)
-    cut_centers = [(x, y, 0) for x in (-half_spacing, half_spacing) for y in (-half_spacing, half_spacing)]
     axis = f" | move(0,0,{seat_axis})"
     script = (
         'units("mm")\n'
@@ -2801,7 +2826,7 @@ def square_flanged_bearing(dimensions, size):
     result.update(
         insert_source_url=bearing["source_url"], seat_radial_clearance_mm=seat_gap, seat_axis_from_mount_mm=seat_axis,
         mounting_recess_depth_mm=recess_depth, datum="Mounting face Z = 0 mm, shaft on Z, locking face toward +Z",
-        representation="Cast square flange and sealed bearing insert fit envelopes with four mounting holes",
+        representation=f"Cast {form} and sealed bearing insert fit envelopes with {holes} mounting holes",
         detail="Selected casting silhouette and 0.05 mm radial seat clearance. The insert combines the ring envelopes.",
     )
     return script, result
@@ -6967,6 +6992,7 @@ def main():
         "bearing-envelope": BEARING_STANDARDS,
         "pillow-block": (PILLOW_BLOCK_SERIES,),
         "square-flanged-bearing": (SQUARE_FLANGED_BEARING_SERIES,),
+        "oval-flanged-bearing": (OVAL_FLANGED_BEARING_SERIES,),
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES,
