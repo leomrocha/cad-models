@@ -60,6 +60,7 @@ STRAIGHT_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Tee"
 STRAIGHT_CROSS_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Cross"
 REDUCING_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-8 Reducing Outlet Tee"
 BUTT_WELD_REDUCER_STANDARD = "ASME B16.9-2024 Table 6.1-11"
+BUTT_WELD_CAP_STANDARD = "ASME B16.9-2024 Table 6.1-10"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2540,6 +2541,56 @@ def butt_weld_reducer(dimensions, size, large_wall, small_wall=None, alignment="
         for c, s in ring
     ]
     return None, "".join(vertices + annular_ring_faces(len(stations), sides)), result
+
+
+def butt_weld_cap(dimensions, size, wall, length=None):
+    row, result = sourced_row(dimensions, BUTT_WELD_CAP_STANDARD, size)
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
+    wall = positive_mm(wall, "Nominal wall thickness")
+    inner = outer - wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+    above_limit = wall > row["wall_limit_mm"]
+    field = "length_above_limit_mm" if above_limit else "length_at_or_below_limit_mm"
+    tabulated_length = row[field]
+    if tabulated_length is None:
+        if length is None:
+            raise ValueError(f"NPS {size} at this wall thickness requires an agreed --length-mm")
+        length = positive_mm(length, "Agreed cap length")
+    else:
+        if length is not None:
+            raise ValueError(f"NPS {size} at this wall thickness has a tabulated length of {tabulated_length:g} mm")
+        length = tabulated_length
+
+    weld, angles, root = weld_end_profile(inner, outer, wall)
+    inner_depth = inner / 2
+    skirt = length - wall - inner_depth
+    if skirt <= weld[-1][0]:
+        raise ValueError("The length must leave room for the ellipsoidal crown and weld end")
+
+    inner_crown, outer_crown = [], []
+    for i in range(48):
+        angle = math.pi * i / 96
+        cosine, sine = math.cos(angle), math.sin(angle)
+        r, z = inner * cosine, skirt + inner_depth * sine
+        scale = math.hypot(cosine / inner, sine / inner_depth)
+        inner_crown.append((r, z))
+        outer_crown.append((r + wall * cosine / inner / scale, z + wall * sine / inner_depth / scale))
+    inner_crown.append((0, length - wall))
+    outer_crown.append((0, length))
+    profile = ([(radius, depth) for depth, radius in weld]
+               + outer_crown + list(reversed(inner_crown)) + [(inner, 0), (weld[0][1], 0)])
+    result.update(
+        nps=size, length_mm=length, tabulated_length_mm=tabulated_length, wall_limit_mm=row["wall_limit_mm"],
+        above_tabulated_wall_limit=above_limit, agreed_length=tabulated_length is None,
+        outside_diameter_at_bevel_mm=2 * outer, bore_mm=2 * inner, wall_thickness_mm=wall,
+        skirt_length_mm=skirt, inner_crown_depth_mm=inner_depth, head_profile_source_url=dimensions["head_profile_source_url"],
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        weld_end_angles_deg=angles, root_face_mm=root, weld_end_depth_mm=weld[-1][0],
+        datum="Open weld end at Z = 0 mm and crown along +Z",
+        representation="Nominal end cap with a 2:1 ellipsoidal inner head and a normal wall offset",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6589,6 +6640,7 @@ def main():
         "butt-weld-tee": (STRAIGHT_TEE_STANDARD, REDUCING_TEE_STANDARD),
         "butt-weld-cross": (STRAIGHT_CROSS_STANDARD,),
         "butt-weld-reducer": (BUTT_WELD_REDUCER_STANDARD,),
+        "butt-weld-cap": (BUTT_WELD_CAP_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6696,6 +6748,9 @@ def main():
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal large-end wall thickness")
             component.add_argument("--small-wall-mm", type=float, help="Defaults to the large-end wall thickness")
             component.add_argument("--alignment", choices=("concentric", "eccentric"), default="concentric")
+        if name == "butt-weld-cap":
+            component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
+            component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6766,7 +6821,8 @@ def main():
                                                    "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm",
                                                    "center_to_end_mm", "center_to_center_mm", "back_to_face_mm",
                                                    "run_center_to_end_mm", "outlet_center_to_end_mm",
-                                                   "outlet_length_recommended_only", "end_to_end_mm")
+                                                   "outlet_length_recommended_only", "end_to_end_mm", "wall_limit_mm",
+                                                   "length_at_or_below_limit_mm", "length_above_limit_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6911,6 +6967,8 @@ def main():
             elif args.command == "butt-weld-reducer":
                 script, obj_mesh, result = butt_weld_reducer(dimensions, args.size, args.wall_mm,
                                                             args.small_wall_mm, args.alignment)
+            elif args.command == "butt-weld-cap":
+                script, result = butt_weld_cap(dimensions, args.size, args.wall_mm, args.length_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
