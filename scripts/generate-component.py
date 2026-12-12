@@ -164,6 +164,7 @@ DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
 IEC_TOP_HAT_RAIL_SERIES = "IEC 60715:2017 Annex A top-hat steel mounting rails"
 C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
+DRYWALL_STUD_SERIES = "EN 14195:2014 MFO CW cold-formed drywall studs"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -3858,6 +3859,66 @@ def filleted_outline(vertices, radii):
     return profile
 
 
+def formed_strip_outline(centerline, thickness, inside_radii):
+    half_wall = thickness / 2
+    normals = []
+    for (x0, y0), (x1, y1) in zip(centerline, centerline[1:]):
+        length = math.hypot(x1-x0, y1-y0)
+        normals.append(((y0-y1)/length, (x1-x0)/length))
+    left, right, left_radii, right_radii = [], [], [], []
+    for (x, y), before, after, radius in zip(centerline, [normals[0], *normals],
+                                             [*normals, normals[-1]], inside_radii, strict=True):
+        scale = half_wall / (1 + before[0]*after[0] + before[1]*after[1])
+        dx, dy = scale*(before[0]+after[0]), scale*(before[1]+after[1])
+        left.append((x+dx, y+dy))
+        right.append((x-dx, y-dy))
+        turn = before[0]*after[1] - before[1]*after[0]
+        left_radii.append(radius + thickness if turn < 0 else radius)
+        right_radii.append(radius + thickness if turn > 0 else radius)
+    return filleted_outline(left + right[::-1], left_radii + right_radii[::-1])
+
+
+def drywall_web(width, thickness, rib_offset, rib_width, rib_height):
+    xlo, xhi = -width/2 + thickness/2, width/2 - thickness/2
+    baseline = thickness/2
+    ramp = rib_height
+    start = -width/2 + rib_offset
+    near = [(start, baseline), (start+ramp, baseline+rib_height),
+            (start+rib_width-ramp, baseline+rib_height), (start+rib_width, baseline)]
+    return [(xlo, baseline), *near, *((-x, y) for x, y in reversed(near)), (xhi, baseline)]
+
+
+def drywall_stud(dimensions, size, length, thickness=None):
+    row, result = sourced_row(dimensions, DRYWALL_STUD_SERIES, size)
+    length = positive_mm(length, "Stud cut length")
+    if length > max(row["stock_lengths_mm"]):
+        raise ValueError(f"{size} permits cut lengths up to {max(row['stock_lengths_mm']):g} mm")
+    minimum, maximum = dimensions["thickness_range_mm"]
+    thickness = maximum if thickness is None else positive_mm(thickness, "Sheet thickness")
+    if not minimum <= thickness <= maximum:
+        raise ValueError(f"{size} requires sheet thickness between {minimum:g} and {maximum:g} mm")
+    width, lh, rh, lip = (row[k] for k in ("width_mm", "left_flange_mm", "right_flange_mm", "lip_mm"))
+    rib_offset, rib_width, rib_height = (row[k] for k in ("rib_toe_offset_mm", "rib_width_mm", "rib_height_mm"))
+    web = drywall_web(width, thickness, rib_offset, rib_width, rib_height)
+    left_h, right_h = lh-thickness/2, rh-thickness/2
+    centerline = [
+        (-width/2+lip, left_h), (web[0][0], left_h), *web,
+        (web[-1][0], right_h), (width/2-lip, right_h),
+    ]
+    bend, rib_bend = dimensions["inside_bend_radius_mm"], dimensions["rib_inside_bend_radius_mm"]
+    radii = [0, bend, bend, *([rib_bend] * (len(web)-2)), bend, bend, 0]
+    profile = formed_strip_outline(centerline, thickness, radii)
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update(
+        length_mm=length, thickness_mm=thickness, thickness_range_mm=dimensions["thickness_range_mm"],
+        inside_bend_radius_mm=bend, rib_inside_bend_radius_mm=rib_bend,
+        datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
+        representation="CW light-gauge steel stud fit section with unequal flanges, return lips and two web ribs",
+        detail="Bend radii and rib ramp spans are selected for the fit model. The CAD uses smooth flanges and an unpunched web.",
+    )
+    return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
+
+
 def top_hat_rail_outline(row):
     flange, height = row["width_mm"] / 2, row["height_mm"]
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
@@ -7329,6 +7390,7 @@ def main():
         "lvl-panel": (LVL_PANEL_SERIES,),
         "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
         "din-rail": (DIN_RAIL_SERIES, IEC_TOP_HAT_RAIL_SERIES, C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES),
+        "drywall-stud": (DRYWALL_STUD_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7522,6 +7584,9 @@ def main():
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--slot-pattern", help="Mounting slot length x width from the recipe")
             component.add_argument("--first-slot-center-mm", type=float, help="Defaults to a centred slot pattern")
+        if name == "drywall-stud":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7652,6 +7717,13 @@ def main():
                     maximum_cut_length_mm=dimensions["maximum_cut_length_mm"],
                     sizes={size: {name: row[name] for name in
                                   ("width_mm", "height_mm", "wall_mm", "opening_mm", "return_depth_mm")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == DRYWALL_STUD_SERIES:
+                result.update(
+                    thickness_range_mm=dimensions["thickness_range_mm"],
+                    sizes={size: {name: row[name] for name in
+                                  ("width_mm", "left_flange_mm", "right_flange_mm", "lip_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -7826,6 +7898,8 @@ def main():
             elif args.command == "din-rail":
                 script, result = din_rail(dimensions, args.size, args.length_mm,
                                           args.slot_pattern, args.first_slot_center_mm)
+            elif args.command == "drywall-stud":
+                script, result = drywall_stud(dimensions, args.size, args.length_mm, args.thickness_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

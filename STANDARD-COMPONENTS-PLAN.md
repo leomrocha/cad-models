@@ -1780,3 +1780,9 @@ Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks c
 Use the SI cross rows in Table 6.1-1 for 27 NPS and class pairs. Use equal socket and body dimensions on all four arms, perpendicular run axes, the specified centre-to-bottom tolerance and the selected outside collar transition. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [cross sketch and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19)
 
 Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks covered all four sockets, cylindrical bore intersections, body walls, outside dimensions, volume and closed topology. Stage one NPS 1 Class 3000 cross.
+
+### Item 4.5 continuation. Generate EN 14195 MFO CW drywall studs
+
+Use the dimensioned MFO 1S and 1E CW sections in nominal widths 50, 75 and 100 mm. Generate the 48.8, 73.8 and 98.8 mm web envelopes, unequal flange heights, 6 mm return lips and two 1.5 mm web ribs. Accept 0.50 to 0.60 mm sheet and cuts up to 4000 mm. Use selected bend radii and rib ramps with smooth flange surfaces and an unpunched web. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO 1S CW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=5), [MFO 1E CW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=7)
+
+Sculta IFC readback verified 55 configurations. Checks covered the flange levels, return lips, rib heights and positions, sheet wall, cut faces, volume and closed topology. Stage one 160 mm cut of MFO 1S C75.

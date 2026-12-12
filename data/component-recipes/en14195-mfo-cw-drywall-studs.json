@@ -1,0 +1,120 @@
+{
+  "standard": "EN 14195:2014 MFO CW cold-formed drywall studs",
+  "standard_url": "https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992",
+  "thickness_range_mm": [
+    0.5,
+    0.6
+  ],
+  "inside_bend_radius_mm": 0.6,
+  "rib_inside_bend_radius_mm": 0.25,
+  "sizes": {
+    "1S C50": {
+      "nominal_width_mm": 50,
+      "width_mm": 48.8,
+      "left_flange_mm": 50,
+      "right_flange_mm": 48,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S C50 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=5"
+    },
+    "1S C75": {
+      "nominal_width_mm": 75,
+      "width_mm": 73.8,
+      "left_flange_mm": 50,
+      "right_flange_mm": 48,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S C75 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=5"
+    },
+    "1S C100": {
+      "nominal_width_mm": 100,
+      "width_mm": 98.8,
+      "left_flange_mm": 50,
+      "right_flange_mm": 48,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S C100 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=5"
+    },
+    "1E C50": {
+      "nominal_width_mm": 50,
+      "width_mm": 48.8,
+      "left_flange_mm": 40,
+      "right_flange_mm": 38,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E C50 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=7"
+    },
+    "1E C75": {
+      "nominal_width_mm": 75,
+      "width_mm": 73.8,
+      "left_flange_mm": 40,
+      "right_flange_mm": 38,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E C75 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=7"
+    },
+    "1E C100": {
+      "nominal_width_mm": 100,
+      "width_mm": 98.8,
+      "left_flange_mm": 40,
+      "right_flange_mm": 38,
+      "lip_mm": 6,
+      "rib_toe_offset_mm": 9,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        3500,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E C100 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=7"
+    }
+  }
+}
