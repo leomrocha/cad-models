@@ -870,3 +870,13 @@ The staged catalogue contains 150 proposals, comprising 146 additions and four i
 ### Item 4.7 continuation. Floating aircraft nutplate source review
 
 The next component is the MS21075 low-height two-lug floating nutplate. Review the public revision H drawing for the rivet pitch, mounting-hole options, joint float and assembled envelope. Use one catalogue representative, with cage and captive nut geometry controlled by the drawing and explicit CAD selections. [MS21075 revision H drawing and Table I](https://www.fastenerz.com/specs/ms21075.pdf#page=1)
+
+### Item 4.7 continuation. MS21075 floating aircraft nutplate
+
+The `floating-nutplate` command implements the public MS21075 revision H drawing. Its tracked recipe covers 24 designations across six thread sizes and both eyelet and dry-film lubricant states. The single MS21075L3N catalogue draft has separate cage and captive nut solids, a 0.500 in rivet pitch, a 0.250 in overall height and a smooth 10-32 fit bore. Optional eyelets are exported as two additional solids. The float arguments position the nut within 0.020 in of the cage centre. The cage rails, nut contour and eyelet wall dimensions are CAD selections. Independent IFC readback verified all 24 centred designations and 24 offset cases, including mounting interfaces, relief bore, eyelet height, clearance and assembly envelope. The CLI rejected a 0.021 in offset before writing output. The recipe uses revision H geometry. NASM21075 superseded that drawing. [MS21075 revision H drawing](https://www.fastenerz.com/specs/ms21075.pdf#page=1), [Float and designation rules](https://www.fastenerz.com/specs/ms21075.pdf#page=2), [Checked recipe](data/component-recipes/ms21075h.json)
+
+The next aerospace component is the one-lug floating nutplate under MS21061. Obtain the public drawing and check its asymmetric cage, single mounting hole and float limits before reusing the captured-nut geometry. [DLA NASM21061 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=206393)
+
+### Item 5 continuation. MS21075 catalogue verification
+
+The staged catalogue contains 151 proposals, comprising 147 additions and four improvements to existing records. The combined geometry audit covers 151 representatives and 1114 variants. All 150 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 151 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
