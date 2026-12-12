@@ -1206,3 +1206,13 @@ The `steel-bar` command now generates the 58 preferred EN 10060:2003 round diame
 ### Item 5 continuation. EN 10060 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6493 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand square steel bars
+
+Use EN 10059:2003 preferred section sizes and corner-radius limits. Add an optional rounded longitudinal corner profile with a validated radius. Verify the square side, cut length and area, and retain the existing square bar representative. [DIN EN 10059:2004-02](https://www.dinmedia.de/en/standard/din-en-10059/63765814), [Preferred sizes](https://apex-metal.ru/gost/sort/EN_10059-2003.pdf#page=7), [Corner radii and side deviations](https://bssa.org.uk/bssa_articles/tolerances-to-bs-en-10059-for-hot-rolled-square-stainless-steel-bars/)
+
+The `steel-bar` command now generates all 33 EN 10059:2003 square bar sizes from 8 to 150 mm. The user can set the cut length and select `--corner-radius-mm` up to the limit for the specified square side. The existing 20 mm square × 160 mm draft keeps its nominal square geometry and original IFC and preview bytes. Independent IFC readback verified all 33 sizes with sharp corners and with two rounded-corner settings at 100 and 6500 mm lengths. It verified the side, radius, end area and mass from the nominal area. The command rejected a radius above the source limit before export, and the previous steel bar recipes retained their scripts and receipts. [EN 10059 dimensions](https://apex-metal.ru/gost/sort/EN_10059-2003.pdf#page=7), [Corner radii](https://bssa.org.uk/bssa_articles/tolerances-to-bs-en-10059-for-hot-rolled-square-stainless-steel-bars/)
+
+### Item 5 continuation. EN 10059 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6625 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

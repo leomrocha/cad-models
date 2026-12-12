@@ -2003,7 +2003,7 @@ def guide_block(dimensions, size, standard):
     return script + "\n", result
 
 
-def steel_bar(dimensions, size, length, standard):
+def steel_bar(dimensions, size, length, standard, *, corner_radius=None):
     if standard == ROUND_BAR_STANDARD and "extended_diameters" in dimensions:
         diameter = positive_mm(float(size), "Bar diameter")
         size = str(int(diameter)) if diameter.is_integer() else str(diameter)
@@ -2012,6 +2012,8 @@ def steel_bar(dimensions, size, length, standard):
             row = {**rule["row"], "diameter_mm": diameter}
             dimensions = {**dimensions, "sizes": {size: row}}
     row, result = sourced_row(dimensions, standard, size)
+    if corner_radius is not None and (standard != SQUARE_BAR_STANDARD or "max_corner_radius_mm" not in row):
+        raise ValueError("A corner radius requires an EN 10059 recipe with a verified radius limit")
     if standard == ROUND_BAR_STANDARD:
         diameter = positive_mm(row["diameter_mm"], "Bar diameter")
         shape = f"cyl({diameter / 2}, {length}, segs=96, z0=0)"
@@ -2033,6 +2035,18 @@ def steel_bar(dimensions, size, length, standard):
             raise ValueError("Flat bar thickness cannot exceed the width")
         shape = f"box({width}, {depth}, {length}, z0=0)"
         result.update(width_mm=width, thickness_mm=depth, nominal_area_mm2=width * depth)
+        if is_square and "max_corner_radius_mm" in row:
+            limit = positive_mm(row["max_corner_radius_mm"], "Maximum corner radius")
+            radius = positive_mm(corner_radius, "Corner radius") if corner_radius else 0
+            if radius > limit or 2 * radius >= width:
+                raise ValueError(f"{size} permits a corner radius from 0 to {limit:g} mm")
+            if radius:
+                profile = rounded_rectangle(width, depth, radius)
+                shape = f"extrude2d({profile}, 0, {length})"
+            result.update(corner_radius_mm=radius, max_corner_radius_mm=limit,
+                          size_deviation_mm=row["size_deviation_mm"],
+                          reference_section_area_mm2=row["reference_section_area_mm2"],
+                          reference_mass_kg_per_m=row["reference_mass_kg_per_m"])
         section = "Square" if is_square else "Flat"
     result.update(length_mm=length, datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{section} hot-rolled steel bar with nominal section and square cut ends")
@@ -4881,6 +4895,8 @@ def main():
                                    help="A for through-hardened steel, B for case-hardened steel, C1 for stainless steel")
         if name == "taper-pin":
             component.add_argument("--pin-type", choices=("A", "B"), help="A for ground or B for turned")
+        if name == "steel-bar":
+            component.add_argument("--corner-radius-mm", type=float, help="Optional longitudinal corner radius for EN 10059")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -5060,6 +5076,9 @@ def main():
             elif args.command == "taper-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                pin_type=args.pin_type)
+            elif args.command == "steel-bar":
+                script, result = steel_bar(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                           corner_radius=args.corner_radius_mm)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
@@ -5080,8 +5099,6 @@ def main():
                     build = parallel_key
                 elif args.command == "guide-rail":
                     build = guide_rail
-                elif args.command == "steel-bar":
-                    build = steel_bar
                 elif args.command in ("steel-tube", "aluminium-tube"):
                     build = stock_tube
                 elif args.command == "steel-open-section":
