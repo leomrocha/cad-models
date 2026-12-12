@@ -2082,6 +2082,11 @@ def rounded_rectangle(width, height, radius):
     return outline
 
 
+def ellipse_outline(width, depth):
+    angles = (2 * math.pi * step / 128 for step in range(128))
+    return [(width / 2 * math.cos(angle), depth / 2 * math.sin(angle)) for angle in angles]
+
+
 def stock_tube(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
     wall = positive_mm(row["wall_mm"], "Nominal wall")
@@ -2095,11 +2100,8 @@ def stock_tube(dimensions, size, length, standard):
             raise ValueError("The tube wall must leave an open bore")
         area = math.pi / 4 * (diameter ** 2 - bore ** 2)
         if steel:
-            angles = [2 * math.pi * step / 128 for step in range(128)]
-            outer_section, inner_section = (
-                [(radius * math.cos(angle), radius * math.sin(angle)) for angle in angles]
-                for radius in (diameter / 2, bore / 2)
-            )
+            outer_section = ellipse_outline(diameter, diameter)
+            inner_section = ellipse_outline(bore, bore)
         else:
             outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
             inner = f"cyl({bore / 2}, {length + 2 * extend}, segs=128, z0={-extend})"
@@ -2137,6 +2139,17 @@ def stock_tube(dimensions, size, length, standard):
         if steel and inner_radius < wall:
             result.update(calculation_inner_radius_mm=wall,
                           calculation_area_mm2=area + (4 - math.pi) * (wall ** 2 - inner_radius ** 2))
+    elif form == "EHS" and steel:
+        width = positive_mm(row["width_mm"], "Tube major axis")
+        depth = positive_mm(row["depth_mm"], "Tube minor axis")
+        if not width > depth > 2 * wall:
+            raise ValueError("An elliptical tube requires distinct axes and room for an open bore")
+        inner_width, inner_depth = width - 2 * wall, depth - 2 * wall
+        outer_section = ellipse_outline(width, depth)
+        inner_section = ellipse_outline(inner_width, inner_depth)
+        area = math.pi / 4 * (width * depth - inner_width * inner_depth)
+        result.update(width_mm=width, depth_mm=depth, bore_width_mm=inner_width, bore_depth_mm=inner_depth,
+                      section_definition="EN 10210-2:2019 Annex A.4 nested ellipses with the major axis along X")
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
     material = "Hot-finished steel" if steel else "Extruded aluminium"

@@ -1266,3 +1266,13 @@ The `steel-tube` command now generates all 171 rectangular hollow sections liste
 ### Item 5 continuation. EN 10210-2 rectangular hollow section catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 8263 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add hot-finished elliptical hollow steel sections
+
+Use all Table B.4 major-axis, minor-axis and wall-thickness designations. Generate nested ellipses as specified by the Annex A.4 calculation section, with the wall dimension applied at the axes. Use one 200 × 100 × 8 mm representative and a caller-selected cut length for the full range. Verify the closed hollow geometry, axis dimensions and end-section areas in IFC. [Annex A.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=17), [Table B.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=41), [Table B.4 continuation](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=42)
+
+The `steel-tube` command now generates all 42 Table B.4 elliptical hollow sections, from 120 × 60 to 480 × 240 mm. The draft catalogue has one 200 × 100 × 8 × 240 mm representative. The model uses the Annex A.4 nominal section with an elliptical bore. The nominal wall dimension applies along the two axes. Independent IFC readback at 100 and 6500 mm verified the inside and outside axes, end areas, length and closed topology for all 42 designations. All nominal areas and theoretical masses agreed within 0.6% with the rounded source values. All earlier EN 10210-2 and aluminium tube scripts and geometry metadata matched the preceding implementation. [Annex A.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=17), [Table B.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=41)
+
+### Item 5 continuation. EN 10210-2 elliptical hollow section catalogue verification
+
+The staged catalogue contains 172 proposals. All 172 representative IFC hashes matched. The combined geometry audit covers 172 representatives and 8347 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 172 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
