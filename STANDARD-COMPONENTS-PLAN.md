@@ -402,6 +402,8 @@ The ISO 15977:2002 open-end blind rivet recipe covers 56 nominal diameter and sl
 
 The ISO 15978:2002 recipe adds 39 countersunk variants to the same generator. The nominal 120° cone uses the maximum head diameter and derives a head height within the table limit. Length, blind length and mandrel projection use the top face of the countersunk head. The recipe uses ISO 15978's own grip schedule. [ISO 15978:2002](https://www.iso.org/standard/29620.html) · [Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/29620/c637b1b8b7ad47fa8231131abc5447b7/ISO-15978-2002.pdf#page=6)
 
+The ISO 15979:2002 steel-on-steel rounded-head recipe adds 48 combinations. It uses its own mandrel diameters and grip limits, including the 4 mm schedule that skips 25 mm and lists 30 mm. The shared assembly geometry remains an unset sleeve and mandrel. [ISO 15979:2002](https://www.iso.org/standard/29621.html) · [Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/29621/3a2399937a72462cb7a264c91e11ec6b/ISO-15979-2002.pdf#page=6)
+
 Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent IFC readbacks verified closed annular meshes, the 0.224 in sleeve dimension, Ø0.126 in shank and the Ø0.250 in universal or Ø0.225 in flush head. The receipt records the grip band and mounting hole range. Sleeve opening is selected CAD geometry. Stem, lock collar and set geometry require their own source drawings. [Cherry Aerospace CA-1011, pages 9 and 10](https://www.cherryaerospace.com/docs/catalogs/CA-1011.pdf#page=9)
 
 ### Item 4.7 continuation. Airframe and close-tolerance hex bolts

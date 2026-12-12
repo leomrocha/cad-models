@@ -254,6 +254,7 @@ FLUSH_RIVET_DRAWING = "MS20426L"
 BLIND_RIVET_SERIES = "CherryMAX CA-1011"
 OPEN_BLIND_RIVET_STANDARD = "ISO 15977:2002"
 COUNTERSUNK_BLIND_RIVET_STANDARD = "ISO 15978:2002"
+STEEL_OPEN_BLIND_RIVET_STANDARD = "ISO 15979:2002"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
@@ -9000,7 +9001,7 @@ def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
     bore = stem + 0.01
     if not 0 < stem < bore < shank < head:
         raise ValueError("The mandrel and clearance bore must fit inside the rivet body")
-    if standard == COUNTERSUNK_BLIND_RIVET_STANDARD:
+    if "countersink_angle_deg" in dimensions:
         angle = dimensions["countersink_angle_deg"]
         cone_end = (head - shank) / math.tan(math.radians(angle / 2))
         if not 0 < cone_end <= height or cone_end >= length:
@@ -9036,7 +9037,7 @@ def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
                   mandrel_diameter_mm=2 * stem, mandrel_projection_mm=projection, cad_bore_mm=2 * bore,
                   blind_length_mm=blind_length, maximum_blind_length_mm=blind_length + 1,
                   grip_range_mm=row["grip_ranges_mm"][f"{length:g}"], hole_range_mm=row["hole_range_mm"],
-                  sleeve_material="Aluminium alloy", mandrel_material="Steel",
+                  sleeve_material=dimensions.get("sleeve_material", "Aluminium alloy"), mandrel_material="Steel",
                   datum=datum,
                   representation=f"Unset open-end blind rivet with {head_description} and separate break-pull mandrel")
     return script, result
@@ -11469,7 +11470,8 @@ def main():
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
-        "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD, COUNTERSUNK_BLIND_RIVET_STANDARD),
+        "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD, COUNTERSUNK_BLIND_RIVET_STANDARD,
+                             STEEL_OPEN_BLIND_RIVET_STANDARD),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),

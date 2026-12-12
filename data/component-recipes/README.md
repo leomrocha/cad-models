@@ -19,6 +19,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 10642:2026](iso10642-2026.json) | `countersunk-screw` | `--size M12 --length-mm 70` or `--size M12 --length-mm 70 --fully-threaded` |
 | [ISO 15977:2002](iso15977-2002.json) | `open-blind-rivet` | `--size 4 --length-mm 12` or `--size 4.8 --length-mm 20 --mandrel-projection-mm 31` |
 | [ISO 15978:2002](iso15978-2002.json) | `open-blind-rivet` | `--size 4 --length-mm 12` |
+| [ISO 15979:2002](iso15979-2002.json) | `open-blind-rivet` | `--size 4 --length-mm 30` |
 | [MS20470H](ms20470h.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS20426L](ms20426l.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS16555C](ms16555c.json) | `precision-dowel` | `--size MS16555-29` |
