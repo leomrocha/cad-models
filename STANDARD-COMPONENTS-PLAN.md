@@ -1844,3 +1844,9 @@ Sculta IFC readback verified all 136 flat faces and 134 ring-joint facings. Chec
 ### Item 4.5 continuation. Generate ASME B16.20 Type R ring-joint gaskets
 
 Read all 94 Type R designations in Table RJ-5-1. Generate the 94 octagonal sections and the 70 oval sections where there is a specified oval height. Use the tabulated octagonal corner radii and 23° bevel. Use semicircular ends on the oval section, with the tabulated overall width and height. Compare the gasket and groove designations against ASME B16.5 Table 5 and retain one R-36 octagonal representative. [ASME B16.20:2023](https://www.asme.org/codes-standards/find-codes-standards/b16-20-metallic-gaskets-pipe-flanges?productKey=L03023), [Type R sections and dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=16)
+
+Sculta IFC readback verified all 164 sections for dimensions, corner geometry, volume and closed topology. The 134 linked ASME B16.5 weld-neck configurations matched their groove designations, with a maximum 0.03 mm difference between the two standards' tabulated pitch diameters. Keep one octagonal R-36 gasket for the NPS 4 Class 150 ring-joint flange.
+
+### Item 4.5 continuation. Generate ASME B16.20 Type RX ring-joint gaskets
+
+Use the 41 metric designations in Table RJ-5-3. Form the asymmetric section from the outside bevel height, radial width, nominal flat width, overall height and 23° bevels. Apply the tabulated corner radius. Drill one axial passage at the centre of the face flat on the nine designations with a tabulated hole. Check the asymmetric section, the passage position and diameter, and closed topology. Stage a single RX-88 gasket to show the passage. [Type RX drawing and dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=22)

@@ -47,6 +47,7 @@ V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
+TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
@@ -2384,6 +2385,53 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
                        "with a straight bore and nominal smooth jointing face",
     )
     return tuple(scripts), mesh, result
+
+
+def ring_joint_gasket(dimensions, size, section="octagonal"):
+    row, result = sourced_row(dimensions, TYPE_R_GASKET_STANDARD, size)
+    if section not in ("octagonal", "oval"):
+        raise ValueError("Choose an octagonal or oval Type R section")
+    height = row[f"{section}_height_mm"]
+    if height is None:
+        raise ValueError(f"{size} has no {section} section in Table RJ-5-1")
+    pitch = row["pitch_diameter_mm"]/2
+    half_width = row["radial_width_mm"]/2
+    half_height = height/2
+    inner, outer = pitch-half_width, pitch+half_width
+    if not 0 < inner < outer:
+        raise ValueError("The gasket section must have a positive width and bore")
+    details = {}
+    if section == "octagonal":
+        flat = row["octagonal_flat_width_mm"]
+        corner_radius = row["corner_radius_mm"]
+        bevel = dimensions["bevel_half_angle_deg"]
+        rise = (half_width-flat/2)/math.tan(math.radians(bevel))
+        if not 0 < rise < half_height:
+            raise ValueError("The bevel must leave a straight side between the ends")
+        outer_side = half_height-rise
+        left, right = pitch-flat/2, pitch+flat/2
+        profile = [(left,-half_height), (right,-half_height), (outer,-outer_side), (outer,outer_side),
+                   (right,half_height), (left,half_height), (inner,outer_side), (inner,-outer_side)]
+        profile = filleted_outline(profile, (corner_radius,corner_radius,0,0,corner_radius,corner_radius,0,0))
+        details.update(bevel_half_angle_deg=bevel, nominal_flat_width_mm=flat, corner_radius_mm=corner_radius)
+    else:
+        half_straight = half_height-half_width
+        if half_straight <= 0:
+            raise ValueError("The oval section must have room for both semicircular ends")
+        steps = 48
+        profile = [(pitch+half_width*math.cos(angle), centre+half_width*math.sin(angle))
+                   for start,centre in ((0,half_straight),(math.pi,-half_straight))
+                   for angle in (start+math.pi*i/steps for i in range(steps+1))]
+        details.update(selected_end_radius_mm=half_width)
+    result.update(
+        section=section, pitch_diameter_mm=2*pitch, radial_width_mm=2*half_width, height_mm=height,
+        inside_diameter_mm=2*inner, outside_diameter_mm=2*outer,
+        b16_5_welding_neck_designations=row["b16_5_welding_neck_designations"],
+        datum="Ring axis along Z, section centred on Z = 0 mm",
+        representation=f"Type R metal ring-joint gasket with an {section} section",
+        **details,
+    )
+    return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', result
 
 
 def flat_gasket(dimensions, size, thickness, material=None):
@@ -7837,6 +7885,7 @@ def main():
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
+        "ring-joint-gasket": (TYPE_R_GASKET_STANDARD,),
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
@@ -7951,6 +8000,8 @@ def main():
         if name == "flat-gasket":
             component.add_argument("--thickness-mm", type=float, required=True)
             component.add_argument("--material", help="Optional KLINGERSIL material code")
+        if name == "ring-joint-gasket":
+            component.add_argument("--section", choices=("octagonal", "oval"), default="octagonal")
         if name == "butt-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
         if name in ("butt-weld-elbow", "butt-weld-return", "butt-weld-tee", "butt-weld-cross"):
@@ -8199,6 +8250,12 @@ def main():
                           | {"ring_joint": row.get("ring_joint", {}).get("ring")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in
+                           ("pitch_diameter_mm", "octagonal_height_mm", "oval_height_mm", "b16_5_welding_neck_designations")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
                 result["sizes"] = {
                     size: {name: row[name] for name in
@@ -8330,6 +8387,8 @@ def main():
                                                                args.weld_end, args.facing)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
+            elif args.command == "ring-joint-gasket":
+                script, result = ring_joint_gasket(dimensions, args.size, args.section)
             elif args.command == "butt-weld-elbow":
                 obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
                 script = None
