@@ -1,0 +1,1832 @@
+{
+  "standard": "EN 1514-1 KLINGER Information 70.1.1 Type IBC",
+  "source_edition": "KLINGER document based on the EN 1514-1 schedule before the 2024 revision",
+  "technical_drawing_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1",
+  "current_standard_url": "https://www.dinmedia.de/de/norm/din-en-1514-1/382417441",
+  "materials": {
+    "C-4400": {
+      "name": "KLINGERSIL C-4400",
+      "standard_sheet_thicknesses_mm": [
+        0.5,
+        1,
+        1.5,
+        2,
+        3
+      ],
+      "source_url": "https://www.klinger.de/en/products/fibre-reinforced-gasket-materials/klingersil-c-4400"
+    },
+    "C-4430": {
+      "name": "KLINGERSIL C-4430",
+      "standard_sheet_thicknesses_mm": [
+        0.5,
+        1,
+        1.5,
+        2,
+        3
+      ],
+      "source_url": "https://www.klinger.de/en/products/fibre-reinforced-gasket-materials/klingersil-c-4430"
+    }
+  },
+  "sizes": {
+    "DN10 PN2.5": {
+      "dn": 10,
+      "pn": "2.5",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 39,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN10 PN6": {
+      "dn": 10,
+      "pn": "6",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 39,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN10 PN10": {
+      "dn": 10,
+      "pn": "10",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 46,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN10 PN16": {
+      "dn": 10,
+      "pn": "16",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 46,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN10 PN25": {
+      "dn": 10,
+      "pn": "25",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 46,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN10 PN40": {
+      "dn": 10,
+      "pn": "40",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 46,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN2.5": {
+      "dn": 15,
+      "pn": "2.5",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 44,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN6": {
+      "dn": 15,
+      "pn": "6",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 44,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN10": {
+      "dn": 15,
+      "pn": "10",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 51,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN16": {
+      "dn": 15,
+      "pn": "16",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 51,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN25": {
+      "dn": 15,
+      "pn": "25",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 51,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN15 PN40": {
+      "dn": 15,
+      "pn": "40",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 51,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN2.5": {
+      "dn": 20,
+      "pn": "2.5",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 54,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN6": {
+      "dn": 20,
+      "pn": "6",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 54,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN10": {
+      "dn": 20,
+      "pn": "10",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 61,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN16": {
+      "dn": 20,
+      "pn": "16",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 61,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN25": {
+      "dn": 20,
+      "pn": "25",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 61,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN20 PN40": {
+      "dn": 20,
+      "pn": "40",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 61,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN2.5": {
+      "dn": 25,
+      "pn": "2.5",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 64,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN6": {
+      "dn": 25,
+      "pn": "6",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 64,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN10": {
+      "dn": 25,
+      "pn": "10",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 71,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN16": {
+      "dn": 25,
+      "pn": "16",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 71,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN25": {
+      "dn": 25,
+      "pn": "25",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 71,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN25 PN40": {
+      "dn": 25,
+      "pn": "40",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 71,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN2.5": {
+      "dn": 32,
+      "pn": "2.5",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 76,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN6": {
+      "dn": 32,
+      "pn": "6",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 76,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN10": {
+      "dn": 32,
+      "pn": "10",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 82,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN16": {
+      "dn": 32,
+      "pn": "16",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 82,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN25": {
+      "dn": 32,
+      "pn": "25",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 82,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN32 PN40": {
+      "dn": 32,
+      "pn": "40",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 82,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN2.5": {
+      "dn": 40,
+      "pn": "2.5",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 86,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN6": {
+      "dn": 40,
+      "pn": "6",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 86,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN10": {
+      "dn": 40,
+      "pn": "10",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 92,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN16": {
+      "dn": 40,
+      "pn": "16",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 92,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN25": {
+      "dn": 40,
+      "pn": "25",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 92,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN40 PN40": {
+      "dn": 40,
+      "pn": "40",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 92,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN2.5": {
+      "dn": 50,
+      "pn": "2.5",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 96,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN6": {
+      "dn": 50,
+      "pn": "6",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 96,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN10": {
+      "dn": 50,
+      "pn": "10",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 107,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN16": {
+      "dn": 50,
+      "pn": "16",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 107,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN25": {
+      "dn": 50,
+      "pn": "25",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 107,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN50 PN40": {
+      "dn": 50,
+      "pn": "40",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 107,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN2.5": {
+      "dn": 60,
+      "pn": "2.5",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 106,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN6": {
+      "dn": 60,
+      "pn": "6",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 106,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN10": {
+      "dn": 60,
+      "pn": "10",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 117,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN16": {
+      "dn": 60,
+      "pn": "16",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 117,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN25": {
+      "dn": 60,
+      "pn": "25",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 117,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN60 PN40": {
+      "dn": 60,
+      "pn": "40",
+      "inside_diameter_mm": 72,
+      "outside_diameter_mm": 117,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN2.5": {
+      "dn": 65,
+      "pn": "2.5",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 116,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN6": {
+      "dn": 65,
+      "pn": "6",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 116,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN10": {
+      "dn": 65,
+      "pn": "10",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 127,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN16": {
+      "dn": 65,
+      "pn": "16",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 127,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN25": {
+      "dn": 65,
+      "pn": "25",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 127,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN65 PN40": {
+      "dn": 65,
+      "pn": "40",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 127,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN2.5": {
+      "dn": 80,
+      "pn": "2.5",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 132,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN6": {
+      "dn": 80,
+      "pn": "6",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 132,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN10": {
+      "dn": 80,
+      "pn": "10",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 142,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN16": {
+      "dn": 80,
+      "pn": "16",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 142,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN25": {
+      "dn": 80,
+      "pn": "25",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 142,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN80 PN40": {
+      "dn": 80,
+      "pn": "40",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 142,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN2.5": {
+      "dn": 100,
+      "pn": "2.5",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 152,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN6": {
+      "dn": 100,
+      "pn": "6",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 152,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN10": {
+      "dn": 100,
+      "pn": "10",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 162,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN16": {
+      "dn": 100,
+      "pn": "16",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 162,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN25": {
+      "dn": 100,
+      "pn": "25",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 168,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN100 PN40": {
+      "dn": 100,
+      "pn": "40",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 168,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN2.5": {
+      "dn": 125,
+      "pn": "2.5",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 182,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN6": {
+      "dn": 125,
+      "pn": "6",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 182,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN10": {
+      "dn": 125,
+      "pn": "10",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 192,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN16": {
+      "dn": 125,
+      "pn": "16",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 192,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN25": {
+      "dn": 125,
+      "pn": "25",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 194,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN125 PN40": {
+      "dn": 125,
+      "pn": "40",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 194,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN2.5": {
+      "dn": 150,
+      "pn": "2.5",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 207,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN6": {
+      "dn": 150,
+      "pn": "6",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 207,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN10": {
+      "dn": 150,
+      "pn": "10",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 218,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN16": {
+      "dn": 150,
+      "pn": "16",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 218,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN25": {
+      "dn": 150,
+      "pn": "25",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 224,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN150 PN40": {
+      "dn": 150,
+      "pn": "40",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 224,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN2.5": {
+      "dn": 200,
+      "pn": "2.5",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 262,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN6": {
+      "dn": 200,
+      "pn": "6",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 262,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN10": {
+      "dn": 200,
+      "pn": "10",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 273,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN16": {
+      "dn": 200,
+      "pn": "16",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 273,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN25": {
+      "dn": 200,
+      "pn": "25",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 284,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN200 PN40": {
+      "dn": 200,
+      "pn": "40",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 290,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN2.5": {
+      "dn": 250,
+      "pn": "2.5",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 317,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN6": {
+      "dn": 250,
+      "pn": "6",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 317,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN10": {
+      "dn": 250,
+      "pn": "10",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 328,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN16": {
+      "dn": 250,
+      "pn": "16",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 329,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN25": {
+      "dn": 250,
+      "pn": "25",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 340,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN250 PN40": {
+      "dn": 250,
+      "pn": "40",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 352,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN2.5": {
+      "dn": 300,
+      "pn": "2.5",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 373,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN6": {
+      "dn": 300,
+      "pn": "6",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 373,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN10": {
+      "dn": 300,
+      "pn": "10",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 378,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN16": {
+      "dn": 300,
+      "pn": "16",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 384,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN25": {
+      "dn": 300,
+      "pn": "25",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 400,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN300 PN40": {
+      "dn": 300,
+      "pn": "40",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 417,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN2.5": {
+      "dn": 350,
+      "pn": "2.5",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 423,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN6": {
+      "dn": 350,
+      "pn": "6",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 423,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN10": {
+      "dn": 350,
+      "pn": "10",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 438,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN16": {
+      "dn": 350,
+      "pn": "16",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 444,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN25": {
+      "dn": 350,
+      "pn": "25",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 457,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN350 PN40": {
+      "dn": 350,
+      "pn": "40",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 474,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN2.5": {
+      "dn": 400,
+      "pn": "2.5",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN6": {
+      "dn": 400,
+      "pn": "6",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN10": {
+      "dn": 400,
+      "pn": "10",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 489,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN16": {
+      "dn": 400,
+      "pn": "16",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 495,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN25": {
+      "dn": 400,
+      "pn": "25",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 514,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN400 PN40": {
+      "dn": 400,
+      "pn": "40",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 546,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN2.5": {
+      "dn": 450,
+      "pn": "2.5",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 528,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN6": {
+      "dn": 450,
+      "pn": "6",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 528,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN10": {
+      "dn": 450,
+      "pn": "10",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 539,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN16": {
+      "dn": 450,
+      "pn": "16",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 555,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN25": {
+      "dn": 450,
+      "pn": "25",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 564,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN450 PN40": {
+      "dn": 450,
+      "pn": "40",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 571,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN2.5": {
+      "dn": 500,
+      "pn": "2.5",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 578,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN6": {
+      "dn": 500,
+      "pn": "6",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 578,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN10": {
+      "dn": 500,
+      "pn": "10",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 594,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN16": {
+      "dn": 500,
+      "pn": "16",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 617,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN25": {
+      "dn": 500,
+      "pn": "25",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 624,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN500 PN40": {
+      "dn": 500,
+      "pn": "40",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 628,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 1.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=1"
+    },
+    "DN600 PN2.5": {
+      "dn": 600,
+      "pn": "2.5",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 679,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN600 PN6": {
+      "dn": 600,
+      "pn": "6",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 679,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN600 PN10": {
+      "dn": 600,
+      "pn": "10",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 695,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN600 PN16": {
+      "dn": 600,
+      "pn": "16",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 734,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN600 PN25": {
+      "dn": 600,
+      "pn": "25",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 731,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN600 PN40": {
+      "dn": 600,
+      "pn": "40",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 747,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN700 PN2.5": {
+      "dn": 700,
+      "pn": "2.5",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 784,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN700 PN6": {
+      "dn": 700,
+      "pn": "6",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 784,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN700 PN10": {
+      "dn": 700,
+      "pn": "10",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 810,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN700 PN16": {
+      "dn": 700,
+      "pn": "16",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 804,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN700 PN25": {
+      "dn": 700,
+      "pn": "25",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 833,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN800 PN2.5": {
+      "dn": 800,
+      "pn": "2.5",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 890,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN800 PN6": {
+      "dn": 800,
+      "pn": "6",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 890,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN800 PN10": {
+      "dn": 800,
+      "pn": "10",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 917,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN800 PN16": {
+      "dn": 800,
+      "pn": "16",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 911,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN800 PN25": {
+      "dn": 800,
+      "pn": "25",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 942,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN900 PN2.5": {
+      "dn": 900,
+      "pn": "2.5",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 990,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN900 PN6": {
+      "dn": 900,
+      "pn": "6",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 990,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN900 PN10": {
+      "dn": 900,
+      "pn": "10",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 1017,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN900 PN16": {
+      "dn": 900,
+      "pn": "16",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 1011,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN900 PN25": {
+      "dn": 900,
+      "pn": "25",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 1042,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1000 PN2.5": {
+      "dn": 1000,
+      "pn": "2.5",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1090,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1000 PN6": {
+      "dn": 1000,
+      "pn": "6",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1090,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1000 PN10": {
+      "dn": 1000,
+      "pn": "10",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1124,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1000 PN16": {
+      "dn": 1000,
+      "pn": "16",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1128,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1000 PN25": {
+      "dn": 1000,
+      "pn": "25",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1154,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1100 PN10": {
+      "dn": 1100,
+      "pn": "10",
+      "inside_diameter_mm": 1120,
+      "outside_diameter_mm": 1231,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1100 PN16": {
+      "dn": 1100,
+      "pn": "16",
+      "inside_diameter_mm": 1120,
+      "outside_diameter_mm": 1228,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1100 PN25": {
+      "dn": 1100,
+      "pn": "25",
+      "inside_diameter_mm": 1120,
+      "outside_diameter_mm": 1254,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1200 PN2.5": {
+      "dn": 1200,
+      "pn": "2.5",
+      "inside_diameter_mm": 1220,
+      "outside_diameter_mm": 1290,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1200 PN6": {
+      "dn": 1200,
+      "pn": "6",
+      "inside_diameter_mm": 1220,
+      "outside_diameter_mm": 1307,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1200 PN10": {
+      "dn": 1200,
+      "pn": "10",
+      "inside_diameter_mm": 1220,
+      "outside_diameter_mm": 1341,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1200 PN16": {
+      "dn": 1200,
+      "pn": "16",
+      "inside_diameter_mm": 1220,
+      "outside_diameter_mm": 1342,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1200 PN25": {
+      "dn": 1200,
+      "pn": "25",
+      "inside_diameter_mm": 1220,
+      "outside_diameter_mm": 1364,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1400 PN2.5": {
+      "dn": 1400,
+      "pn": "2.5",
+      "inside_diameter_mm": 1420,
+      "outside_diameter_mm": 1490,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1400 PN6": {
+      "dn": 1400,
+      "pn": "6",
+      "inside_diameter_mm": 1420,
+      "outside_diameter_mm": 1524,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1400 PN10": {
+      "dn": 1400,
+      "pn": "10",
+      "inside_diameter_mm": 1420,
+      "outside_diameter_mm": 1548,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1400 PN16": {
+      "dn": 1400,
+      "pn": "16",
+      "inside_diameter_mm": 1420,
+      "outside_diameter_mm": 1542,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1400 PN25": {
+      "dn": 1400,
+      "pn": "25",
+      "inside_diameter_mm": 1420,
+      "outside_diameter_mm": 1578,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1500 PN10": {
+      "dn": 1500,
+      "pn": "10",
+      "inside_diameter_mm": 1520,
+      "outside_diameter_mm": 1658,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1500 PN16": {
+      "dn": 1500,
+      "pn": "16",
+      "inside_diameter_mm": 1520,
+      "outside_diameter_mm": 1654,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1500 PN25": {
+      "dn": 1500,
+      "pn": "25",
+      "inside_diameter_mm": 1520,
+      "outside_diameter_mm": 1688,
+      "cast_iron_flange_only": true,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1600 PN2.5": {
+      "dn": 1600,
+      "pn": "2.5",
+      "inside_diameter_mm": 1620,
+      "outside_diameter_mm": 1700,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1600 PN6": {
+      "dn": 1600,
+      "pn": "6",
+      "inside_diameter_mm": 1620,
+      "outside_diameter_mm": 1724,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1600 PN10": {
+      "dn": 1600,
+      "pn": "10",
+      "inside_diameter_mm": 1620,
+      "outside_diameter_mm": 1772,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1600 PN16": {
+      "dn": 1600,
+      "pn": "16",
+      "inside_diameter_mm": 1620,
+      "outside_diameter_mm": 1764,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1600 PN25": {
+      "dn": 1600,
+      "pn": "25",
+      "inside_diameter_mm": 1620,
+      "outside_diameter_mm": 1798,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1800 PN2.5": {
+      "dn": 1800,
+      "pn": "2.5",
+      "inside_diameter_mm": 1820,
+      "outside_diameter_mm": 1900,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1800 PN6": {
+      "dn": 1800,
+      "pn": "6",
+      "inside_diameter_mm": 1820,
+      "outside_diameter_mm": 1931,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1800 PN10": {
+      "dn": 1800,
+      "pn": "10",
+      "inside_diameter_mm": 1820,
+      "outside_diameter_mm": 1972,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1800 PN16": {
+      "dn": 1800,
+      "pn": "16",
+      "inside_diameter_mm": 1820,
+      "outside_diameter_mm": 1964,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN1800 PN25": {
+      "dn": 1800,
+      "pn": "25",
+      "inside_diameter_mm": 1820,
+      "outside_diameter_mm": 2000,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2000 PN2.5": {
+      "dn": 2000,
+      "pn": "2.5",
+      "inside_diameter_mm": 2020,
+      "outside_diameter_mm": 2100,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2000 PN6": {
+      "dn": 2000,
+      "pn": "6",
+      "inside_diameter_mm": 2020,
+      "outside_diameter_mm": 2138,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2000 PN10": {
+      "dn": 2000,
+      "pn": "10",
+      "inside_diameter_mm": 2020,
+      "outside_diameter_mm": 2182,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2000 PN16": {
+      "dn": 2000,
+      "pn": "16",
+      "inside_diameter_mm": 2020,
+      "outside_diameter_mm": 2168,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2000 PN25": {
+      "dn": 2000,
+      "pn": "25",
+      "inside_diameter_mm": 2020,
+      "outside_diameter_mm": 2230,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2200 PN2.5": {
+      "dn": 2200,
+      "pn": "2.5",
+      "inside_diameter_mm": 2220,
+      "outside_diameter_mm": 2307,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2200 PN6": {
+      "dn": 2200,
+      "pn": "6",
+      "inside_diameter_mm": 2220,
+      "outside_diameter_mm": 2348,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2200 PN10": {
+      "dn": 2200,
+      "pn": "10",
+      "inside_diameter_mm": 2220,
+      "outside_diameter_mm": 2384,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2400 PN2.5": {
+      "dn": 2400,
+      "pn": "2.5",
+      "inside_diameter_mm": 2420,
+      "outside_diameter_mm": 2507,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2400 PN6": {
+      "dn": 2400,
+      "pn": "6",
+      "inside_diameter_mm": 2420,
+      "outside_diameter_mm": 2558,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2400 PN10": {
+      "dn": 2400,
+      "pn": "10",
+      "inside_diameter_mm": 2420,
+      "outside_diameter_mm": 2594,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2600 PN2.5": {
+      "dn": 2600,
+      "pn": "2.5",
+      "inside_diameter_mm": 2620,
+      "outside_diameter_mm": 2707,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2600 PN6": {
+      "dn": 2600,
+      "pn": "6",
+      "inside_diameter_mm": 2620,
+      "outside_diameter_mm": 2762,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2600 PN10": {
+      "dn": 2600,
+      "pn": "10",
+      "inside_diameter_mm": 2620,
+      "outside_diameter_mm": 2794,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2800 PN2.5": {
+      "dn": 2800,
+      "pn": "2.5",
+      "inside_diameter_mm": 2820,
+      "outside_diameter_mm": 2924,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2800 PN6": {
+      "dn": 2800,
+      "pn": "6",
+      "inside_diameter_mm": 2820,
+      "outside_diameter_mm": 2972,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN2800 PN10": {
+      "dn": 2800,
+      "pn": "10",
+      "inside_diameter_mm": 2820,
+      "outside_diameter_mm": 3014,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3000 PN2.5": {
+      "dn": 3000,
+      "pn": "2.5",
+      "inside_diameter_mm": 3020,
+      "outside_diameter_mm": 3124,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3000 PN6": {
+      "dn": 3000,
+      "pn": "6",
+      "inside_diameter_mm": 3020,
+      "outside_diameter_mm": 3172,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3000 PN10": {
+      "dn": 3000,
+      "pn": "10",
+      "inside_diameter_mm": 3020,
+      "outside_diameter_mm": 3228,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3200 PN2.5": {
+      "dn": 3200,
+      "pn": "2.5",
+      "inside_diameter_mm": 3220,
+      "outside_diameter_mm": 3324,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3200 PN6": {
+      "dn": 3200,
+      "pn": "6",
+      "inside_diameter_mm": 3220,
+      "outside_diameter_mm": 3382,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3400 PN2.5": {
+      "dn": 3400,
+      "pn": "2.5",
+      "inside_diameter_mm": 3420,
+      "outside_diameter_mm": 3524,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3400 PN6": {
+      "dn": 3400,
+      "pn": "6",
+      "inside_diameter_mm": 3420,
+      "outside_diameter_mm": 3592,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3600 PN2.5": {
+      "dn": 3600,
+      "pn": "2.5",
+      "inside_diameter_mm": 3620,
+      "outside_diameter_mm": 3734,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3600 PN6": {
+      "dn": 3600,
+      "pn": "6",
+      "inside_diameter_mm": 3620,
+      "outside_diameter_mm": 3804,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN3800 PN2.5": {
+      "dn": 3800,
+      "pn": "2.5",
+      "inside_diameter_mm": 3820,
+      "outside_diameter_mm": 3931,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    },
+    "DN4000 PN2.5": {
+      "dn": 4000,
+      "pn": "2.5",
+      "inside_diameter_mm": 4020,
+      "outside_diameter_mm": 4131,
+      "cast_iron_flange_only": false,
+      "source": "KLINGER Information 70.1.1, EN 1514-1 IBC columns, sheet 2.",
+      "source_url": "https://www.klinger.de/de/technischer-service/downloads?file=files%2FKLINGER-DE%2Fdownloads%2Fprodukte%2Ftechnischer-support%2FKLINGER_INFO_70.1.1.pdf#page=2"
+    }
+  }
+}

@@ -47,6 +47,7 @@ V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
+FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2205,6 +2206,32 @@ def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, st
         representation=representation,
     )
     return f'units("mm")\ncomponent = {shape}\n', result
+
+
+def flat_gasket(dimensions, size, thickness, material=None):
+    row, result = sourced_row(dimensions, FLAT_GASKET_SERIES, size)
+    thickness = positive_mm(thickness, "Gasket thickness")
+    inside = positive_mm(row["inside_diameter_mm"], "Inside diameter")
+    outside = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    if inside >= outside:
+        raise ValueError("The gasket outside diameter must exceed its inside diameter")
+    if material is not None:
+        if material not in dimensions["materials"]:
+            raise ValueError(f"Unknown gasket material code: {material}")
+        sheet = dimensions["materials"][material]
+        result.update(
+            material=sheet["name"], material_code=material, material_source_url=sheet["source_url"],
+            standard_sheet_thickness=thickness in sheet["standard_sheet_thicknesses_mm"],
+        )
+    inner, outer = inside / 2, outside / 2
+    profile = [(inner, 0), (outer, 0), (outer, thickness), (inner, thickness), (inner, 0)]
+    result.update(
+        gasket_type="IBC", dn=row["dn"], pn=row["pn"], cast_iron_flange_only=row["cast_iron_flange_only"],
+        inside_diameter_mm=inside, outside_diameter_mm=outside, thickness_mm=thickness,
+        datum="Gasket axis along Z, lower face at Z = 0 mm",
+        representation="Flat inside-bolt-circle gasket at the selected free thickness",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6237,6 +6264,7 @@ def main():
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
+        "flat-gasket": (FLAT_GASKET_SERIES,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6330,6 +6358,9 @@ def main():
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
             if name == "plate-flange":
                 component.add_argument("--bore-mm", type=float, help="Required where the table leaves the bore to purchaser")
+        if name == "flat-gasket":
+            component.add_argument("--thickness-mm", type=float, required=True)
+            component.add_argument("--material", help="Optional KLINGERSIL material code")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6421,6 +6452,8 @@ def main():
                     normal_minimum_length_mm=dimensions["normal_minimum_length_mm"],
                     maximum_length_mm=dimensions["maximum_length_mm"],
                 )
+            if dimensions["standard"] == FLAT_GASKET_SERIES:
+                result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
                 result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions:
@@ -6525,6 +6558,8 @@ def main():
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
+            elif args.command == "flat-gasket":
+                script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
