@@ -460,28 +460,34 @@ def headed_fastener(dimensions, size, length, standard):
         result.update(dome_radius_mm=arc_radius, top_land_diameter_mm=2 * socket_clearance)
     overlap = height / 2
     plain_length = positive_mm(length - bearing_z, "Shaft length")
+    shank_radius = diameter / 2
     thread = ""
     if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD, HV_ASSEMBLY_STANDARD, HR_ASSEMBLY_STANDARD):
         thread_length = row["thread_length_mm"]
         if isinstance(thread_length, dict):
             thread_length = thread_length[f"{designation_length:g}"]
         threaded_length = positive_mm(thread_length, "Thread length")
-        if threaded_length >= length:
+        if threaded_length > length or (threaded_length == length and standard != HR_ASSEMBLY_STANDARD):
             raise ValueError("Threaded portion must be shorter than the bolt length")
         plain_length = length - threaded_length
         # Basic 60-degree thread profile. This cylinder represents the pitch diameter.
         pitch_diameter = positive_mm(diameter - 3 * math.sqrt(3) * pitch / 8, "Pitch diameter")
-        thread_overlap = min(plain_length, threaded_length) / 4
-        thread = (f" | union(cyl({pitch_diameter / 2:.16g}, "
-                  f"{threaded_length + thread_overlap:.16g}, segs=64, "
-                  f"z0={plain_length - thread_overlap:.16g}))")
-        representation = "Straight hex head, nominal shank and smooth pitch-diameter threaded portion"
+        if plain_length == 0:
+            shank_radius = pitch_diameter / 2
+            representation = "Straight hex head and fully threaded smooth pitch-diameter envelope"
+        else:
+            thread_overlap = min(plain_length, threaded_length) / 4
+            thread = (f" | union(cyl({pitch_diameter / 2:.16g}, "
+                      f"{threaded_length + thread_overlap:.16g}, segs=64, "
+                      f"z0={plain_length - thread_overlap:.16g}))")
+            representation = "Straight hex head, nominal shank and smooth pitch-diameter threaded portion"
         result.update(thread_length_mm=threaded_length, plain_length_mm=plain_length,
                       pitch_diameter_mm=pitch_diameter)
+    shank_length = length if plain_length == 0 else plain_length
     script = (
         'units("mm")\n'
         f"fastener = {head}"
-        f" | union(cyl({diameter / 2}, {plain_length + overlap}, "
+        f" | union(cyl({shank_radius}, {shank_length + overlap}, "
         f"segs=64, z0={bearing_z - overlap}))"
         f"{thread}{socket}\n"
     )
@@ -2771,6 +2777,11 @@ def structural_bolt_assembly(dimensions, size, length, grip, standard):
     c = positive_mm(row["washer_inner_chamfer_mm"], "Washer inner chamfer")
     e = positive_mm(row["washer_outer_chamfer_mm"], "Washer outer chamfer")
     clamp = grip + 2 * washer_h
+    if "grip_range_mm" in row:
+        grip_low, grip_high = row["grip_range_mm"][f"{length:g}"]
+        if not grip_low <= grip <= grip_high:
+            raise ValueError(f"Grip with two washers must be {grip_low:g} to {grip_high:g} mm")
+        result["grip_range_mm"] = [grip_low, grip_high]
     low, high = row["clamp_range_mm"][f"{length:g}"]
     if not low <= clamp <= high or clamp + nut_height >= length:
         raise ValueError(f"Grip must leave a clamping length of {low:g} to {high:g} mm plus the specified nut")

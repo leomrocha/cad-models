@@ -443,7 +443,7 @@ Generated one Ø22 × 125 mm installed SD1 stud with a Ø35 × 10 mm head and an
 
 ### Item 4.6 continuation. HR structural bolting assembly
 
-Generated one System HR M16 × 80 assembly. The recipe supports three bolt lengths and validates the clamp interval from EN 14399-3 Annex A. The 80 mm representative has 40 mm between the washers and 48 mm between the bolt and nut bearing faces. IFC readback at 75, 80 and 85 mm verified four closed parts, the washer locations, the 38 mm bolt thread envelope and the washer-faced HR nut. The model uses a clearance bore in the nut. [EN 14399-3:2015](https://www.dinmedia.de/en/standard/din-en-14399-3/207944385), [EN 14399-6:2015](https://www.dinmedia.de/en/standard/din-en-14399-6/207944614), [V.A.R.VIT. clamp table](https://secure.varvit.com/pdf/EN14399.pdf#page=40)
+The System HR recipe implements all 168 size and length pairs with two washers in EN 14399-3 Annex A. It checks the grip against Table A.3 and the resulting clamp length against Table A.1. IFC readback verified four closed parts and the washer-faced HR nut at each grip boundary, for 336 exports. The shorter bolts that Table 2 specifies as fully threaded use a smooth pitch-diameter shaft from the bearing plane. The revised M16 × 80 draft uses a 48 mm grip and a 56 mm clamp within the two-washer limits, with a 38 mm bolt thread envelope. [EN 14399-3:2015](https://www.dinmedia.de/en/standard/din-en-14399-3/207944385), [Annex A](https://sepandpitch.com/wp-content/uploads/2023/12/BS-EN-14399-3-2015.pdf#page=22), [EN 14399-6 washer dimensions](https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9)
 
 ### Item 4.6 continuation. Square beveled structural washer
 
