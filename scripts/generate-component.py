@@ -116,6 +116,7 @@ OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STA
 ALIPLAST_SERIES = "Aliplast standard profiles 2021"
 T_SLOT_SERIES = "Alufab TS20-20M fit"
 SOLID_TIMBER_STANDARD = "EN 336:2013"
+SAWN_SOFTWOOD_STANDARD = "EN 1313-1:2010"
 GLULAM_STANDARD = "EN 14080:2013"
 WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
@@ -2433,6 +2434,12 @@ def timber_section(dimensions, size, length, standard):
             raise ValueError("Timber finish must be Sawn or Planed")
         shape = f"box({width}, {depth}, {length}, z0=0)"
         result.update(finish=finish, representation=f"{finish} rectangular timber with square cut ends")
+        if standard == SAWN_SOFTWOOD_STANDARD:
+            if finish != "Sawn":
+                raise ValueError(f"{standard} requires sawn softwood")
+            result.update(reference_moisture_percent=20, target_size_series=row["target_size_series"],
+                          thickness_deviation_mm=[-1, 3] if width <= 100 else [-2, 4],
+                          face_width_deviation_mm=[-1, 3] if depth <= 100 else [-2, 4])
     result.update(length_mm=length, width_mm=width, depth_mm=depth, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm")
     return f'units("mm")\ncomponent = {shape}\n', result
@@ -4927,7 +4934,7 @@ def main():
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),
         "aluminium-t-slot": (T_SLOT_SERIES,),
-        "timber-section": (SOLID_TIMBER_STANDARD, GLULAM_STANDARD),
+        "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),

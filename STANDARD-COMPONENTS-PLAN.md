@@ -1412,3 +1412,13 @@ The `aluminium-bar` command now generates all 55 rectangular bar dies in the 202
 ### Item 5 continuation. Aliplast flat bar catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10128 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add EN 1313-1 sawn softwood sizes
+
+Use the traditional imperial-derived and metric schedules in Clause 7 of EN 1313-1:2010. Store each thickness and width combination once and record the applicable series. Report dimensional deviations at the standard's reference moisture content of 20%. Allow a caller-selected cut length and add the recipe to the existing sawn timber draft. [DIN EN 1313-1:2010-05](https://www.dinmedia.de/en/standard/din-en-1313-1/120813414), [Preferred cross-sections and dimensional deviations](https://cdn.standards.iteh.ai/samples/29625/dabaf5763eef482786859beb0364d9a3/SIST-EN-1313-1-2010.pdf#page=7)
+
+The `timber-section` command now generates all 56 distinct EN 1313-1:2010 target cross-sections in Clause 7. Tables 1 and 2 give 18 imperial-derived and 41 metric sections, with three shared sizes. The receipt gives the correct asymmetric deviations for the thickness and face width at the 20% reference moisture content. The existing 50 × 150 × 2400 mm draft retains its IFC and preview bytes. Independent IFC readback at 100 and 6500 mm verified both cross-section dimensions, cut length, both end areas and closed solid topology. [Clause 7 tables and permitted deviations](https://cdn.standards.iteh.ai/samples/29625/dabaf5763eef482786859beb0364d9a3/SIST-EN-1313-1-2010.pdf#page=7)
+
+### Item 5 continuation. EN 1313-1 sawn timber catalogue verification
+
+The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10240 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
