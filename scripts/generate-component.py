@@ -6,6 +6,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import resource
 import shutil
 import subprocess
@@ -135,6 +136,14 @@ AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 CORNER_NUTPLATE_DRAWING = "MS21055G"
 REDUCED_NUTPLATE_DRAWING = "MS21069G"
+KEY_LOCKED_INSERT_DRAWING = "MS51830G"
+KEY_LOCKED_INSERT_MATERIALS = {
+    "-": ("CRES 303 or 303SE", "Passivated"),
+    "CA": ("CRES A286", "Passivated"),
+    "A": ("Alloy steel 4140 or 8740", "Cadmium plated, legacy designation"),
+    "QX": ("Alloy steel 4140 or 8740", "Zinc-nickel plated"),
+}
+KEY_LOCKED_INSERT_LOCKS = {"": None, "L": "Aerospace", "LM": "Non-aerospace"}
 FLOATING_NUTPLATE_DRAWING = "MS21075H"
 ONE_LUG_FLOATING_NUTPLATE_DRAWING = "MS21061G"
 MM_PER_INCH = 25.4
@@ -1082,6 +1091,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
+    if standard == KEY_LOCKED_INSERT_DRAWING:
+        return key_locked_insert(dimensions, size, standard)
     if standard in (CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING):
         return fixed_nutplate(dimensions, size, standard)
     if standard == NUTPLATE_DRAWING:
@@ -2891,6 +2902,85 @@ def fixed_nutplate(dimensions, size, standard):
     return script + "\n", result
 
 
+def key_locked_insert(dimensions, size, standard):
+    designation = re.fullmatch(r"MS51830(-|CA|A|QX)(\d{3})(LM|L)?", size)
+    if designation is None:
+        raise ValueError(f"Expected an MS51830 part designation, got {size}")
+    material_code, dash, lock = designation.groups()
+    row, result = sourced_row(dimensions, standard, dash)
+    outside, root, bore, entrance, length, key_span, projection = (
+        positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)")
+        for key in ("major", "minor", "cad_bore", "entry", "length", "key_span", "key_projection")
+    )
+    miniature = row["shoulder_in"] is not None
+    key_width = row["cad_miniature_key_width_in"] if miniature else row["key_width_in"]
+    key_radial = row["cad_miniature_key_radial_in"] if miniature else row["key_radial_in"]
+    radius = outside / 2
+    key_inner = key_span / 2
+    if not bore < entrance < root < outside or not entrance / 2 < key_inner < radius:
+        raise ValueError("The bore, external diameter and key span must fit the insert body")
+
+    if miniature:
+        shoulder = length - row["shoulder_in"]
+        end_radius = root / 2
+        lead = 0.003
+        outer = [(end_radius, 0), (end_radius, shoulder),
+                 (radius, shoulder + radius - end_radius), (radius, length - lead),
+                 (radius - lead, length)]
+        inner = [(entrance / 2, length), (bore / 2, length - lead),
+                 (bore / 2, lead), (entrance / 2, 0)]
+        lock_depth = row["shoulder_in"] + shoulder / 2
+    else:
+        end_radius = row["end_diameter_in"] / 2
+        lead = radius - end_radius
+        outer = [(end_radius, 0), (radius, lead), (radius, length - lead), (end_radius, length)]
+        entry_depth = row["entry_depth_in"]
+        inner = [(entrance / 2, length), (entrance / 2, length - entry_depth),
+                 (bore / 2, length - entry_depth - (entrance - bore) / 2), (bore / 2, 0)]
+        lock_depth = row["lock_depth_in"]
+    if outer[2][1] >= length or outer[-2][1] <= outer[-3][1] or inner[1][1] <= inner[2][1]:
+        raise ValueError("The end profiles must fit the insert length")
+
+    body = f"insert_body = revolve({outer + inner + outer[:1]}, segs=96)"
+    if lock:
+        z = length - lock_depth
+        # Opposed flats identify the locking region without prescribing a thread deformation.
+        relief = min(0.010, (radius - entrance / 2) / 3)
+        cutter = f"box({2 * relief}, {outside}, 0.025, z0={z - 0.0125})"
+        body += f" | cut({cutter} | move({radius},0,0)) | cut({cutter} | move({-radius},0,0))"
+    count = 2 if row["internal_major_in"] <= 0.250 else 4
+    engagement = min(length * 0.40, 0.060)
+    clearance = 0.001
+    cutter_end = max(radius, key_inner + key_radial) + clearance
+    slot_width = key_width * 0.65 + 2 * clearance
+    slot_length = cutter_end - key_inner + clearance
+    keys = []
+    for index in range(count):
+        rotation = f" | rot(0,0,{360 * index / count:g})"
+        body += (f" | cut(box({slot_length}, {slot_width}, {engagement + 0.010}, "
+                 f"z0={length - engagement - clearance})"
+                 f" | move({cutter_end - slot_length / 2},0,0){rotation})")
+        center = key_inner + key_radial / 2
+        keys.append(
+            f"locking_key_{index + 1} = box({key_radial}, {key_width * 0.65}, {engagement + 0.002}, "
+            f"z0={length - engagement}) | union(box({key_radial}, {key_width}, {projection}, z0={length}))"
+            f" | move({center},0,0){rotation}"
+        )
+    material, finish = KEY_LOCKED_INSERT_MATERIALS[material_code]
+    result.update(
+        size=size, form="Miniature" if miniature else "Lightweight", body_length_in=length,
+        external_major_in=outside, external_minor_in=root, internal_entry_in=entrance,
+        internal_thread=row["internal_thread"], external_thread=row["external_thread"],
+        material=material, surface_finish=finish, key_material="CRES 302", key_count=count,
+        key_projection_in=projection, key_width_in=key_width, key_radial_in=key_radial,
+        key_inner_span_in=key_span, internal_lock=KEY_LOCKED_INSERT_LOCKS[lock or ""],
+        lock_center_from_top_in=lock_depth if lock else None,
+        datum="Insert body lower face Z = 0 in, drive-in keys projecting above the upper face",
+        representation="Key-locked threaded insert envelope with separate keys and smooth thread surfaces",
+    )
+    return 'units("in")\n' + "\n".join([body, *keys]) + "\n", result
+
+
 def floating_nutplate(dimensions, size, standard, float_x, float_y):
     row, result = sourced_row(dimensions, standard, size)
     one_lug = standard == ONE_LUG_FLOATING_NUTPLATE_DRAWING
@@ -4267,6 +4357,7 @@ def main():
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "nutplate": (NUTPLATE_DRAWING, CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING),
+        "key-locked-insert": (KEY_LOCKED_INSERT_DRAWING,),
         "floating-nutplate": (FLOATING_NUTPLATE_DRAWING, ONE_LUG_FLOATING_NUTPLATE_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
@@ -4351,6 +4442,15 @@ def main():
                     for size, row in dimensions["sizes"].items()
                 },
             }
+            if dimensions["standard"] == KEY_LOCKED_INSERT_DRAWING:
+                result["sizes"] = {
+                    f"MS51830{material}{dash}{lock}": {
+                        "internal_thread": row["internal_thread"], "external_thread": row["external_thread"],
+                    }
+                    for dash, row in dimensions["sizes"].items()
+                    for material in KEY_LOCKED_INSERT_MATERIALS
+                    for lock in KEY_LOCKED_INSERT_LOCKS
+                }
         else:
             standard = dimensions["standard"]
             if standard not in standards[args.command]:

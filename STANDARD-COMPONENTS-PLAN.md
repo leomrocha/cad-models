@@ -912,3 +912,13 @@ The staged catalogue contains 154 proposals, comprising 150 additions and four i
 ### Item 4.7 continuation. MS51830 key-locked threaded insert
 
 Review the active MS51830 revision G drawing for miniature and lightweight insert bodies, key quantities, thread combinations and dimensional limits. Prepare one representative and a generator for the verified designations. [DLA MS51830 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43404)
+
+The `key-locked-insert` command now generates all 192 combinations of the 16 MS51830G thread pairs, four material designators and three internal-lock states. The single MS51830CA106L draft has a 0.375 in long A286 body and two separate 302 stainless steel keys, with 0.190 in projection in their initial position. The generator provides smooth thread envelopes, CAD-selected key shanks and slots, and simplified external relief for the internal-lock option. Independent IFC readback verified closed solids, body envelope, bore and entrance, key count, spacing, projection and section dimensions. The CLI rejected an unsupported dash number before export. [DLA MS51830 revision G](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43404), [Checked recipe](data/component-recipes/ms51830g.json)
+
+### Item 5 continuation. MS51830 catalogue verification
+
+The staged catalogue contains 155 proposals, comprising 151 additions and four improvements to existing records. The combined geometry audit covers 155 representatives and 1420 additional variants. All 154 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 155 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS51831 heavy-duty key-locked threaded insert
+
+Use the active MS51831 revision H drawing to generate the heavy-duty body and keys. Verify the longer locked bodies in the three largest diameters in both thread series. [DLA MS51831 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43405)
