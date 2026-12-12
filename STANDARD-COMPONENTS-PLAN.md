@@ -1432,3 +1432,13 @@ The `timber-section` command now generates all 37 explicit square-edged planed c
 ### Item 5 continuation. Planed timber catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10314 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand rectangular glulam beams
+
+Use the explicit section and strength combinations in Schneider's EN 14080:2013 glulam delivery table. Include the wood species and quality options per designation. Generate the 4 mm diagonal edge chamfers and use the nominal 40 mm calculation build-up for lamella metadata. Keep the GL24h 120 × 240 mm representative. The separately listed request-only thickness range is outside the verified discrete schedule. [Schneider delivery table and technical data](https://www.schneider-holz.com/en/products/timber/glulam-glued-wood/glulam/)
+
+The `timber-section` command now generates 144 discrete GL24h, GL28h and GL30h designations across 50 Schneider glulam cross-sections. The receipt gives the 450 listed wood species and surface-quality options across those designations. Independent IFC readback at 100 and 6500 mm verified both cross-section dimensions, four 4 mm diagonal chamfers, both end areas, length and closed topology. The model records the nominal lamella count without modelling individual boards. The 120 × 240 × 2400 mm representative keeps its IFC and preview bytes. [Schneider delivery table and technical data](https://www.schneider-holz.com/en/products/timber/glulam-glued-wood/glulam/)
+
+### Item 5 continuation. Glulam catalogue verification
+
+The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

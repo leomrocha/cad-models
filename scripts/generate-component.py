@@ -2428,6 +2428,8 @@ def timber_section(dimensions, size, length, standard):
         result.update(strength_class=row["strength_class"], lamella_mm=lamella,
                       lamella_count=lamella_count, chamfer_diagonal_mm=diagonal,
                       representation="Glulam beam envelope with longitudinal chamfers and lamella metadata")
+        if "delivery_options" in row:
+            result["delivery_options"] = row["delivery_options"]
     else:
         finish = row["finish"]
         if finish not in ("Sawn", "Planed"):
