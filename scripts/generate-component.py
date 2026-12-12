@@ -2146,7 +2146,7 @@ def stock_tube(dimensions, size, length, standard):
         if steel and inner_radius < calculation_radius:
             result.update(calculation_inner_radius_mm=calculation_radius,
                           calculation_area_mm2=area + (4 - math.pi) * (calculation_radius ** 2 - inner_radius ** 2))
-    elif form == "EHS" and standard == STEEL_TUBE_STANDARD:
+    elif form == "EHS" and steel:
         width = positive_mm(row["width_mm"], "Tube major axis")
         depth = positive_mm(row["depth_mm"], "Tube minor axis")
         if not width > depth > 2 * wall:
@@ -2156,7 +2156,7 @@ def stock_tube(dimensions, size, length, standard):
         inner_section = ellipse_outline(inner_width, inner_depth)
         area = math.pi / 4 * (width * depth - inner_width * inner_depth)
         result.update(width_mm=width, depth_mm=depth, bore_width_mm=inner_width, bore_depth_mm=inner_depth,
-                      section_definition="EN 10210-2:2019 Annex A.4 nested ellipses with the major axis along X")
+                      section_definition=f"{standard} Annex A.4 nested ellipses with the major axis along X")
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
     material = "Hot-finished steel" if steel else "Extruded aluminium"

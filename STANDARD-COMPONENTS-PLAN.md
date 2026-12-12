@@ -1306,3 +1306,13 @@ The `steel-tube` command now generates all 163 EN 10219-2:2019 Table B.3 rectang
 ### Item 5 continuation. EN 10219-2 rectangular hollow section catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9399 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add cold-formed elliptical hollow steel sections
+
+Use the EN 10219-2:2019 Table B.4 ellipse and wall combinations. Reuse the Annex A.4 nested ellipse geometry and add the cold-formed recipe to the existing elliptical tube companion. Verify the shape and both fitting axes directly from the exported IFC. [Annex A.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=17), [Table B.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=41), [Table B.4 continuation](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=42)
+
+The `steel-tube` command now generates all 35 elliptical hollow sections in EN 10219-2:2019 Table B.4, from 120 × 60 through 480 × 240 mm. Each of the 35 sections uses the same geometry as its overlapping hot-finished designation, and the existing elliptical tube companion includes the cold-formed regeneration command. IFC readback at 100 and 6500 mm verified the inside and outside axes, end areas, length and closed topology around an open bore for all 35 designations. All nominal areas and theoretical masses were within 0.6% of the rounded table values. [Table B.4](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=41), [Continuation](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=42)
+
+### Item 5 continuation. EN 10219-2 elliptical hollow section catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9469 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
