@@ -193,6 +193,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 22883:2004 castor top plates](iso22883-2004-castor-top-plates.json) | `castor-top-plate` | `--size R44 --thickness-mm 8 --bolt-mm 12 --wheel-mm 200 --corner-radius-mm 4`. Add `--slot-span-mm` for slots measured between their end centres. |
 | [ISO 22883:2004 solid castor stems](iso22883-2004-solid-castor-stems.json) | `castor-solid-stem` | `--size 200 --stem-mm 27 --length-mm 45 --collar-mm 52 6 --cross-hole plain`. Select `threaded` for the M8 minor-diameter envelope or `none` for a plain stem. |
 | [ISO 22884:2004 castor top plates](iso22884-2004-castor-top-plates.json) | `castor-top-plate` | `--size R53 --thickness-mm 12 --bolt-mm 16 --slot-span-mm 16 --corner-radius-mm 6`. |
+| [ISO 22884:2004 industrial castor wheels](iso22884-2004-industrial-castor-wheels.json) | `industrial-castor-wheel` | `--size 200 --hub-width-mm 75 --axle-mm 25`. Choose actual dimensions within the tabulated tolerances and set the tread and hub body dimensions as needed. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

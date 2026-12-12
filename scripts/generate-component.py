@@ -58,6 +58,7 @@ STRAIGHT_GEAR_RACK_STANDARD = "ISO 53:1998 and ISO 54:1996 straight gear racks"
 CASTOR_PLATE_STANDARD = "ISO 22883:2004 castor top plates"
 HIGHER_SPEED_CASTOR_PLATE_STANDARD = "ISO 22884:2004 castor top plates"
 CASTOR_STEM_STANDARD = "ISO 22883:2004 solid castor stems"
+CASTOR_WHEEL_STANDARD = "ISO 22884:2004 industrial castor wheels"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
@@ -3000,6 +3001,67 @@ def castor_solid_stem(dimensions, size, nominal=None, actual=None, length=None, 
                         else "Castor stem and collar with a nominal plain cross hole" if hole else "Plain castor stem and collar"),
     )
     return scripts, result
+
+
+def castor_wheel_sections(dimensions, size, hub_width=None, axle=None, diameter=None, actual_hub_width=None,
+                          tread_width=None, tread_depth=None, hub_diameter=None, shoulder_radius=None):
+    row, result = sourced_row(dimensions, CASTOR_WHEEL_STANDARD, size)
+    nominal = row["nominal_diameter_mm"]
+    hub_widths = row["hub_width_and_axle_mm"]
+    hub_width = float(next(iter(hub_widths))) if hub_width is None else positive_mm(hub_width,"Nominal hub width")
+    key = f"{hub_width:g}"
+    if key not in hub_widths:
+        raise ValueError(f"{size} permits nominal hub widths of {', '.join(hub_widths)} mm")
+    bores = hub_widths[key]
+    axle = bores[0] if axle is None else positive_mm(axle,"Nominal axle diameter")
+    if axle not in bores:
+        raise ValueError(f"{size} with a {hub_width:g} mm hub permits axle diameters of {', '.join(map(str,bores))} mm")
+    diameter_tolerance = nominal*dimensions["wheel_diameter_tolerance_percent"]/100
+    diameter = nominal if diameter is None else positive_mm(diameter,"Actual wheel diameter")
+    if abs(round(diameter-nominal,12)) > diameter_tolerance:
+        raise ValueError(f"{size} wheel diameter tolerance is ±{diameter_tolerance:g} mm")
+    hub_tolerance = hub_width*dimensions["hub_width_negative_tolerance_percent"]/100
+    width = hub_width if actual_hub_width is None else positive_mm(actual_hub_width,"Actual hub width")
+    if not 0 <= round(hub_width-width,12) <= hub_tolerance:
+        raise ValueError(f"The actual hub width must be {hub_width-hub_tolerance:g} to {hub_width:g} mm")
+
+    radius = diameter/2
+    tread_width = .8*width if tread_width is None else positive_mm(tread_width,"Tread width")
+    tread_depth = .16*radius if tread_depth is None else positive_mm(tread_depth,"Radial tread depth")
+    hub_diameter = max(1.7*axle,.28*diameter) if hub_diameter is None else positive_mm(hub_diameter,"Hub body diameter")
+    hub_r,bore_r = hub_diameter/2,axle/2
+    tread_inner = radius-tread_depth
+    if not 0 < bore_r < hub_r < tread_inner:
+        raise ValueError("The bore, hub and tread must leave positive core wall thickness")
+    shoulder = min(tread_depth/4,tread_width/8) if shoulder_radius is None else float(shoulder_radius)
+    if not 0 <= shoulder < min(tread_depth,tread_width/2):
+        raise ValueError("The tread shoulder radius must leave a straight running surface and side face")
+    half_tread,half_hub = tread_width/2,width/2
+    if half_tread == half_hub:
+        core = [(bore_r,-half_hub),(tread_inner,-half_tread),(tread_inner,half_tread),(bore_r,half_hub)]
+    else:
+        core = [(bore_r,-half_hub),(hub_r,-half_hub),(hub_r,-half_tread),(tread_inner,-half_tread),
+                (tread_inner,half_tread),(hub_r,half_tread),(hub_r,half_hub),(bore_r,half_hub)]
+    tread = [(tread_inner,-half_tread),(radius,-half_tread),(radius,half_tread),(tread_inner,half_tread)]
+    if shoulder:
+        tread = filleted_outline(tread,(0,shoulder,shoulder,0),steps=12)
+    result.update(
+        nominal_wheel_diameter_mm=nominal, wheel_diameter_mm=diameter, wheel_diameter_tolerance_mm=diameter_tolerance,
+        nominal_hub_width_mm=hub_width, hub_width_mm=width, hub_width_negative_tolerance_mm=hub_tolerance,
+        axle_diameter_mm=axle, bore_mm=axle, hub_body_diameter_mm=hub_diameter,
+        tread_width_mm=tread_width, tread_depth_mm=tread_depth, tread_shoulder_radius_mm=shoulder,
+        core_tread_interface_diameter_mm=2*tread_inner, overall_axial_width_mm=max(tread_width,width),
+        datum="Wheel axis along Z, hub and tread centred on Z = 0 mm",
+        representation="Industrial castor wheel with a stepped bored core and a separate rounded tread band",
+    )
+    return core+core[:1],tread+tread[:1],result
+
+
+def industrial_castor_wheel(dimensions, size, hub_width=None, axle=None, diameter=None, actual_hub_width=None,
+                            tread_width=None, tread_depth=None, hub_diameter=None, shoulder_radius=None):
+    core,tread,result = castor_wheel_sections(dimensions,size,hub_width,axle,diameter,actual_hub_width,
+                                              tread_width,tread_depth,hub_diameter,shoulder_radius)
+    return f'units("mm")\nCore = revolve({core}, segs=128)\nTread = revolve({tread}, segs=128)\n', result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -9074,6 +9136,7 @@ def main():
         "straight-gear-rack": (STRAIGHT_GEAR_RACK_STANDARD,),
         "castor-top-plate": (CASTOR_PLATE_STANDARD,HIGHER_SPEED_CASTOR_PLATE_STANDARD),
         "castor-solid-stem": (CASTOR_STEM_STANDARD,),
+        "industrial-castor-wheel": (CASTOR_WHEEL_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -9238,6 +9301,15 @@ def main():
             component.add_argument("--cross-hole", choices=("none","plain","threaded"), default="none")
             component.add_argument("--hole-mm", type=float, help="Plain cross-hole diameter")
             component.add_argument("--hole-centre-mm", type=float, help="Cross-hole height above the collar")
+        if name == "industrial-castor-wheel":
+            component.add_argument("--hub-width-mm", type=float, help="Nominal hub width from Table 4")
+            component.add_argument("--axle-mm", type=float, help="Nominal axle diameter from Table 4")
+            component.add_argument("--actual-diameter-mm", type=float)
+            component.add_argument("--actual-hub-width-mm", type=float)
+            component.add_argument("--tread-width-mm", type=float)
+            component.add_argument("--tread-depth-mm", type=float)
+            component.add_argument("--hub-diameter-mm", type=float)
+            component.add_argument("--shoulder-radius-mm", type=float)
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9610,6 +9682,8 @@ def main():
                 }
             if dimensions["standard"] == CASTOR_STEM_STANDARD:
                 result["sizes"] = {size: row["stem_diameters_mm"] for size,row in dimensions["sizes"].items()}
+            if dimensions["standard"] == CASTOR_WHEEL_STANDARD:
+                result["sizes"] = {size: row["hub_width_and_axle_mm"] for size,row in dimensions["sizes"].items()}
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -9788,6 +9862,10 @@ def main():
             elif args.command == "castor-solid-stem":
                 script, result = castor_solid_stem(dimensions, args.size,args.stem_mm,args.actual_mm,args.length_mm,
                                                    args.collar_mm,args.cross_hole,args.hole_mm,args.hole_centre_mm)
+            elif args.command == "industrial-castor-wheel":
+                script, result = industrial_castor_wheel(dimensions, args.size,args.hub_width_mm,args.axle_mm,
+                                                         args.actual_diameter_mm,args.actual_hub_width_mm,args.tread_width_mm,
+                                                         args.tread_depth_mm,args.hub_diameter_mm,args.shoulder_radius_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)

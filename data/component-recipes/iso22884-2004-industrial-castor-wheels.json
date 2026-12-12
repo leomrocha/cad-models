@@ -1,0 +1,255 @@
+{
+  "standard": "ISO 22884:2004 industrial castor wheels",
+  "standard_url": "https://www.iso.org/standard/36543.html",
+  "wheel_diameter_tolerance_percent": 1.5,
+  "hub_width_negative_tolerance_percent": 2,
+  "swivel_offset_source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=7",
+  "sizes": {
+    "125": {
+      "nominal_diameter_mm": 125,
+      "hub_width_and_axle_mm": {
+        "50": [
+          20,
+          25
+        ],
+        "60": [
+          20,
+          25
+        ]
+      },
+      "swivel_offset_mm": [
+        25,
+        75
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=8"
+    },
+    "150": {
+      "nominal_diameter_mm": 150,
+      "hub_width_and_axle_mm": {
+        "60": [
+          20,
+          25
+        ]
+      },
+      "swivel_offset_mm": [
+        30,
+        95
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=8"
+    },
+    "160": {
+      "nominal_diameter_mm": 160,
+      "hub_width_and_axle_mm": {
+        "60": [
+          20,
+          25
+        ]
+      },
+      "swivel_offset_mm": [
+        30,
+        95
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=8"
+    },
+    "200": {
+      "nominal_diameter_mm": 200,
+      "hub_width_and_axle_mm": {
+        "60": [
+          20,
+          25
+        ],
+        "75": [
+          25
+        ],
+        "90": [
+          25,
+          30
+        ]
+      },
+      "swivel_offset_mm": [
+        40,
+        120
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=8"
+    },
+    "250": {
+      "nominal_diameter_mm": 250,
+      "hub_width_and_axle_mm": {
+        "60": [
+          25,
+          30
+        ],
+        "75": [
+          25,
+          30
+        ],
+        "90": [
+          25,
+          30
+        ],
+        "140": [
+          30,
+          40
+        ]
+      },
+      "swivel_offset_mm": [
+        50,
+        150
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=8"
+    },
+    "280": {
+      "nominal_diameter_mm": 280,
+      "hub_width_and_axle_mm": {
+        "60": [
+          25,
+          30
+        ],
+        "75": [
+          25,
+          30
+        ],
+        "90": [
+          25,
+          30
+        ]
+      },
+      "swivel_offset_mm": [
+        55,
+        180
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "300": {
+      "nominal_diameter_mm": 300,
+      "hub_width_and_axle_mm": {
+        "90": [
+          25,
+          30,
+          35
+        ],
+        "120": [
+          35,
+          40
+        ]
+      },
+      "swivel_offset_mm": [
+        55,
+        180
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "350": {
+      "nominal_diameter_mm": 350,
+      "hub_width_and_axle_mm": {
+        "75": [
+          30,
+          40
+        ],
+        "90": [
+          35,
+          40
+        ]
+      },
+      "swivel_offset_mm": [
+        70,
+        215
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "360": {
+      "nominal_diameter_mm": 360,
+      "hub_width_and_axle_mm": {
+        "75": [
+          30,
+          40
+        ],
+        "90": [
+          35,
+          40
+        ]
+      },
+      "swivel_offset_mm": [
+        70,
+        215
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "400": {
+      "nominal_diameter_mm": 400,
+      "hub_width_and_axle_mm": {
+        "75": [
+          30,
+          35,
+          40
+        ],
+        "90": [
+          35,
+          40
+        ],
+        "120": [
+          40,
+          50
+        ],
+        "140": [
+          40,
+          50
+        ]
+      },
+      "swivel_offset_mm": [
+        80,
+        240
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "450": {
+      "nominal_diameter_mm": 450,
+      "hub_width_and_axle_mm": {
+        "90": [
+          40,
+          50
+        ],
+        "120": [
+          60
+        ]
+      },
+      "swivel_offset_mm": [
+        90,
+        270
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    },
+    "500": {
+      "nominal_diameter_mm": 500,
+      "hub_width_and_axle_mm": {
+        "90": [
+          40,
+          50
+        ],
+        "120": [
+          60
+        ],
+        "160": [
+          60
+        ]
+      },
+      "swivel_offset_mm": [
+        100,
+        300
+      ],
+      "source": "ISO 22884:2004 Tables 3 and 4 and Section 4.5",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=9"
+    }
+  }
+}
