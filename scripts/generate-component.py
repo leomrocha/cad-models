@@ -55,6 +55,7 @@ IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pul
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
+SOCKET_WELD_FLANGE_STANDARD = "ASME B16.5-2025 socket-welding flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 TYPE_BX_GASKET_STANDARD = "ASME B16.20-2023 Type BX ring-joint gaskets"
@@ -2909,13 +2910,7 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
     return tuple(scripts), mesh, result
 
 
-def slip_on_flange(dimensions, size, bore=None, taper=0, facing="RF"):
-    row, result = sourced_row(dimensions, SLIP_ON_FLANGE_STANDARD, size)
-    minimum_bore = row["minimum_slip_on_bore_mm"]
-    tolerance = row["slip_on_bore_positive_tolerance_mm"]
-    bore = minimum_bore if bore is None else positive_mm(bore,"Slip-on bore")
-    if not 0 <= round(bore-minimum_bore,12) <= tolerance:
-        raise ValueError(f"{size} slip-on bore must be between {minimum_bore:g} and {minimum_bore+tolerance:g} mm")
+def asme_b16_5_bored_flange(dimensions, row, size, bore, taper, facing, counterbore=None):
     if not 0 <= taper <= 7:
         raise ValueError("Slip-on hub taper must be between 0 and 7 degrees")
     if facing not in ("RF","FF","RTJ"):
@@ -2925,19 +2920,27 @@ def slip_on_flange(dimensions, size, bore=None, taper=0, facing="RF"):
     hub_end = hub-(length-tf)*math.tan(math.radians(taper))
     circle, hole = row["bolt_circle_mm"]/2,row["bolt_hole_diameter_mm"]/2
     outside = row["outside_diameter_mm"]/2
-    if not 0 < inner < hub_end <= hub < circle-hole < circle+hole < outside or not length > tf > 0:
+    if counterbore is None:
+        opening = inner
+        inside_outline = [(inner,length)]
+    else:
+        diameter, depth = counterbore
+        opening, shoulder = diameter/2,length-depth
+        if not inner < opening or not 0 < shoulder < length:
+            raise ValueError(f"{size} socket must leave a shoulder above the jointing face")
+        inside_outline = [(opening,length),(opening,shoulder),(inner,shoulder)]
+    if not 0 < opening < hub_end <= hub < circle-hole < circle+hole < outside or not length > tf > 0:
         raise ValueError(f"{size} bore, hub and drilling dimensions must leave positive wall and clearance")
     face_profile, face, height, ring = asme_b16_5_jointing_face(row,size,facing,inner,circle-hole)
     outline = face_profile + ([(face,0)] if face else [(inner,0)])
-    outline += [(outside,0),(outside,tf),(hub,tf),(hub_end,length),(inner,length),outline[0]]
+    outline += [(outside,0),(outside,tf),(hub,tf),(hub_end,length),*inside_outline,outline[0]]
     count = row["bolt_hole_count"]
     cutter = axial_drill_pattern_mesh(hole,circle,count,-height-1,tf+1)
     script = f'units("mm")\ncomponent = revolve({outline}, segs=128) | cut(load("profile.obj"))\n'
-    result.update(
+    result = dict(
         nps=row["nps"], pressure_class=row["pressure_class"], dimensions_class=row["dimensions_class"],
         outside_diameter_mm=2*outside, plate_thickness_mm=tf, length_through_hub_mm=length, overall_length_mm=length+height,
-        bore_mm=bore, minimum_slip_on_bore_mm=minimum_bore, slip_on_bore_positive_tolerance_mm=tolerance,
-        nominal_pipe_outside_diameter_mm=row["nominal_pipe_outside_diameter_mm"],
+        bore_mm=bore, nominal_pipe_outside_diameter_mm=row["nominal_pipe_outside_diameter_mm"],
         hub_diameter_mm=2*hub, hub_end_diameter_mm=2*hub_end, hub_taper_deg=taper,
         bolt_circle_mm=2*circle, bolt_hole_diameter_mm=2*hole, bolt_hole_count=count,
         bolt_diameter_in=row["bolt_diameter_in"], first_hole_angle_deg=180/count,
@@ -2945,9 +2948,48 @@ def slip_on_flange(dimensions, size, bore=None, taper=0, facing="RF"):
         drilling_source_url=row["drilling_source_url"],
         facing_source_url=dimensions["facing_source_url"] if ring is None else ring["source_url"],
         datum="Flange axis along Z, plain flange face at Z = 0 mm and hub at positive Z",
-        representation="Slip-on welding flange with a straight through bore and nominal smooth jointing face",
     )
     return script,cutter,result
+
+
+def slip_on_flange(dimensions, size, bore=None, taper=0, facing="RF"):
+    row, source = sourced_row(dimensions, SLIP_ON_FLANGE_STANDARD, size)
+    minimum_bore = row["minimum_slip_on_bore_mm"]
+    tolerance = row["slip_on_bore_positive_tolerance_mm"]
+    bore = minimum_bore if bore is None else positive_mm(bore,"Slip-on bore")
+    if not 0 <= round(bore-minimum_bore,12) <= tolerance:
+        raise ValueError(f"{size} slip-on bore must be between {minimum_bore:g} and {minimum_bore+tolerance:g} mm")
+    script,cutter,result = asme_b16_5_bored_flange(dimensions,row,size,bore,taper,facing)
+    return script,cutter,{
+        **source, **result, "minimum_slip_on_bore_mm": minimum_bore, "slip_on_bore_positive_tolerance_mm": tolerance,
+        "representation": "Slip-on welding flange with a straight through bore and nominal smooth jointing face",
+    }
+
+
+def socket_welding_flange(dimensions, size, bore=None, socket=None, taper=0, facing="RF"):
+    row, source = sourced_row(dimensions, SOCKET_WELD_FLANGE_STANDARD, size)
+    nominal_bore, nominal_socket = row["through_bore_mm"],row["socket_diameter_mm"]
+    bore = nominal_bore if bore is None else bore
+    if bore is None:
+        raise ValueError(f"{size} requires the mating pipe inside diameter as --bore-mm")
+    bore = positive_mm(bore,"Through bore")
+    bore_tolerance = row["through_bore_tolerance_mm"]
+    if bore_tolerance is not None and abs(round(bore-nominal_bore,12)) > bore_tolerance:
+        raise ValueError(f"{size} through bore must be within {bore_tolerance:g} mm of {nominal_bore:g} mm")
+    socket = nominal_socket if socket is None else positive_mm(socket,"Socket diameter")
+    socket_tolerance = row["socket_diameter_tolerance_mm"]
+    if abs(round(socket-nominal_socket,12)) > socket_tolerance:
+        raise ValueError(f"{size} socket diameter must be within {socket_tolerance:g} mm of {nominal_socket:g} mm")
+    if not bore < row["nominal_pipe_outside_diameter_mm"] < socket:
+        raise ValueError(f"{size} through bore and socket must fit the mating pipe wall and outside diameter")
+    depth = row["socket_depth_mm"]
+    script,cutter,result = asme_b16_5_bored_flange(dimensions,row,size,bore,taper,facing,(socket,depth))
+    return script,cutter,{
+        **source, **result, "socket_diameter_mm": socket, "nominal_socket_diameter_mm": nominal_socket,
+        "socket_diameter_tolerance_mm": socket_tolerance, "socket_depth_mm": depth, "tabulated_through_bore_mm": nominal_bore,
+        "through_bore_tolerance_mm": bore_tolerance,
+        "representation": "Socket-welding flange with a cylindrical pipe socket, shoulder and nominal smooth jointing face",
+    }
 
 
 def ring_joint_gasket(dimensions, size, section="octagonal"):
@@ -8646,6 +8688,7 @@ def main():
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
         "slip-on-flange": (SLIP_ON_FLANGE_STANDARD,),
+        "socket-welding-flange": (SOCKET_WELD_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
@@ -8786,6 +8829,10 @@ def main():
                                    help="Choose raised face, flat face, or ring joint where listed")
         if name == "slip-on-flange":
             component.add_argument("--bore-mm", type=float, help="Defaults to the tabulated minimum slip-on bore")
+        if name == "socket-welding-flange":
+            component.add_argument("--bore-mm", type=float, help="Required where the table assigns the bore to the purchaser")
+            component.add_argument("--socket-mm", type=float, help="Socket diameter, defaults to the tabulated diameter")
+        if name in ("slip-on-flange","socket-welding-flange"):
             component.add_argument("--hub-taper-deg", type=float, default=0, help="Hub taper angle from 0 to 7 degrees")
             component.add_argument("--facing", choices=("RF","FF","RTJ"), default="RF")
         if name == "flat-gasket":
@@ -9061,6 +9108,12 @@ def main():
                                                           "ring_joint")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SOCKET_WELD_FLANGE_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("through_bore_mm", "socket_diameter_mm", "socket_depth_mm",
+                                                          "ring_joint")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == OPEN_TIMING_BELT_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pitch_mm", "widths_mm",
@@ -9268,6 +9321,9 @@ def main():
             elif args.command == "slip-on-flange":
                 script, obj_mesh, result = slip_on_flange(dimensions, args.size, args.bore_mm,
                                                           args.hub_taper_deg,args.facing)
+            elif args.command == "socket-welding-flange":
+                script, obj_mesh, result = socket_welding_flange(dimensions, args.size, args.bore_mm, args.socket_mm,
+                                                                 args.hub_taper_deg,args.facing)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "ring-joint-gasket":
