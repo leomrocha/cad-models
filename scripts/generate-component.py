@@ -2004,11 +2004,21 @@ def guide_block(dimensions, size, standard):
 
 
 def steel_bar(dimensions, size, length, standard):
+    if standard == ROUND_BAR_STANDARD and "extended_diameters" in dimensions:
+        diameter = positive_mm(float(size), "Bar diameter")
+        size = str(int(diameter)) if diameter.is_integer() else str(diameter)
+        rule = dimensions["extended_diameters"]
+        if diameter > rule["above_mm"] and size not in dimensions["sizes"]:
+            row = {**rule["row"], "diameter_mm": diameter}
+            dimensions = {**dimensions, "sizes": {size: row}}
     row, result = sourced_row(dimensions, standard, size)
     if standard == ROUND_BAR_STANDARD:
         diameter = positive_mm(row["diameter_mm"], "Bar diameter")
         shape = f"cyl({diameter / 2}, {length}, segs=96, z0=0)"
         result.update(diameter_mm=diameter, nominal_area_mm2=math.pi * diameter ** 2 / 4)
+        for field in ("diameter_deviation_mm", "reference_section_area_mm2", "reference_mass_kg_per_m"):
+            if field in row:
+                result[field] = row[field]
         section = "Round"
     elif standard == HEX_BAR_STANDARD:
         flats = positive_mm(row["across_flats_mm"], "Bar width across flats")

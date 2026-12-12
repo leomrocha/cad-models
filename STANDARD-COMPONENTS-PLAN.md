@@ -1196,3 +1196,13 @@ The `steel-open-section` command now generates all ten sizes in the sourced Euro
 ### Item 5 continuation. EN 10055 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6339 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand round steel bars
+
+Use EN 10060:2003 Tables 1 and 2 for preferred diameters and the precision stock sizes used for fasteners. Record the normal and P diameter deviations as metadata, verify the tables against the generated area, and cover the provision for ordered diameters above 250 mm. Connect the existing Ø20 mm draft to the tracked recipe. [DIN EN 10060:2004-02](https://www.dinmedia.de/en/standard/din-en-10060/63765830), [Table 1](https://regbar.com/wp-content/uploads/2019/09/EN-10060-2003.pdf#page=8), [Table 1 continuation and Table 2](https://regbar.com/wp-content/uploads/2019/09/EN-10060-2003.pdf#page=9)
+
+The `steel-bar` command now generates the 58 preferred EN 10060:2003 round diameters and the 17 additional precision diameters. It accepts ordered diameters above 250 mm and records the applicable nominal diameter deviations. The CAD uses a 96-sided cylinder and caller-selected cut length. The 160 mm long Ø20 draft regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback verified all 75 listed sizes and test diameters of 260 and 315 mm at 100 and 6500 mm lengths. It checked the nominal diameter, geometric facet area, source area, and theoretical table mass. Legacy steel bar datasets retained their scripts and receipts. [EN 10060 diameter and tolerance tables](https://regbar.com/wp-content/uploads/2019/09/EN-10060-2003.pdf#page=9)
+
+### Item 5 continuation. EN 10060 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6493 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
