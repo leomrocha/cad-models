@@ -2057,6 +2057,10 @@ def steel_bar(dimensions, size, length, standard, *, corner_radius=None):
             profile = rounded_rectangle(width, depth, radius)
             shape = f"extrude2d({profile}, 0, {length})"
         section = "Square" if is_square else "Flat"
+        if standard == FLAT_BAR_STANDARD and "form" in row:
+            result.update(form=row["form"], width_deviation_mm=row["width_deviation_mm"],
+                          thickness_deviation_mm=row["thickness_deviation_mm"],
+                          theoretical_mass_kg_per_m=width * depth * 0.00785)
     result.update(length_mm=length, datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{section} hot-rolled steel bar with nominal section and square cut ends")
     return f'units("mm")\ncomponent = {shape}\n', result

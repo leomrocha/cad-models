@@ -1226,3 +1226,13 @@ The `steel-bar` command now generates all 30 preferred EN 10061:2003 hexagonal s
 ### Item 5 continuation. EN 10061 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6745 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand flat steel bars and wide flats
+
+Use the EN 10058:2018 preferred width and thickness combinations and default dimensional deviations in Tables 1 and 2. Verify each cross-section and cut length in IFC. Retain the 40 × 8 mm representative for the flat profile. The geometry uses the nominal rectangular envelope with square longitudinal corners and a caller-selected cut length. [DIN EN 10058:2019-02](https://www.dinmedia.de/en/standard/din-en-10058/293454414), [Preferred cross-sections](https://cdn.standards.iteh.ai/samples/64327/193669ce71dd44dcb6a215115e681d31/SIST-EN-10058-2019.pdf#page=7), [Permissible deviations](https://cdn.standards.iteh.ai/samples/64327/193669ce71dd44dcb6a215115e681d31/SIST-EN-10058-2019.pdf#page=9)
+
+The `steel-bar` command now generates all 215 preferred EN 10058:2018 sections, including 34 wide flats. The 40 × 8 × 160 mm draft keeps its IFC and preview bytes. Independent IFC readback verified all designations at 100 and 6500 mm lengths, checking both end areas, width, thickness, length and closed topology. The generator provides theoretical mass from the nominal area and 7850 kg/m³ density. The published masses for 35 × 4, 60 × 4, 70 × 4 and 130 × 60 mm differ from that calculation by more than 0.6%. The audit records both values for each discrepancy. The command rejected an unlisted width and thickness pair, and all previous bar recipes retained their scripts and receipts. [EN 10058 Tables 1 and 2](https://cdn.standards.iteh.ai/samples/64327/193669ce71dd44dcb6a215115e681d31/SIST-EN-10058-2019.pdf#page=7)
+
+### Item 5 continuation. EN 10058 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7175 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
