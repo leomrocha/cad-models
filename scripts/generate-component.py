@@ -3195,6 +3195,36 @@ def direct_tension_indicator(dimensions, size, standard, designation, bump_count
     return f'units("mm")\ncomponent = {body}{bumps}\n', result
 
 
+def dti_face_washer(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    bore, outside, thickness = (sum(row[field]) / 2 for field in
+                                ("bore_limits_mm", "outside_limits_mm", "thickness_limits_mm"))
+    inner, outer = bore / 2, outside / 2
+    designation = row["face_designation"]
+    if not 0 < inner < outer or thickness <= 0:
+        raise ValueError("The face washer must have a positive annular section")
+    if designation == "HB":
+        inside, outside_chamfer = (sum(row[field]) / 2 for field in
+                                   ("inside_chamfer_limits_mm", "outside_chamfer_limits_mm"))
+        if (min(inside, outside_chamfer) <= 0 or max(inside, outside_chamfer) >= thickness
+                or inner + inside >= outer - outside_chamfer):
+            raise ValueError("The chamfers must leave flat faces and cylindrical bore and rim lands")
+        profile = [(inner + inside, 0), (outer - outside_chamfer, 0), (outer, outside_chamfer),
+                   (outer, thickness), (inner, thickness), (inner, inside)]
+        result.update(inside_chamfer_mm=inside, outside_chamfer_mm=outside_chamfer, chamfer_angle_deg=45,
+                      datum="Chamfered bolt-head bearing face Z = 0 mm",
+                      representation="Bolt face washer with 45-degree inside and outside chamfers")
+    elif designation == "HN":
+        profile = [(inner, 0), (outer, 0), (outer, thickness), (inner, thickness)]
+        result.update(datum="Lower bearing face Z = 0 mm",
+                      representation="Plain nut face washer for the threaded portion of the bolt")
+    else:
+        raise ValueError("The face washer designation must be HB or HN")
+    result.update(face_designation=designation, bore_mm=bore,
+                  outside_diameter_mm=outside, thickness_mm=thickness)
+    return f'units("mm")\ncomponent = revolve({[*profile, profile[0]]}, segs=96)\n', result
+
+
 def spring_washer(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_number(row["bore_in"], "Selected bore diameter (in)") * MM_PER_INCH
@@ -5280,6 +5310,7 @@ def main():
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "direct-tension-indicator": (DIRECT_TENSION_INDICATOR_STANDARD,),
+        "dti-face-washer": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5490,6 +5521,8 @@ def main():
                     dimensions, args.size, standard, args.property_designation,
                     args.protrusion_count, args.protrusion_height_mm,
                 )
+            elif args.command == "dti-face-washer":
+                script, result = dti_face_washer(dimensions, args.size, standard)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

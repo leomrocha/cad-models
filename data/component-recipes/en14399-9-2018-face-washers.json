@@ -1,0 +1,347 @@
+{
+  "standard": "EN 14399-9:2018",
+  "technical_reference": "https://www.pmaewgroup.com/pages/specifications/bs-en/bs-en-14399-9.html",
+  "corroborating_cross_section_urls": [
+    "https://centeralpich.com/wp-content/uploads/2024/10/BS-EN-14399-9-2009.pdf#page=17",
+    "https://centeralpich.com/wp-content/uploads/2024/10/BS-EN-14399-9-2009.pdf#page=18"
+  ],
+  "modeling_notes": "Tables 6 and 7 supply the dimension limits. CAD selects midpoints. HN is flat. HB has inside and outside 45-degree chamfers at the bolt-head face.",
+  "sizes": {
+    "M12 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        12.1,
+        12.35
+      ],
+      "outside_limits_mm": [
+        22.7,
+        24.0
+      ],
+      "thickness_limits_mm": [
+        2.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M16 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        16.1,
+        16.35
+      ],
+      "outside_limits_mm": [
+        27.7,
+        29.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M20 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        20.1,
+        20.4
+      ],
+      "outside_limits_mm": [
+        34.4,
+        36.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M22 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        22.3,
+        22.6
+      ],
+      "outside_limits_mm": [
+        37.4,
+        39.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M24 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        24.2,
+        24.5
+      ],
+      "outside_limits_mm": [
+        41.4,
+        43.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M27 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        27.2,
+        27.55
+      ],
+      "outside_limits_mm": [
+        46.4,
+        48.0
+      ],
+      "thickness_limits_mm": [
+        4.4,
+        5.6
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M30 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        30.2,
+        30.55
+      ],
+      "outside_limits_mm": [
+        50.1,
+        52.0
+      ],
+      "thickness_limits_mm": [
+        4.4,
+        5.6
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M36 HN": {
+      "face_designation": "HN",
+      "bore_limits_mm": [
+        36.2,
+        36.55
+      ],
+      "outside_limits_mm": [
+        60.1,
+        62.0
+      ],
+      "thickness_limits_mm": [
+        5.4,
+        6.6
+      ],
+      "source": "EN 14399-9:2018 Table 6, HN dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018"
+    },
+    "M12 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        13.0,
+        13.27
+      ],
+      "outside_limits_mm": [
+        23.48,
+        24.0
+      ],
+      "thickness_limits_mm": [
+        2.7,
+        3.3
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        1.6,
+        1.9
+      ],
+      "outside_chamfer_limits_mm": [
+        0.5,
+        1.0
+      ]
+    },
+    "M16 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        17.0,
+        17.27
+      ],
+      "outside_limits_mm": [
+        29.48,
+        30.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        1.6,
+        1.9
+      ],
+      "outside_chamfer_limits_mm": [
+        0.75,
+        1.5
+      ]
+    },
+    "M20 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        21.0,
+        21.33
+      ],
+      "outside_limits_mm": [
+        36.38,
+        37.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.0,
+        2.5
+      ],
+      "outside_chamfer_limits_mm": [
+        0.75,
+        1.5
+      ]
+    },
+    "M22 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        23.0,
+        23.33
+      ],
+      "outside_limits_mm": [
+        38.38,
+        39.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.0,
+        2.5
+      ],
+      "outside_chamfer_limits_mm": [
+        0.75,
+        1.5
+      ]
+    },
+    "M24 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        25.0,
+        25.33
+      ],
+      "outside_limits_mm": [
+        43.38,
+        44.0
+      ],
+      "thickness_limits_mm": [
+        3.7,
+        4.3
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.0,
+        2.5
+      ],
+      "outside_chamfer_limits_mm": [
+        0.75,
+        1.5
+      ]
+    },
+    "M27 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        28.0,
+        28.52
+      ],
+      "outside_limits_mm": [
+        49.0,
+        50.0
+      ],
+      "thickness_limits_mm": [
+        4.4,
+        5.6
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.5,
+        3.0
+      ],
+      "outside_chamfer_limits_mm": [
+        1.0,
+        2.0
+      ]
+    },
+    "M30 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        31.0,
+        31.62
+      ],
+      "outside_limits_mm": [
+        54.8,
+        56.0
+      ],
+      "thickness_limits_mm": [
+        4.4,
+        5.6
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.5,
+        3.0
+      ],
+      "outside_chamfer_limits_mm": [
+        1.0,
+        2.0
+      ]
+    },
+    "M36 HB": {
+      "face_designation": "HB",
+      "bore_limits_mm": [
+        37.0,
+        37.62
+      ],
+      "outside_limits_mm": [
+        64.8,
+        66.0
+      ],
+      "thickness_limits_mm": [
+        5.4,
+        6.6
+      ],
+      "source": "EN 14399-9:2018 Table 7, HB dimensional limits.",
+      "source_url": "https://store.uni.com/en/en-14399-9-2018",
+      "inside_chamfer_limits_mm": [
+        2.5,
+        3.0
+      ],
+      "outside_chamfer_limits_mm": [
+        1.25,
+        2.5
+      ]
+    }
+  }
+}
