@@ -740,3 +740,13 @@ The next construction component is the EN 912 Type C1 double-sided toothed plate
 ### Item 5 continuation. B4 catalogue verification
 
 The staged catalogue contains 138 proposals, comprising 134 additions and four improvements to existing records. The combined geometry audit covers 138 representatives and 942 variants. All 137 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 138 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.6 continuation. Double-sided Type C1 toothed timber plate
+
+The `timber-toothed-plate` command now generates seven EN 912 Type C1 sizes from Ø50 to Ø165, each with optional nail holes. The C1 95 is the single draft representative. It has a 24 mm overall height, 1.35 mm sheet thickness, Ø33 mm minimum clear bore, 24 alternating outer teeth and 12 alternating inner teeth. The triangular teeth project at 90° to the sheet. The CAD model uses sharp bends, selected tooth base widths and perimeter root diameters, and a polygonal bore sized by its inscribed clearance. Nail-hole spacing and diameter are CAD selections. Independent IFC readback verified all 14 size and nail-hole combinations, including one connected solid, the tooth counts on both faces, sheet thickness at the tips, alternating direction, height, outside diameter and clear bore. [University of Salamanca Table 3-30 and Figure 3-44](https://gredos.usal.es/bitstream/10366/128848/1/DIM_Dom%C3%ADnguezLorenzoM_Estructurasmadera.pdf#page=134), [E DIN 1052 Table V.16 and Figure V.3](https://www.irbnet.de/daten/rswb/00049018183.pdf#page=196)
+
+### Item 5 continuation. C1 catalogue verification
+
+The staged catalogue contains 139 proposals, comprising 135 additions and four improvements to existing records. The combined geometry audit covers 139 representatives and 955 variants. All 138 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 139 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+The next construction component is the Type C2 single-sided toothed plate. Table G.17 records the supported diameters, bolt-hole options, flange projection and tooth dimensions. Review the drawing's collar and inner tooth datums before extending the generator. [DIN 1052 Table G.17 and Figure G.4](https://www.niedersachsen.de/download/65982/Nds._MBl._Nr._16_2006_-_Anlage_S._467-501.pdf#page=23)

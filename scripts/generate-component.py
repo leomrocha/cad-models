@@ -3145,6 +3145,83 @@ def flanged_timber_shear_plate(row, result):
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
+def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
+    row, result = sourced_row(dimensions, standard, size)
+    if row["type"] != "C1":
+        raise ValueError("This toothed plate generator supports EN 912 Type C1")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Overall height")
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    outer_teeth = row["outer_teeth"]
+    inner_teeth = row["inner_teeth"]
+    inner_height = row["inner_tooth_height_mm"]
+    root = positive_mm(row["cad_outer_root_diameter_mm"], "Selected outside root diameter") / 2
+    base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
+    if not (isinstance(outer_teeth, int) and outer_teeth >= 4 and outer_teeth % 2 == 0
+            and isinstance(inner_teeth, int) and inner_teeth >= 0 and inner_teeth % 2 == 0):
+        raise ValueError("Tooth counts must be even integers")
+    if bool(inner_teeth) != bool(inner_height):
+        raise ValueError("Inner tooth count and projection must be supplied together")
+    if inner_height is not None:
+        inner_height = positive_mm(inner_height, "Inner tooth height")
+    outer_height = (height - stock) / 2
+    bore_vertices = inner_teeth or 96
+    bore_corner = bore / math.cos(math.pi / bore_vertices)
+    if not (bore_corner + 2 * stock < root < outer and 0 < base_fraction < 1 and outer_height > 0
+            and (inner_height is None or inner_height <= outer_height)):
+        raise ValueError("The bore, web and tooth profiles must fit within the plate dimensions")
+
+    outer_angles = (math.tau * index / outer_teeth for index in range(outer_teeth))
+    outside = [((outer if index % 2 == 0 else root) * math.cos(angle),
+                (outer if index % 2 == 0 else root) * math.sin(angle))
+               for index, angle in enumerate(outer_angles)]
+    inside = [(bore_corner * math.cos(angle), bore_corner * math.sin(angle))
+              for angle in (math.tau * i / bore_vertices for i in range(bore_vertices))]
+    plate = (f"extrude2d({outside}, {-stock / 2}, {stock / 2})"
+             f" | cut(extrude2d({inside}, {-stock}, {stock}))")
+    additions = timber_plate_teeth(outside, outer_height, stock, base_fraction)
+    if inner_teeth:
+        additions += timber_plate_teeth(list(reversed(inside)), inner_height, stock, base_fraction)
+    holes = ""
+    nail_diameter = nail_spacing = None
+    if nail_holes:
+        nail_diameter = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter")
+        nail_spacing = positive_mm(row["cad_nail_spacing_mm"], "Selected nail hole spacing")
+        nail_radius = nail_diameter / 2
+        location = nail_spacing / 2
+        if not bore_corner + stock < location - nail_radius < location + nail_radius < root - stock:
+            raise ValueError("Nail holes must fit between the tooth rows")
+        holes = "".join(f" | cut(cyl({nail_radius}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
+                        for x in (-location, location))
+    result.update(type="C1", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+                  height_mm=height, thickness_mm=stock, outer_teeth=outer_teeth, inner_teeth=inner_teeth,
+                  outer_tooth_height_mm=outer_height, inner_tooth_height_mm=inner_height,
+                  cad_outer_root_diameter_mm=2 * root, cad_tooth_base_fraction=base_fraction,
+                  nail_holes=nail_holes, cad_nail_diameter_mm=nail_diameter, cad_nail_spacing_mm=nail_spacing,
+                  datum="Bolt axis X = Y = 0 mm, sheet midplane Z = 0 mm, optional nail holes on X",
+                  representation="Type C1 stamped timber plate with alternating triangular teeth on both sides")
+    return f'units("mm")\ncomponent = {plate}{additions}{holes}\n', result
+
+
+def timber_plate_teeth(perimeter, projection, stock, base_fraction):
+    teeth = []
+    for index, (x, y) in enumerate(perimeter):
+        next_x, next_y = perimeter[(index + 1) % len(perimeter)]
+        dx, dy = next_x - x, next_y - y
+        angle = math.degrees(math.atan2(dy, dx))
+        half_base = math.hypot(dx, dy) * base_fraction / 2
+        side = 1 if index % 2 == 0 else -1
+        face = side * stock / 2
+        tip = face + side * projection
+        section = [(-half_base, 0), (half_base, 0), (half_base, face), (0, tip), (-half_base, face)]
+        # A clockwise hole edge and a counterclockwise outside edge both keep the steel to their left.
+        tooth = (f"extrude2d({section}, {-stock * 1.02}, {-stock * 0.02}) | rot(90,0,{angle})"
+                 f" | move({(x + next_x) / 2},{(y + next_y) / 2},0)")
+        teeth.append(f" | union({tooth})")
+    return "".join(teeth)
+
+
 def rounded_timber_ring_profile(diameter, height, thickness, radius):
     if not height < 2 * radius or not 2 * thickness < diameter:
         raise ValueError("The rounded section must fit within the connector dimensions")
@@ -3479,6 +3556,7 @@ def main():
         "wire-snap-ring": (SHAFT_WIRE_RING_STANDARD, BORE_WIRE_RING_STANDARD),
         "timber-ring-connector": (TIMBER_RING_STANDARD,),
         "timber-shear-plate": (TIMBER_RING_STANDARD,),
+        "timber-toothed-plate": (TIMBER_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
@@ -3544,6 +3622,8 @@ def main():
         if name == "disc-spring":
             component.add_argument("--deflection-mm", type=float, default=0.0,
                                    help="Reduce the free height by this geometric displacement")
+        if name == "timber-toothed-plate":
+            component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
         if name in ("e-clip", "wire-snap-ring"):
             component.add_argument("--state", choices=("free", "seated"), default="free",
                                    help="Choose the free outline or the nominal seated assembly envelope")
@@ -3650,6 +3730,8 @@ def main():
                 script, result = timber_ring_connector(dimensions, args.size, standard)
             elif args.command == "timber-shear-plate":
                 script, result = timber_shear_plate(dimensions, args.size, standard)
+            elif args.command == "timber-toothed-plate":
+                script, result = timber_toothed_plate(dimensions, args.size, standard, args.nail_holes)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
