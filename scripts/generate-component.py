@@ -2094,7 +2094,6 @@ def stock_tube(dimensions, size, length, standard):
     form = row["form"]
     cold_formed = standard == COLD_FORMED_TUBE_STANDARD
     steel = standard == STEEL_TUBE_STANDARD or cold_formed
-    extend = min(1, length)
     if form == "CHS":
         diameter = positive_mm(row["diameter_mm"], "Tube outside diameter")
         bore = diameter - 2 * wall
@@ -2132,9 +2131,6 @@ def stock_tube(dimensions, size, length, standard):
             raise ValueError("The outer corner must contain the inner corner")
         outer_section = rounded_rectangle(width, depth, outer_radius)
         inner_section = rounded_rectangle(inner_width, inner_depth, inner_radius)
-        if not steel:
-            outer = f"extrude2d({outer_section}, 0, {length})"
-            inner = f"extrude2d({inner_section}, {-extend}, {length + extend})"
         area = width * depth - inner_width * inner_depth
         area -= (4 - math.pi) * (outer_radius ** 2 - inner_radius ** 2)
         result.update(width_mm=width, depth_mm=depth, outer_radius_mm=outer_radius,
@@ -2161,10 +2157,7 @@ def stock_tube(dimensions, size, length, standard):
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{material} {form} nominal section with open bore and square cut ends")
-    if steel or form == "CHS":
-        script = f"extrude2d({outer_section}, 0, {length}, holes={[inner_section]})"
-    else:
-        script = f"{outer} | cut({inner})"
+    script = f"extrude2d({outer_section}, 0, {length}, holes={[inner_section]})"
     return f'units("mm")\ncomponent = {script}\n', result
 
 

@@ -1326,3 +1326,13 @@ The `aluminium-tube` command now generates all 75 round-tube dies in Aliplast's 
 ### Item 5 continuation. Aliplast round tube catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9619 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand extruded aluminium square tubes
+
+Use the die dimensions and separate Ra and Rb corner radii from section 1.4 of Aliplast's published standard-profile catalogue. Verify the outer radius using the tabulated perimeter and check the inside radius using the drawing and nominal section area. Retain the M1.90024 draft entry. [Aliplast square tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=7)
+
+The `aluminium-tube` command now generates all 31 square-tube dies in Aliplast's 2021 section 1.4, from 20 to 150 mm sides. The profiles use the Ra bore corner radii and Rb outside corner radii. The regenerated M1.90024 representative retains its draft entry. IFC readback at 100 and 6500 mm verified both sides, the wall, both radii, both end areas, length and closed topology around the open bore. The nominal perimeters and calculated aluminium masses per metre were within 0.6% of the rounded catalogue values. [Aliplast square tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=7)
+
+### Item 5 continuation. Aliplast square tube catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9681 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
