@@ -2962,8 +2962,10 @@ def timber_shear_plate(dimensions, size, standard):
         return cast_timber_shear_plate(row, result)
     if row["type"] == "B3":
         return slotted_timber_shear_plate(row, result)
+    if row["type"] == "B4":
+        return flanged_timber_shear_plate(row, result)
     if row["type"] != "B2":
-        raise ValueError("This shear plate generator supports EN 912 Types B1, B2 and B3")
+        raise ValueError("This shear plate generator supports EN 912 Types B1 through B4")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Plate height")
@@ -3107,6 +3109,40 @@ def slotted_timber_shear_plate(row, result):
                   datum="Bolt axis X = Y = 0 mm, flat underside Z = 0 mm, nail slots on X",
                   representation="Type B3 cast timber shear plate with a same-face hub and flange, four apertures and two nail slots")
     return f'units("mm")\ncomponent = revolve({profile}, segs=128){tools}\n', result
+
+
+def flanged_timber_shear_plate(row, result):
+    diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Overall height")
+    thickness = positive_mm(row["thickness_mm"], "Plate and nominal flange thickness")
+    radius = positive_mm(row["cad_flange_face_radius_mm"], "Selected flange face radius")
+    outer = diameter / 2
+    web_underside = height - thickness
+    widest_z = height - thickness / 2
+    if not (bore < outer - thickness and thickness < height and widest_z < radius):
+        raise ValueError("The bore, web and curved flange must fit within the plate")
+
+    def setback(z):
+        dz = z - widest_z
+        return dz ** 2 / (radius + math.sqrt(radius ** 2 - dz ** 2))
+
+    tip_land = thickness - 2 * setback(0)
+    if tip_land <= 0:
+        raise ValueError("The flange faces must leave material at the tip")
+    outside_z = [widest_z * step / 24 for step in range(25)]
+    outside_z += [widest_z + (height - widest_z) * step / 8 for step in range(1, 9)]
+    inside_z = [web_underside * step / 24 for step in range(24, -1, -1)]
+    profile = ([(outer - setback(z), z) for z in outside_z]
+               + [(bore, height), (bore, web_underside)]
+               + [(outer - thickness + setback(z), z) for z in inside_z])
+    profile.append(profile[0])
+    result.update(type="B4", outside_diameter_mm=diameter, bolt_hole_diameter_mm=2 * bore,
+                  height_mm=height, thickness_mm=thickness, cad_flange_face_radius_mm=radius,
+                  cad_tip_land_width_mm=tip_land, material="EN-GJL-150 or EN-GJL-200",
+                  datum="Bolt axis X = Y = 0 mm, flange tip Z = 0 mm, widest diameter at web midplane",
+                  representation="Type B4 grey cast iron timber shear plate with a curved peripheral flange")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
 def rounded_timber_ring_profile(diameter, height, thickness, radius):
