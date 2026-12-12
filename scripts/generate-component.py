@@ -167,6 +167,7 @@ G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 DRYWALL_STUD_SERIES = "EN 14195:2014 MFO CW cold-formed drywall studs"
 DRYWALL_TRACK_SERIES = "EN 14195:2014 MFO UW cold-formed drywall tracks"
 DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
+CD_CEILING_SERIES = "EN 13964:2014 MFO CD ceiling channels"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -3978,6 +3979,55 @@ def door_jamb_profile(dimensions, size, length, thickness, first_slot_center=Non
     return f'units("mm")\ncomponent = {script}\n', result
 
 
+def ceiling_cd_profile(dimensions, size, length, thickness=None, lip_length=None):
+    row, result = sourced_row(dimensions, CD_CEILING_SERIES, size)
+    length = positive_mm(length, "Channel cut length")
+    maximum_length = max(row["stock_lengths_mm"])
+    if length > maximum_length:
+        raise ValueError(f"{size} permits cut lengths up to {maximum_length:g} mm")
+    minimum, maximum = dimensions["thickness_range_mm"]
+    thickness = maximum if thickness is None else positive_mm(thickness, "Sheet thickness")
+    if not minimum <= thickness <= maximum:
+        raise ValueError(f"{size} requires sheet thickness between {minimum:g} and {maximum:g} mm")
+    min_lip, max_lip = row["lip_length_range_mm"]
+    lip_length = min_lip if lip_length is None else positive_mm(lip_length, "Lip length")
+    if not min_lip <= lip_length <= max_lip:
+        raise ValueError(f"{size} permits lip lengths between {min_lip:g} and {max_lip:g} mm")
+    width, height, bend = (row[k] for k in ("width_mm", "height_mm", "inside_bend_radius_mm"))
+    lip_angle = math.radians(row["lip_angle_from_vertical_deg"])
+    half_wall = thickness / 2
+    half_width = width / 2 - half_wall
+    # Locate the sharp bend so the rounded outside reaches the stated overall height.
+    trim = (bend + half_wall) * math.tan((math.pi-lip_angle)/2)
+    tip_height = height + trim - (bend + thickness)
+    lip = (-half_width + lip_length*math.sin(lip_angle), tip_height-lip_length*math.cos(lip_angle))
+    rib_bend = row["selected_inside_rib_radius_mm"]
+    rib_half_angle = math.radians(row["flange_rib_included_angle_deg"] / 2)
+    # Offset the sharp projection to preserve the drawn depth after the rib bend is rounded.
+    side_depth = row["flange_rib_depth_mm"] + (rib_bend + half_wall) * (1 / math.sin(rib_half_angle) - 1)
+    side_ramp = side_depth * math.tan(rib_half_angle)
+    side = [lip, (-half_width, tip_height)]
+    for y in reversed(row["flange_rib_centres_mm"]):
+        side.extend([(-half_width, y+side_ramp), (-half_width+side_depth, y), (-half_width, y-side_ramp)])
+    offset, rib_width, rib_height = (row[k] for k in ("web_rib_toe_offset_mm", "web_rib_width_mm", "web_rib_height_mm"))
+    web = drywall_web(width, thickness, offset, rib_width, rib_height)
+    centre_rib = row["selected_center_rib_span_mm"] / 2
+    across = [*web[:5], (-centre_rib, half_wall), (0, half_wall+rib_height), (centre_rib, half_wall), *web[5:]]
+    centerline = [*side, *across, *((-x, y) for x, y in reversed(side))]
+    side_radii = [0, bend, *([rib_bend] * (len(side)-2))]
+    radii = [*side_radii, bend, *([rib_bend] * (len(across)-2)), bend, *reversed(side_radii)]
+    profile = formed_strip_outline(centerline, thickness, radii)
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update(
+        length_mm=length, thickness_mm=thickness, thickness_range_mm=dimensions["thickness_range_mm"],
+        lip_length_mm=lip_length, lip_length_datum="From the theoretical sharp corner along the lip centreline",
+        datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
+        representation="CD 60 galvanised ceiling channel with angled lips and longitudinal web and flange ribs",
+        detail="The centre rib span, web rib ramps and small rib bend radii are selected for the fit model.",
+    )
+    return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
+
+
 def top_hat_rail_outline(row):
     flange, height = row["width_mm"] / 2, row["height_mm"]
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
@@ -7443,6 +7493,7 @@ def main():
         "drywall-stud": (DRYWALL_STUD_SERIES,),
         "drywall-track": (DRYWALL_TRACK_SERIES,),
         "door-jamb-profile": (DOOR_JAMB_SERIES,),
+        "ceiling-cd-profile": (CD_CEILING_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7644,6 +7695,10 @@ def main():
             component.add_argument("--thickness-mm", type=float, help="Defaults to the nominal 2 mm sheet")
             component.add_argument("--first-slot-center-mm", type=float, help="Defaults to a centred slot pattern")
             component.add_argument("--unperforated", action="store_true", help="Generate the plain fit section")
+        if name == "ceiling-cd-profile":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
+            component.add_argument("--lip-length-mm", type=float, help="Defaults to the drawing's 6 mm nominal")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7789,6 +7844,12 @@ def main():
                 result.update(
                     thickness_range_mm=dimensions["thickness_range_mm"], slot=dimensions["slot"],
                     sizes={size: {name: row[name] for name in ("width_mm", "flange_mm", "slot_rows_x_mm", "stock_lengths_mm")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == CD_CEILING_SERIES:
+                result.update(
+                    thickness_range_mm=dimensions["thickness_range_mm"],
+                    sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "lip_length_range_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -7968,6 +8029,9 @@ def main():
             elif args.command == "door-jamb-profile":
                 script, result = door_jamb_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
                                                     args.first_slot_center_mm, args.unperforated)
+            elif args.command == "ceiling-cd-profile":
+                script, result = ceiling_cd_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
+                                                    args.lip_length_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

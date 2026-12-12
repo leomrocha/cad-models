@@ -1798,3 +1798,9 @@ Sculta IFC readback verified 55 configurations covering width, flange heights, r
 Use the MFO UA 50, 75 and 100 cross-sections with 40 mm flanges and 1.80 to 2.00 mm galvanised sheet. Use one central slot row on UA 50 and two rows on 34 mm centres for UA 75 and 100. Place 40 × 8.2 mm slots at 60 mm pitch and allow the caller to register the first complete slot or generate a plain section. Use a selected 2 mm inside bend. [EN 10162:2003](https://knowledge.bsigroup.com/products/cold-rolled-steel-sections-technical-delivery-conditions-dimensional-and-cross-sectional-tolerances), [MFO sections and perforations](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=9)
 
 Sculta IFC readback verified 21 stock and cut configurations, including the 4000 mm two-row profile. Checks covered the section, flange bends, wall, slot positions and dimensions, volume and closed topology. The largest measured slot-edge vertex deviation was 0.004 mm. Stage one 160 mm UA 75 with four slots.
+
+### Item 4.5 continuation. Generate EN 13964 MFO CD 60 ceiling channels
+
+Use the dimensioned 1S CD 60 sheet for the 60 × 27 mm envelope, 45° return lips, 1.3 mm flange ribs at the drawn stations and the longitudinal web ribs. Accept 0.50 to 0.60 mm sheet, 6 to 7 mm lip length measured from the virtual bend, and cuts up to 4000 mm. Select the small rib bend radii and the span of the centre web rib. [EN 13964:2014](https://knowledge.bsigroup.com/products/suspended-ceilings-requirements-and-test-methods), [MFO CD 60 section drawing](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4)
+
+Sculta IFC readback verified 27 combinations of sheet thickness, lip length and cut length. Checks covered the flange levels and ribs, the web ribs, sheet thickness, volume and closed topology. Tessellation puts the rounded top within 0.002 mm of the nominal height. Stage one 160 mm CD 60 section.
