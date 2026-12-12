@@ -15,7 +15,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS20470H](ms20470h.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS20426L](ms20426l.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS16555C](ms16555c.json) | `precision-dowel` | `--size MS16555-29` |
-| [MS27039F](ms27039f.json) | `aircraft-screw` | `--size '1 alloy steel' --length-code 13` |
+| [MS27039F](ms27039f.json) | `aircraft-screw` | `--size 10-32 --length-code 13` or `--size 8-32 --length-code 9 --material-code DD` |
 | [MS24693K](ms24693k.json) | `aircraft-screw` | `--size 10-32 --length-code 272 --material-code C` or `--size 4-48 --length-code 206 --material-code suffix-B` |
 | [MS20002E](ms20002e.json) | `countersunk-washer` | `--size MS20002C4` |
 | [MS35338L](ms35338l.json) | `spring-washer` | `--size MS35338-44` |

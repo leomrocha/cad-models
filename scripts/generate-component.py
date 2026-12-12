@@ -282,7 +282,7 @@ def cross_outline(half_span, half_width):
             (b, a), (-b, a), (-b, b), (-a, b), (-a, -b), (-b, -b)]
 
 
-def pan_head(row, height):
+def pan_head(row, height, shaft_profile=()):
     diameter = positive_mm(row["head_diameter_mm"], "Head diameter")
     crown = positive_mm(row["crown_radius_mm"], "Crown radius")
     span = positive_mm(row["recess_span_mm"], "Recess span")
@@ -294,6 +294,7 @@ def pan_head(row, height):
     if not width < span < diameter or depth >= height:
         raise ValueError("The recess must fit within the pan head")
     profile = round_pan_profile(diameter, crown, height)
+    profile.extend(shaft_profile)
 
     # A tapered cross is a CAD representation of the drive. The standard
     # specifies penetration using a gauge, which is a separate measurement.
@@ -3559,8 +3560,10 @@ def aircraft_bolt(dimensions, size, grip_code, standard):
 def aircraft_screw(dimensions, size, length_code, standard, material_code=None):
     if standard == FLUSH_AIRCRAFT_SCREW_DRAWING:
         return flush_aircraft_screw(dimensions, size, length_code, material_code)
+    if "materials" in dimensions:
+        return structural_pan_screw(dimensions, size, length_code, material_code)
     if material_code is not None:
-        raise ValueError("--material-code is available for MS24693K screws")
+        raise ValueError("This MS27039F recipe documents only the default material")
     row, result = sourced_row(dimensions, standard, size)
     if str(length_code) not in row["length_sizes"]:
         raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
@@ -3584,6 +3587,52 @@ def aircraft_screw(dimensions, size, length_code, standard, material_code=None):
                   surface_finish=row["surface_finish"], datum="Head bearing plane Z = 0 mm",
                   representation="Structural pan-head screw with simplified type I cross recess and thread envelope")
     return f'units("mm")\nfastener = {head} | union(revolve({shaft}, segs=64)){recess}\n', result
+
+
+def structural_pan_screw(dimensions, size, length_code, material_code):
+    lookup_size = "10-32" if size == "1 alloy steel" else size
+    row, result = sourced_row(dimensions, AIRCRAFT_SCREW_DRAWING, lookup_size)
+    if str(length_code) not in row["length_sizes"]:
+        raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
+    material_code = "-" if material_code is None else material_code
+    if material_code not in dimensions["materials"]:
+        raise ValueError(f"Unknown MS27039F material code: {material_code}")
+    if size != lookup_size and material_code != "-":
+        raise ValueError(f"Material code {material_code} is incompatible with {size}")
+    variant = row["length_sizes"][str(length_code)]
+    length = positive_number(variant["length_in"], "Under-head length (in)") * MM_PER_INCH
+    listed_grip = variant["grip_in"]
+    grip = positive_number(.032 if listed_grip is None else listed_grip, "Grip (in)") * MM_PER_INCH
+    diameter = positive_number(row["body_diameter_in"], "Grip diameter (in)") * MM_PER_INCH
+    major = positive_number(row["thread_diameter_in"], "Thread nominal diameter (in)") * MM_PER_INCH
+    pitch = MM_PER_INCH / positive_number(row["threads_per_in"], "Threads per inch")
+    height = positive_number(row["head_height_in"], "Head height (in)") * MM_PER_INCH
+    fillet = positive_number(row["fillet_radius_in"], "Under-head fillet radius (in)") * MM_PER_INCH
+    tip = positive_number(row["tip_chamfer_in"], "End chamfer (in)") * MM_PER_INCH
+    thread = positive_mm(major - 3 * math.sqrt(3) * pitch / 8, "Thread pitch diameter")
+    if not fillet < grip < length - tip or not tip < thread / 2 < diameter / 2:
+        raise ValueError("The grip and end chamfer must fit the threaded screw envelope")
+    shaft = [
+        (diameter / 2 + fillet * (1 - math.sin(angle)), fillet * (1 - math.cos(angle)))
+        for angle in (step * math.pi / 12 for step in range(7))
+    ]
+    shaft.extend([(diameter / 2, grip), (thread / 2, grip),
+                  (thread / 2, length - tip), (thread / 2 - tip, length)])
+    head, recess, recess_data = pan_head(row, height, shaft)
+    result.update(recess_data)
+    result.update(
+        size=size, length_mm=length, length_code=length_code,
+        part_number=f'MS27039{material_code}{row["dash_prefix"]}{length_code:02d}',
+        length_tolerance_mm=[-.015 * MM_PER_INCH, .032 * MM_PER_INCH],
+        grip_mm=grip, table_grip_mm=None if listed_grip is None else grip,
+        grip_tolerance_mm=[0, .032 * MM_PER_INCH] if listed_grip is None else [-.015 * MM_PER_INCH, .015 * MM_PER_INCH],
+        body_diameter_mm=diameter, pitch_mm=pitch, pitch_diameter_mm=thread, head_height_mm=height,
+        fillet_radius_mm=fillet, tip_chamfer_mm=tip, thread_class=row["thread_class"], material_code=material_code,
+        **dimensions["materials"][material_code],
+        datum="Head bearing plane Z = 0 mm",
+        representation="Structural pan-head screw with tangent fillet, smooth thread envelope and simplified cross recess",
+    )
+    return f'units("mm")\nfastener = {head}{recess}\n', result
 
 
 def flush_aircraft_screw(dimensions, size, length_code, material_code):
@@ -6001,7 +6050,7 @@ def main():
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         if name == "aircraft-screw":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number from the drawing")
-            component.add_argument("--material-code", help="MS24693K material prefix (default C) or suffix-B")
+            component.add_argument("--material-code", help="Drawing material code. See the recipe list for options.")
         if name in ("blind-rivet", "aircraft-bolt"):
             component.add_argument("--grip-code", type=int, required=True, help="Grip dash number from the series")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
@@ -6032,7 +6081,7 @@ def main():
                 }
             if dimensions["standard"] == UNHARDENED_PIN_STANDARD:
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
-            if dimensions["standard"] == FLUSH_AIRCRAFT_SCREW_DRAWING and "materials" in dimensions:
+            if dimensions["standard"] in (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING) and "materials" in dimensions:
                 result["material_codes"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
                 result["materials"] = list(dimensions["materials"])

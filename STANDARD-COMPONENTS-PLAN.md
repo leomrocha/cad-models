@@ -381,7 +381,9 @@ Generated undrilled AN3-10A and NAS6204-10 representatives. IFC readback verifie
 
 ### Item 4.7 continuation. Structural cross-recess pan screw
 
-Generated MS27039-1-13 from the public F revision. IFC readback verified a closed mesh, 0.844 in under-head length, 0.375 in grip, Ø0.365 in head, and the tapered cross recess. The model uses selected crown and recess profiles within the nominal envelope and a smooth 10-32 UNF-3A thread region. [MS27039F drawing](https://www.aaestore.com.au/media/specs/MS27039.pdf), [NASM27039 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207474)
+Generate all 307 Table III dash numbers across the seven MS27039F thread designations, including the short-screw groups with a selected 0.032 in runout and no tabulated grip. Use the tabulated under-head lengths and grips, select Table I midpoints for the shank, head and fillet, and model the Figure 1 tip chamfer at 45°. Material and finish codes are available for anodized aluminium, cadmium-plated or uncoated manganese bronze, cadmium-plated alloy steel and passivated A286. The geometry uses a selected crown, simplified cross recess and smooth pitch-diameter thread envelope. [MS27039F drawing](https://www.aaestore.com.au/media/specs/MS27039.pdf), [DLA drawing history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=41014), [NASM27039 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207474)
+
+Sculta IFC readback verified all 307 geometry variants. The five material and finish examples also passed part-number checks. The single MS27039-1-13 catalogue draft uses the revised fillet and tip and retains its 0.844 in under-head length, 0.375 in grip and Ø0.365 in head.
 
 ### Item 4.7 continuation. Straight precision dowel
 
