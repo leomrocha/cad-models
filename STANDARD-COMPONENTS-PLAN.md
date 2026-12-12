@@ -1346,3 +1346,13 @@ The `aluminium-tube` command now generates all 50 rectangular-tube dies in Alipl
 ### Item 5 continuation. Aliplast rectangular tube catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9781 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand extruded aluminium equal and unequal angles
+
+Use both L-profile die schedules in sections 1.1 and 1.2 of the Aliplast 2021 standard-profile catalogue. Model the listed radii at their drawing locations, including the independent toe radii. Keep the existing M1.90019 L-profile representative entry. Verify both legs, their thicknesses, all corners, section area and cut length. [Equal leg drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=4), [Unequal leg drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=5)
+
+The `aluminium-open-section` command now generates 19 equal-leg and 35 unequal-leg angles. Each listed corner radius is applied to its drawing location. The existing M1.90019 representative regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback at 100 and 6500 mm verified both leg dimensions, the specified thicknesses and radii, both end areas, length and closed topology for all 54 dies. All nominal perimeters and calculated aluminium masses per metre were within 0.6% of the rounded catalogue values. [Equal leg drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=4), [Unequal leg drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=5)
+
+### Item 5 continuation. Aliplast angle catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9889 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

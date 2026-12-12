@@ -2291,7 +2291,7 @@ def aluminium_open_section(dimensions, size, length, standard):
     web = positive_mm(row["web_mm"], "Web or leg thickness")
     flange = positive_mm(row["flange_mm"], "Flange or leg thickness")
     root = positive_mm(row["root_radius_mm"], "Root radius")
-    edge = positive_mm(row["edge_radius_mm"], "Outer edge radius")
+    edge = positive_mm(row["edge_radius_mm"], "Outer edge radius") if "edge_radius_mm" in row else None
     if web >= width or flange >= height:
         raise ValueError("Web and flange must fit within the section")
     b, h, w = width / 2, height / 2, web / 2
@@ -2314,9 +2314,16 @@ def aluminium_open_section(dimensions, size, length, standard):
         radii = [edge,edge,edge,root,edge,edge,root,edge]
     else:
         raise ValueError(f"Unknown extruded aluminium section: {form}")
+    if "corner_radii_mm" in row:
+        radii = [positive_mm(radius, "Corner radius") if radius != 0 else 0 for radius in row["corner_radii_mm"]]
+        result["corner_radii_mm"] = radii
+    elif edge is None:
+        raise ValueError("The profile requires an edge radius or individual corner radii")
+    else:
+        result["edge_radius_mm"] = edge
     profile = filleted_outline(vertices, radii)
     result.update(length_mm=length, width_mm=width, height_mm=height, web_mm=web,
-                  flange_mm=flange, root_radius_mm=root, edge_radius_mm=edge, form=form,
+                  flange_mm=flange, root_radius_mm=root, form=form,
                   datum="Section bounding box centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{form} extruded aluminium nominal section with square cut ends")
     return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
