@@ -890,3 +890,15 @@ The next aerospace component is the MS21055 corner nutplate. Review the revision
 ### Item 5 continuation. MS21061 catalogue verification
 
 The staged catalogue contains 152 proposals, comprising 148 additions and four improvements to existing records. The combined geometry audit covers 152 representatives and 1169 variants. All 151 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 152 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS21055 fixed corner aircraft nutplate
+
+The `nutplate` command now generates all 32 designations in MS21055 revision G Table I. The ten thread sizes range from 0.112-40 UNJC-3B to 0.625-18 UNJF-3B. The single MS21055L3K catalogue draft has two perpendicular rivet offsets of 0.344 in and a 10-32 fit bore with the drawing's 0.194 in diameter by 0.062 in deep mounting-side counterbore. The K option uses a 100° countersink. Plate contour and smooth fit bore are CAD selections. Independent IFC readback verified all designations for closed solids, mounting-hole positions and profiles, bore and counterbore, and envelope. [MS21055 revision G drawing](https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/), [NASM21055 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=207435), [Checked recipe](data/component-recipes/ms21055g.json)
+
+### Item 5 continuation. MS21055 catalogue verification
+
+The staged catalogue contains 153 proposals, comprising 149 additions and four improvements to existing records. The combined geometry audit covers 153 representatives and 1200 additional variants. All 152 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 153 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS21069 reduced rivet spacing
+
+The next component is the MS21069 two-lug low-height fixed nutplate. Review revision G for rivet pitch, the K mounting option, counterbore rules and the extent of the size table. [MS21069 drawing archive](https://www.abbottaerospace.com/downloads/ms21069-nut-self-locking-plate-two-lug-reduced-rivet-spacing-low-height-steel-125-ksi-ftu-450-f/)
