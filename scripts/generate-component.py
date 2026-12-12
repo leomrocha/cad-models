@@ -3145,8 +3145,12 @@ def flanged_timber_shear_plate(row, result):
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
-def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
+def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_layout=None):
     row, result = sourced_row(dimensions, standard, size)
+    if row["type"] == "C8":
+        return square_bored_timber_plate(row, result, nail_holes, tooth_layout)
+    if tooth_layout is not None:
+        raise ValueError("Tooth layout selection is available for EN 912 Type C8")
     if row["type"] == "C2":
         return single_sided_timber_plate(row, result)
     if row["type"] == "C7":
@@ -3157,7 +3161,7 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
         return square_timber_plate(row, result)
     plate_type = row["type"]
     if plate_type not in ("C1", "C6"):
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C7")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C8")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3403,6 +3407,56 @@ def square_timber_plate(row, result):
                   nail_holes=True, cad_nail_diameter_mm=2 * nail, cad_nail_offset_mm=corner_pitch,
                   datum="Opening centred at X = Y = 0 mm, sides parallel to axes, sheet midplane Z = 0 mm",
                   representation="Type C5 square timber plate with alternating outer and inner teeth")
+    return f'units("mm")\ncomponent = {plate}{teeth}{holes}\n', result
+
+
+def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
+    side_length = positive_mm(row["side_length_mm"], "Plate side length")
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    height = positive_mm(row["height_mm"], "Overall height")
+    inset = positive_mm(row["cad_fold_inset_mm"], "Selected depth of the inclined fold pattern")
+    base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
+    corner = side_length / 2
+    root = corner - inset
+    run = inset / math.sqrt(3)
+    layout = tooth_layout or "mixed"
+    if layout not in ("mixed", "parallel"):
+        raise ValueError("Choose the mixed or parallel Type C8 tooth layout")
+    if not (bore + stock < root < corner and 3 * run < root and height > stock and 0 < base_fraction < 1):
+        raise ValueError("The bore, web and tooth profiles must fit within the plate dimensions")
+    if layout == "parallel":
+        right = [(corner, corner * (index / 4 - 1)) for index in range(8)]
+    else:
+        right = [(root, -root), (corner, -root + run), (root, -root + 2 * run),
+                 (root, -run), (corner, 0), (root, run),
+                 (root, root - 2 * run), (corner, root - run)]
+    outline = right + [(-y, x) for x, y in right] + [(-x, -y) for x, y in right] + [(y, -x) for x, y in right]
+    segments = 128
+    bore_corner = bore / math.cos(math.pi / segments)
+    plate = (f"extrude2d({outline}, {-stock / 2}, {stock / 2})"
+             f" | cut(cyl({bore_corner}, {2 * stock}, segs={segments}, z0={-stock}))")
+    projection = (height - stock) / 2
+    teeth = timber_plate_teeth(outline, projection, stock, base_fraction)
+    holes = ""
+    nail_diameter = nail_spacing = None
+    if nail_holes:
+        nail_diameter = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter")
+        nail_spacing = positive_mm(row["cad_nail_spacing_mm"], "Selected nail hole spacing")
+        nail = nail_diameter / 2
+        pitch = nail_spacing / 2
+        if not bore_corner + stock < pitch - nail < pitch + nail < root - stock:
+            raise ValueError("Nail holes must fit between the bore and the perimeter teeth")
+        holes = "".join(f" | cut(cyl({nail}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
+                        for x in (-pitch, pitch))
+    result.update(type="C8", side_length_mm=side_length, height_mm=height, thickness_mm=stock,
+                  bolt_hole_diameter_mm=2 * bore, outer_teeth=len(outline), tooth_projection_mm=projection,
+                  tooth_layout=layout, cad_fold_inset_mm=inset if layout == "mixed" else None,
+                  cad_tooth_base_fraction=base_fraction, nail_holes=nail_holes,
+                  cad_nail_diameter_mm=nail_diameter, cad_nail_spacing_mm=nail_spacing,
+                  datum="Bolt axis X = Y = 0 mm, sheet midplane Z = 0 mm, optional nail holes on X",
+                  representation="Type C8 square double-sided toothed timber plate",
+                  material="Hot-dip galvanized cold-formed low-carbon steel")
     return f'units("mm")\ncomponent = {plate}{teeth}{holes}\n', result
 
 
@@ -3840,6 +3894,8 @@ def main():
                                    help="Reduce the free height by this geometric displacement")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
+            component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
+                                   help="Choose the C8 mixed or all-parallel tooth fold lines")
         if name in ("e-clip", "wire-snap-ring"):
             component.add_argument("--state", choices=("free", "seated"), default="free",
                                    help="Choose the free outline or the nominal seated assembly envelope")
@@ -3947,7 +4003,8 @@ def main():
             elif args.command == "timber-shear-plate":
                 script, result = timber_shear_plate(dimensions, args.size, standard)
             elif args.command == "timber-toothed-plate":
-                script, result = timber_toothed_plate(dimensions, args.size, standard, args.nail_holes)
+                script, result = timber_toothed_plate(dimensions, args.size, standard, args.nail_holes,
+                                                      args.tooth_layout)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
