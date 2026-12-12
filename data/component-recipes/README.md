@@ -70,6 +70,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Aliplast 2021 square aluminium tubes](aliplast-2021-square-tubes.json) | `aluminium-tube` | `--size M1.90024 --length-mm 160` |
 | [Aliplast 2021 rectangular aluminium tubes](aliplast-2021-rectangular-tubes.json) | `aluminium-tube` | `--size M1.90006 --length-mm 160` |
 | [Aliplast 2021 equal and unequal aluminium angles](aliplast-2021-angles.json) | `aluminium-open-section` | `--size M1.90019 --length-mm 160` |
+| [Aliplast 2021 aluminium channels](aliplast-2021-channels.json) | `aluminium-open-section` | `--size M1.90367 --length-mm 160` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
