@@ -33,9 +33,10 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS21209E](ms21209e.json) | `helical-insert` | `--size MS21209F6-20L` |
 | [ISO 8735:1997](iso8735-1997.json) | `tapped-dowel-pin` | `--size 'A 10' --length-mm 40` |
 | [ISO 8736:1986](iso8736-1986.json) | `tapped-taper-pin` | `--size 'B 12' --length-mm 60` |
+| [ISO 8737:1986](iso8737-1986.json) | `external-thread-taper-pin` | `--size 12 --length-mm 100` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
-The ISO 8735 and ISO 8736 length lists show the commercial ranges. Both generators also accept nominal lengths above 200 mm in 20 mm increments.
+The ISO 8735, ISO 8736 and ISO 8737 length lists show the commercial ranges. ISO 8735 and ISO 8736 also accept lengths above 200 mm in 20 mm increments. ISO 8737 accepts lengths above 400 mm in 40 mm increments.
 
 The recipes identify their drawing revisions. The plan links the superseding standards and describes the simplified geometry of each model. [Implementation and verification plan](../../STANDARD-COMPONENTS-PLAN.md)

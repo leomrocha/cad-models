@@ -40,6 +40,7 @@ HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
 TAPPED_TAPER_PIN_STANDARD = "ISO 8736:1986"
+EXTERNAL_THREAD_TAPER_PIN_STANDARD = "ISO 8737:1986"
 TAPPED_PIN_STANDARDS = (TAPPED_DOWEL_PIN_STANDARD, TAPPED_TAPER_PIN_STANDARD)
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
@@ -164,7 +165,8 @@ HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "tapped-dowel-pin", "tapped-taper-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
+PIN_COMMANDS = ("parallel-dowel-pin", "tapped-dowel-pin", "tapped-taper-pin", "external-thread-taper-pin",
+                "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
                 "centre-grooved-pin", "round-head-grooved-pin", "countersunk-head-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
@@ -645,11 +647,15 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 def pin_component(dimensions, size, length, standard, *, point_form="A"):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    if standard not in TAPPED_PIN_STANDARDS or length <= 200 or length % 20:
+    extended_tapped = standard in TAPPED_PIN_STANDARDS and length > 200 and length % 20 == 0
+    extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
+    if not (extended_tapped or extended_external):
         check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
     if standard in TAPPED_PIN_STANDARDS:
         return tapped_pin(row, result, radius, length, standard)
+    if standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD:
+        return external_thread_taper_pin(row, result, radius, length)
     if standard == TAPER_PIN_STANDARD:
         return taper_pin(row, result, radius, length)
     if standard == CLEVIS_PIN_STANDARD:
@@ -749,6 +755,47 @@ def tapped_pin(row, result, radius, length, standard):
             surface_roughness_ra_um=row["surface_roughness_ra_um"],
             representation="Unhardened 1:50 taper pin with a blind extraction hole and smooth thread envelope",
         )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def external_thread_taper_pin(row, result, radius, length):
+    a, b, thread, pitch, dog, z = (
+        positive_mm(row[f"{key}_mm"], key.replace("_", " "))
+        for key in ("transition_length", "projection", "thread_diameter", "pitch", "dog_diameter", "dog_length")
+    )
+    transition_end = length - b
+    cone_end = transition_end - a
+    large_radius = radius + cone_end / 100
+    thread_radius = (thread - 3 * math.sqrt(3) * pitch / 8) / 2
+    dog_radius = dog / 2
+    dog_start = length - z
+    runout = thread_radius - dog_radius
+    edge = min(0.20, radius * 0.06)
+    if not (0 < dog_radius < thread_radius < large_radius and edge < cone_end
+            and transition_end < dog_start - runout and runout < 2 * pitch):
+        raise ValueError("The thread and dog point must fit past the tapered body")
+
+    profile = []
+    for step in range(13):
+        angle = math.pi * step / 24
+        axial = edge * (1 - math.cos(angle))
+        profile.append((radius - edge + edge * math.sin(angle) + axial / 100, axial))
+    dog_rise = dog - math.sqrt(dog ** 2 - dog_radius ** 2)
+    if dog_rise >= z:
+        raise ValueError("The dog point crown must fit inside the specified dog length")
+    profile.extend([
+        (large_radius, cone_end), (thread_radius, transition_end),
+        (thread_radius, dog_start - runout), (dog_radius, dog_start),
+    ])
+    profile.extend(reversed(crowned_pin_end(dog_radius, dog_rise, length, -1)))
+    result.update(
+        length_mm=length, fit=row["fit"], material=row["material"], thread_class=f"M{thread:g} × {pitch:g}-6g",
+        taper_ratio=50, large_shank_diameter_mm=2 * large_radius, tapered_body_length_mm=cone_end,
+        transition_length_mm=a, projection_mm=b, thread_envelope_diameter_mm=2 * thread_radius,
+        dog_diameter_mm=dog, dog_length_mm=z, dog_crown_radius_mm=dog,
+        datum="Small body end Z = 0 mm, dog tip at the overall length",
+        representation="Unhardened 1:50 taper pin with smooth external thread envelope and crowned dog point",
+    )
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
@@ -4474,6 +4521,7 @@ def main():
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "tapped-dowel-pin": (TAPPED_DOWEL_PIN_STANDARD,),
         "tapped-taper-pin": (TAPPED_TAPER_PIN_STANDARD,),
+        "external-thread-taper-pin": (EXTERNAL_THREAD_TAPER_PIN_STANDARD,),
         "taper-pin": (TAPER_PIN_STANDARD,),
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),

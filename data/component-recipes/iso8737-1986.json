@@ -1,0 +1,360 @@
+{
+  "standard": "ISO 8737:1986",
+  "sizes": {
+    "5": {
+      "diameter_mm": 5,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 2.4,
+      "transition_length_mm": 1.92,
+      "projection_limits_mm": [
+        14,
+        15.6
+      ],
+      "projection_mm": 14.8,
+      "thread_diameter_mm": 5,
+      "pitch_mm": 0.8,
+      "dog_diameter_limits_mm": [
+        3.25,
+        3.5
+      ],
+      "dog_diameter_mm": 3.375,
+      "dog_length_limits_mm": [
+        1.25,
+        1.5
+      ],
+      "dog_length_mm": 1.375,
+      "lengths_mm": [
+        40,
+        45,
+        50
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "6": {
+      "diameter_mm": 6,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 3,
+      "transition_length_mm": 2.4,
+      "projection_limits_mm": [
+        18,
+        20
+      ],
+      "projection_mm": 19.0,
+      "thread_diameter_mm": 6,
+      "pitch_mm": 1,
+      "dog_diameter_limits_mm": [
+        3.7,
+        4
+      ],
+      "dog_diameter_mm": 3.85,
+      "dog_length_limits_mm": [
+        1.5,
+        1.75
+      ],
+      "dog_length_mm": 1.625,
+      "lengths_mm": [
+        45,
+        50,
+        55,
+        60
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "8": {
+      "diameter_mm": 8,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 4,
+      "transition_length_mm": 3.2,
+      "projection_limits_mm": [
+        22,
+        24.5
+      ],
+      "projection_mm": 23.25,
+      "thread_diameter_mm": 8,
+      "pitch_mm": 1.25,
+      "dog_diameter_limits_mm": [
+        5.2,
+        5.5
+      ],
+      "dog_diameter_mm": 5.35,
+      "dog_length_limits_mm": [
+        2,
+        2.25
+      ],
+      "dog_length_mm": 2.125,
+      "lengths_mm": [
+        55,
+        60,
+        65,
+        75
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "10": {
+      "diameter_mm": 10,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 4.5,
+      "transition_length_mm": 3.6,
+      "projection_limits_mm": [
+        24,
+        27
+      ],
+      "projection_mm": 25.5,
+      "thread_diameter_mm": 10,
+      "pitch_mm": 1.5,
+      "dog_diameter_limits_mm": [
+        6.6,
+        7
+      ],
+      "dog_diameter_mm": 6.8,
+      "dog_length_limits_mm": [
+        2.5,
+        2.75
+      ],
+      "dog_length_mm": 2.625,
+      "lengths_mm": [
+        65,
+        75,
+        85,
+        100
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "12": {
+      "diameter_mm": 12,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 5.3,
+      "transition_length_mm": 4.24,
+      "projection_limits_mm": [
+        27,
+        30.5
+      ],
+      "projection_mm": 28.75,
+      "thread_diameter_mm": 12,
+      "pitch_mm": 1.75,
+      "dog_diameter_limits_mm": [
+        8.1,
+        8.5
+      ],
+      "dog_diameter_mm": 8.3,
+      "dog_length_limits_mm": [
+        3,
+        3.25
+      ],
+      "dog_length_mm": 3.125,
+      "lengths_mm": [
+        85,
+        100,
+        120
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "16": {
+      "diameter_mm": 16,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 6,
+      "transition_length_mm": 4.8,
+      "projection_limits_mm": [
+        35,
+        39
+      ],
+      "projection_mm": 37.0,
+      "thread_diameter_mm": 16,
+      "pitch_mm": 2,
+      "dog_diameter_limits_mm": [
+        11.5,
+        12
+      ],
+      "dog_diameter_mm": 11.75,
+      "dog_length_limits_mm": [
+        4,
+        4.3
+      ],
+      "dog_length_mm": 4.15,
+      "lengths_mm": [
+        100,
+        120,
+        140,
+        160
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "20": {
+      "diameter_mm": 20,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 6,
+      "transition_length_mm": 4.8,
+      "projection_limits_mm": [
+        35,
+        39
+      ],
+      "projection_mm": 37.0,
+      "thread_diameter_mm": 16,
+      "pitch_mm": 2,
+      "dog_diameter_limits_mm": [
+        11.5,
+        12
+      ],
+      "dog_diameter_mm": 11.75,
+      "dog_length_limits_mm": [
+        4,
+        4.3
+      ],
+      "dog_length_mm": 4.15,
+      "lengths_mm": [
+        120,
+        140,
+        160,
+        190
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "25": {
+      "diameter_mm": 25,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 7.5,
+      "transition_length_mm": 6.0,
+      "projection_limits_mm": [
+        40,
+        45
+      ],
+      "projection_mm": 42.5,
+      "thread_diameter_mm": 20,
+      "pitch_mm": 2.5,
+      "dog_diameter_limits_mm": [
+        14.5,
+        15
+      ],
+      "dog_diameter_mm": 14.75,
+      "dog_length_limits_mm": [
+        5,
+        5.3
+      ],
+      "dog_length_mm": 5.15,
+      "lengths_mm": [
+        140,
+        160,
+        190,
+        220,
+        250
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "30": {
+      "diameter_mm": 30,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 9,
+      "transition_length_mm": 7.2,
+      "projection_limits_mm": [
+        46,
+        52
+      ],
+      "projection_mm": 49.0,
+      "thread_diameter_mm": 24,
+      "pitch_mm": 3,
+      "dog_diameter_limits_mm": [
+        17.5,
+        18
+      ],
+      "dog_diameter_mm": 17.75,
+      "dog_length_limits_mm": [
+        6,
+        6.3
+      ],
+      "dog_length_mm": 6.15,
+      "lengths_mm": [
+        160,
+        190,
+        220,
+        250,
+        280
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "40": {
+      "diameter_mm": 40,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 10.5,
+      "transition_length_mm": 8.4,
+      "projection_limits_mm": [
+        58,
+        65
+      ],
+      "projection_mm": 61.5,
+      "thread_diameter_mm": 30,
+      "pitch_mm": 3.5,
+      "dog_diameter_limits_mm": [
+        22.5,
+        23
+      ],
+      "dog_diameter_mm": 22.75,
+      "dog_length_limits_mm": [
+        7,
+        7.5
+      ],
+      "dog_length_mm": 7.25,
+      "lengths_mm": [
+        190,
+        220,
+        250,
+        280,
+        320
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    },
+    "50": {
+      "diameter_mm": 50,
+      "fit": "h10",
+      "material": "Unhardened free-cutting steel",
+      "transition_length_max_mm": 12,
+      "transition_length_mm": 9.6,
+      "projection_limits_mm": [
+        70,
+        78
+      ],
+      "projection_mm": 74.0,
+      "thread_diameter_mm": 36,
+      "pitch_mm": 4,
+      "dog_diameter_limits_mm": [
+        27.5,
+        28
+      ],
+      "dog_diameter_mm": 27.75,
+      "dog_length_limits_mm": [
+        9,
+        9.4
+      ],
+      "dog_length_mm": 9.2,
+      "lengths_mm": [
+        220,
+        250,
+        280,
+        320,
+        360,
+        400
+      ],
+      "source": "ISO 8737:1986 section 3 figure and dimensional table. The small-end edge radius, thread transition and numerical selections within the tabulated limits are CAD choices. The external thread is a smooth pitch-diameter envelope.",
+      "source_url": "https://www.iso.org/standard/16146.html"
+    }
+  }
+}

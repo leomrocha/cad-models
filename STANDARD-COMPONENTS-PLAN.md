@@ -990,3 +990,13 @@ The staged catalogue contains 161 proposals, comprising 157 additions and four i
 ### Item 4.3 continuation. Unhardened taper pin with external thread
 
 Use the ISO 8737:1986 figure and table to model nominal pin length including the external thread and dog point. Verify the 1:50 taper, the thread projection and the stated commercial length ranges. [ISO 8737:1986](https://www.iso.org/standard/16146.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/16146/a40c902787b646f880cc8eabac7b458c/ISO-8737-1986.pdf#page=4)
+
+The `external-thread-taper-pin` command now generates all 47 commercial diameter and length pairs from ISO 8737:1986. It accepts lengths above 400 mm in 40 mm increments and rejected 420 mm before export. The single Ø12 × 100 mm representative has a 1:50 body taper and a crowned dog point beyond its smooth M12 × 1.75 thread envelope. The small-end radius, thread transition and values selected within the table ranges are CAD choices. Independent IFC readback verified all 47 commercial forms and one 440 mm case for each of the 11 diameters. It checked the overall envelope, 1:50 taper, projection and dog point. [ISO 8737:1986](https://www.iso.org/standard/16146.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/16146/a40c902787b646f880cc8eabac7b458c/ISO-8737-1986.pdf#page=4)
+
+### Item 5 continuation. ISO 8737 catalogue verification
+
+The staged catalogue contains 162 proposals, comprising 158 additions and four improvements to existing records. The combined geometry audit covers 162 representatives and 2865 additional variants. All 161 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 162 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.2 continuation. Plain washer for the cotter end of a clevis pin
+
+Implement ISO 8738:1986 using the grade A dimension table. Verify bore, outside diameter and thickness across the nominal pin diameters. [ISO 8738:1986](https://www.iso.org/standard/16147.html), [EN 28738 adoption table](https://cdn.standards.iteh.ai/samples/8283/83c657416faf4fd091e7e323d3bc9f9a/SIST-EN-28738-1996.pdf#page=8)
