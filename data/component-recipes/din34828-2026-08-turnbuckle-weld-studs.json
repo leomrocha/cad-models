@@ -1,0 +1,214 @@
+{
+  "standard": "DIN 34828:2026-08",
+  "standard_url": "https://www.dinmedia.de/de/norm/din-34828/402540944",
+  "dimension_reference_edition": "DIN 34828:2005-09",
+  "revision_evidence": "The 2026-08 publisher change notice lists editorial, delivery-condition and marking changes.",
+  "end_form_source_url": "https://www.iso.org/standard/55928.html",
+  "thread_geometry_source_url": "https://www.iso.org/standard/85104.html",
+  "sizes": {
+    "M6": {
+      "thread_major_diameter_mm": 6,
+      "thread_pitch_mm": 1,
+      "length_mm": [
+        118,
+        120,
+        122
+      ],
+      "thread_length_mm": [
+        65,
+        67
+      ],
+      "runout_max_mm": 2.5,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M6",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M8": {
+      "thread_major_diameter_mm": 8,
+      "thread_pitch_mm": 1.25,
+      "length_mm": [
+        118,
+        120,
+        122
+      ],
+      "thread_length_mm": [
+        65,
+        67.5
+      ],
+      "runout_max_mm": 3.2,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M8",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M10": {
+      "thread_major_diameter_mm": 10,
+      "thread_pitch_mm": 1.5,
+      "length_mm": [
+        148,
+        150,
+        152
+      ],
+      "thread_length_mm": [
+        75,
+        78
+      ],
+      "runout_max_mm": 3.8,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M10",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M12": {
+      "thread_major_diameter_mm": 12,
+      "thread_pitch_mm": 1.75,
+      "length_mm": [
+        148,
+        150,
+        152
+      ],
+      "thread_length_mm": [
+        75,
+        78.5
+      ],
+      "runout_max_mm": 4.3,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M12",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M16": {
+      "thread_major_diameter_mm": 16,
+      "thread_pitch_mm": 2,
+      "length_mm": [
+        195.4,
+        200,
+        204.6
+      ],
+      "thread_length_mm": [
+        100,
+        104
+      ],
+      "runout_max_mm": 5,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M16",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M20": {
+      "thread_major_diameter_mm": 20,
+      "thread_pitch_mm": 2.5,
+      "length_mm": [
+        215.4,
+        220,
+        224.6
+      ],
+      "thread_length_mm": [
+        120,
+        125
+      ],
+      "runout_max_mm": 6.3,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M20",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M24": {
+      "thread_major_diameter_mm": 24,
+      "thread_pitch_mm": 3,
+      "length_mm": [
+        254.8,
+        260,
+        265.2
+      ],
+      "thread_length_mm": [
+        150,
+        156
+      ],
+      "runout_max_mm": 7.5,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M24",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M30": {
+      "thread_major_diameter_mm": 30,
+      "thread_pitch_mm": 3.5,
+      "length_mm": [
+        254.8,
+        260,
+        265.2
+      ],
+      "thread_length_mm": [
+        160,
+        167
+      ],
+      "runout_max_mm": 9,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M30",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M36": {
+      "thread_major_diameter_mm": 36,
+      "thread_pitch_mm": 4,
+      "length_mm": [
+        294.8,
+        300,
+        305.2
+      ],
+      "thread_length_mm": [
+        180,
+        188
+      ],
+      "runout_max_mm": 10,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M36",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M42": {
+      "thread_major_diameter_mm": 42,
+      "thread_pitch_mm": 4.5,
+      "length_mm": [
+        344.3,
+        350,
+        355.7
+      ],
+      "thread_length_mm": [
+        200,
+        209
+      ],
+      "runout_max_mm": 11,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M42",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M48": {
+      "thread_major_diameter_mm": 48,
+      "thread_pitch_mm": 5,
+      "length_mm": [
+        374.3,
+        380,
+        385.7
+      ],
+      "thread_length_mm": [
+        220,
+        230
+      ],
+      "runout_max_mm": 12.5,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M48",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    },
+    "M56": {
+      "thread_major_diameter_mm": 56,
+      "thread_pitch_mm": 5.5,
+      "length_mm": [
+        374.3,
+        380,
+        385.7
+      ],
+      "thread_length_mm": [
+        230,
+        241
+      ],
+      "runout_max_mm": 14,
+      "end_form": "RL",
+      "source": "DIN 34828:2005-09 Table 1, row M56",
+      "source_url": "https://es.scribd.com/document/575708730/DIN-34828-2005-09#page=3"
+    }
+  }
+}

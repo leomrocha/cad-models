@@ -191,6 +191,7 @@ SHACKLE_STANDARD = "ISO 2415:2022"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
+TURNBUCKLE_STUD_STANDARD = "DIN 34828:2026-08"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -7106,6 +7107,91 @@ def hex_turnbuckle_body(dimensions, size, length=None, flats=None, thread_depth=
     return tuple(scripts),result
 
 
+def turnbuckle_stud_thread_mesh(major, pitch, length, thread_length, runout, hand):
+    major_r = major/2
+    shank_r = major_r-3*math.sqrt(3)*pitch/16
+    root_radius = pitch/(4*math.sqrt(3))
+    root_r = major_r-17*math.sqrt(3)*pitch/48
+    thread_start = length-thread_length
+    runout_start = thread_start-runout
+    sides = 32
+    angles = [(i/sides,math.cos(math.tau*i/sides),math.sin(math.tau*i/sides)) for i in range(sides)]
+    runout_steps = max(1,math.ceil(runout/pitch*sides))
+    thread_steps = math.ceil(thread_length/pitch*sides)
+    heights = [0,runout_start]
+    heights.extend(runout_start+i*runout/runout_steps for i in range(1,runout_steps))
+    heights.extend(thread_start+i*thread_length/thread_steps for i in range(thread_steps+1))
+    direction = 1 if hand == "right" else -1
+    obj = []
+    for z in heights:
+        fade = min(1,max(0,(z-runout_start)/runout))
+        for fraction,c,s in angles:
+            phase = abs(math.remainder((z-thread_start)/pitch-direction*fraction,1))*pitch
+            if phase <= pitch/16:
+                radial = major_r
+            elif phase <= 3*pitch/8:
+                radial = major_r-math.sqrt(3)*(phase-pitch/16)
+            else:
+                root_offset = pitch/2-phase
+                radial = root_r+root_radius-math.sqrt(root_radius**2-root_offset**2)
+            radius = shank_r+fade*(radial-shank_r)
+            obj.append(f"v {radius*c:.12g} {radius*s:.12g} {z:.12g}\n")
+    obj.append("v 0 0 0\n")
+    obj.append(f"v 0 0 {length:.12g}\n")
+    last_ring = (len(heights)-1)*sides
+    for start in range(0,last_ring,sides):
+        for i in range(sides):
+            a,b = start+i+1,start+(i+1)%sides+1
+            obj.extend((f"f {a} {b} {b+sides}\n",f"f {a} {b+sides} {a+sides}\n"))
+    base = last_ring+sides+1
+    for i in range(sides):
+        a,b = i+1,(i+1)%sides+1
+        obj.extend((f"f {base} {b} {a}\n",f"f {base+1} {last_ring+a} {last_ring+b}\n"))
+    return "".join(obj)
+
+
+def turnbuckle_weld_stud(dimensions, size, length=None, thread_length=None, runout=None,
+                         hand="right", geometry="envelope"):
+    size = size.strip().upper()
+    row, result = sourced_row(dimensions,TURNBUCKLE_STUD_STANDARD,size)
+    min_length,nominal_length,max_length = row["length_mm"]
+    min_thread,max_thread = row["thread_length_mm"]
+    max_runout = row["runout_max_mm"]
+    length = nominal_length if length is None else positive_mm(length,"Stud length")
+    thread_length = min_thread if thread_length is None else positive_mm(thread_length,"Thread length")
+    runout = max_runout if runout is None else positive_mm(runout,"Run-out length")
+    if not min_length <= length <= max_length:
+        raise ValueError(f"{size} permits an overall length from {min_length:g} to {max_length:g} mm")
+    if not min_thread <= thread_length <= max_thread or runout > max_runout:
+        raise ValueError(f"{size} permits a thread length from {min_thread:g} to {max_thread:g} mm and run-out up to {max_runout:g} mm")
+    if runout+thread_length >= length:
+        raise ValueError("The stud must retain a smooth weld-end shank")
+    if hand not in ("left","right") or geometry not in ("envelope","helical"):
+        raise ValueError("Choose left or right hand and envelope or helical geometry")
+
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    shank_diameter = major-3*math.sqrt(3)*pitch/8
+    root_diameter = major-17*math.sqrt(3)*pitch/24
+    thread_start = length-thread_length
+    mesh = None
+    if geometry == "helical":
+        mesh = turnbuckle_stud_thread_mesh(major,pitch,length,thread_length,runout,hand)
+        script = 'units("mm")\nWeld_stud = load("profile.obj")\n'
+        representation = "Rounded-root basic-profile helical thread with a blended run-out and RL end"
+    else:
+        radius,shank = major/2,shank_diameter/2
+        section = [(0,0),(shank,0),(shank,thread_start-runout),(radius,thread_start),(radius,length),(0,length),(0,0)]
+        script = f'units("mm")\nWeld_stud = revolve({section},segs=96)\n'
+        representation = "Smooth nominal thread envelope with a pitch-diameter shank and RL end"
+
+    result.update(length_mm=length,thread_length_mm=thread_length,runout_length_mm=runout,
+                  thread_start_z_mm=thread_start,thread_major_diameter_mm=major,thread_pitch_mm=pitch,
+                  basic_root_diameter_mm=root_diameter,shank_diameter_mm=shank_diameter,thread_hand=hand,
+                  thread_geometry=geometry,thread_end_form=row["end_form"],dimension_reference_edition=dimensions["dimension_reference_edition"],
+                  datum="Flat weld end at Z = 0 mm and thread end at positive Z",representation=representation)
+    return script,mesh,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9876,6 +9962,7 @@ def main():
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
         "hex-turnbuckle-body": (HEX_TURNBUCKLE_STANDARD,),
+        "turnbuckle-weld-stud": (TURNBUCKLE_STUD_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -10017,6 +10104,12 @@ def main():
             component.add_argument("--inspection-offset-mm", type=float)
             component.add_argument("--inspection-hole-mm", type=float)
             component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
+        if name == "turnbuckle-weld-stud":
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--thread-length-mm", type=float)
+            component.add_argument("--runout-mm", type=float)
+            component.add_argument("--hand", choices=("left","right"), default="right")
+            component.add_argument("--thread-geometry", choices=("envelope","helical"), default="envelope")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10918,6 +11011,9 @@ def main():
                 script, result = hex_turnbuckle_body(dimensions,args.size,args.length_mm,args.across_flats_mm,
                                                       args.thread_depth_mm,args.relief_diameter_mm,args.inspection_offset_mm,
                                                       args.inspection_hole_mm,args.bore_mode)
+            elif args.command == "turnbuckle-weld-stud":
+                script, obj_mesh, result = turnbuckle_weld_stud(dimensions,args.size,args.length_mm,args.thread_length_mm,
+                                                               args.runout_mm,args.hand,args.thread_geometry)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
