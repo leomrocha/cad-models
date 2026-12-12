@@ -6679,8 +6679,91 @@ def bow_shackle_stem(leg_x, crown_x, stem_start, crown_z):
     return stations
 
 
+def shackle_pin_geometry(pin_type, diameter, end, clearance_bore, eye_radius, eye_steps, cut_steps):
+    r = diameter/2
+    rotate = " | rot(0,90,0)"
+    projection = .13*diameter
+    tip = end+projection
+    receipt = dict(pin_type=pin_type,pin_projection_mm=projection)
+
+    if pin_type in ("V","W"):
+        angles = [math.tau*i/64 for i in range(64)]
+        handle_half = .18*diameter
+        if pin_type == "W":
+            collar_height = .16*diameter
+            start = -end-collar_height
+            centre = start-.58*diameter
+            outline = convex_hull_2d(
+                [(centre+.41*diameter*math.cos(a),.41*diameter*math.sin(a)) for a in angles]
+                + [(start+.10*diameter,-.36*diameter),(start+.10*diameter,.36*diameter)]
+            )
+            shoulder = f'_shoulder = cyl({.68*diameter},{collar_height+.05*diameter},segs={eye_steps},z0={start}){rotate}'
+            components = [shoulder]
+            join = " | union(_shoulder)"
+            shaft_start = -end
+            hole_r = .17*diameter
+        else:
+            centre = -end-.32*diameter
+            head_r = .65*diameter
+            edge = math.sqrt(head_r*head_r-(.32*diameter)**2)
+            outline = convex_hull_2d([(centre+head_r*math.cos(a),head_r*math.sin(a))
+                                      for a in angles if math.cos(a)<.32/.65]+[(-end,-edge),(-end,edge)])
+            components,join = [],""
+            shaft_start = -end-.09*diameter
+            hole_r = .19*diameter
+        hole = [[(centre+hole_r*math.cos(a),hole_r*math.sin(a)) for a in angles]]
+        components.extend((
+            f'_handle = extrude2d({outline},{-handle_half},{handle_half},holes={hole}) | rot(90,0,0)',
+            f'Screw_pin = cyl({r},{tip-shaft_start},segs={cut_steps},z0={shaft_start}){rotate}{join} | union(_handle)',
+        ))
+        receipt.update(handle_hole_diameter_mm=2*hole_r,handle_hole_centre_x_mm=centre)
+        return components,None,receipt
+
+    if pin_type == "X":
+        flats = 1.52*diameter
+        hex_r = flats/math.sqrt(3)
+        head_length,nut_length = .58*diameter,.79*diameter
+        hole = .22*diameter
+        cross_x = end+nut_length+.65*hole
+        tip = cross_x+.9*hole
+        pin_profile = [(0,-end-.1*diameter),(r,-end-.1*diameter),(r,tip-.14*diameter),
+                       (.84*r,tip),(0,tip),(0,-end-.1*diameter)]
+        pin_axis = f"revolve({pin_profile},segs={cut_steps}){rotate}"
+        head = f"cyl({hex_r},{head_length},segs=6,z0={-end-head_length}){rotate}"
+        drill = f"cyl({hole/2},{1.4*diameter},segs={cut_steps},z0={-.7*diameter}) | rot(90,0,0) | move({cross_x},0,0)"
+        nut = (f"cyl({hex_r},{nut_length},segs=6,z0=0)"
+               f" | cut(cyl({r},{nut_length+2},segs={cut_steps},z0=-1))")
+        # Reuse the split-pin outline in the selected shackle hardware size.
+        retainer, _ = split_pin(dict(leg_span_mm=.82*hole,leg_gap_mm=.12*hole,strip_depth_mm=.36*hole,
+                                     head_width_mm=1.42*hole,head_length_mm=1.14*hole,leg_extension_mm=.38*hole),
+                                {"diameter_mm":hole},1.16*diameter)
+        retainer_shape = retainer.splitlines()[1].removeprefix("component = ")
+        components = [
+            f'Bolt_pin = {pin_axis} | union({head}) | cut({drill})',
+            f'Hex_nut = {nut} {rotate} | move({end},0,0)',
+            f'Split_retainer = {retainer_shape} | rot(-90,0,0) | move({cross_x},{-.57*diameter},0)',
+        ]
+        receipt.update(pin_projection_mm=tip-end,hex_width_mm=flats,nut_thickness_mm=nut_length,
+                       retainer_bore_mm=hole,retainer_bore_axis_x_mm=cross_x)
+        return components,None,receipt
+
+    head_r = min(.74*diameter,.44*2*eye_radius)
+    depth = head_r-r
+    seat_depth = head_r-clearance_bore/2
+    slot_width,slot_depth = .16*diameter,.3*depth
+    head = [(0,-end),(head_r,-end),(r,-end+depth),(r,tip),(0,tip),(0,-end)]
+    seat = [(0,-end-diameter),(head_r,-end-diameter),(head_r,-end),
+            (clearance_bore/2,-end+seat_depth),(0,-end+seat_depth),(0,-end-diameter)]
+    tool = f"revolve({seat},segs={cut_steps}){rotate}"
+    slot = f"box({2.05*head_r},{slot_width},{slot_depth+diameter},z0={-end-diameter}){rotate}"
+    components = [f'Slotted_pin = revolve({head},segs={cut_steps}){rotate} | cut({slot})']
+    receipt.update(head_diameter_mm=2*head_r,countersink_included_angle_deg=90,countersink_depth_mm=seat_depth,
+                   head_depth_mm=depth,slot_width_mm=slot_width,slot_depth_mm=slot_depth)
+    return components,tool,receipt
+
+
 def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=None, eye_diameter=None,
-            inside_length=None, clearance_bore=None, *, body_form="dee", bow_radius=None):
+            inside_length=None, clearance_bore=None, *, body_form="dee", bow_radius=None, pin_type="W"):
     row, result = sourced_row(dimensions,SHACKLE_STANDARD,size)
     actual = []
     for field,value,label in (
@@ -6693,6 +6776,8 @@ def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=Non
             raise ValueError(f"{size} permits {label.lower()} from {minimum:g} to {maximum:g} mm")
         actual.append(value)
 
+    if pin_type not in ("V","W","X","Y"):
+        raise ValueError("Choose pin type V, W, X or Y")
     d,pin,gap,eye = actual
     minimum_length = row["inside_length_min_mm"]
     length = row["inside_length_typical_mm"] if inside_length is None else positive_mm(inside_length,"Inside length")
@@ -6724,20 +6809,6 @@ def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=Non
     if math.hypot(stem_start,body_r) >= eye_r or crown_z <= stem_start:
         raise ValueError("The chosen dimensions must leave an intact eye and enough straight leg above it")
 
-    # Cylinders start at their lower axial position in the local Z direction.
-    left_eye = gap/2
-    collar_height = .16*pin
-    collar_r = .68*pin
-    pin_tip = pin_end+.13*pin
-    collar_start = -pin_end-collar_height
-    handle_centre = collar_start-.58*pin
-    angles = [math.tau*i/64 for i in range(64)]
-    handle_outline = convex_hull_2d(
-        [(handle_centre+.41*pin*math.cos(a),.41*pin*math.sin(a)) for a in angles]
-        + [(collar_start+.10*pin,-.36*pin),(collar_start+.10*pin,.36*pin)]
-    )
-    handle_hole = [[(handle_centre+.17*pin*math.cos(a),.17*pin*math.sin(a)) for a in angles]]
-    handle_half = .18*pin
     centreline_radius = crown_radius+body_r
     angles = (math.pi*i/64 for i in range(64,-1,-1))
     crown = [(centreline_radius*math.cos(a),crown_z+centreline_radius*math.sin(a),math.cos(a),math.sin(a))
@@ -6753,28 +6824,32 @@ def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=Non
     scripts = []
     for eye_steps,cut_steps in ((96,80),(80,96),(112,72),(64,88),(128,64),(72,112)):
         rotate = " | rot(0,90,0)"
-        axis_bores = [
+        right_bore = bore if pin_type == "X" else pin
+        bores = [
             f"cyl({bore/2},{eye_thickness+2},segs={cut_steps},z0={-pin_end-1}){rotate}",
-            f"cyl({pin_r},{eye_thickness+2},segs={cut_steps},z0={left_eye-1}){rotate}",
+            f"cyl({right_bore/2},{eye_thickness+2},segs={cut_steps},z0={gap/2-1}){rotate}",
         ]
+        pin_parts,seat,pin_receipt = shackle_pin_geometry(pin_type,pin,pin_end,bore,eye_r,eye_steps,cut_steps)
+        if seat:
+            bores.append(seat)
+        cuts = "".join(f" | cut({tool})" for tool in bores)
         script = [
             'units("mm")',
             '_arm = load("profile.obj")',
             f'_left = cyl({eye_r},{eye_thickness},segs={eye_steps},z0={-pin_end}){rotate}',
-            f'_right = cyl({eye_r},{eye_thickness},segs={eye_steps},z0={left_eye}){rotate}',
-            f'Shackle_body = _arm | union(_left) | union(_right) | cut({axis_bores[0]}) | cut({axis_bores[1]})',
-            f'_shoulder = cyl({collar_r},{collar_height+.05*pin},segs={eye_steps},z0={collar_start}){rotate}',
-            f'_handle = extrude2d({handle_outline},{-handle_half},{handle_half},holes={handle_hole}) | rot(90,0,0)',
-            f'Screw_pin = cyl({pin_r},{pin_end+pin_tip},segs={cut_steps},z0={-pin_end}){rotate} | union(_shoulder) | union(_handle)',
+            f'_right = cyl({eye_r},{eye_thickness},segs={eye_steps},z0={gap/2}){rotate}',
+            f'Shackle_body = _arm | union(_left) | union(_right){cuts}',
+            *pin_parts,
         ]
         scripts.append('\n'.join(script)+'\n')
     result.update(body_diameter_mm=d,pin_diameter_mm=pin,eye_gap_mm=gap,eye_outer_diameter_mm=eye,
                   grade_designations_t=row["grade_designations_t"],inside_length_mm=length,eye_thickness_mm=eye_thickness,
-                  clearance_bore_mm=bore,clearance_bore_max_mm=bore_max,thread_bore_envelope_mm=pin,
-                  pin_grip_width_mm=2*pin_end,pin_projection_mm=pin_tip-pin_end,inside_crown_radius_mm=crown_radius,body_form=body_form,
-                  pin_type="W",handle_hole_diameter_mm=.34*pin,
+                  clearance_bore_mm=bore,clearance_bore_max_mm=bore_max,right_eye_bore_mm=right_bore,
+                  thread_bore_envelope_mm=None if pin_type == "X" else pin,
+                  pin_grip_width_mm=2*pin_end,inside_crown_radius_mm=crown_radius,body_form=body_form,
                   datum="Pin on X, with its axis at Y = Z = 0 mm and crown in positive Z",
-                  representation=f"ISO 2415 {body_form} shackle with a coaxially bored body and a separate Type W pin envelope")
+                  representation=f"ISO 2415 {body_form} shackle with a coaxially bored body and separate Type {pin_type} hardware",
+                  **pin_receipt)
     return tuple(scripts),shackle_arm_mesh(stations,body_r),result
 
 
@@ -9656,6 +9731,7 @@ def main():
             component.add_argument("--eye-diameter-mm", type=float)
             component.add_argument("--inside-length-mm", type=float)
             component.add_argument("--clearance-bore-mm", type=float)
+            component.add_argument("--pin-type", choices=("V","W","X","Y"), default="W")
         if name == "bow-shackle":
             component.add_argument("--bow-radius-mm", type=float, help="Inner crown radius, at least the tabulated minimum")
         if name == "floating-nutplate":
@@ -10545,7 +10621,7 @@ def main():
                 script, obj_mesh, result = shackle(dimensions,args.size,args.body_diameter_mm,args.pin_diameter_mm,
                                                   args.eye_gap_mm,args.eye_diameter_mm,args.inside_length_mm,
                                                   args.clearance_bore_mm,body_form=args.command.split("-")[0],
-                                                  bow_radius=getattr(args,"bow_radius_mm",None))
+                                                  bow_radius=getattr(args,"bow_radius_mm",None),pin_type=args.pin_type)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
