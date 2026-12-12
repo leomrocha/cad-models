@@ -1056,3 +1056,13 @@ The `parallel-dowel-pin` command now generates all 170 commercial diameter and l
 ### Item 5 continuation. ISO 8734 catalogue verification
 
 The staged catalogue contains 165 proposals. All 165 representative IFC hashes matched. The combined geometry audit covers 165 representatives and 3884 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 165 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Unhardened parallel pin with extraction thread
+
+Use the ISO 8733:1997 drawing, dimension table and material requirements to model the parallel shank, chamfers and blind extraction bore. Verify the complete length table against the French preview and expose the St and A1 material choices. [ISO 8733:1997](https://www.iso.org/standard/21793.html), [Drawing](https://cdn.standards.iteh.ai/samples/21793/f25d45354b364e29ad71bdd169e1bf03/ISO-8733-1997.pdf#page=3), [Complete French dimension chart](https://cdn.standards.iteh.ai/samples/21793/bac99f3c923f4d67828b8d433ff7f15b/ISO-8733-1997.pdf#page=5)
+
+The `unhardened-tapped-dowel-pin` command now generates all 154 commercial diameter and length pairs from Ø6 to Ø50 mm and supports longer lengths in 20 mm increments above 200 mm. The single Ø25 × 80 mm draft uses the M16 × 2-6H extraction designation, a 24 mm thread depth and 35 mm drill depth. Select `--material St` or `A1`. The two options share nominal geometry and have separate designation and hardness metadata. The bore uses smooth thread and drill envelopes with a CAD-selected drill point. The optional ventilation flat or groove is omitted. Independent IFC readback verified all 154 commercial geometries and one 220 mm model per diameter. The two material selections were checked for every pair. The existing ISO 8735 and ISO 8736 recipes retained their scripts and receipts. [ISO 8733 material and designation](https://cdn.standards.iteh.ai/samples/21793/f25d45354b364e29ad71bdd169e1bf03/ISO-8733-1997.pdf#page=5)
+
+### Item 5 continuation. ISO 8733 catalogue verification
+
+The staged catalogue contains 166 proposals, comprising 162 additions and four improvements to existing records. All other 165 representative IFC hashes matched. The combined geometry audit covers 166 representatives and 4047 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 166 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

@@ -42,9 +42,10 @@ HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
+UNHARDENED_TAPPED_PIN_STANDARD = "ISO 8733:1997"
 TAPPED_TAPER_PIN_STANDARD = "ISO 8736:1986"
 EXTERNAL_THREAD_TAPER_PIN_STANDARD = "ISO 8737:1986"
-TAPPED_PIN_STANDARDS = (TAPPED_DOWEL_PIN_STANDARD, TAPPED_TAPER_PIN_STANDARD)
+TAPPED_PIN_STANDARDS = (TAPPED_DOWEL_PIN_STANDARD, TAPPED_TAPER_PIN_STANDARD, UNHARDENED_TAPPED_PIN_STANDARD)
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
@@ -168,7 +169,8 @@ HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "unhardened-parallel-pin", "tapped-dowel-pin", "tapped-taper-pin", "external-thread-taper-pin",
+PIN_COMMANDS = ("parallel-dowel-pin", "unhardened-parallel-pin", "tapped-dowel-pin", "unhardened-tapped-dowel-pin",
+                "tapped-taper-pin", "external-thread-taper-pin",
                 "taper-pin", "clevis-pin", "headless-clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
                 "centre-grooved-pin", "round-head-grooved-pin", "countersunk-head-grooved-pin", "split-pin")
@@ -662,6 +664,16 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
         check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
     if standard in TAPPED_PIN_STANDARDS:
+        if standard == UNHARDENED_TAPPED_PIN_STANDARD:
+            materials = dimensions["materials"]
+            if material_code not in materials:
+                raise ValueError(f"{standard} requires one of {tuple(materials)}")
+            result.update(
+                material_code=material_code, material=materials[material_code]["name"],
+                hardness_hv30=materials[material_code]["hardness_hv30"],
+                max_roughness_ra_um=dimensions["max_roughness_ra_um"],
+                designation=f"ISO 8733 – {size} × {length:g} – {material_code}",
+            )
         return tapped_pin(row, result, radius, length, standard)
     if standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD:
         return external_thread_taper_pin(row, result, radius, length)
@@ -738,8 +750,9 @@ def tapped_pin(row, result, radius, length, standard):
         for key in ("mouth_bevel", "insertion_lead", "thread_diameter", "pitch",
                     "entry_diameter", "thread_depth", "drill_depth", "entry_depth")
     )
-    form = row["form"]
-    if form not in ("A", "B"):
+    unhardened = standard == UNHARDENED_TAPPED_PIN_STANDARD
+    form = row.get("form")
+    if not unhardened and form not in ("A", "B"):
         raise ValueError(f"{standard} requires pin form A or B")
     tapered = standard == TAPPED_TAPER_PIN_STANDARD
     large_radius = radius + (length - a - c) / 100 if tapered else radius
@@ -760,7 +773,7 @@ def tapped_pin(row, result, radius, length, standard):
     if tapered:
         crown_radius = (radius ** 2 + c ** 2) / (2 * c)
         profile = crowned_pin_end(radius, c, 0, 1)
-    elif form == "A":
+    elif not unhardened and form == "A":
         crown_radius = 2 * radius
         linear = 2 * (crown_radius - bevel_slope * tip_radius)
         quadratic = 1 + bevel_slope ** 2
@@ -777,7 +790,8 @@ def tapped_pin(row, result, radius, length, standard):
         (drill_radius, length - t2), (0, length - drill_tip),
     ])
     result.update(
-        length_mm=length, form=form, fit=row["fit"], material=row["material"], thread_class=f"M{thread:g} × {pitch:g}-6H",
+        length_mm=length, form=form, fit=row["fit"], material=result["material"] if unhardened else row["material"],
+        thread_class=f"M{thread:g} × {pitch:g}-6H",
         thread_depth_mm=t1, drill_depth_mm=t2, entry_depth_mm=t3, entry_diameter_mm=entry,
         thread_envelope_diameter_mm=2 * thread_radius, drill_diameter_mm=2 * drill_radius,
         crown_radius_mm=crown_radius, insertion_lead_mm=c,
@@ -790,6 +804,8 @@ def tapped_pin(row, result, radius, length, standard):
             surface_roughness_ra_um=row["surface_roughness_ra_um"],
             representation="Unhardened 1:50 taper pin with a blind extraction hole and smooth thread envelope",
         )
+    if unhardened:
+        result["representation"] = "Unhardened parallel pin with a blind extraction hole and smooth thread envelope"
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
@@ -4652,6 +4668,7 @@ def main():
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "unhardened-parallel-pin": (UNHARDENED_PIN_STANDARD,),
         "tapped-dowel-pin": (TAPPED_DOWEL_PIN_STANDARD,),
+        "unhardened-tapped-dowel-pin": (UNHARDENED_TAPPED_PIN_STANDARD,),
         "tapped-taper-pin": (TAPPED_TAPER_PIN_STANDARD,),
         "external-thread-taper-pin": (EXTERNAL_THREAD_TAPER_PIN_STANDARD,),
         "taper-pin": (TAPER_PIN_STANDARD,),
@@ -4748,6 +4765,7 @@ def main():
             component.add_argument("--hole-axis-mm", type=float, help="Optional type B hole position from the head bearing face")
         if name == "unhardened-parallel-pin":
             component.add_argument("--fit", choices=("m6", "h8"), default="m6", help="Shaft tolerance class")
+        if name in ("unhardened-parallel-pin", "unhardened-tapped-dowel-pin"):
             component.add_argument("--material", choices=("St", "A1"), default="St",
                                    help="St for unhardened steel or A1 for austenitic stainless steel")
         if name == "parallel-dowel-pin":
@@ -4823,6 +4841,8 @@ def main():
                 }
             if dimensions["standard"] == UNHARDENED_PIN_STANDARD:
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
+            if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
+                result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] == DOWEL_PIN_STANDARD and "material_forms" in dimensions:
                 result["material_forms"] = list(dimensions["material_forms"])
             if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
@@ -4909,6 +4929,9 @@ def main():
             elif args.command == "unhardened-parallel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                fit=args.fit, material_code=args.material)
+            elif args.command == "unhardened-tapped-dowel-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               material_code=args.material)
             elif args.command == "parallel-dowel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_form=args.material_form)
