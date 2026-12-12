@@ -1146,3 +1146,13 @@ The `steel-open-section` command now generates all 21 IPN sections from IPN 80 t
 ### Item 5 continuation. IPN catalogue verification
 
 The staged catalogue contains 171 proposals, comprising 167 additions and four improvements to existing records. All other 170 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5437 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand parallel-flange IPE beams
+
+Use the manufacturer dimensions for the EN 10365:2017 IPE series, including IPE A, AA, O, V and the IPE 750 weight designations where tabulated. Validate each profile against the listed section area and preserve the existing IPE 100 representative if it regenerates the same geometry. [DIN EN 10365:2017-05](https://www.dinmedia.de/en/standard/din-en-10365/256887762), [ArcelorMittal IPE dimensions](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=46)
+
+The `steel-open-section` command now generates all 73 IPE designations in the manufacturer tables, with a caller-selected cut length. The 300 mm IPE 100 representative regenerates the same mesh and keeps its IFC and preview bytes. The five IPE 750 weight variants use the Orange Book's 17 mm root radius. The brochure lists 20 mm, and the 17 mm geometry agrees with the listed section areas. IFC readback verified all 73 sections at 100 and 6500 mm lengths, including the parallel flange dimensions, web thickness, root radii, and section areas. The maximum measured area deviation was 0.588% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [ArcelorMittal IPE 750 section properties](https://orangebook.arcelormittal.com/index.php/node/232)
+
+### Item 5 continuation. IPE catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5583 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

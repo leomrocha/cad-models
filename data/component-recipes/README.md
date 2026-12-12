@@ -49,6 +49,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 8750:2007](iso8750-2007.json) | `coiled-spring-pin` | `--size 6 --length-mm 30 --material St` |
 | [EN 10365:2017 UPN](en10365-2017-upn.json) | `steel-open-section` | `--size "UPN 160" --length-mm 320` |
 | [EN 10365:2017 IPN](en10365-2017-ipn.json) | `steel-open-section` | `--size "IPN 180" --length-mm 400` |
+| [EN 10365:2017 IPE](en10365-2017-ipe.json) | `steel-open-section` | `--size "IPE 100" --length-mm 300` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

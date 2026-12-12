@@ -2173,8 +2173,7 @@ def steel_open_section(dimensions, size, length, standard):
                         (b,inner_toe), (b,h), (-b,h)]
             radii = [0,0,toe,root,root,toe,0,0]
             result.update(toe_radius_mm=toe, flange_slope=slope,
-                          flange_thickness_from_toe_mm=b - flange_datum,
-                          reference_section_area_mm2=row.get("reference_section_area_mm2"))
+                          flange_thickness_from_toe_mm=b - flange_datum)
         elif form == "IPN":
             toe = positive_mm(row["toe_radius_mm"], "Flange toe radius")
             slope = 0.14
@@ -2188,8 +2187,7 @@ def steel_open_section(dimensions, size, length, standard):
                         (-w,-inner_root), (-b,-inner_toe)]
             radii = [0,0,toe,root,root,toe,0,0,toe,root,root,toe]
             result.update(toe_radius_mm=toe, flange_slope=slope,
-                          flange_thickness_from_toe_mm=b - flange_datum,
-                          reference_section_area_mm2=row.get("reference_section_area_mm2"))
+                          flange_thickness_from_toe_mm=b - flange_datum)
         elif form in ("IPE", "HE"):
             vertices = [(-b,-h), (b,-h), (b,-f), (w,-f), (w,f), (b,f),
                         (b,h), (-b,h), (-b,f), (-w,f), (-w,-f), (-b,-f)]
@@ -2201,6 +2199,8 @@ def steel_open_section(dimensions, size, length, standard):
                   flange_mm=flange, root_radius_mm=root, form=form,
                   datum="Section bounding box centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{form} hot-rolled steel section with nominal radii and square cut ends")
+    if "reference_section_area_mm2" in row:
+        result["reference_section_area_mm2"] = row["reference_section_area_mm2"]
     return f'units("mm")\ncomponent = extrude2d({profile}, 0, {length})\n', result
 
 
