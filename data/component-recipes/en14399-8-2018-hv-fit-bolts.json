@@ -1,0 +1,376 @@
+{
+  "standard": "EN 14399-8:2018",
+  "bolt_property_class": "10.9",
+  "drawing_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=9",
+  "modeling_notes": "The length schedule and profile are from Table 2 and Figure 1. The fitted portion uses the midpoint of the listed b11 limits. CAD uses nominal head height, midpoint across flats and raised bearing-face thickness, minimum bearing diameter and fillet radius, and a 22.5 degree head bevel. The simplified smooth thread uses the ISO metric pitch diameter.",
+  "sizes": {
+    "M12": {
+      "diameter_mm": 12,
+      "pitch_mm": 1.75,
+      "reference_thread_length_mm": 23,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.6
+      ],
+      "maximum_fillet_diameter_mm": 15.2,
+      "fit_diameter_limits_mm": [
+        12.74,
+        12.85
+      ],
+      "minimum_bearing_diameter_mm": 20.1,
+      "minimum_across_corners_mm": 23.91,
+      "nominal_head_height_mm": 8,
+      "minimum_wrenching_height_mm": 5.28,
+      "minimum_fillet_radius_mm": 1.2,
+      "across_flats_limits_mm": [
+        21.16,
+        22
+      ],
+      "maximum_runout_mm": 6.5,
+      "lengths_mm": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M16": {
+      "diameter_mm": 16,
+      "pitch_mm": 2,
+      "reference_thread_length_mm": 28,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.6
+      ],
+      "maximum_fillet_diameter_mm": 19.2,
+      "fit_diameter_limits_mm": [
+        16.74,
+        16.85
+      ],
+      "minimum_bearing_diameter_mm": 24.9,
+      "minimum_across_corners_mm": 29.56,
+      "nominal_head_height_mm": 10,
+      "minimum_wrenching_height_mm": 6.47,
+      "minimum_fillet_radius_mm": 1.2,
+      "across_flats_limits_mm": [
+        26.16,
+        27
+      ],
+      "maximum_runout_mm": 7.5,
+      "lengths_mm": [
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M20": {
+      "diameter_mm": 20,
+      "pitch_mm": 2.5,
+      "reference_thread_length_mm": 33,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 24,
+      "fit_diameter_limits_mm": [
+        20.71,
+        20.84
+      ],
+      "minimum_bearing_diameter_mm": 29.5,
+      "minimum_across_corners_mm": 35.03,
+      "nominal_head_height_mm": 13,
+      "minimum_wrenching_height_mm": 8.47,
+      "minimum_fillet_radius_mm": 1.5,
+      "across_flats_limits_mm": [
+        31,
+        32
+      ],
+      "maximum_runout_mm": 8.5,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M22": {
+      "diameter_mm": 22,
+      "pitch_mm": 2.5,
+      "reference_thread_length_mm": 34,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 26,
+      "fit_diameter_limits_mm": [
+        22.71,
+        22.84
+      ],
+      "minimum_bearing_diameter_mm": 33.3,
+      "minimum_across_corners_mm": 39.55,
+      "nominal_head_height_mm": 14,
+      "minimum_wrenching_height_mm": 9.17,
+      "minimum_fillet_radius_mm": 1.5,
+      "across_flats_limits_mm": [
+        35,
+        36
+      ],
+      "maximum_runout_mm": 8.5,
+      "lengths_mm": [
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M24": {
+      "diameter_mm": 24,
+      "pitch_mm": 3,
+      "reference_thread_length_mm": 39,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 28,
+      "fit_diameter_limits_mm": [
+        24.71,
+        24.84
+      ],
+      "minimum_bearing_diameter_mm": 38,
+      "minimum_across_corners_mm": 45.2,
+      "nominal_head_height_mm": 15,
+      "minimum_wrenching_height_mm": 9.87,
+      "minimum_fillet_radius_mm": 1.5,
+      "across_flats_limits_mm": [
+        40,
+        41
+      ],
+      "maximum_runout_mm": 10,
+      "lengths_mm": [
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M27": {
+      "diameter_mm": 27,
+      "pitch_mm": 3,
+      "reference_thread_length_mm": 41,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 32,
+      "fit_diameter_limits_mm": [
+        27.71,
+        27.84
+      ],
+      "minimum_bearing_diameter_mm": 42.8,
+      "minimum_across_corners_mm": 50.85,
+      "nominal_head_height_mm": 17,
+      "minimum_wrenching_height_mm": 11.27,
+      "minimum_fillet_radius_mm": 2,
+      "across_flats_limits_mm": [
+        45,
+        46
+      ],
+      "maximum_runout_mm": 10,
+      "lengths_mm": [
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M30": {
+      "diameter_mm": 30,
+      "pitch_mm": 3.5,
+      "reference_thread_length_mm": 44,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 35,
+      "fit_diameter_limits_mm": [
+        30.67,
+        30.83
+      ],
+      "minimum_bearing_diameter_mm": 46.6,
+      "minimum_across_corners_mm": 55.37,
+      "nominal_head_height_mm": 19,
+      "minimum_wrenching_height_mm": 12.56,
+      "minimum_fillet_radius_mm": 2,
+      "across_flats_limits_mm": [
+        49,
+        50
+      ],
+      "maximum_runout_mm": 11.5,
+      "lengths_mm": [
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    },
+    "M36": {
+      "diameter_mm": 36,
+      "pitch_mm": 4,
+      "reference_thread_length_mm": 52,
+      "bearing_face_height_limits_mm": [
+        0.4,
+        0.8
+      ],
+      "maximum_fillet_diameter_mm": 41,
+      "fit_diameter_limits_mm": [
+        36.67,
+        36.83
+      ],
+      "minimum_bearing_diameter_mm": 55.9,
+      "minimum_across_corners_mm": 66.44,
+      "nominal_head_height_mm": 23,
+      "minimum_wrenching_height_mm": 15.36,
+      "minimum_fillet_radius_mm": 2,
+      "across_flats_limits_mm": [
+        58.8,
+        60
+      ],
+      "maximum_runout_mm": 13,
+      "lengths_mm": [
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "source": "EN 14399-8:2018 Figure 1 and Table 2, HV hexagon fit bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10",
+      "length_schedule_url": "https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11"
+    }
+  }
+}

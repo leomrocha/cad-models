@@ -118,6 +118,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 14399-9:2018 direct tension indicators](en14399-9-2018-direct-tension-indicators.json) | `direct-tension-indicator` | `--size M20 --property-designation H10 --protrusion-count 6 --protrusion-height-mm 1.2` |
 | [EN 14399-9:2018 bolt and nut face washers](en14399-9-2018-face-washers.json) | `dti-face-washer` | `--size "M20 HB"` or `--size "M20 HN"` |
 | [EN 14399-7:2018 slotted countersunk HR bolts](en14399-7-2018-hr-countersunk-bolts.json) | `hr-countersunk-bolt` | `--size M16 --length-mm 80 --grade 10.9` |
+| [EN 14399-8:2018 HV hexagon fit bolts](en14399-8-2018-hv-fit-bolts.json) | `hv-fit-bolt` | `--size M16 --length-mm 80` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

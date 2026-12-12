@@ -133,6 +133,7 @@ L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
+HV_FIT_BOLT_STANDARD = "EN 14399-8:2018"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
@@ -2927,6 +2928,60 @@ def hr_countersunk_bolt(dimensions, size, length, grade):
             f' | cut(box({slot_span},{slot_width},{slot_depth + 1},z0=-1))\n'), result
 
 
+def hv_fit_bolt(dimensions, size, length):
+    row, result = sourced_row(dimensions, HV_FIT_BOLT_STANDARD, size)
+    if length not in row["lengths_mm"]:
+        raise ValueError(f"{length:g} mm is outside the Table 2 length schedule for {size}")
+    diameter = positive_mm(row["diameter_mm"], "Nominal thread diameter")
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    fit = sum(row["fit_diameter_limits_mm"]) / 4
+    flats = sum(row["across_flats_limits_mm"]) / 2
+    corner = flats / math.sqrt(3)
+    head_height = positive_mm(row["nominal_head_height_mm"], "Head height")
+    face = sum(row["bearing_face_height_limits_mm"]) / 2
+    bearing = positive_mm(row["minimum_bearing_diameter_mm"], "Bearing diameter") / 2
+    fillet = positive_mm(row["minimum_fillet_radius_mm"], "Under-head fillet radius")
+    if not diameter / 2 < fit < fit + fillet < bearing or 2 * (fit + fillet) > row["maximum_fillet_diameter_mm"]:
+        raise ValueError("The under-head fillet must fit between the fitted shaft and the bearing face")
+    if not bearing + face <= flats / 2 or 2 * corner < row["minimum_across_corners_mm"]:
+        raise ValueError("The raised bearing face and across-corners dimension must fit the hex head")
+    bevel_angle = 22.5
+    top_radius = 0.49 * flats
+    bevel_depth = (corner - top_radius) * math.tan(math.radians(bevel_angle))
+    wrench_height = head_height - face - bevel_depth
+    if wrench_height < row["minimum_wrenching_height_mm"]:
+        raise ValueError("The head bevel must leave the required wrenching height")
+    full_thread = length - positive_mm(row["reference_thread_length_mm"], "Reference thread length")
+    runout = positive_mm(row["maximum_runout_mm"], "Runout length")
+    unthreaded = full_thread - runout
+    tip_chamfer = 0.3 * pitch
+    if not fillet < unthreaded < full_thread < length - tip_chamfer or runout < 1.5 * pitch:
+        raise ValueError("The bolt must leave the required length for the fitted shaft and threaded end")
+    thread_radius = positive_mm(diameter / 2 - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
+    arc = [(fit + fillet * (1 - math.sin(i * math.pi / 16)),
+            fillet * (1 - math.cos(i * math.pi / 16))) for i in range(8)]
+    shape = [(bearing + face, -1.25 * face), (bearing + face, -face), (bearing, 0), *arc,
+             (fit, fillet), (fit, unthreaded), (thread_radius, full_thread),
+             (thread_radius, length - tip_chamfer), (thread_radius - tip_chamfer, length)]
+    cutter_radius = corner + 0.1
+    cutter_depth = (cutter_radius - top_radius) * math.tan(math.radians(bevel_angle))
+    bevel = [(top_radius, -head_height), (cutter_radius, cutter_depth - head_height), (cutter_radius, 0)]
+    result.update(diameter_mm=diameter, length_mm=length, pitch_mm=pitch,
+                  property_class=dimensions["bolt_property_class"], fit_class="b11", fit_diameter_mm=2 * fit,
+                  across_flats_mm=flats, across_corners_mm=2 * corner, head_height_mm=head_height,
+                  head_bevel_angle_deg=bevel_angle, wrenching_height_mm=wrench_height,
+                  bearing_diameter_mm=2 * bearing, bearing_face_height_mm=face, fillet_radius_mm=fillet,
+                  unthreaded_length_mm=unthreaded, full_thread_start_mm=full_thread, runout_length_mm=runout,
+                  thread_pitch_diameter_mm=2 * thread_radius, tip_chamfer_mm=tip_chamfer,
+                  datum="Raised head bearing face Z = 0 mm, nominal under-head length along +Z",
+                  representation="HV hexagon fit bolt with b11 fitted shank and a smooth pitch-diameter thread envelope")
+    return (
+        'units("mm")\n'
+        f"component = cyl({corner},{head_height - face + 0.1},segs=6,z0={-head_height - 0.1})"
+        f" | intersect(revolve({bevel},segs=96)) | union(revolve({shape},segs=96))\n"
+    ), result
+
+
 def rebar(dimensions, size, length, ribs, grade=None):
     row, result = dimension_row(dimensions, REBAR_STANDARD, size, metric_thread=False)
     nominal = result["diameter_mm"]
@@ -5344,6 +5399,7 @@ def main():
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "hr-assembly": (HR_ASSEMBLY_STANDARD,),
         "hr-countersunk-bolt": (HR_COUNTERSUNK_STANDARD,),
+        "hv-fit-bolt": (HV_FIT_BOLT_STANDARD,),
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
@@ -5457,8 +5513,10 @@ def main():
         if name in ("hv-assembly", "hr-assembly"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
+        if name in ("hr-countersunk-bolt", "hv-fit-bolt"):
+            component.add_argument("--length-mm", type=float, required=True,
+                                   help="Overall length for HR countersunk bolts, under-head length for HV fit bolts")
         if name == "hr-countersunk-bolt":
-            component.add_argument("--length-mm", type=float, required=True, help="Overall bolt length including the head")
             component.add_argument("--grade", choices=("8.8", "10.9"), default="10.9")
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
@@ -5551,6 +5609,9 @@ def main():
             elif args.command == "hr-countersunk-bolt":
                 script, result = hr_countersunk_bolt(dimensions, args.size,
                                                      positive_mm(args.length_mm, "Overall bolt length"), args.grade)
+            elif args.command == "hv-fit-bolt":
+                script, result = hv_fit_bolt(dimensions, args.size,
+                                            positive_mm(args.length_mm, "Under-head bolt length"))
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
                                        positive_mm(args.length_mm, "Bar length"), args.ribs, grade=args.grade)
