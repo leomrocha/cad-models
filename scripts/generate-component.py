@@ -63,6 +63,7 @@ BUTT_WELD_REDUCER_STANDARD = "ASME B16.9-2024 Table 6.1-11"
 BUTT_WELD_CAP_STANDARD = "ASME B16.9-2024 Table 6.1-10"
 SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
 SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
+SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2687,6 +2688,127 @@ def socket_weld_cap(dimensions, size, socket_bore=None, socket_depth=None, socke
         representation="Nominal socket-weld cap with flat blind socket and outside end faces",
     )
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def stepped_sweep_mesh(outer, inner):
+    sides = 96
+    ring = [(math.cos(math.tau * j / sides), math.sin(math.tau * j / sides)) for j in range(sides)]
+    vertices = []
+    for x, y, direction, radius in outer + inner:
+        nx, ny = math.sin(direction), -math.cos(direction)
+        vertices.extend(f"v {x + radius * c * nx:.12g} {y + radius * c * ny:.12g} {radius * s:.12g}\n" for c, s in ring)
+    faces = []
+    inner_start = len(outer) * sides
+    outer_end, inner_end = inner_start - sides, inner_start + (len(inner) - 1) * sides
+    for j in range(1, sides + 1):
+        k = j % sides + 1
+        faces.append(f"f {j} {k} {inner_start+k} {inner_start+j}\n")
+        for start in range(0, outer_end, sides):
+            faces.append(f"f {start+j} {start+sides+j} {start+sides+k} {start+k}\n")
+        for start in range(inner_start, inner_end, sides):
+            faces.append(f"f {start+j} {start+k} {start+sides+k} {start+sides+j}\n")
+        faces.append(f"f {outer_end+j} {inner_end+j} {inner_end+k} {outer_end+k}\n")
+    return "".join(vertices + faces)
+
+
+def socket_elbow_mesh(bottom, depth, bend, angle, body_r, body_outer, socket_r, collar, *, converge_collars=False):
+    entrance = bottom + depth
+    tangent = bend * math.tan(angle / 2)
+    count = round(64 * angle / (math.pi / 2))
+    curve = [(-tangent + bend * math.sin(direction), bend * (1 - math.cos(direction)), direction)
+             for direction in (angle * i / count for i in range(count + 1))]
+    ca, sa = math.cos(angle), math.sin(angle)
+
+    def stations(end_profile, curve_r):
+        return ([(-distance, 0, 0, radius) for distance, radius in end_profile]
+                + [(*station, curve_r) for station in curve]
+                + [(distance * ca, distance * sa, angle, radius) for distance, radius in reversed(end_profile)])
+
+    if not converge_collars:
+        outside = stations([(entrance, collar), (bottom, collar)], body_outer)
+        inside = stations([(entrance, socket_r), (bottom, socket_r), (bottom, body_r)], body_r)
+        return None, stepped_sweep_mesh(outside, inside)
+
+    # Construct one joined casting where the outside collars cross the angle bisector.
+    overlap = min((bottom - tangent) / 4, depth / 8, .25)
+    outer_core = stations([(bottom + overlap, body_outer)], body_outer)
+    inner_core = stations([(bottom + overlap, body_r)], body_r)
+    mesh = stepped_sweep_mesh(outer_core, inner_core)
+    # The collar base overlaps the modelled body wall while clearing the body bore.
+    relief = min((body_outer - body_r) / 8, (socket_r - body_r) / 8, .05)
+    lip = [(body_outer - relief, tangent + overlap), (collar, bottom), (collar, entrance),
+           (body_r + relief, entrance), (body_r + relief, tangent + overlap), (body_outer - relief, tangent + overlap)]
+    # Fill the crotch between the toroidal body and intersecting collars.
+    # The arc edge of the web lies inside the wall while staying clear of the bore.
+    wall = body_outer - body_r
+    throat = bottom / math.tan(angle / 2)
+    bridge_height = min(wall / 3, max(.1, math.sqrt(max(0, collar**2 - throat**2)) / 2))
+    sine, cosine = math.sin(angle / 2), math.cos(angle / 2)
+    extension = min(depth / 8, wall / 3)
+    pad = min(depth / 4, wall)
+    tip_x, tip_y = -bottom - sine * extension, throat + cosine * extension
+    root = bend - body_outer + wall / 3
+    bridge = [(-tangent + root * math.sin(d), bend - root * math.cos(d))
+              for d in (angle * i / 32 for i in range(33))]
+    bridge.extend([(tip_x + cosine * pad, tip_y + sine * pad),
+                   (tip_x - cosine * pad, tip_y - sine * pad)])
+    rotations = ("rot(0,-90,0)", f"rot(0,90,0) | rot(0,0,{math.degrees(angle)})")
+    scripts = []
+    for phase in (0, 1.875, .9375):
+        body = 'units("mm")\ncomponent = load("profile.obj")'
+        for orient in rotations:
+            body += f" | union(revolve({lip},segs=96) | rot(0,0,{phase}) | {orient})"
+        body += f" | union(extrude2d({bridge},{-bridge_height},{bridge_height}))"
+        for orient in rotations:
+            body += f" | cut(cyl({socket_r},{depth + 1},segs=96,z0={bottom}) | rot(0,0,{phase}) | {orient})"
+        scripts.append(body + "\n")
+    return tuple(scripts), mesh
+
+
+def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
+                     center_to_bottom=None, bend_radius=None):
+    row, result = sourced_row(dimensions, SOCKET_WELD_ELBOW_STANDARD, size)
+    end = socket_weld_end(row, size, socket_bore, socket_depth, socket_wall)
+    if str(angle) not in row["center_to_bottom_mm"]:
+        raise ValueError(f"{size} permits 45 or 90 degree elbows")
+    nominal = row["center_to_bottom_mm"][str(angle)]
+    tolerance = row["center_to_bottom_tolerance_mm"]
+    bottom = nominal if center_to_bottom is None else positive_mm(center_to_bottom, "Centre to socket bottom")
+    if not nominal - tolerance <= bottom <= nominal + tolerance:
+        raise ValueError(f"{size} {angle} degree centre-to-bottom is {nominal:g} ± {tolerance:g} mm")
+    lower, upper = row["body_bore_range_mm"]
+    body = (lower + upper) / 2 if body_bore is None else positive_mm(body_bore, "Body bore")
+    if not lower <= body <= upper:
+        raise ValueError(f"{size} permits body bores from {lower:g} to {upper:g} mm")
+    body_r = body / 2
+    g = row["body_wall_min_mm"]
+    body_outer = body_r + g
+    collar = end["outside_diameter_mm"] / 2
+    socket_r = end["socket_bore_mm"] / 2
+    if not body_r < socket_r < collar or body_outer > collar:
+        raise ValueError("The bore, body wall and socket collar must leave positive material at the shoulder")
+    angle_radians = math.radians(angle)
+    maximum_bend = bottom / math.tan(angle_radians / 2)
+    bend = (maximum_bend + body_outer) / 2 if bend_radius is None else positive_mm(bend_radius, "Centreline bend radius")
+    if not body_outer < bend < maximum_bend:
+        raise ValueError(f"The centreline bend radius must be greater than {body_outer:g} mm and less than {maximum_bend:g} mm")
+    # The bores and outside rims of the two openings must remain separate.
+    socket_depth = end["socket_depth_mm"]
+    ratio = math.tan(angle_radians / 2)
+    if socket_r >= maximum_bend or collar >= (bottom + socket_depth) / ratio:
+        raise ValueError("The socket bores and outer entrance rims must clear the opposite end")
+    converge_collars = collar >= maximum_bend
+    script, mesh = socket_elbow_mesh(bottom, socket_depth, bend, angle_radians, body_r, body_outer, socket_r, collar,
+                                    converge_collars=converge_collars)
+    result.update(
+        **end, angle_deg=angle, body_bore_mm=body, body_bore_range_mm=row["body_bore_range_mm"],
+        body_wall_mm=g, body_outside_diameter_mm=2 * body_outer, center_to_bottom_mm=bottom,
+        center_to_bottom_nominal_mm=nominal, center_to_bottom_tolerance_mm=tolerance,
+        center_to_end_mm=bottom + socket_depth, centerline_bend_radius_mm=bend, joined_collars=converge_collars,
+        datum="Socket axes intersect at the origin in XY, first socket entrance along -X",
+        representation="Socket-weld elbow with flat shoulders, selected circular bend and tapered collars",
+    )
+    return script, mesh, result
 
 
 def fabric_bar_positions(dimension, pitch, overhangs, radius, label):
@@ -7042,16 +7164,17 @@ def generate_ifc(script, exporter, output, *, obj_mesh=None, export_limit=EXPORT
         if obj_mesh is not None:
             (scratch_path / "profile.obj").write_text(obj_mesh, encoding="ascii")
             model_path = scratch_path / "profile.sculta"
-            model_path.write_text('units("mm")\ncomponent = load("profile.obj")\n', encoding="ascii")
             script_path = str(model_path)
         candidates = script if isinstance(script, tuple) else (script,)
         for candidate in candidates:
             if shutil.disk_usage(output.parent).free < minimum_free:
                 raise OSError("Free space is below the reserved IFC export allowance")
+            if obj_mesh is not None:
+                model_path.write_text(candidate or 'units("mm")\ncomponent = load("profile.obj")\n', encoding="ascii")
             process = subprocess.run(
                 [exporter, "export", "--script", script_path, "--out", str(staged)],
                 text=True,
-                input=candidate,
+                input=candidate if obj_mesh is None else None,
                 stderr=subprocess.PIPE if len(candidates) > 1 else None,
                 env={**os.environ, "TMPDIR": scratch},
                 preexec_fn=lambda: cap_export_file_size(max_size),
@@ -7195,6 +7318,7 @@ def main():
         "butt-weld-cap": (BUTT_WELD_CAP_STANDARD,),
         "socket-weld-coupling": (SOCKET_WELD_COUPLING_STANDARD,),
         "socket-weld-cap": (SOCKET_WELD_CAP_STANDARD,),
+        "socket-weld-elbow": (SOCKET_WELD_ELBOW_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -7305,7 +7429,7 @@ def main():
         if name == "butt-weld-cap":
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
             component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
-        if name in ("socket-weld-coupling", "socket-weld-cap"):
+        if name in ("socket-weld-coupling", "socket-weld-cap", "socket-weld-elbow"):
             component.add_argument("--socket-bore-mm", type=float, help="Defaults to the socket bore tolerance midpoint")
             component.add_argument("--socket-depth-mm", type=float, help="Defaults to the minimum depth")
             component.add_argument("--socket-wall-mm", type=float, help="Defaults to the minimum average socket wall")
@@ -7315,6 +7439,11 @@ def main():
             component.add_argument("--laying-length-mm", type=float, help="Laying length E or F within the table tolerance")
         if name == "socket-weld-cap":
             component.add_argument("--end-wall-mm", type=float, help="Defaults to the minimum end wall")
+        if name == "socket-weld-elbow":
+            component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
+            component.add_argument("--body-bore-mm", type=float, help="Defaults to the fitting bore tolerance midpoint")
+            component.add_argument("--center-to-bottom-mm", type=float, help="Centre to socket shoulder within table tolerance")
+            component.add_argument("--bend-radius-mm", type=float, help="Optional circular bending radius within the available span")
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -7473,6 +7602,13 @@ def main():
                            ("socket_bore_range_mm", "socket_depth_min_mm", "socket_wall_average_min_mm", "end_wall_min_mm")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SOCKET_WELD_ELBOW_STANDARD:
+                result["sizes"] = {
+                    size: {name: row[name] for name in
+                           ("socket_bore_range_mm", "body_bore_range_mm", "body_wall_min_mm", "socket_depth_min_mm",
+                            "socket_wall_average_min_mm", "center_to_bottom_mm", "center_to_bottom_tolerance_mm")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == FLAT_GASKET_SERIES:
                 result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
@@ -7604,6 +7740,11 @@ def main():
             elif args.command == "socket-weld-cap":
                 script, result = socket_weld_cap(
                     dimensions, args.size, args.socket_bore_mm, args.socket_depth_mm, args.socket_wall_mm, args.end_wall_mm,
+                )
+            elif args.command == "socket-weld-elbow":
+                script, obj_mesh, result = socket_weld_elbow(
+                    dimensions, args.size, args.angle_deg, args.socket_bore_mm, args.body_bore_mm, args.socket_depth_mm,
+                    args.socket_wall_mm, args.center_to_bottom_mm, args.bend_radius_mm,
                 )
             elif args.command == "clt-panel":
                 script, result = clt_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
