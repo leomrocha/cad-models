@@ -138,7 +138,10 @@ CORNER_NUTPLATE_DRAWING = "MS21055G"
 REDUCED_NUTPLATE_DRAWING = "MS21069G"
 KEY_LOCKED_INSERT_DRAWING = "MS51830G"
 HEAVY_KEY_LOCKED_INSERT_DRAWING = "MS51831H"
-KEY_LOCKED_INSERT_DRAWINGS = (KEY_LOCKED_INSERT_DRAWING, HEAVY_KEY_LOCKED_INSERT_DRAWING)
+EXTRA_HEAVY_KEY_LOCKED_INSERT_DRAWING = "MS51832E"
+KEY_LOCKED_INSERT_DRAWINGS = (
+    KEY_LOCKED_INSERT_DRAWING, HEAVY_KEY_LOCKED_INSERT_DRAWING, EXTRA_HEAVY_KEY_LOCKED_INSERT_DRAWING
+)
 KEY_LOCKED_INSERT_MATERIALS = {
     "-": ("CRES 303 or 303SE", "Passivated"),
     "CA": ("CRES A286", "Passivated"),
@@ -2911,10 +2914,12 @@ def key_locked_insert(dimensions, size, standard):
         raise ValueError(f"Expected a {prefix} part designation, got {size}")
     material_code, dash, lock = designation.groups()
     row, result = sourced_row(dimensions, standard, dash)
-    outside, root, bore, entrance, key_span, projection = (
+    outside, bore, entrance, key_span, projection = (
         positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)")
-        for key in ("major", "minor", "cad_bore", "entry", "key_span", "key_projection")
+        for key in ("major", "cad_bore", "entry", "key_span", "key_projection")
     )
+    nominal_minor = row.get("locked_minor_in", row["minor_in"]) if lock else row["minor_in"]
+    root = positive_number(nominal_minor, "External minor diameter (in)")
     nominal_length = row.get("locked_length_in", row["length_in"]) if lock else row["length_in"]
     length = positive_number(nominal_length, "Body length (in)")
     miniature = row["shoulder_in"] is not None
@@ -2953,7 +2958,8 @@ def key_locked_insert(dimensions, size, standard):
         relief = min(0.010, (radius - entrance / 2) / 3)
         cutter = f"box({2 * relief}, {outside}, 0.025, z0={z - 0.0125})"
         body += f" | cut({cutter} | move({radius},0,0)) | cut({cutter} | move({-radius},0,0))"
-    count = 2 if row["internal_major_in"] <= 0.250 else 4
+    two_key_limit = 0.190 if standard == EXTRA_HEAVY_KEY_LOCKED_INSERT_DRAWING else 0.250
+    count = 2 if row["internal_major_in"] <= two_key_limit else 4
     engagement = min(length * 0.40, 0.060)
     clearance = 0.001
     cutter_end = max(radius, key_inner + key_radial) + clearance

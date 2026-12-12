@@ -932,3 +932,13 @@ The staged catalogue contains 156 proposals, comprising 152 additions and four i
 ### Item 4.7 continuation. MS51832 extra-heavy-duty key-locked threaded insert
 
 Use the MS51832 revision E tables for external thread diameters, key dimensions and locked body lengths. Verify the change to four keys at 0.250 in internal thread diameter. [DLA MS51832 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43406)
+
+The `key-locked-insert` command now generates all 264 MS51832E designations across 22 thread pairs. The MS51832CA102L representative has a nominal 0.500 in external thread diameter and four keys around a 0.250-20 internal thread. The generator follows revision E's two-key rule for the 0.190 in sizes, the locked body length changes and the tabulated differences in minor diameter. Thread surfaces are smooth fit envelopes. Key shanks, slots and lock relief are simplified. Independent IFC readback verified all designations for closed solids, body envelope, bore and entrance, key count and placement, and lock relief. The 456 earlier MS51830 and MS51831 script and receipt pairs matched. [DLA MS51832 revision E](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43406), [Checked recipe](data/component-recipes/ms51832e.json)
+
+### Item 5 continuation. MS51832 catalogue verification
+
+The staged catalogue contains 157 proposals, comprising 153 additions and four improvements to existing records. The combined geometry audit covers 157 representatives and 1946 additional variants. All 156 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 157 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS21208 free-running helical threaded insert
+
+Use the public MS21208 revision B drawing to check coarse and fine thread designations, coil count, free outer diameter and wire section. Record the drawing's inactive-for-design status and its successor series separately from the legacy geometry. Use one catalogue representative. [DLA MS21208 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948)

@@ -28,6 +28,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS21069G](ms21069g.json) | `nutplate` | `--size MS21069L3K` |
 | [MS51830G](ms51830g.json) | `key-locked-insert` | `--size MS51830CA106L` |
 | [MS51831H](ms51831h.json) | `key-locked-insert` | `--size MS51831CA209L` |
+| [MS51832E](ms51832e.json) | `key-locked-insert` | `--size MS51832CA102L` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
