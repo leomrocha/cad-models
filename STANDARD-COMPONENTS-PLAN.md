@@ -1372,3 +1372,13 @@ The `aluminium-open-section` command now generates all 43 Aliplast 2021 channel 
 ### Item 5 continuation. Aliplast channel catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9978 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand extruded aluminium tees
+
+Use the die schedule in section 1.7 of the Aliplast 2021 catalogue to generate the width, height, web, flange and separate corner radii. Verify the cross-section, both ends and cut length. Retain the M1.90126 representative entry. [Aliplast tee drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=10)
+
+The `aluminium-open-section` command now generates all seven Aliplast 2021 tee dies. The M1.90126 representative regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback at 100 and 6500 mm verified width, height, web and flange thickness, all corner radii, both end areas, length and closed topology. All nominal perimeters and calculated aluminium masses per metre were within 0.6% of the rounded catalogue values. [Aliplast tee drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=10)
+
+### Item 5 continuation. Aliplast tee catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9992 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
