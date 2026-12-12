@@ -96,6 +96,7 @@ SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
 MALLEABLE_THREADED_ELBOW_STANDARD = "ASME B16.3-2021 Class 150"
 SQUARE_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-1"
+LUG_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-2"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4613,6 +4614,15 @@ def malleable_threaded_cap(dimensions, size, top="rounded", interior="recessed",
     return f'units("mm")\n{script}\n',result
 
 
+def external_npt_envelope(dimensions, row, length, envelope):
+    pitch = 25.4/row["npt_threads_per_inch"]
+    diameter = row["npt_pitch_diameter_at_small_end_in"]*25.4
+    thread_height = dimensions["npt_basic_thread_height_over_pitch"]*pitch
+    taper = 2*dimensions["npt_diameter_taper"]
+    start = (diameter+{"minor":-thread_height,"pitch":0,"major":thread_height}[envelope])/2
+    return start,start+length/taper,(diameter-thread_height)/2,pitch
+
+
 def square_pipe_plug(dimensions, size, form="solid", envelope="major", length=None, head_height=None):
     row,result = sourced_row(dimensions,SQUARE_PIPE_PLUG_STANDARD,size.strip().replace(" ","-"))
     min_thread,min_head = row["minimum_thread_length_mm"],row["minimum_head_height_mm"]
@@ -4624,21 +4634,15 @@ def square_pipe_plug(dimensions, size, form="solid", envelope="major", length=No
     if form=="cored" and wall is None:
         raise ValueError(f"NPS {size} only has a solid square-head form")
     flats = row["head_flats_in"]*25.4
-    pitch = 25.4/row["npt_threads_per_inch"]
-    diameter = row["npt_pitch_diameter_at_small_end_in"]*25.4
-    thread_height = dimensions["npt_basic_thread_height_over_pitch"]*pitch
-    diameter_taper = dimensions["npt_diameter_taper"]
-    start = (diameter+{"minor":-thread_height,"pitch":0,"major":thread_height}[envelope])/2
-    end = start+length/(2*diameter_taper)
+    start,end,root,pitch = external_npt_envelope(dimensions,row,length,envelope)
     overlap = min(.12*head,.4*pitch)
     external = [(start,0),(end,length),(end,length+overlap)]
     script = f'Plug = revolve({external},segs=96) | union(box({flats},{flats},{head},z0={length}))'
     core_floor = None
     if form=="cored":
-        root = (diameter-thread_height)/2
         mouth = root-.78*wall
         shoulder_z = length-.2*wall
-        inner = root+shoulder_z/(2*diameter_taper)-wall
+        inner = root+shoulder_z/(2*dimensions["npt_diameter_taper"])-wall
         core = [(mouth,-1),(mouth,0),(root-wall,.28*wall),
                 (inner,shoulder_z),(inner,shoulder_z+.18*wall)]
         core_flats = flats-2*wall
@@ -4654,6 +4658,42 @@ def square_pipe_plug(dimensions, size, form="solid", envelope="major", length=No
                   datum="Small end at Z = 0 mm, with head above the tapered thread",
                   representation=f"{form.capitalize()} square-head pipe plug with a smooth tapered {envelope} NPT envelope")
     return f'units("mm")\n{script}\n',result
+
+
+def lug_pipe_plug(dimensions, size, form="square-lugs", envelope="major", length=None, lug_height=None, gap=None):
+    row,result = sourced_row(dimensions,LUG_PIPE_PLUG_STANDARD,size)
+    min_thread,min_head,min_gap = (row[k] for k in ("minimum_thread_length_mm","minimum_lug_height_mm","minimum_lug_gap_mm"))
+    length = min_thread if length is None else positive_mm(length,"Thread length")
+    head = min_head if lug_height is None else positive_mm(lug_height,"Lug height")
+    gap = min_gap if gap is None else positive_mm(gap,"Lug gap")
+    if length < min_thread or head < min_head or gap < min_gap:
+        raise ValueError(f"NPS {size} requires thread length {min_thread:g}, lug height {min_head:g} and gap {min_gap:g} mm or greater")
+    start,end,root,pitch = external_npt_envelope(dimensions,row,length,envelope)
+    wall = row["core_wall_mm"]
+    top = length-wall
+    inset = end-.18*wall
+    half_gap = gap/2
+    square_space = inset/math.sqrt(2)-half_gap
+    if square_space <= .25*wall:
+        raise ValueError("The lug gap must leave room for all four tool faces")
+    taper = 2*dimensions["npt_diameter_taper"]
+    mouth = root-.82*wall
+    core = [(mouth,-1),(mouth,0),(root-wall,.25*wall),(root+top/taper-wall,top)]
+    body = f"revolve({[(start,0),(end,length)]},segs=96) | cut(revolve({core},segs=96))"
+    overlap = min(.4*pitch,.17*wall)
+    side = .74*square_space if form=="square-lugs" else inset-half_gap
+    centre = half_gap+side/2
+    lug = f"box({side},{side},{head+overlap},z0={length-overlap}) | move({centre},{centre},0)"
+    if form=="slotted":
+        lug += f" | intersect(cyl({inset},{head+2*overlap},segs=96,z0={length-1.5*overlap}))"
+    for angle in (0,90,180,270):
+        body += f" | union({lug} | rot(0,0,{angle}))"
+    result.update(row,source_url=dimensions["table_url"],npt_source_url=dimensions["npt_source_url"],form=form,
+                  thread_envelope=envelope,length_mm=length,lug_height_mm=head,lug_gap_mm=gap,pitch_mm=pitch,
+                  thread_tip_diameter_mm=2*start,thread_shoulder_diameter_mm=2*end,core_floor_mm=top,
+                  datum="Small end at Z = 0 mm and tool slots parallel to X and Y",
+                  representation=f"Cored {form} pipe plug with a smooth tapered {envelope} NPT envelope")
+    return f'units("mm")\nPlug = {body}\n',result
 
 
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
@@ -11184,6 +11224,7 @@ def main():
         "malleable-threaded-coupling": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-cap": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "square-pipe-plug": (SQUARE_PIPE_PLUG_STANDARD,),
+        "lug-pipe-plug": (LUG_PIPE_PLUG_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11570,6 +11611,12 @@ def main():
             component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="major")
             component.add_argument("--length-mm", type=float)
             component.add_argument("--head-height-mm", type=float)
+        if name == "lug-pipe-plug":
+            component.add_argument("--form", choices=("square-lugs","slotted"), default="square-lugs")
+            component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="major")
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--lug-height-mm", type=float)
+            component.add_argument("--lug-gap-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11694,7 +11741,7 @@ def main():
                                           STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
-            if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD):
+            if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD,LUG_PIPE_PLUG_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -12151,6 +12198,10 @@ def main():
             elif args.command == "square-pipe-plug":
                 script, result = square_pipe_plug(
                     dimensions,args.size,args.form,args.thread_envelope,args.length_mm,args.head_height_mm,
+                )
+            elif args.command == "lug-pipe-plug":
+                script, result = lug_pipe_plug(
+                    dimensions,args.size,args.form,args.thread_envelope,args.length_mm,args.lug_height_mm,args.lug_gap_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(

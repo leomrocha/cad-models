@@ -1,0 +1,15 @@
+{
+  "standard": "ASME B16.14-2024 Table 7-2",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-14-ferrous-pipe-plugs-bushings-locknuts-pipe-threads",
+  "table_url": "https://www.bmicanada.com/products/bmi_crn_malleable_jinan-bmi.pdf#page=24",
+  "npt_source_url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=17",
+  "npt_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b1201-pipe-threads-general-purpose-inch",
+  "npt_diameter_taper": 16,
+  "npt_basic_thread_height_over_pitch": 0.8,
+  "sizes": {
+    "4": {"source": "ASME B16.14-2024 Table 7-2", "minimum_thread_length_mm": 31.0, "minimum_lug_height_mm": 25.4, "minimum_lug_gap_mm": 22.4, "core_wall_mm": 9.4, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 4.33438},
+    "5": {"source": "ASME B16.14-2024 Table 7-2", "minimum_thread_length_mm": 33.3, "minimum_lug_height_mm": 25.4, "minimum_lug_gap_mm": 22.4, "core_wall_mm": 11.7, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 5.39073},
+    "6": {"source": "ASME B16.14-2024 Table 7-2", "minimum_thread_length_mm": 35.6, "minimum_lug_height_mm": 31.8, "minimum_lug_gap_mm": 31.8, "core_wall_mm": 13.2, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 6.44609},
+    "8": {"source": "ASME B16.14-2024 Table 7-2", "minimum_thread_length_mm": 39.9, "minimum_lug_height_mm": 35.1, "minimum_lug_gap_mm": 38.1, "core_wall_mm": 16.8, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 8.43359}
+  }
+}
