@@ -1,0 +1,46 @@
+{
+  "standard": "EN 13964:2014 MFO UD ceiling channels",
+  "standard_url": "https://knowledge.bsigroup.com/products/suspended-ceilings-requirements-and-test-methods",
+  "thickness_range_mm": [
+    0.5,
+    0.6
+  ],
+  "sizes": {
+    "1S UD 27": {
+      "width_mm": 28.2,
+      "flange_height_range_mm": [
+        27,
+        27
+      ],
+      "web_rib_toe_offset_mm": 9,
+      "selected_web_rib_height_mm": 0.6,
+      "selected_inside_bend_radius_mm": 0.6,
+      "selected_inside_rib_radius_mm": 0.15,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S UD 27 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4"
+    },
+    "1E UD": {
+      "width_mm": 28.2,
+      "flange_height_range_mm": [
+        23,
+        25
+      ],
+      "web_rib_toe_offset_mm": 9,
+      "selected_web_rib_height_mm": 0.6,
+      "selected_inside_bend_radius_mm": 0.6,
+      "selected_inside_rib_radius_mm": 0.15,
+      "stock_lengths_mm": [
+        2600,
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E UD cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4"
+    }
+  }
+}

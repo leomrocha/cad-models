@@ -168,6 +168,7 @@ DRYWALL_STUD_SERIES = "EN 14195:2014 MFO CW cold-formed drywall studs"
 DRYWALL_TRACK_SERIES = "EN 14195:2014 MFO UW cold-formed drywall tracks"
 DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
 CD_CEILING_SERIES = "EN 13964:2014 MFO CD ceiling channels"
+UD_CEILING_SERIES = "EN 13964:2014 MFO UD ceiling channels"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -4028,6 +4029,41 @@ def ceiling_cd_profile(dimensions, size, length, thickness=None, lip_length=None
     return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
 
 
+def ceiling_ud_profile(dimensions, size, length, thickness=None, height=None):
+    row, result = sourced_row(dimensions, UD_CEILING_SERIES, size)
+    length = positive_mm(length, "Channel cut length")
+    maximum_length = max(row["stock_lengths_mm"])
+    if length > maximum_length:
+        raise ValueError(f"{size} permits cut lengths up to {maximum_length:g} mm")
+    minimum, maximum = dimensions["thickness_range_mm"]
+    thickness = maximum if thickness is None else positive_mm(thickness, "Sheet thickness")
+    if not minimum <= thickness <= maximum:
+        raise ValueError(f"{size} requires sheet thickness between {minimum:g} and {maximum:g} mm")
+    minimum_height, maximum_height = row["flange_height_range_mm"]
+    height = (minimum_height + maximum_height)/2 if height is None else positive_mm(height, "Flange height")
+    if not minimum_height <= height <= maximum_height:
+        raise ValueError(f"{size} permits flange heights from {minimum_height:g} to {maximum_height:g} mm")
+    width = row["width_mm"]
+    y = thickness / 2
+    x = width / 2 - y
+    rib_half_width = width / 2 - row["web_rib_toe_offset_mm"]
+    rib_height = row["selected_web_rib_height_mm"]
+    left = [(-x, height), (-x, y), (-rib_half_width, y), (-rib_half_width+rib_height, y+rib_height)]
+    centerline = [*left, *((-xx, yy) for xx, yy in reversed(left))]
+    rib_bend = row["selected_inside_rib_radius_mm"]
+    bend = row["selected_inside_bend_radius_mm"]
+    radii = [0, bend, rib_bend, rib_bend, rib_bend, rib_bend, bend, 0]
+    profile = formed_strip_outline(centerline, thickness, radii)
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update(
+        length_mm=length, thickness_mm=thickness, thickness_range_mm=dimensions["thickness_range_mm"],
+        flange_height_mm=height, datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
+        representation="UD galvanised ceiling channel with straight flanges and a raised central web band",
+        detail="The web rise and bend radii are selected for the fit model. The CAD uses smooth flange surfaces.",
+    )
+    return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
+
+
 def top_hat_rail_outline(row):
     flange, height = row["width_mm"] / 2, row["height_mm"]
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
@@ -7494,6 +7530,7 @@ def main():
         "drywall-track": (DRYWALL_TRACK_SERIES,),
         "door-jamb-profile": (DOOR_JAMB_SERIES,),
         "ceiling-cd-profile": (CD_CEILING_SERIES,),
+        "ceiling-ud-profile": (UD_CEILING_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7699,6 +7736,10 @@ def main():
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
             component.add_argument("--lip-length-mm", type=float, help="Defaults to the drawing's 6 mm nominal")
+        if name == "ceiling-ud-profile":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
+            component.add_argument("--flange-height-mm", type=float, help="Defaults to the midpoint of the documented range")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7850,6 +7891,12 @@ def main():
                 result.update(
                     thickness_range_mm=dimensions["thickness_range_mm"],
                     sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "lip_length_range_mm", "stock_lengths_mm")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == UD_CEILING_SERIES:
+                result.update(
+                    thickness_range_mm=dimensions["thickness_range_mm"],
+                    sizes={size: {name: row[name] for name in ("width_mm", "flange_height_range_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -8032,6 +8079,9 @@ def main():
             elif args.command == "ceiling-cd-profile":
                 script, result = ceiling_cd_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
                                                     args.lip_length_mm)
+            elif args.command == "ceiling-ud-profile":
+                script, result = ceiling_ud_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
+                                                    args.flange_height_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

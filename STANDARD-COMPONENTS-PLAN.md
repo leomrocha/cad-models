@@ -1804,3 +1804,9 @@ Sculta IFC readback verified 21 stock and cut configurations, including the 4000
 Use the dimensioned 1S CD 60 sheet for the 60 × 27 mm envelope, 45° return lips, 1.3 mm flange ribs at the drawn stations and the longitudinal web ribs. Accept 0.50 to 0.60 mm sheet, 6 to 7 mm lip length measured from the virtual bend, and cuts up to 4000 mm. Select the small rib bend radii and the span of the centre web rib. [EN 13964:2014](https://knowledge.bsigroup.com/products/suspended-ceilings-requirements-and-test-methods), [MFO CD 60 section drawing](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4)
 
 Sculta IFC readback verified 27 combinations of sheet thickness, lip length and cut length. Checks covered the flange levels and ribs, the web ribs, sheet thickness, volume and closed topology. Tessellation puts the rounded top within 0.002 mm of the nominal height. Stage one 160 mm CD 60 section.
+
+### Item 4.5 continuation. Generate EN 13964 MFO UD ceiling channels
+
+Use the 28.2 mm web of the MFO 1S UD 27 and 1E UD sections. Preserve the 27 mm standard flange and accept eco flange heights from 23 to 25 mm. Use the drawn 9 mm offsets to form the central web band, with a selected 0.6 mm rise and bend radii. Accept 0.50 to 0.60 mm sheet and cuts up to 4000 mm. [EN 13964:2014](https://knowledge.bsigroup.com/products/suspended-ceilings-requirements-and-test-methods), [MFO UD section drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4)
+
+Sculta IFC readback verified 36 flange, sheet and cut-length configurations, covering the open flange ends, raised band, sheet wall, volume and closed topology. Stage one 160 mm 1S UD 27 section.
