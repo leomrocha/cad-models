@@ -649,13 +649,16 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 
 def pin_component(dimensions, size, length, standard, *, point_form="A",
-                  hole_spacing=None, hole_axis=None, split_hole=None, fit="m6", material_code="St"):
+                  hole_spacing=None, hole_axis=None, split_hole=None, fit="m6", material_code="St",
+                  material_form=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD, CLEVIS_PIN_STANDARD,
                                 UNHARDENED_PIN_STANDARD)
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
-    if not (extended_20 or extended_external):
+    hardened_series = standard == DOWEL_PIN_STANDARD and "material_forms" in dimensions
+    extended_dowel = hardened_series and length > 100 and length % 20 == 0
+    if not (extended_20 or extended_external or extended_dowel):
         check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
     if standard in TAPPED_PIN_STANDARDS:
@@ -701,8 +704,20 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
             representation="Unhardened parallel pin with nominal body and flat chamfered ends",
         )
     else:
-        result.update(fit=row["fit"], pin_type=row["pin_type"],
+        result.update(fit=row["fit"], pin_type=row.get("pin_type"),
                       representation="Hardened parallel dowel pin with nominal cylindrical body and chamfered ends")
+        if hardened_series:
+            forms = dimensions["material_forms"]
+            material_form = material_form or "A"
+            if material_form not in forms:
+                raise ValueError(f"{standard} requires one of {tuple(forms)}")
+            form = forms[material_form]
+            result.update(
+                **form, max_roughness_ra_um=dimensions["max_roughness_ra_um"],
+                designation=f"ISO 8734 – {size} × {length:g} – {form['designation_suffix']}",
+            )
+        elif material_form is not None and material_form != row["pin_type"]:
+            raise ValueError(f"{size} only provides material form {row['pin_type']}")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
@@ -4735,6 +4750,9 @@ def main():
             component.add_argument("--fit", choices=("m6", "h8"), default="m6", help="Shaft tolerance class")
             component.add_argument("--material", choices=("St", "A1"), default="St",
                                    help="St for unhardened steel or A1 for austenitic stainless steel")
+        if name == "parallel-dowel-pin":
+            component.add_argument("--material-form", choices=("A", "B", "C1"),
+                                   help="A for through-hardened steel, B for case-hardened steel, C1 for stainless steel")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -4805,6 +4823,8 @@ def main():
                 }
             if dimensions["standard"] == UNHARDENED_PIN_STANDARD:
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
+            if dimensions["standard"] == DOWEL_PIN_STANDARD and "material_forms" in dimensions:
+                result["material_forms"] = list(dimensions["material_forms"])
             if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
                 result["sizes"] = {
                     f"{base}{suffix}": {"thread": row["thread"], "nominal_length_in": row["nominal_length_in"]}
@@ -4889,6 +4909,9 @@ def main():
             elif args.command == "unhardened-parallel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                fit=args.fit, material_code=args.material)
+            elif args.command == "parallel-dowel-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               material_form=args.material_form)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)

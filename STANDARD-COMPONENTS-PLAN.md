@@ -1046,3 +1046,13 @@ The `unhardened-parallel-pin` command generates 259 commercial pairs across 20 d
 ### Item 5 continuation. ISO 2338 catalogue verification
 
 The staged catalogue contains 165 proposals, comprising 161 additions and four improvements to existing records. All other 164 representative IFC hashes matched. The combined geometry audit covers 165 representatives and 3702 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 165 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Expand hardened parallel dowel pins
+
+Check the ISO 8734:1997 standard drawing, commercial length chart and designation examples. Extend the existing pin command to all 13 diameters, the two steel hardening treatments and C1 stainless steel. Use the existing nominal chamfered geometry and update the Ø6 × 30 mm representative's regeneration companion. [ISO 8734:1997](https://www.iso.org/standard/20002.html), [Drawing](https://cdn.standards.iteh.ai/samples/20002/ba95529de6a64437ac7454e14dbd2ef6/ISO-8734-1997.pdf#page=3), [Complete French length chart](https://cdn.standards.iteh.ai/samples/20002/14a8882fe4004ddda787ba05feab8cfc/ISO-8734-1997.pdf#page=4), [Material requirements](https://cdn.standards.iteh.ai/samples/20002/ba95529de6a64437ac7454e14dbd2ef6/ISO-8734-1997.pdf#page=5)
+
+The `parallel-dowel-pin` command now generates all 170 commercial diameter and length pairs from Ø1 to Ø20 mm, plus 20 mm steps above 100 mm. Select `--material-form A` for through-hardened steel, `B` for case-hardened steel or `C1` for martensitic stainless steel. The CAD uses the nominal m6 shaft diameter and flat 15° chamfered ends. Independent IFC readback verified all 170 commercial geometries and one 120 mm model per diameter. The three material selections were checked for matching geometry and distinct designation and material properties. The existing Type A Ø6 × 30 mm draft regenerates the same mesh and keeps its IFC and preview bytes. The six previous dimension-file cases reproduced their scripts and receipts. [Designation examples](https://cdn.standards.iteh.ai/samples/20002/ba95529de6a64437ac7454e14dbd2ef6/ISO-8734-1997.pdf#page=6)
+
+### Item 5 continuation. ISO 8734 catalogue verification
+
+The staged catalogue contains 165 proposals. All 165 representative IFC hashes matched. The combined geometry audit covers 165 representatives and 3884 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 165 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

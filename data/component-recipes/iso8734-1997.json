@@ -1,0 +1,343 @@
+{
+  "standard": "ISO 8734:1997",
+  "max_roughness_ra_um": 0.8,
+  "material_forms": {
+    "A": {
+      "pin_type": "A",
+      "material_code": "St",
+      "material": "Through-hardened steel",
+      "designation_suffix": "A – St",
+      "hardness_hv30": [
+        550,
+        650
+      ]
+    },
+    "B": {
+      "pin_type": "B",
+      "material_code": "St",
+      "material": "Case-hardened steel",
+      "designation_suffix": "B – St",
+      "surface_hardness_hv1": [
+        600,
+        700
+      ],
+      "case_depth_mm": [
+        0.25,
+        0.4
+      ],
+      "min_case_depth_hardness_hv1": 550
+    },
+    "C1": {
+      "pin_type": null,
+      "material_code": "C1",
+      "material": "C1 martensitic stainless steel",
+      "designation_suffix": "C1",
+      "hardness_hv30": [
+        460,
+        560
+      ]
+    }
+  },
+  "sizes": {
+    "1": {
+      "diameter_mm": 1,
+      "fit": "m6",
+      "chamfer_length_mm": 0.2,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        3,
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "1.5": {
+      "diameter_mm": 1.5,
+      "fit": "m6",
+      "chamfer_length_mm": 0.3,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "2": {
+      "diameter_mm": 2,
+      "fit": "m6",
+      "chamfer_length_mm": 0.35,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "2.5": {
+      "diameter_mm": 2.5,
+      "fit": "m6",
+      "chamfer_length_mm": 0.4,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "3": {
+      "diameter_mm": 3,
+      "fit": "m6",
+      "chamfer_length_mm": 0.5,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "4": {
+      "diameter_mm": 4,
+      "fit": "m6",
+      "chamfer_length_mm": 0.63,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        35,
+        40
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "5": {
+      "diameter_mm": 5,
+      "fit": "m6",
+      "chamfer_length_mm": 0.8,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "6": {
+      "diameter_mm": 6,
+      "fit": "m6",
+      "chamfer_length_mm": 1.2,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "8": {
+      "diameter_mm": 8,
+      "fit": "m6",
+      "chamfer_length_mm": 1.6,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "10": {
+      "diameter_mm": 10,
+      "fit": "m6",
+      "chamfer_length_mm": 2,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        22,
+        24,
+        26,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "12": {
+      "diameter_mm": 12,
+      "fit": "m6",
+      "chamfer_length_mm": 2.5,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        26,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "16": {
+      "diameter_mm": 16,
+      "fit": "m6",
+      "chamfer_length_mm": 3,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    },
+    "20": {
+      "diameter_mm": 20,
+      "fit": "m6",
+      "chamfer_length_mm": 3.5,
+      "chamfer_angle_deg": 15,
+      "lengths_mm": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "source": "ISO 8734:1997 Figure 1 and Tables 1 and 2. Nominal body and flat 15-degree chamfered ends.",
+      "source_url": "https://www.iso.org/standard/20002.html"
+    }
+  }
+}
