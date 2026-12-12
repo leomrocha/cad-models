@@ -159,6 +159,7 @@ DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
 IEC_TOP_HAT_RAIL_SERIES = "IEC 60715:2017 Annex A top-hat steel mounting rails"
 C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
+PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -1531,6 +1532,8 @@ def bored_component(dimensions, size, standard, *, washer_form=None):
         return precision_dowel(dimensions, size, standard)
     if standard in BEARING_STANDARDS:
         return bearing_envelope(dimensions, size, standard)
+    if standard == PILLOW_BLOCK_SERIES:
+        return pillow_block(dimensions, size)
     if standard == WRAPPED_BUSH_STANDARD:
         return wrapped_bush(dimensions, size, standard)
     if standard == COUNTERSUNK_WASHER_DRAWING:
@@ -2678,6 +2681,64 @@ def bearing_envelope(dimensions, size, standard):
     for field in ("catalogue_designation", "additional_catalogue_designations", "dimension_series"):
         if field in row:
             result[field] = row[field]
+    return script, result
+
+
+def pillow_block(dimensions, size):
+    row, result = sourced_row(dimensions, PILLOW_BLOCK_SERIES, size)
+    bearing = dimensions["insert_bearings"][row["insert_bearing"]]
+    length, base_width, base_height = (row[k] for k in ("length_mm", "base_width_mm", "base_height_mm"))
+    housing_width, height, shaft_height = (row[k] for k in ("housing_width_mm", "height_mm", "shaft_height_mm"))
+    spacing, slot_length, slot_width = (row[k] for k in ("slot_centres_mm", "mount_slot_length_mm", "mount_slot_width_mm"))
+    bore, locking_offset = row["bore_mm"], bearing["locking_face_offset_mm"]
+    inner_r, outer_r = bearing["inner_ring_diameter_mm"] / 2, bearing["outer_ring_diameter_mm"] / 2
+    half_outer = bearing["outer_ring_width_mm"] / 2
+    insert_width = bearing["inner_ring_width_mm"]
+    rear_extent = insert_width - locking_offset
+    seat_gap = 0.05
+    crown_radius = height - shaft_height
+    foot_radius = base_height / 4
+    if not (0 < bore / 2 < inner_r < outer_r < min(crown_radius - seat_gap, shaft_height - seat_gap)
+            and 0 < half_outer < min(rear_extent, locking_offset, housing_width / 2)
+            and housing_width < base_width and 0 < slot_width <= slot_length
+            and spacing + slot_length < length and slot_width < base_width):
+        raise ValueError(f"{size} has incompatible housing, slot or insert dimensions")
+
+    join_x = (spacing - slot_length) / 2 - foot_radius
+    join_z = base_height / 2
+    rise = shaft_height - join_z
+    tangent_angle = math.acos(crown_radius / math.hypot(join_x, rise)) - math.atan2(rise, join_x)
+    sweep = math.pi - 2 * tangent_angle
+    shoulder = [(crown_radius * math.cos(angle), shaft_height + crown_radius * math.sin(angle))
+                for angle in (tangent_angle + sweep * i / 96 for i in range(97))]
+    upright = [(join_x, join_z), *shoulder, (-join_x, join_z)]
+    base = rounded_rectangle(length, base_width, foot_radius)
+    slot = rounded_rectangle(slot_length, slot_width, slot_width / 2)
+    holes = [[(sign * spacing / 2 + x, y) for x, y in slot] for sign in (-1, 1)]
+
+    axial = [i * half_outer / 12 for i in range(-12, 13)]
+    crown = [(math.sqrt(outer_r**2 - y**2), y) for y in axial]
+    seat = [(r + seat_gap, y) for r, y in crown]
+    seat = [(seat[0][0], -base_width), *seat, (seat[-1][0], base_width)]
+    insert = [(inner_r, -rear_extent), (inner_r, -half_outer), *crown,
+              (inner_r, half_outer), (inner_r, locking_offset)]
+    axis = f" | rot(-90,0,0) | move(0,0,{shaft_height})"
+    script = (
+        'units("mm")\n'
+        f"housing = extrude2d({base},0,{base_height},holes={holes})"
+        f" | union(extrude2d({upright},{-housing_width / 2},{housing_width / 2}) | rot(90,0,0))"
+        f" | cut(revolve({seat},segs=96){axis})\n"
+        f"bearing_insert = (revolve({insert},segs=96)"
+        f" | cut(cyl({bore / 2},{4 * insert_width},segs=96,z0={-2 * insert_width}))){axis}\n"
+    )
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update({k: v for k, v in bearing.items() if k != "source_url"})
+    result.update(
+        insert_source_url=bearing["source_url"], seat_radial_clearance_mm=seat_gap,
+        datum="Base mounting plane Z = 0 mm, slot centres along X, bearing axis along +Y toward the locking face",
+        representation="Cast housing and sealed bearing insert fit envelopes with oblong mounting holes",
+        detail="Selected casting silhouette and 0.05 mm radial seat clearance. The insert combines the ring envelopes.",
+    )
     return script, result
 
 
@@ -6839,6 +6900,7 @@ def main():
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
+        "pillow-block": (PILLOW_BLOCK_SERIES,),
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES,

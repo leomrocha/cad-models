@@ -102,6 +102,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [IEC 60715 C-section mounting rails](iec60715-2017-c-section-rails.json) | `din-rail` | `--size 'C 40' --length-mm 160` |
 | [IEC 60715 G 32 mounting rails](iec60715-2017-g-section-rails.json) | `din-rail` | `--size 'G 32' --length-mm 100 --slot-pattern '15 x 6.2'` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
+| [SKF metric SY and SYJ cast pillow-block units](skf-13728-metric-pillow-blocks.json) | `pillow-block` | `--size 'SY 25 TF'` or `--size 'SYJ 75 TF'` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |
 | [SKF NA needle roller bearings with machined rings, ISO 1206 mounting envelopes](iso1206-2023-skf-na-needle.json) | `bearing-envelope` | `--size 'NA 4904'` or `--size 'NA 4904 2RS'` |
