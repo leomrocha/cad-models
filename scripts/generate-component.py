@@ -32,6 +32,7 @@ CASTLE_NUT_STANDARD = "DIN 935-1:2013-08"
 LOCK_NUT_STANDARD = "ISO 10511:2025"
 WASHER_STANDARD = "ISO 7089:2000"
 LARGE_WASHER_STANDARD = "ISO 7093-1:2000"
+CLEVIS_WASHER_STANDARD = "ISO 8738:1986"
 TAB_WASHER_STANDARD = "DIN 93:1974-07"
 INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
 INCH_NUT_STANDARD = "ASME B18.2.2-2022"
@@ -1252,7 +1253,7 @@ def bored_component(dimensions, size, standard):
         return woodruff_key(dimensions, size, standard)
     if standard in (EXTERNAL_RING_STANDARD, INTERNAL_RING_STANDARD):
         return retaining_ring(dimensions, size, standard)
-    row, result = dimension_row(dimensions, standard, size)
+    row, result = dimension_row(dimensions, standard, size, metric_thread=standard != CLEVIS_WASHER_STANDARD)
     height = positive_mm(row["thickness_mm"], "Thickness")
     if standard == TAB_WASHER_STANDARD:
         return tab_washer(row, result, height)
@@ -1272,6 +1273,7 @@ def bored_component(dimensions, size, standard):
         series = {
             WASHER_STANDARD: "Normal series",
             LARGE_WASHER_STANDARD: "Large series",
+            CLEVIS_WASHER_STANDARD: "Clevis pin",
             INCH_WASHER_STANDARD: "Type A",
             HARDENED_WASHER_STANDARD: "Hardened circular",
             AIRCRAFT_WASHER_STANDARD: "Aircraft flat",
@@ -1280,6 +1282,10 @@ def bored_component(dimensions, size, standard):
                       representation=f"{series} plain washer envelope")
         if standard == AIRCRAFT_WASHER_STANDARD:
             result.update(material=row["material"], surface_finish=row["surface_finish"])
+        if standard == CLEVIS_WASHER_STANDARD:
+            if row["grade"] != "A":
+                raise ValueError("ISO 8738 requires product grade A")
+            result.update(material=row["material"], property_class=row["property_class"])
     if bore >= width:
         raise ValueError("The bore must be smaller than the body width")
     if standard == LOCK_NUT_STANDARD:
@@ -4585,7 +4591,7 @@ def main():
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
-                         HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD),
+                         HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD, CLEVIS_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),

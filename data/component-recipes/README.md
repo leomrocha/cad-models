@@ -34,6 +34,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 8735:1997](iso8735-1997.json) | `tapped-dowel-pin` | `--size 'A 10' --length-mm 40` |
 | [ISO 8736:1986](iso8736-1986.json) | `tapped-taper-pin` | `--size 'B 12' --length-mm 60` |
 | [ISO 8737:1986](iso8737-1986.json) | `external-thread-taper-pin` | `--size 12 --length-mm 100` |
+| [ISO 8738:1986](iso8738-1986.json) | `plain-washer` | `--size 8` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

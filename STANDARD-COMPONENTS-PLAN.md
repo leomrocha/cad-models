@@ -1000,3 +1000,13 @@ The staged catalogue contains 162 proposals, comprising 158 additions and four i
 ### Item 4.2 continuation. Plain washer for the cotter end of a clevis pin
 
 Implement ISO 8738:1986 using the grade A dimension table. Verify bore, outside diameter and thickness across the nominal pin diameters. [ISO 8738:1986](https://www.iso.org/standard/16147.html), [EN 28738 adoption table](https://cdn.standards.iteh.ai/samples/8283/83c657416faf4fd091e7e323d3bc9f9a/SIST-EN-28738-1996.pdf#page=8)
+
+The `plain-washer` command now generates all 26 grade A clevis pin washer sizes from Ø3 to Ø100 mm. The single size 8 representative has a selected Ø8.11 mm midpoint bore, Ø15 mm outside diameter, 2 mm nominal thickness and 160 HV steel metadata. Independent IFC readback verified all sizes for a single closed annulus with the specified radii and thickness. It also checked that the faceted hole clears the nominal pin. [ISO 8738:1986](https://www.iso.org/standard/16147.html), [EN 28738 adoption table](https://cdn.standards.iteh.ai/samples/8283/83c657416faf4fd091e7e323d3bc9f9a/SIST-EN-28738-1996.pdf#page=8), [Material and designation](https://cdn.standards.iteh.ai/samples/16147/1c86a5baa3914d7988a0adcdb5844462/ISO-8738-1986.pdf#page=5)
+
+### Item 5 continuation. ISO 8738 catalogue verification
+
+The staged catalogue contains 163 proposals, comprising 159 additions and four improvements to existing records. The combined geometry audit covers 163 representatives and 2890 additional variants. All 162 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 163 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Headless clevis pin
+
+Use the ISO 2340:1986 figures and table for the headless body, edge form, cotter-hole locations and commercial lengths for Type A and Type B. [ISO 2340:1986](https://www.iso.org/standard/7176.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/7176/c3ebe614cd5a4adc9bbe1e93c5e5054e/ISO-2340-1986.pdf#page=4)
