@@ -1524,3 +1524,9 @@ Sculta produced 88 checks covering the 44 catalogue designations at zero tilt an
 Use the 78 preferred nominal diameters from the two reviewed Table 1 pages, covering 0.3 to 18.25625 mm. Use the printed metric value for CAD and retain the fractional inch designation in the receipt where listed. Gauges and grades describe manufacturing variation around size and remain outside the nominal tessellated geometry. The continuation of Table 1 needs a verified copy to extend the series above 18.25625 mm. [ISO 3290-1:2014](https://www.iso.org/standard/60132.html), [Table 1 first page](https://cdn.standards.iteh.ai/samples/60132/248fd42d341f491887f5f3062de3ea0b/ISO-3290-1-2014.pdf#page=10), [Table 1 second page](https://cdn.standards.iteh.ai/samples/60132/248fd42d341f491887f5f3062de3ea0b/ISO-3290-1-2014.pdf#page=11)
 
 Sculta produced closed IFC balls for all 78 verified diameters. Readback checked centred bounds on all axes, the nominal radii at mesh vertices and the expected tessellated volume. The 6.35 mm catalogue representative retains its IFC and preview bytes.
+
+### Item 4.4 continuation. Expand ISO 3096 rounded-end needle rollers
+
+Generate all 112 preferred diameter and length pairs from Table 2, across 11 diameters. Use the rounded-end form in Figure 2 and select hemispherical ends. Match each supported length to its diameter from the table. [ISO 3096:2018](https://www.iso.org/standard/67519.html), [ISO 3096 Figure 2 and Table 2](https://preview.sist.si/sist-preview/67519/8ef4abfef2164853b643007d89adb482/ISO-3096-2018.pdf#page=10)
+
+Sculta produced all 112 IFC variants. Independent readback verified closed geometry, overall length, cylinder diameter and the selected curvature and junction planes of both ends. The Ø3 × 13.8 mm representative retained its IFC and preview bytes.
