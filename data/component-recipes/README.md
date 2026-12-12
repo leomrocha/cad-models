@@ -172,6 +172,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.5:2025 welding neck flanges](asme-b16.5-2025-welding-neck-flanges.json) | `welding-neck-flange` | `--size '4 Class 150'` or `--size '6 Class 900' --bore-mm 148.192` where the purchaser supplies the bore. Add `--facing FF` for a flat face or `--facing RTJ` for a listed ring joint. Add `--weld-end square` for unprepared stock. |
 | [ASME B16.20:2023 Type R ring-joint gaskets](asme-b16.20-2023-type-r-ring-joint-gaskets.json) | `ring-joint-gasket` | `--size R-36 --section octagonal` or `--size R-36 --section oval` where the size table lists an oval section. |
 | [ASME B16.20:2023 Type RX ring-joint gaskets](asme-b16.20-2023-type-rx-ring-joint-gaskets.json) | `ring-joint-gasket` | `--size RX-88`. The generator adds the axial passage on designations listed with a hole. |
+| [ASME B16.20:2023 Type BX ring-joint gaskets](asme-b16.20-2023-type-bx-ring-joint-gaskets.json) | `ring-joint-gasket` | `--size BX-156 --corner-radius-fraction 0.10`. The permitted radius is 0.08 to 0.12 times the gasket height. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

@@ -1,0 +1,271 @@
+{
+  "standard": "ASME B16.20-2023 Type BX ring-joint gaskets",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-20-metallic-gaskets-pipe-flanges?productKey=L03023",
+  "bevel_half_angle_deg": 23,
+  "sizes": {
+    "BX-150": {
+      "nominal_size_mm": 43.0,
+      "outside_diameter_mm": 72.19,
+      "height_mm": 9.3,
+      "radial_width_mm": 9.3,
+      "outside_flat_diameter_mm": 70.87,
+      "flat_width_mm": 7.98,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-151": {
+      "nominal_size_mm": 46.0,
+      "outside_diameter_mm": 76.4,
+      "height_mm": 9.63,
+      "radial_width_mm": 9.63,
+      "outside_flat_diameter_mm": 75.03,
+      "flat_width_mm": 8.26,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-152": {
+      "nominal_size_mm": 52.0,
+      "outside_diameter_mm": 84.68,
+      "height_mm": 10.24,
+      "radial_width_mm": 10.24,
+      "outside_flat_diameter_mm": 83.24,
+      "flat_width_mm": 8.79,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-153": {
+      "nominal_size_mm": 65.0,
+      "outside_diameter_mm": 100.94,
+      "height_mm": 11.38,
+      "radial_width_mm": 11.38,
+      "outside_flat_diameter_mm": 99.31,
+      "flat_width_mm": 9.78,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-154": {
+      "nominal_size_mm": 78.0,
+      "outside_diameter_mm": 116.84,
+      "height_mm": 12.4,
+      "radial_width_mm": 12.4,
+      "outside_flat_diameter_mm": 115.09,
+      "flat_width_mm": 10.64,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-155": {
+      "nominal_size_mm": 103.0,
+      "outside_diameter_mm": 147.96,
+      "height_mm": 14.22,
+      "radial_width_mm": 14.22,
+      "outside_flat_diameter_mm": 145.95,
+      "flat_width_mm": 12.22,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-156": {
+      "nominal_size_mm": 179.0,
+      "outside_diameter_mm": 237.92,
+      "height_mm": 18.62,
+      "radial_width_mm": 18.62,
+      "outside_flat_diameter_mm": 235.28,
+      "flat_width_mm": 15.98,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-157": {
+      "nominal_size_mm": 229.0,
+      "outside_diameter_mm": 294.46,
+      "height_mm": 20.98,
+      "radial_width_mm": 20.98,
+      "outside_flat_diameter_mm": 291.49,
+      "flat_width_mm": 18.01,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-158": {
+      "nominal_size_mm": 279.0,
+      "outside_diameter_mm": 352.04,
+      "height_mm": 23.14,
+      "radial_width_mm": 23.14,
+      "outside_flat_diameter_mm": 348.77,
+      "flat_width_mm": 19.86,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-159": {
+      "nominal_size_mm": 346.0,
+      "outside_diameter_mm": 426.72,
+      "height_mm": 25.7,
+      "radial_width_mm": 25.7,
+      "outside_flat_diameter_mm": 423.09,
+      "flat_width_mm": 22.07,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-160": {
+      "nominal_size_mm": 346.0,
+      "outside_diameter_mm": 402.59,
+      "height_mm": 23.83,
+      "radial_width_mm": 13.74,
+      "outside_flat_diameter_mm": 399.21,
+      "flat_width_mm": 10.36,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-161": {
+      "nominal_size_mm": 422.0,
+      "outside_diameter_mm": 491.41,
+      "height_mm": 28.07,
+      "radial_width_mm": 16.21,
+      "outside_flat_diameter_mm": 487.45,
+      "flat_width_mm": 12.24,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-162": {
+      "nominal_size_mm": 422.0,
+      "outside_diameter_mm": 475.49,
+      "height_mm": 14.22,
+      "radial_width_mm": 14.22,
+      "outside_flat_diameter_mm": 473.48,
+      "flat_width_mm": 12.22,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-163": {
+      "nominal_size_mm": 476.0,
+      "outside_diameter_mm": 556.16,
+      "height_mm": 30.1,
+      "radial_width_mm": 17.37,
+      "outside_flat_diameter_mm": 551.89,
+      "flat_width_mm": 13.11,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-164": {
+      "nominal_size_mm": 476.0,
+      "outside_diameter_mm": 570.56,
+      "height_mm": 30.1,
+      "radial_width_mm": 24.59,
+      "outside_flat_diameter_mm": 566.29,
+      "flat_width_mm": 20.32,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-165": {
+      "nominal_size_mm": 540.0,
+      "outside_diameter_mm": 624.71,
+      "height_mm": 32.03,
+      "radial_width_mm": 18.49,
+      "outside_flat_diameter_mm": 620.19,
+      "flat_width_mm": 13.97,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-166": {
+      "nominal_size_mm": 540.0,
+      "outside_diameter_mm": 640.03,
+      "height_mm": 32.03,
+      "radial_width_mm": 26.14,
+      "outside_flat_diameter_mm": 635.51,
+      "flat_width_mm": 21.62,
+      "pressure_passage_diameter_mm": 3.0,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-167": {
+      "nominal_size_mm": 680.0,
+      "outside_diameter_mm": 759.36,
+      "height_mm": 35.86,
+      "radial_width_mm": 13.11,
+      "outside_flat_diameter_mm": 754.28,
+      "flat_width_mm": 8.03,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-168": {
+      "nominal_size_mm": 680.0,
+      "outside_diameter_mm": 765.25,
+      "height_mm": 35.86,
+      "radial_width_mm": 16.05,
+      "outside_flat_diameter_mm": 760.17,
+      "flat_width_mm": 10.97,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-169": {
+      "nominal_size_mm": 130.0,
+      "outside_diameter_mm": 173.51,
+      "height_mm": 15.85,
+      "radial_width_mm": 12.93,
+      "outside_flat_diameter_mm": 171.27,
+      "flat_width_mm": 10.69,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-170": {
+      "nominal_size_mm": 168.0,
+      "outside_diameter_mm": 218.03,
+      "height_mm": 14.22,
+      "radial_width_mm": 14.22,
+      "outside_flat_diameter_mm": 216.03,
+      "flat_width_mm": 12.22,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-171": {
+      "nominal_size_mm": 218.0,
+      "outside_diameter_mm": 267.44,
+      "height_mm": 14.22,
+      "radial_width_mm": 14.22,
+      "outside_flat_diameter_mm": 265.43,
+      "flat_width_mm": 12.22,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-172": {
+      "nominal_size_mm": 283.0,
+      "outside_diameter_mm": 333.07,
+      "height_mm": 14.22,
+      "radial_width_mm": 14.22,
+      "outside_flat_diameter_mm": 331.06,
+      "flat_width_mm": 12.22,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    },
+    "BX-303": {
+      "nominal_size_mm": 762.0,
+      "outside_diameter_mm": 852.75,
+      "height_mm": 37.95,
+      "radial_width_mm": 16.97,
+      "outside_flat_diameter_mm": 847.37,
+      "flat_width_mm": 11.61,
+      "pressure_passage_diameter_mm": 1.5,
+      "source": "ASME B16.20-2023 Table RJ-5-5, metric dimensional rows.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25"
+    }
+  }
+}
