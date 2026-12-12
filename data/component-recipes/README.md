@@ -111,6 +111,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 14399-3:2015 HR bolting assemblies with two EN 14399-6 washers](en14399-3-2015-hr-bolting-assemblies.json) | `hr-assembly` | `--size M16 --length-mm 80 --grip-mm 48` |
 | [BS 4449:2005+A3:2016 straight reinforcement bars](bs4449-2016-reinforcing-bars.json) | `rebar` | `--size 16 --length-mm 6000 --grade B500C` or `--size 12 --length-mm 160 --ribs` |
 | [BS 8666:2020 Shape 21 U-bars](bs8666-2020-shape21-u-bars.json) | `u-rebar` | `--size 'H12 B500B' --leg-a-mm 300 --width-b-mm 240 --leg-c-mm 250` |
+| [BS 8666:2020 Shape 11 L-bars](bs8666-2020-shape11-l-bars.json) | `l-rebar` | `--size 'H12 B500B' --leg-a-mm 300 --leg-b-mm 250` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

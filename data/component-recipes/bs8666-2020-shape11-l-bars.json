@@ -1,0 +1,115 @@
+{
+  "standard": "BS 8666:2020 shape 11",
+  "sizes": {
+    "H6 B500B": {
+      "diameter_mm": 6,
+      "inside_radius_mm": 12,
+      "mandrel_diameter_mm": 24,
+      "end_projection_mm": 110,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H8 B500B": {
+      "diameter_mm": 8,
+      "inside_radius_mm": 16,
+      "mandrel_diameter_mm": 32,
+      "end_projection_mm": 115,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H10 B500B": {
+      "diameter_mm": 10,
+      "inside_radius_mm": 20,
+      "mandrel_diameter_mm": 40,
+      "end_projection_mm": 120,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H12 B500B": {
+      "diameter_mm": 12,
+      "inside_radius_mm": 24,
+      "mandrel_diameter_mm": 48,
+      "end_projection_mm": 125,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H16 B500B": {
+      "diameter_mm": 16,
+      "inside_radius_mm": 32,
+      "mandrel_diameter_mm": 64,
+      "end_projection_mm": 140,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H20 B500B": {
+      "diameter_mm": 20,
+      "inside_radius_mm": 70,
+      "mandrel_diameter_mm": 140,
+      "end_projection_mm": 190,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H25 B500B": {
+      "diameter_mm": 25,
+      "inside_radius_mm": 87,
+      "mandrel_diameter_mm": 175,
+      "end_projection_mm": 235,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H32 B500B": {
+      "diameter_mm": 32,
+      "inside_radius_mm": 112,
+      "mandrel_diameter_mm": 224,
+      "end_projection_mm": 305,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H40 B500B": {
+      "diameter_mm": 40,
+      "inside_radius_mm": 140,
+      "mandrel_diameter_mm": 280,
+      "end_projection_mm": 380,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    },
+    "H50 B500B": {
+      "diameter_mm": 50,
+      "inside_radius_mm": 175,
+      "mandrel_diameter_mm": 350,
+      "end_projection_mm": 475,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2 and 5, Shape 11 with a nominal BS 4449 B500B section. The receipt gives the unrounded schedule length separately from the geometric centerline.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8",
+      "shape_drawing_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=4"
+    }
+  }
+}

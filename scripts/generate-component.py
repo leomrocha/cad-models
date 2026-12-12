@@ -128,6 +128,7 @@ WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
+L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
@@ -657,6 +658,10 @@ def shear_stud(dimensions, size, length, standard):
 
 
 def u_rebar(dimensions, size, leg_a, width, leg_c, standard, inside_radius=None):
+    return right_angle_rebar(dimensions, size, leg_a, width, standard, leg_c=leg_c, inside_radius=inside_radius)
+
+
+def right_angle_rebar(dimensions, size, leg_a, width, standard, *, leg_c=None, inside_radius=None):
     row, result = sourced_row(dimensions, standard, size)
     diameter = positive_mm(row["diameter_mm"], "Nominal bar diameter")
     minimum_radius = positive_mm(row["inside_radius_mm"], "Minimum scheduling bend radius")
@@ -664,30 +669,49 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard, inside_radius=None)
     if inside < minimum_radius:
         raise ValueError(f"The inside bend radius must be at least {minimum_radius:g} mm")
     end_projection = positive_mm(row["end_projection_mm"], "Minimum end projection")
-    minimum_width = positive_mm(row["bend_spacing_mm"], "Minimum width between bends")
     radius = diameter / 2
     centerline = inside + radius
     tangent = inside + diameter
-    crossbar = width - 2 * tangent
     minimum_leg = max(end_projection, tangent + max(5 * diameter, 90))
-    if min(leg_a, leg_c) < minimum_leg:
-        raise ValueError(f"Both legs must be at least {minimum_leg:g} mm")
-    if width < minimum_width or crossbar < 4 * diameter:
-        raise ValueError(f"The width must be at least {max(minimum_width, 2 * tangent + 4 * diameter):g} mm")
     angles = [math.pi * i / 64 for i in range(33)]
-    path = [(radius, 0, leg_a)]
-    path.extend((tangent - centerline * math.cos(a), 0, tangent - centerline * math.sin(a)) for a in angles)
-    path.extend((width - tangent + centerline * math.sin(a), 0, tangent - centerline * math.cos(a)) for a in angles)
-    path.append((width - radius, 0, leg_c))
+    right_bend = [(width - tangent + centerline * math.sin(a), 0, tangent - centerline * math.cos(a))
+                  for a in angles]
+    if standard == L_REBAR_STANDARD:
+        if min(leg_a, width) < minimum_leg:
+            raise ValueError(f"Both legs must be at least {minimum_leg:g} mm")
+        path = [(0, 0, radius), *right_bend, (width - radius, 0, leg_a)]
+        schedule_length = leg_a + width - 0.5 * inside - diameter
+        centreline_length = leg_a + width - 2 * tangent + math.pi * centerline / 2
+        result.update(shape_code="11", leg_a_mm=leg_a, leg_b_mm=width,
+                      representation="Shape 11 L-bar with a nominal round section and one quarter-circle bend")
+    else:
+        minimum_width = positive_mm(row["bend_spacing_mm"], "Minimum width between bends")
+        crossbar = width - 2 * tangent
+        if min(leg_a, leg_c) < minimum_leg:
+            raise ValueError(f"Both legs must be at least {minimum_leg:g} mm")
+        if width < minimum_width or crossbar < 4 * diameter:
+            raise ValueError(f"The width must be at least {max(minimum_width, 2 * tangent + 4 * diameter):g} mm")
+        path = [(radius, 0, leg_a)]
+        path.extend((tangent - centerline * math.cos(a), 0, tangent - centerline * math.sin(a)) for a in angles)
+        path.extend(right_bend)
+        path.append((width - radius, 0, leg_c))
+        schedule_length = leg_a + width + leg_c - inside - 2 * diameter
+        centreline_length = leg_a + leg_c - 2 * tangent + crossbar + math.pi * centerline
+        result.update(shape_code="21", leg_a_mm=leg_a, width_b_mm=width, leg_c_mm=leg_c,
+                      straight_between_bends_mm=crossbar,
+                      representation="Shape 21 U-bar with a nominal round section and two quarter-circle bends")
     section = [(radius * math.cos(math.tau * i / 64), radius * math.sin(math.tau * i / 64))
                for i in range(64)]
-    schedule_length = leg_a + width + leg_c - inside - 2 * diameter
-    centreline_length = leg_a + leg_c - 2 * tangent + crossbar + math.pi * centerline
-    result.update(shape_code="21", leg_a_mm=leg_a, width_b_mm=width, leg_c_mm=leg_c, diameter_mm=diameter,
-                  inside_bend_radius_mm=inside, bend_angle_deg=90, straight_between_bends_mm=crossbar,
-                  schedule_length_mm=schedule_length, geometric_centreline_mm=centreline_length, grade=row["grade"],
-                  datum="Outside bottom at Z = 0 mm, outside left at X = 0 mm",
-                  representation="Shape 21 U-bar with a nominal round section and two quarter-circle bends")
+    mandrel = row.get("mandrel_diameter_mm", 2 * minimum_radius)
+    if 2 * inside > mandrel + diameter:
+        base_shape = result["shape_code"]
+        result.update(base_shape_code=base_shape, shape_code="99",
+                      representation=f"Shape 99 using the Shape {base_shape} layout and a custom bend radius")
+        schedule_length = centreline_length
+    result.update(diameter_mm=diameter, inside_bend_radius_mm=inside, bend_angle_deg=90,
+                  schedule_length_mm=schedule_length, geometric_centreline_mm=centreline_length,
+                  rounded_cut_length_mm=25 * math.ceil(schedule_length / 25), grade=row["grade"],
+                  datum="Outside bottom at Z = 0 mm, outside left at X = 0 mm")
     return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
@@ -5149,6 +5173,7 @@ def main():
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
+        "l-rebar": (L_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "hr-assembly": (HR_ASSEMBLY_STANDARD,),
         "rebar": (REBAR_STANDARD,),
@@ -5256,11 +5281,14 @@ def main():
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
             component.add_argument("--grade", choices=("B500A", "B500B", "B500C"))
-        if name == "u-rebar":
+        if name in ("u-rebar", "l-rebar"):
             component.add_argument("--leg-a-mm", type=float, required=True)
+            component.add_argument("--inside-radius-mm", type=float, help="Defaults to the minimum scheduling radius")
+        if name == "l-rebar":
+            component.add_argument("--leg-b-mm", type=float, required=True)
+        if name == "u-rebar":
             component.add_argument("--width-b-mm", type=float, required=True)
             component.add_argument("--leg-c-mm", type=float, required=True)
-            component.add_argument("--inside-radius-mm", type=float, help="Defaults to the minimum scheduling radius")
         if name == "solid-rivet":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         if name == "aircraft-screw":
@@ -5344,6 +5372,11 @@ def main():
                 script, result = u_rebar(dimensions, args.size, positive_mm(args.leg_a_mm, "Leg A"),
                                          positive_mm(args.width_b_mm, "Width B"), positive_mm(args.leg_c_mm, "Leg C"),
                                          standard, inside_radius=args.inside_radius_mm)
+            elif args.command == "l-rebar":
+                script, result = right_angle_rebar(
+                    dimensions, args.size, positive_mm(args.leg_a_mm, "Leg A"),
+                    positive_mm(args.leg_b_mm, "Leg B"), standard, inside_radius=args.inside_radius_mm,
+                )
             elif args.command == "solid-rivet":
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command == "blind-rivet":
