@@ -2425,7 +2425,9 @@ def aluminium_t_slot(dimensions, size, length, standard):
         if length > maximum:
             raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
         result["max_stock_length_mm"] = maximum
-    side = positive_mm(row["side_mm"], "Section side")
+    rectangular = "width_mm" in row
+    width = positive_mm(row["width_mm"] if rectangular else row["side_mm"], "Section width")
+    depth = positive_mm(row["depth_mm"], "Section depth") if rectangular else width
     mouth = positive_mm(row["mouth_mm"], "Slot opening")
     pocket = positive_mm(row["pocket_mm"], "Slot pocket width")
     bore = positive_mm(row["bore_mm"], "Core bore")
@@ -2433,24 +2435,54 @@ def aluminium_t_slot(dimensions, size, length, standard):
     shoulder = positive_mm(row["pocket_shoulder_depth_mm"], "Pocket shoulder depth")
     floor = positive_mm(row["pocket_floor_depth_mm"], "Pocket floor depth")
     floor_width = positive_mm(row["pocket_floor_width_mm"], "Pocket floor width")
-    half = side / 2
+    half = min(width, depth) / 2
     if not 0 < lip < shoulder < floor < half - bore / 2:
         raise ValueError("The slot must have a shoulder and leave room for the bore")
-    if not mouth < pocket < 2 * (half - shoulder):
-        raise ValueError("The slot shoulders must clear the adjacent slot")
+    if not mouth < pocket < (2 * half if rectangular else 2 * (half - shoulder)):
+        raise ValueError("The slot pockets must fit within the selected face")
     if floor_width >= min(pocket, 2 * (half - floor)):
         raise ValueError("The slot floors must clear adjacent slots")
     a, b, c = mouth / 2, pocket / 2, floor_width / 2
-    top = [(-half, half), (-a, half), (-a, half - lip), (-b, half - lip),
-           (-b, half - shoulder), (-c, half - floor), (c, half - floor),
-           (b, half - shoulder), (b, half - lip), (a, half - lip), (a, half)]
-    outline = top + [(y, -x) for x, y in top] + [(-x, -y) for x, y in top] + [(-y, x) for x, y in top]
-    holes = [ellipse_outline(bore, bore, segments=96)]
-    result.update(length_mm=length, side_mm=side, mouth_mm=mouth, pocket_mm=pocket, bore_mm=bore,
+
+    def face_outline(span, surface, offsets):
+        points = [(-span, surface)]
+        for offset in offsets:
+            points.extend((x + offset, y) for x, y in [
+                (-a, surface), (-a, surface - lip), (-b, surface - lip),
+                (-b, surface - shoulder), (-c, surface - floor), (c, surface - floor),
+                (b, surface - shoulder), (b, surface - lip), (a, surface - lip), (a, surface),
+            ])
+        return points
+
+    core = ellipse_outline(bore, bore, segments=96)
+    if rectangular:
+        pitch = positive_mm(row["slot_pitch_mm"], "Long-face slot pitch")
+        void_x = positive_mm(row["web_void_half_width_mm"], "Central cavity half-width")
+        void_y = positive_mm(row["web_void_half_height_mm"], "Central cavity half-height")
+        void_flat = positive_mm(row["web_void_flat_half_height_mm"], "Central cavity vertical half-side")
+        if not pocket < pitch < width - pocket or floor + (pitch + bore) / 2 >= width / 2:
+            raise ValueError("The two slot and bore stations must fit within the rectangular section")
+        if not void_flat < void_y < depth / 2 or void_x + bore / 2 >= pitch / 2:
+            raise ValueError("The central cavity must fit between the core bores")
+        offsets = (-pitch / 2, pitch / 2)
+        holes = [[(x + offset, y) for x, y in core] for offset in offsets]
+        holes.append([(-void_x, -void_flat), (0, -void_y), (void_x, -void_flat),
+                      (void_x, void_flat), (0, void_y), (-void_x, void_flat)])
+        result.update(slot_pitch_mm=pitch, web_void_half_width_mm=void_x, web_void_half_height_mm=void_y,
+                      web_void_flat_half_height_mm=void_flat)
+    else:
+        offsets = (0,)
+        holes = [core]
+        result["side_mm"] = width
+    top = face_outline(width / 2, depth / 2, offsets)
+    end = face_outline(depth / 2, width / 2, (0,))
+    outline = top + [(y, -x) for x, y in end] + [(-x, -y) for x, y in top] + [(-y, x) for x, y in end]
+    slot_count = 2 * len(offsets) + 2
+    result.update(length_mm=length, width_mm=width, depth_mm=depth, mouth_mm=mouth, pocket_mm=pocket, bore_mm=bore,
                   lip_mm=lip, pocket_shoulder_depth_mm=shoulder, pocket_floor_depth_mm=floor,
-                  pocket_floor_width_mm=floor_width, slot_count=4,
+                  pocket_floor_width_mm=floor_width, slot_count=slot_count, bore_count=len(offsets),
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
-                  representation="Four-slot aluminium mounting profile with selected lip and web geometry")
+                  representation=f"{'Six' if rectangular else 'Four'}-slot aluminium mounting profile with selected lip and web geometry")
     if "catalogue_estimated_area_mm2" in row:
         result["catalogue_estimated_area_mm2"] = row["catalogue_estimated_area_mm2"]
     return f'units("mm")\ncomponent = extrude2d({outline}, 0, {length}, holes={holes})\n', result
