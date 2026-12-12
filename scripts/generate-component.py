@@ -2934,6 +2934,8 @@ def timber_ring_connector(dimensions, size, standard):
         return split_timber_ring(row, result)
     if row.get("type") == "A4":
         return cast_timber_ring(row, result)
+    if row.get("type") == "A5":
+        return rectangular_timber_ring(row, result)
     diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
     nominal_height = positive_mm(row["height_mm"], "Nominal connector height")
     nominal_thickness = positive_mm(row["thickness_mm"], "Nominal wall thickness")
@@ -2983,6 +2985,8 @@ def cast_timber_ring(row, result):
     if width:
         width = positive_mm(width, "Tangential cut width")
         angle = positive_number(angle, "V cut angle")
+        if not 44 <= angle <= 46:
+            raise ValueError("The A4 cut must run at 45 degrees within one degree")
         script += timber_v_cut(diameter, height, thickness, width, angle)
     elif angle is not None:
         raise ValueError("The closed Type A4 ring has no cut angle")
@@ -2996,8 +3000,8 @@ def cast_timber_ring(row, result):
 
 
 def timber_v_cut(diameter, height, thickness, width, angle):
-    if not 44 <= angle <= 46:
-        raise ValueError("The cut must run at 45 degrees within one degree")
+    if not 0 < angle < 90:
+        raise ValueError("The V cut needs an acute angle to the circumference")
     half_height = height / 2
     slope = 1 / math.tan(math.radians(angle))
     spread = half_height * slope
@@ -3008,6 +3012,24 @@ def timber_v_cut(diameter, height, thickness, width, angle):
     seam = [(end, -1), (apex, half_height), (end, height + 1),
             (end + width, height + 1), (apex + width, half_height), (end + width, -1)]
     return f" | cut(extrude2d({seam}, 0, {diameter}) | rot(90,0,0) | rot(0,0,90))"
+
+
+def rectangular_timber_ring(row, result):
+    diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    height = positive_mm(row["height_mm"], "Connector height")
+    thickness = positive_mm(row["thickness_mm"], "Strip thickness")
+    width = positive_mm(row["cad_tangential_cut_mm"], "Selected tangential cut width")
+    angle = positive_number(row["cad_cut_angle_deg"], "Selected V cut angle")
+    outer = diameter / 2
+    inner = outer - thickness
+    profile = [(outer, 0), (outer, height), (inner, height), (inner, 0), (outer, 0)]
+    script = f'units("mm")\ncomponent = revolve({profile}, segs=128)'
+    script += timber_v_cut(diameter, height, thickness, width, angle)
+    result.update(type="A5", outside_diameter_mm=diameter, height_mm=height, thickness_mm=thickness,
+                  cad_tangential_cut_mm=width, cad_cut_angle_deg=angle, material="S235JRG1 steel strip",
+                  datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, interlock on +X",
+                  representation="Type A5 timber ring with a rectangular section and V interlock")
+    return script + "\n", result
 
 
 def split_timber_ring(row, result):
