@@ -49,6 +49,7 @@ TAPPED_PIN_STANDARDS = (TAPPED_DOWEL_PIN_STANDARD, TAPPED_TAPER_PIN_STANDARD, UN
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
+LIGHT_SLOTTED_PIN_STANDARD = "ISO 13337:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
 PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
@@ -171,7 +172,7 @@ HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-scr
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
 PIN_COMMANDS = ("parallel-dowel-pin", "unhardened-parallel-pin", "tapped-dowel-pin", "unhardened-tapped-dowel-pin",
                 "tapped-taper-pin", "external-thread-taper-pin",
-                "taper-pin", "clevis-pin", "headless-clevis-pin", "slotted-spring-pin",
+                "taper-pin", "clevis-pin", "headless-clevis-pin", "slotted-spring-pin", "light-slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
                 "centre-grooved-pin", "round-head-grooved-pin", "countersunk-head-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
@@ -652,11 +653,11 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 def pin_component(dimensions, size, length, standard, *, point_form="A",
                   hole_spacing=None, hole_axis=None, split_hole=None, fit="m6", material_code="St",
-                  material_form=None, pin_type=None):
+                  material_form=None, pin_type=None, chamfer_ends=2):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     taper_series = standard == TAPER_PIN_STANDARD and "pin_types" in dimensions
     extended_20 = ((taper_series or standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD,
-                                                CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD))
+                                                CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD))
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     hardened_series = standard == DOWEL_PIN_STANDARD and "material_forms" in dimensions
@@ -696,6 +697,19 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
         return clevis_pin(row, result, radius, length, hole_axis, split_hole)
     if standard == HEADLESS_CLEVIS_PIN_STANDARD:
         return headless_clevis_pin(row, result, radius, length, hole_spacing, split_hole)
+    if standard == LIGHT_SLOTTED_PIN_STANDARD:
+        materials = dimensions["materials"]
+        if material_code not in materials:
+            raise ValueError(f"{standard} requires one of {tuple(materials)}")
+        if chamfer_ends not in (1, 2) or (chamfer_ends == 1 and result["diameter_mm"] < 10):
+            raise ValueError("A single chamfer is available at nominal diameters of 10 mm and above")
+        result.update(
+            material_code=material_code, material=materials[material_code],
+            bore_fit="H12", chamfer_ends=chamfer_ends,
+            min_double_shear_kn=None if material_code == "A" else row["min_double_shear_kn"],
+            designation=f"ISO 13337 – {size} × {length:g} – {material_code}",
+        )
+        return slotted_pin(row, result, length, light=True, chamfer_ends=chamfer_ends)
     if standard == SLOTTED_PIN_STANDARD:
         return slotted_pin(row, result, length)
     if standard == COILED_PIN_STANDARD:
@@ -958,17 +972,20 @@ def headless_clevis_pin(row, result, radius, length, hole_spacing, split_hole):
     return f'units("mm")\n{shape}\n', result
 
 
-def slotted_pin(row, result, length):
+def slotted_pin(row, result, length, *, light=False, chamfer_ends=2):
     free_od = positive_mm(row["free_od_mm"], "Free outside diameter")
     wall = positive_mm(row["wall_mm"], "Wall thickness")
     end_od = positive_mm(row["end_od_mm"], "Lead-in diameter")
     chamfer = positive_mm(row["chamfer_length_mm"], "Lead-in length")
     slot = positive_mm(row["slot_width_mm"], "Free slot width")
     inner = free_od - 2 * wall
-    if not slot < inner < end_od < result["diameter_mm"] < free_od or 2 * chamfer >= length:
+    if not slot < inner < end_od < result["diameter_mm"] < free_od or chamfer_ends * chamfer >= length:
         raise ValueError("The slot, lead-ins and wall must fit within the free pin envelope")
-    profile = [(end_od / 2, 0), (free_od / 2, chamfer),
-               (free_od / 2, length - chamfer), (end_od / 2, length)]
+    profile = [(end_od / 2, 0), (free_od / 2, chamfer)]
+    if chamfer_ends == 2:
+        profile.extend([(free_od / 2, length - chamfer), (end_od / 2, length)])
+    else:
+        profile.append((free_od / 2, length))
     script = (
         'units("mm")\n'
         f"component = revolve({profile}, segs=64)"
@@ -979,6 +996,8 @@ def slotted_pin(row, result, length):
                   slot_width_mm=slot, chamfer_length_mm=chamfer,
                   datum="First end face Z = 0 mm, slot opening along +X",
                   representation="Free-state heavy slotted spring pin with longitudinal opening and two lead-ins")
+    if light:
+        result["representation"] = "Free-state light-duty slotted spring pin with a longitudinal opening"
     return script, result
 
 
@@ -4688,6 +4707,7 @@ def main():
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "headless-clevis-pin": (HEADLESS_CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
+        "light-slotted-spring-pin": (LIGHT_SLOTTED_PIN_STANDARD,),
         "coiled-spring-pin": (COILED_PIN_STANDARD,),
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "taper-grooved-pin": TAPER_GROOVED_PIN_STANDARDS,
@@ -4781,6 +4801,11 @@ def main():
         if name in ("unhardened-parallel-pin", "unhardened-tapped-dowel-pin"):
             component.add_argument("--material", choices=("St", "A1"), default="St",
                                    help="St for unhardened steel or A1 for austenitic stainless steel")
+        if name == "light-slotted-spring-pin":
+            component.add_argument("--material", choices=("St", "A", "C"), default="St",
+                                   help="St for steel, A for austenitic or C for martensitic stainless steel")
+            component.add_argument("--chamfer-ends", type=int, choices=(1, 2), default=2,
+                                   help="One chamfer is permitted from nominal diameter 10 mm")
         if name == "parallel-dowel-pin":
             component.add_argument("--material-form", choices=("A", "B", "C1"),
                                    help="A for through-hardened steel, B for case-hardened steel, C1 for stainless steel")
@@ -4858,6 +4883,8 @@ def main():
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
                 result["materials"] = list(dimensions["materials"])
+            if dimensions["standard"] == LIGHT_SLOTTED_PIN_STANDARD:
+                result.update(materials=list(dimensions["materials"]), single_chamfer_min_diameter_mm=10)
             if dimensions["standard"] == DOWEL_PIN_STANDARD and "material_forms" in dimensions:
                 result["material_forms"] = list(dimensions["material_forms"])
             if dimensions["standard"] == TAPER_PIN_STANDARD and "pin_types" in dimensions:
@@ -4949,6 +4976,9 @@ def main():
             elif args.command == "unhardened-tapped-dowel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_code=args.material)
+            elif args.command == "light-slotted-spring-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               material_code=args.material, chamfer_ends=args.chamfer_ends)
             elif args.command == "parallel-dowel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_form=args.material_form)
