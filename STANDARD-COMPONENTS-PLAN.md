@@ -1422,3 +1422,13 @@ The `timber-section` command now generates all 56 distinct EN 1313-1:2010 target
 ### Item 5 continuation. EN 1313-1 sawn timber catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10240 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand square-edged planed timber
+
+Use the explicit four-sided planed timber size table in Svenskt Trä's Lathunden. Report EN 336:2013 class 2 cross-sectional deviations for structural timber at 20% reference moisture. Keep the existing 45 × 145 mm representative and a caller-selected cut length. [Svenskt Trä planed timber table](https://www.svenskttra.se/siteassets/5-publikationer/pdfer/st-lathunden-2021-med-utvik.pdf#page=61), [EN 336:2013 class 2 deviations](https://cdn.standards.iteh.ai/samples/35875/cc31ae44d22b4e2087881c59d9a67c15/SIST-EN-336-2013.pdf#page=8)
+
+The `timber-section` command now generates all 37 explicit square-edged planed cross-sections in the Svenskt Trä size table. The receipts give the structural timber class 2 deviations at 20% reference moisture. The 45 × 145 × 2400 mm representative regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback at 100 and 6500 mm verified both cross-section dimensions, cut length, both end areas and closed solid topology. [Svenskt Trä planed timber table](https://www.svenskttra.se/siteassets/5-publikationer/pdfer/st-lathunden-2021-med-utvik.pdf#page=61), [EN 336:2013 class 2](https://cdn.standards.iteh.ai/samples/35875/cc31ae44d22b4e2087881c59d9a67c15/SIST-EN-336-2013.pdf#page=8)
+
+### Item 5 continuation. Planed timber catalogue verification
+
+The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10314 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

@@ -2440,6 +2440,12 @@ def timber_section(dimensions, size, length, standard):
             result.update(reference_moisture_percent=20, target_size_series=row["target_size_series"],
                           thickness_deviation_mm=[-1, 3] if width <= 100 else [-2, 4],
                           face_width_deviation_mm=[-1, 3] if depth <= 100 else [-2, 4])
+        elif finish == "Planed" and row.get("tolerance_class") == 2:
+            thickness_deviation = 1 if width <= 100 else 1.5 if width <= 300 else 2
+            width_deviation = 1 if depth <= 100 else 1.5 if depth <= 300 else 2
+            result.update(reference_moisture_percent=20, tolerance_class=2,
+                          thickness_deviation_mm=[-thickness_deviation, thickness_deviation],
+                          face_width_deviation_mm=[-width_deviation, width_deviation])
     result.update(length_mm=length, width_mm=width, depth_mm=depth, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm")
     return f'units("mm")\ncomponent = {shape}\n', result
