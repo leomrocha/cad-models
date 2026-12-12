@@ -462,9 +462,10 @@ def headed_fastener(dimensions, size, length, standard):
     plain_length = positive_mm(length - bearing_z, "Shaft length")
     thread = ""
     if standard in (BOLT_STANDARD, INCH_BOLT_STANDARD, HV_ASSEMBLY_STANDARD, HR_ASSEMBLY_STANDARD):
-        threaded_length = positive_mm(
-            row["thread_length_mm"][f"{designation_length:g}"], "Thread length"
-        )
+        thread_length = row["thread_length_mm"]
+        if isinstance(thread_length, dict):
+            thread_length = thread_length[f"{designation_length:g}"]
+        threaded_length = positive_mm(thread_length, "Thread length")
         if threaded_length >= length:
             raise ValueError("Threaded portion must be shorter than the bolt length")
         plain_length = length - threaded_length

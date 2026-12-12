@@ -1,0 +1,1101 @@
+{
+  "standard": "EN 14399-4:2015",
+  "sizes": {
+    "M12": {
+      "diameter_mm": 12,
+      "pitch_mm": 1.75,
+      "head_height_mm": 8,
+      "across_flats_mm": 22,
+      "nut_flats_mm": 22,
+      "nut_height_mm": 10,
+      "washer_bore_mm": 13,
+      "washer_diameter_mm": 24,
+      "washer_thickness_mm": 3,
+      "washer_inner_chamfer_mm": 1.6,
+      "washer_outer_chamfer_mm": 0.5,
+      "lengths_mm": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95
+      ],
+      "thread_length_mm": 23,
+      "clamp_range_mm": {
+        "35": [
+          16,
+          21
+        ],
+        "40": [
+          21,
+          26
+        ],
+        "45": [
+          26,
+          31
+        ],
+        "50": [
+          31,
+          36
+        ],
+        "55": [
+          36,
+          41
+        ],
+        "60": [
+          41,
+          46
+        ],
+        "65": [
+          46,
+          51
+        ],
+        "70": [
+          51,
+          56
+        ],
+        "75": [
+          56,
+          61
+        ],
+        "80": [
+          61,
+          66
+        ],
+        "85": [
+          66,
+          71
+        ],
+        "90": [
+          71,
+          76
+        ],
+        "95": [
+          76,
+          81
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M16": {
+      "diameter_mm": 16,
+      "pitch_mm": 2,
+      "head_height_mm": 10,
+      "across_flats_mm": 27,
+      "nut_flats_mm": 27,
+      "nut_height_mm": 13,
+      "washer_bore_mm": 17,
+      "washer_diameter_mm": 30,
+      "washer_thickness_mm": 4,
+      "washer_inner_chamfer_mm": 1.6,
+      "washer_outer_chamfer_mm": 0.75,
+      "lengths_mm": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130
+      ],
+      "thread_length_mm": 28,
+      "clamp_range_mm": {
+        "40": [
+          17,
+          22
+        ],
+        "45": [
+          22,
+          27
+        ],
+        "50": [
+          27,
+          32
+        ],
+        "55": [
+          32,
+          37
+        ],
+        "60": [
+          37,
+          42
+        ],
+        "65": [
+          42,
+          47
+        ],
+        "70": [
+          47,
+          52
+        ],
+        "75": [
+          52,
+          57
+        ],
+        "80": [
+          57,
+          62
+        ],
+        "85": [
+          62,
+          67
+        ],
+        "90": [
+          67,
+          72
+        ],
+        "95": [
+          72,
+          77
+        ],
+        "100": [
+          77,
+          82
+        ],
+        "105": [
+          82,
+          87
+        ],
+        "110": [
+          87,
+          92
+        ],
+        "115": [
+          92,
+          97
+        ],
+        "120": [
+          97,
+          102
+        ],
+        "125": [
+          102,
+          107
+        ],
+        "130": [
+          107,
+          112
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M20": {
+      "diameter_mm": 20,
+      "pitch_mm": 2.5,
+      "head_height_mm": 13,
+      "across_flats_mm": 32,
+      "nut_flats_mm": 32,
+      "nut_height_mm": 16,
+      "washer_bore_mm": 21,
+      "washer_diameter_mm": 37,
+      "washer_thickness_mm": 4,
+      "washer_inner_chamfer_mm": 2,
+      "washer_outer_chamfer_mm": 0.75,
+      "lengths_mm": [
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155
+      ],
+      "thread_length_mm": 33,
+      "clamp_range_mm": {
+        "45": [
+          18,
+          23
+        ],
+        "50": [
+          23,
+          28
+        ],
+        "55": [
+          28,
+          33
+        ],
+        "60": [
+          33,
+          38
+        ],
+        "65": [
+          38,
+          43
+        ],
+        "70": [
+          43,
+          48
+        ],
+        "75": [
+          48,
+          53
+        ],
+        "80": [
+          53,
+          58
+        ],
+        "85": [
+          58,
+          63
+        ],
+        "90": [
+          63,
+          68
+        ],
+        "95": [
+          68,
+          73
+        ],
+        "100": [
+          73,
+          78
+        ],
+        "105": [
+          78,
+          83
+        ],
+        "110": [
+          83,
+          88
+        ],
+        "115": [
+          88,
+          93
+        ],
+        "120": [
+          93,
+          98
+        ],
+        "125": [
+          98,
+          103
+        ],
+        "130": [
+          103,
+          108
+        ],
+        "135": [
+          108,
+          113
+        ],
+        "140": [
+          113,
+          118
+        ],
+        "145": [
+          118,
+          123
+        ],
+        "150": [
+          123,
+          128
+        ],
+        "155": [
+          128,
+          133
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M22": {
+      "diameter_mm": 22,
+      "pitch_mm": 2.5,
+      "head_height_mm": 14,
+      "across_flats_mm": 36,
+      "nut_flats_mm": 36,
+      "nut_height_mm": 18,
+      "washer_bore_mm": 23,
+      "washer_diameter_mm": 39,
+      "washer_thickness_mm": 4,
+      "washer_inner_chamfer_mm": 2,
+      "washer_outer_chamfer_mm": 0.75,
+      "lengths_mm": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165
+      ],
+      "thread_length_mm": 34,
+      "clamp_range_mm": {
+        "50": [
+          22,
+          27
+        ],
+        "55": [
+          27,
+          32
+        ],
+        "60": [
+          32,
+          37
+        ],
+        "65": [
+          37,
+          42
+        ],
+        "70": [
+          42,
+          47
+        ],
+        "75": [
+          47,
+          52
+        ],
+        "80": [
+          52,
+          57
+        ],
+        "85": [
+          57,
+          62
+        ],
+        "90": [
+          62,
+          67
+        ],
+        "95": [
+          67,
+          72
+        ],
+        "100": [
+          72,
+          77
+        ],
+        "105": [
+          77,
+          82
+        ],
+        "110": [
+          82,
+          87
+        ],
+        "115": [
+          87,
+          92
+        ],
+        "120": [
+          92,
+          97
+        ],
+        "125": [
+          97,
+          102
+        ],
+        "130": [
+          102,
+          107
+        ],
+        "135": [
+          107,
+          112
+        ],
+        "140": [
+          112,
+          117
+        ],
+        "145": [
+          117,
+          122
+        ],
+        "150": [
+          122,
+          127
+        ],
+        "155": [
+          127,
+          132
+        ],
+        "160": [
+          132,
+          137
+        ],
+        "165": [
+          137,
+          142
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M24": {
+      "diameter_mm": 24,
+      "pitch_mm": 3,
+      "head_height_mm": 15,
+      "across_flats_mm": 41,
+      "nut_flats_mm": 41,
+      "nut_height_mm": 20,
+      "washer_bore_mm": 25,
+      "washer_diameter_mm": 44,
+      "washer_thickness_mm": 4,
+      "washer_inner_chamfer_mm": 2,
+      "washer_outer_chamfer_mm": 0.75,
+      "lengths_mm": [
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195
+      ],
+      "thread_length_mm": 39,
+      "clamp_range_mm": {
+        "60": [
+          29,
+          34
+        ],
+        "65": [
+          34,
+          39
+        ],
+        "70": [
+          39,
+          44
+        ],
+        "75": [
+          44,
+          49
+        ],
+        "80": [
+          49,
+          54
+        ],
+        "85": [
+          54,
+          59
+        ],
+        "90": [
+          59,
+          64
+        ],
+        "95": [
+          64,
+          69
+        ],
+        "100": [
+          69,
+          74
+        ],
+        "105": [
+          74,
+          79
+        ],
+        "110": [
+          79,
+          84
+        ],
+        "115": [
+          84,
+          89
+        ],
+        "120": [
+          89,
+          94
+        ],
+        "125": [
+          94,
+          99
+        ],
+        "130": [
+          99,
+          104
+        ],
+        "135": [
+          104,
+          109
+        ],
+        "140": [
+          109,
+          114
+        ],
+        "145": [
+          114,
+          119
+        ],
+        "150": [
+          119,
+          124
+        ],
+        "155": [
+          124,
+          129
+        ],
+        "160": [
+          129,
+          134
+        ],
+        "165": [
+          134,
+          139
+        ],
+        "170": [
+          139,
+          144
+        ],
+        "175": [
+          144,
+          149
+        ],
+        "180": [
+          149,
+          154
+        ],
+        "185": [
+          154,
+          159
+        ],
+        "190": [
+          159,
+          164
+        ],
+        "195": [
+          164,
+          169
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M27": {
+      "diameter_mm": 27,
+      "pitch_mm": 3,
+      "head_height_mm": 17,
+      "across_flats_mm": 46,
+      "nut_flats_mm": 46,
+      "nut_height_mm": 22,
+      "washer_bore_mm": 28,
+      "washer_diameter_mm": 50,
+      "washer_thickness_mm": 5,
+      "washer_inner_chamfer_mm": 2.5,
+      "washer_outer_chamfer_mm": 1,
+      "lengths_mm": [
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "thread_length_mm": 41,
+      "clamp_range_mm": {
+        "70": [
+          36,
+          41
+        ],
+        "75": [
+          41,
+          46
+        ],
+        "80": [
+          46,
+          51
+        ],
+        "85": [
+          51,
+          56
+        ],
+        "90": [
+          56,
+          61
+        ],
+        "95": [
+          61,
+          66
+        ],
+        "100": [
+          66,
+          71
+        ],
+        "105": [
+          71,
+          76
+        ],
+        "110": [
+          76,
+          81
+        ],
+        "115": [
+          81,
+          86
+        ],
+        "120": [
+          86,
+          91
+        ],
+        "125": [
+          91,
+          96
+        ],
+        "130": [
+          96,
+          101
+        ],
+        "135": [
+          101,
+          106
+        ],
+        "140": [
+          106,
+          111
+        ],
+        "145": [
+          111,
+          116
+        ],
+        "150": [
+          116,
+          121
+        ],
+        "155": [
+          121,
+          126
+        ],
+        "160": [
+          126,
+          131
+        ],
+        "165": [
+          131,
+          136
+        ],
+        "170": [
+          136,
+          141
+        ],
+        "175": [
+          141,
+          146
+        ],
+        "180": [
+          146,
+          151
+        ],
+        "185": [
+          151,
+          156
+        ],
+        "190": [
+          156,
+          161
+        ],
+        "195": [
+          161,
+          166
+        ],
+        "200": [
+          166,
+          171
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M30": {
+      "diameter_mm": 30,
+      "pitch_mm": 3.5,
+      "head_height_mm": 19,
+      "across_flats_mm": 50,
+      "nut_flats_mm": 50,
+      "nut_height_mm": 24,
+      "washer_bore_mm": 31,
+      "washer_diameter_mm": 56,
+      "washer_thickness_mm": 5,
+      "washer_inner_chamfer_mm": 2.5,
+      "washer_outer_chamfer_mm": 1,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "thread_length_mm": 44,
+      "clamp_range_mm": {
+        "75": [
+          39,
+          44
+        ],
+        "80": [
+          44,
+          49
+        ],
+        "85": [
+          49,
+          54
+        ],
+        "90": [
+          54,
+          59
+        ],
+        "95": [
+          59,
+          64
+        ],
+        "100": [
+          64,
+          69
+        ],
+        "105": [
+          69,
+          74
+        ],
+        "110": [
+          74,
+          79
+        ],
+        "115": [
+          79,
+          84
+        ],
+        "120": [
+          84,
+          89
+        ],
+        "125": [
+          89,
+          94
+        ],
+        "130": [
+          94,
+          99
+        ],
+        "135": [
+          99,
+          104
+        ],
+        "140": [
+          104,
+          109
+        ],
+        "145": [
+          109,
+          114
+        ],
+        "150": [
+          114,
+          119
+        ],
+        "155": [
+          119,
+          124
+        ],
+        "160": [
+          124,
+          129
+        ],
+        "165": [
+          129,
+          134
+        ],
+        "170": [
+          134,
+          139
+        ],
+        "175": [
+          139,
+          144
+        ],
+        "180": [
+          144,
+          149
+        ],
+        "185": [
+          149,
+          154
+        ],
+        "190": [
+          154,
+          159
+        ],
+        "195": [
+          159,
+          164
+        ],
+        "200": [
+          164,
+          169
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    },
+    "M36": {
+      "diameter_mm": 36,
+      "pitch_mm": 4,
+      "head_height_mm": 23,
+      "across_flats_mm": 60,
+      "nut_flats_mm": 60,
+      "nut_height_mm": 29,
+      "washer_bore_mm": 37,
+      "washer_diameter_mm": 66,
+      "washer_thickness_mm": 6,
+      "washer_inner_chamfer_mm": 2.5,
+      "washer_outer_chamfer_mm": 1.25,
+      "lengths_mm": [
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "thread_length_mm": 52,
+      "clamp_range_mm": {
+        "85": [
+          43,
+          48
+        ],
+        "90": [
+          48,
+          53
+        ],
+        "95": [
+          53,
+          58
+        ],
+        "100": [
+          58,
+          63
+        ],
+        "105": [
+          63,
+          68
+        ],
+        "110": [
+          68,
+          73
+        ],
+        "115": [
+          73,
+          78
+        ],
+        "120": [
+          78,
+          83
+        ],
+        "125": [
+          83,
+          88
+        ],
+        "130": [
+          88,
+          93
+        ],
+        "135": [
+          93,
+          98
+        ],
+        "140": [
+          98,
+          103
+        ],
+        "145": [
+          103,
+          108
+        ],
+        "150": [
+          108,
+          113
+        ],
+        "155": [
+          113,
+          118
+        ],
+        "160": [
+          118,
+          123
+        ],
+        "165": [
+          123,
+          128
+        ],
+        "170": [
+          128,
+          133
+        ],
+        "175": [
+          133,
+          138
+        ],
+        "180": [
+          138,
+          143
+        ],
+        "185": [
+          143,
+          148
+        ],
+        "190": [
+          148,
+          153
+        ],
+        "195": [
+          153,
+          158
+        ],
+        "200": [
+          158,
+          163
+        ]
+      },
+      "source": "EN 14399-4:2015 Tables 2 and 4 and Annex A Table A.1. EN 14399-6:2015 Table 2 chamfered washers. CAD uses nominal bolt and nut heights, a smooth pitch-diameter bolt thread and a clearance-bore nut.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-14399-4/207944502",
+      "clamp_source_url": "https://sahandpoulad.com/wp-content/uploads/2024/05/14399-4.pdf#page=22",
+      "washer_source_url": "https://cdn.standards.iteh.ai/samples/36674/f96e3f82c4174e3383b501fa660bb5fd/SIST-EN-14399-6-2015.pdf#page=9"
+    }
+  }
+}
