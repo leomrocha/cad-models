@@ -84,6 +84,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [SKF NA needle roller bearings with machined rings, ISO 1206 mounting envelopes](iso1206-2023-skf-na-needle.json) | `bearing-envelope` | `--size 'NA 4904'` or `--size 'NA 4904 2RS'` |
 | [SKF single-direction flat-back thrust ball bearings, ISO 104 mounting envelopes](iso104-2015-skf-single-direction-thrust.json) | `bearing-envelope` | `--size 51104` |
 | [SKF metric single-row tapered bearings, ISO 355 mounting envelopes](iso355-2019-skf-metric-single-row-tapered.json) | `bearing-envelope` | `--size 30205` or `--size '32004 X'` |
+| [SKF PTFE composite plain and flanged wrapped bushes, ISO 3547-1 mounting envelopes](iso3547-1-2018-skf-ptfe-wrapped-bushes.json) | `wrapped-bush` | `--size 'PCM 202315 E'` or `--size 'PCMF 202315 E'` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
