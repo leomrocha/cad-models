@@ -50,6 +50,7 @@ WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 TYPE_BX_GASKET_STANDARD = "ASME B16.20-2023 Type BX ring-joint gaskets"
+SPIRAL_WOUND_GASKET_STANDARD = "ASME B16.20-2023 spiral-wound gaskets for ASME B16.5 flanges"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
@@ -2494,6 +2495,62 @@ def pressure_ring_joint_gasket(dimensions, size, section="octagonal", radius_fra
                         if type_bx else "Type RX metal ring-joint gasket with an asymmetric octagonal section"),
     )
     return f'units("mm")\ncomponent = {shape}\n', mesh, result
+
+
+def spiral_wound_gasket(dimensions, size, filler="graphite", inner_ring=None,
+                        winding_thickness=None, ring_thickness=None):
+    row, result = sourced_row(dimensions, SPIRAL_WOUND_GASKET_STANDARD, size)
+    if filler not in ("graphite", "ptfe"):
+        raise ValueError("Choose graphite or ptfe filler")
+    inner_required = filler == "ptfe" or row["inner_ring_required_by_class"]
+    if inner_ring == "omit" and inner_required:
+        raise ValueError(f"{size} requires an inner ring with {filler} filler")
+    has_inner = inner_ring != "omit"
+    nominal_winding = dimensions["winding_nominal_thickness_mm"]
+    winding_tolerance = dimensions["winding_tolerance_mm"]
+    winding = nominal_winding if winding_thickness is None else positive_mm(winding_thickness, "Winding thickness")
+    low, high = (round(nominal_winding-winding_tolerance,10), round(nominal_winding+winding_tolerance,10))
+    if not low <= winding <= high:
+        raise ValueError(f"Winding thickness must be {low:g} to {high:g} mm")
+    rings = dimensions["ring_nominal_thickness_mm"] if ring_thickness is None else positive_mm(ring_thickness, "Ring thickness")
+    low, high = dimensions["ring_thickness_range_mm"]
+    if not low <= rings <= high:
+        raise ValueError(f"Ring thickness must be {low:g} to {high:g} mm")
+
+    r_inner, r_outer, r_center, r_bore = (row[name]/2 for name in
+        ("winding_inside_diameter_mm", "winding_outside_diameter_mm",
+         "centering_ring_outside_diameter_mm", "inner_ring_inside_diameter_mm"))
+    bead, span, clearance = .75, .75, .03
+    winding_half, ring_half = winding/2, rings/2
+    inside_land = r_inner+bead if has_inner else r_inner
+    outside_land = r_outer-bead
+    if not 0 < r_bore < r_inner < inside_land+clearance < outside_land < r_outer < r_center:
+        raise ValueError(f"{size} ring diameters must leave room for the retaining profiles")
+    seal = [(inside_land,-winding_half), (outside_land,-winding_half), (outside_land,-span),
+            (r_outer,0), (outside_land,span), (outside_land,winding_half), (inside_land,winding_half)]
+    if has_inner:
+        seal.extend([(inside_land,span), (r_inner,0), (inside_land,-span)])
+    center_land = outside_land+clearance
+    centering = [(center_land,-ring_half), (r_center,-ring_half), (r_center,ring_half), (center_land,ring_half),
+                 (center_land,span), (r_outer+clearance,0), (center_land,-span)]
+    sections = {"Winding_envelope": seal, "Centering_ring": centering}
+    if has_inner:
+        inner_land = inside_land-clearance
+        sections["Inner_ring"] = [(r_bore,-ring_half), (inner_land,-ring_half), (inner_land,-span),
+                                  (r_inner-clearance,0), (inner_land,span), (inner_land,ring_half), (r_bore,ring_half)]
+    lines = [f"{name} = revolve({section + section[:1]}, segs=128)" for name, section in sections.items()]
+    result.update(
+        nps=row["nps"], pressure_class=row["pressure_class"], dimensions_class=row["dimensions_class"],
+        filler=filler, inner_ring_required=inner_required, has_inner_ring=has_inner,
+        winding_inside_diameter_mm=2*r_inner, winding_outside_diameter_mm=2*r_outer,
+        centering_ring_outside_diameter_mm=2*r_center, inner_ring_inside_diameter_mm=2*r_bore if has_inner else None,
+        winding_thickness_mm=winding, ring_thickness_mm=rings, retaining_bead_radial_depth_mm=bead,
+        retaining_bead_height_mm=2*span, selected_radial_clearance_mm=clearance,
+        inner_ring_source_url=row["inner_ring_source_url"], section_source_url=dimensions["section_source_url"],
+        rules_source_url=dimensions["rules_source_url"], datum="Gasket axis along Z, assembly centred on Z = 0 mm",
+        representation="Spiral-wound gasket winding envelope and centering ring, with inner ring when specified",
+    )
+    return 'units("mm")\n' + '\n'.join(lines) + '\n', result
 
 
 def flat_gasket(dimensions, size, thickness, material=None):
@@ -7948,6 +8005,7 @@ def main():
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
+        "spiral-wound-gasket": (SPIRAL_WOUND_GASKET_STANDARD,),
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
@@ -8066,6 +8124,11 @@ def main():
             component.add_argument("--section", choices=("octagonal", "oval"), default="octagonal")
             component.add_argument("--corner-radius-fraction", type=float,
                                    help="Type BX only, enter a fraction from 0.08 to 0.12")
+        if name == "spiral-wound-gasket":
+            component.add_argument("--filler", choices=("graphite", "ptfe"), default="graphite")
+            component.add_argument("--inner-ring", choices=("include", "omit"), default="include")
+            component.add_argument("--winding-thickness-mm", type=float)
+            component.add_argument("--ring-thickness-mm", type=float)
         if name == "butt-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
         if name in ("butt-weld-elbow", "butt-weld-return", "butt-weld-tee", "butt-weld-cross"):
@@ -8326,6 +8389,14 @@ def main():
                            ("outside_diameter_mm", "height_mm", "pressure_passage_diameter_mm")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SPIRAL_WOUND_GASKET_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in
+                           ("winding_inside_diameter_mm", "winding_outside_diameter_mm",
+                            "centering_ring_outside_diameter_mm", "inner_ring_inside_diameter_mm",
+                            "inner_ring_required_by_class")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
                 result["sizes"] = {
                     size: {name: row[name] for name in
@@ -8465,6 +8536,9 @@ def main():
                     if args.corner_radius_fraction is not None:
                         raise ValueError("Type R uses the tabulated corner radius")
                     script, result = ring_joint_gasket(dimensions, args.size, args.section)
+            elif args.command == "spiral-wound-gasket":
+                script, result = spiral_wound_gasket(dimensions, args.size, args.filler, args.inner_ring,
+                                                                     args.winding_thickness_mm, args.ring_thickness_mm)
             elif args.command == "butt-weld-elbow":
                 obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
                 script = None
