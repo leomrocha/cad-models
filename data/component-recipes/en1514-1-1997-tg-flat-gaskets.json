@@ -1,0 +1,749 @@
+{
+  "standard": "EN 1514-1:1997 Garlock Form TG",
+  "gasket_type": "TG",
+  "compatible_flange_facings": [
+    "C",
+    "D"
+  ],
+  "technical_drawing_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23",
+  "size_range_source_url": "https://upload.digoodcms.com/465/file_1576070574_Flange-gasket-full-size.pdf#page=10",
+  "current_standard_url": "https://www.dinmedia.de/de/norm/din-en-1514-1/382417441",
+  "sizes": {
+    "DN10 PN10": {
+      "dn": 10,
+      "pn": "10",
+      "inside_diameter_mm": 24,
+      "outside_diameter_mm": 34,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN10 PN16": {
+      "dn": 10,
+      "pn": "16",
+      "inside_diameter_mm": 24,
+      "outside_diameter_mm": 34,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN10 PN25": {
+      "dn": 10,
+      "pn": "25",
+      "inside_diameter_mm": 24,
+      "outside_diameter_mm": 34,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN10 PN40": {
+      "dn": 10,
+      "pn": "40",
+      "inside_diameter_mm": 24,
+      "outside_diameter_mm": 34,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN15 PN10": {
+      "dn": 15,
+      "pn": "10",
+      "inside_diameter_mm": 29,
+      "outside_diameter_mm": 39,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN15 PN16": {
+      "dn": 15,
+      "pn": "16",
+      "inside_diameter_mm": 29,
+      "outside_diameter_mm": 39,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN15 PN25": {
+      "dn": 15,
+      "pn": "25",
+      "inside_diameter_mm": 29,
+      "outside_diameter_mm": 39,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN15 PN40": {
+      "dn": 15,
+      "pn": "40",
+      "inside_diameter_mm": 29,
+      "outside_diameter_mm": 39,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN20 PN10": {
+      "dn": 20,
+      "pn": "10",
+      "inside_diameter_mm": 36,
+      "outside_diameter_mm": 50,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN20 PN16": {
+      "dn": 20,
+      "pn": "16",
+      "inside_diameter_mm": 36,
+      "outside_diameter_mm": 50,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN20 PN25": {
+      "dn": 20,
+      "pn": "25",
+      "inside_diameter_mm": 36,
+      "outside_diameter_mm": 50,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN20 PN40": {
+      "dn": 20,
+      "pn": "40",
+      "inside_diameter_mm": 36,
+      "outside_diameter_mm": 50,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN25 PN10": {
+      "dn": 25,
+      "pn": "10",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 57,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN25 PN16": {
+      "dn": 25,
+      "pn": "16",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 57,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN25 PN25": {
+      "dn": 25,
+      "pn": "25",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 57,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN25 PN40": {
+      "dn": 25,
+      "pn": "40",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 57,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN32 PN10": {
+      "dn": 32,
+      "pn": "10",
+      "inside_diameter_mm": 51,
+      "outside_diameter_mm": 65,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN32 PN16": {
+      "dn": 32,
+      "pn": "16",
+      "inside_diameter_mm": 51,
+      "outside_diameter_mm": 65,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN32 PN25": {
+      "dn": 32,
+      "pn": "25",
+      "inside_diameter_mm": 51,
+      "outside_diameter_mm": 65,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN32 PN40": {
+      "dn": 32,
+      "pn": "40",
+      "inside_diameter_mm": 51,
+      "outside_diameter_mm": 65,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN40 PN10": {
+      "dn": 40,
+      "pn": "10",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 75,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN40 PN16": {
+      "dn": 40,
+      "pn": "16",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 75,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN40 PN25": {
+      "dn": 40,
+      "pn": "25",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 75,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN40 PN40": {
+      "dn": 40,
+      "pn": "40",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 75,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN50 PN10": {
+      "dn": 50,
+      "pn": "10",
+      "inside_diameter_mm": 73,
+      "outside_diameter_mm": 87,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN50 PN16": {
+      "dn": 50,
+      "pn": "16",
+      "inside_diameter_mm": 73,
+      "outside_diameter_mm": 87,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN50 PN25": {
+      "dn": 50,
+      "pn": "25",
+      "inside_diameter_mm": 73,
+      "outside_diameter_mm": 87,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN50 PN40": {
+      "dn": 50,
+      "pn": "40",
+      "inside_diameter_mm": 73,
+      "outside_diameter_mm": 87,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN65 PN10": {
+      "dn": 65,
+      "pn": "10",
+      "inside_diameter_mm": 95,
+      "outside_diameter_mm": 109,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN65 PN16": {
+      "dn": 65,
+      "pn": "16",
+      "inside_diameter_mm": 95,
+      "outside_diameter_mm": 109,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN65 PN25": {
+      "dn": 65,
+      "pn": "25",
+      "inside_diameter_mm": 95,
+      "outside_diameter_mm": 109,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN65 PN40": {
+      "dn": 65,
+      "pn": "40",
+      "inside_diameter_mm": 95,
+      "outside_diameter_mm": 109,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN80 PN10": {
+      "dn": 80,
+      "pn": "10",
+      "inside_diameter_mm": 106,
+      "outside_diameter_mm": 120,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN80 PN16": {
+      "dn": 80,
+      "pn": "16",
+      "inside_diameter_mm": 106,
+      "outside_diameter_mm": 120,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN80 PN25": {
+      "dn": 80,
+      "pn": "25",
+      "inside_diameter_mm": 106,
+      "outside_diameter_mm": 120,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN80 PN40": {
+      "dn": 80,
+      "pn": "40",
+      "inside_diameter_mm": 106,
+      "outside_diameter_mm": 120,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN100 PN10": {
+      "dn": 100,
+      "pn": "10",
+      "inside_diameter_mm": 129,
+      "outside_diameter_mm": 149,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN100 PN16": {
+      "dn": 100,
+      "pn": "16",
+      "inside_diameter_mm": 129,
+      "outside_diameter_mm": 149,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN100 PN25": {
+      "dn": 100,
+      "pn": "25",
+      "inside_diameter_mm": 129,
+      "outside_diameter_mm": 149,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN100 PN40": {
+      "dn": 100,
+      "pn": "40",
+      "inside_diameter_mm": 129,
+      "outside_diameter_mm": 149,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN125 PN10": {
+      "dn": 125,
+      "pn": "10",
+      "inside_diameter_mm": 155,
+      "outside_diameter_mm": 175,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN125 PN16": {
+      "dn": 125,
+      "pn": "16",
+      "inside_diameter_mm": 155,
+      "outside_diameter_mm": 175,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN125 PN25": {
+      "dn": 125,
+      "pn": "25",
+      "inside_diameter_mm": 155,
+      "outside_diameter_mm": 175,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN125 PN40": {
+      "dn": 125,
+      "pn": "40",
+      "inside_diameter_mm": 155,
+      "outside_diameter_mm": 175,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN150 PN10": {
+      "dn": 150,
+      "pn": "10",
+      "inside_diameter_mm": 183,
+      "outside_diameter_mm": 203,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN150 PN16": {
+      "dn": 150,
+      "pn": "16",
+      "inside_diameter_mm": 183,
+      "outside_diameter_mm": 203,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN150 PN25": {
+      "dn": 150,
+      "pn": "25",
+      "inside_diameter_mm": 183,
+      "outside_diameter_mm": 203,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN150 PN40": {
+      "dn": 150,
+      "pn": "40",
+      "inside_diameter_mm": 183,
+      "outside_diameter_mm": 203,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN200 PN10": {
+      "dn": 200,
+      "pn": "10",
+      "inside_diameter_mm": 239,
+      "outside_diameter_mm": 259,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN200 PN16": {
+      "dn": 200,
+      "pn": "16",
+      "inside_diameter_mm": 239,
+      "outside_diameter_mm": 259,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN200 PN25": {
+      "dn": 200,
+      "pn": "25",
+      "inside_diameter_mm": 239,
+      "outside_diameter_mm": 259,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN200 PN40": {
+      "dn": 200,
+      "pn": "40",
+      "inside_diameter_mm": 239,
+      "outside_diameter_mm": 259,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN250 PN10": {
+      "dn": 250,
+      "pn": "10",
+      "inside_diameter_mm": 292,
+      "outside_diameter_mm": 312,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN250 PN16": {
+      "dn": 250,
+      "pn": "16",
+      "inside_diameter_mm": 292,
+      "outside_diameter_mm": 312,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN250 PN25": {
+      "dn": 250,
+      "pn": "25",
+      "inside_diameter_mm": 292,
+      "outside_diameter_mm": 312,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN250 PN40": {
+      "dn": 250,
+      "pn": "40",
+      "inside_diameter_mm": 292,
+      "outside_diameter_mm": 312,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN300 PN10": {
+      "dn": 300,
+      "pn": "10",
+      "inside_diameter_mm": 343,
+      "outside_diameter_mm": 363,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN300 PN16": {
+      "dn": 300,
+      "pn": "16",
+      "inside_diameter_mm": 343,
+      "outside_diameter_mm": 363,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN300 PN25": {
+      "dn": 300,
+      "pn": "25",
+      "inside_diameter_mm": 343,
+      "outside_diameter_mm": 363,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN300 PN40": {
+      "dn": 300,
+      "pn": "40",
+      "inside_diameter_mm": 343,
+      "outside_diameter_mm": 363,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN350 PN10": {
+      "dn": 350,
+      "pn": "10",
+      "inside_diameter_mm": 395,
+      "outside_diameter_mm": 421,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN350 PN16": {
+      "dn": 350,
+      "pn": "16",
+      "inside_diameter_mm": 395,
+      "outside_diameter_mm": 421,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN350 PN25": {
+      "dn": 350,
+      "pn": "25",
+      "inside_diameter_mm": 395,
+      "outside_diameter_mm": 421,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN350 PN40": {
+      "dn": 350,
+      "pn": "40",
+      "inside_diameter_mm": 395,
+      "outside_diameter_mm": 421,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN400 PN10": {
+      "dn": 400,
+      "pn": "10",
+      "inside_diameter_mm": 447,
+      "outside_diameter_mm": 473,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN400 PN16": {
+      "dn": 400,
+      "pn": "16",
+      "inside_diameter_mm": 447,
+      "outside_diameter_mm": 473,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN400 PN25": {
+      "dn": 400,
+      "pn": "25",
+      "inside_diameter_mm": 447,
+      "outside_diameter_mm": 473,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN400 PN40": {
+      "dn": 400,
+      "pn": "40",
+      "inside_diameter_mm": 447,
+      "outside_diameter_mm": 473,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN450 PN10": {
+      "dn": 450,
+      "pn": "10",
+      "inside_diameter_mm": 497,
+      "outside_diameter_mm": 523,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN450 PN16": {
+      "dn": 450,
+      "pn": "16",
+      "inside_diameter_mm": 497,
+      "outside_diameter_mm": 523,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN450 PN25": {
+      "dn": 450,
+      "pn": "25",
+      "inside_diameter_mm": 497,
+      "outside_diameter_mm": 523,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN450 PN40": {
+      "dn": 450,
+      "pn": "40",
+      "inside_diameter_mm": 497,
+      "outside_diameter_mm": 523,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN500 PN10": {
+      "dn": 500,
+      "pn": "10",
+      "inside_diameter_mm": 549,
+      "outside_diameter_mm": 575,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN500 PN16": {
+      "dn": 500,
+      "pn": "16",
+      "inside_diameter_mm": 549,
+      "outside_diameter_mm": 575,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN500 PN25": {
+      "dn": 500,
+      "pn": "25",
+      "inside_diameter_mm": 549,
+      "outside_diameter_mm": 575,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN500 PN40": {
+      "dn": 500,
+      "pn": "40",
+      "inside_diameter_mm": 549,
+      "outside_diameter_mm": 575,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN600 PN10": {
+      "dn": 600,
+      "pn": "10",
+      "inside_diameter_mm": 649,
+      "outside_diameter_mm": 675,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN600 PN16": {
+      "dn": 600,
+      "pn": "16",
+      "inside_diameter_mm": 649,
+      "outside_diameter_mm": 675,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN600 PN25": {
+      "dn": 600,
+      "pn": "25",
+      "inside_diameter_mm": 649,
+      "outside_diameter_mm": 675,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN600 PN40": {
+      "dn": 600,
+      "pn": "40",
+      "inside_diameter_mm": 649,
+      "outside_diameter_mm": 675,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN700 PN10": {
+      "dn": 700,
+      "pn": "10",
+      "inside_diameter_mm": 751,
+      "outside_diameter_mm": 777,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN700 PN16": {
+      "dn": 700,
+      "pn": "16",
+      "inside_diameter_mm": 751,
+      "outside_diameter_mm": 777,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN700 PN25": {
+      "dn": 700,
+      "pn": "25",
+      "inside_diameter_mm": 751,
+      "outside_diameter_mm": 777,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN800 PN10": {
+      "dn": 800,
+      "pn": "10",
+      "inside_diameter_mm": 856,
+      "outside_diameter_mm": 882,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN800 PN16": {
+      "dn": 800,
+      "pn": "16",
+      "inside_diameter_mm": 856,
+      "outside_diameter_mm": 882,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN800 PN25": {
+      "dn": 800,
+      "pn": "25",
+      "inside_diameter_mm": 856,
+      "outside_diameter_mm": 882,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN900 PN10": {
+      "dn": 900,
+      "pn": "10",
+      "inside_diameter_mm": 961,
+      "outside_diameter_mm": 987,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN900 PN16": {
+      "dn": 900,
+      "pn": "16",
+      "inside_diameter_mm": 961,
+      "outside_diameter_mm": 987,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN900 PN25": {
+      "dn": 900,
+      "pn": "25",
+      "inside_diameter_mm": 961,
+      "outside_diameter_mm": 987,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN1000 PN10": {
+      "dn": 1000,
+      "pn": "10",
+      "inside_diameter_mm": 1062,
+      "outside_diameter_mm": 1092,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN1000 PN16": {
+      "dn": 1000,
+      "pn": "16",
+      "inside_diameter_mm": 1062,
+      "outside_diameter_mm": 1092,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    },
+    "DN1000 PN25": {
+      "dn": 1000,
+      "pn": "25",
+      "inside_diameter_mm": 1062,
+      "outside_diameter_mm": 1092,
+      "source": "Garlock Gasket Dimensions, page 23, EN 1514-1 Form TG. DN/PN scope from EN 1514-1:1997 Table 1.",
+      "source_url": "https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23"
+    }
+  }
+}

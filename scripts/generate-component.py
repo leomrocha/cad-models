@@ -49,6 +49,7 @@ PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
+TONGUE_GROOVE_GASKET_SERIES = "EN 1514-1:1997 Garlock Form TG"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2251,10 +2252,16 @@ def flat_gasket(dimensions, size, thickness, material=None):
     else:
         profile = [(inner, 0), (outer, 0), (outer, thickness), (inner, thickness), (inner, 0)]
         shape = f"revolve({profile}, segs=128)"
-        result.update(
-            gasket_type="IBC", cast_iron_flange_only=row["cast_iron_flange_only"],
-            representation="Flat inside-bolt-circle gasket at the selected free thickness",
-        )
+        if standard == FLAT_GASKET_SERIES:
+            result.update(
+                gasket_type="IBC", cast_iron_flange_only=row["cast_iron_flange_only"],
+                representation="Flat inside-bolt-circle gasket at the selected free thickness",
+            )
+        else:
+            result.update(
+                gasket_type=dimensions["gasket_type"], compatible_flange_facings=dimensions["compatible_flange_facings"],
+                representation="Annular flat gasket for tongue-and-groove flanges at the selected free thickness",
+            )
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
@@ -6288,7 +6295,7 @@ def main():
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
-        "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES),
+        "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
