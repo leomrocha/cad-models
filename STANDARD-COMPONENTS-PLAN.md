@@ -948,3 +948,11 @@ The `helical-insert` command now generates the first 39 qualified legacy MS21208
 ### Item 5 continuation. MS21208 catalogue verification
 
 The staged catalogue contains 158 proposals, comprising 154 additions and four improvements to existing records. The combined geometry audit covers 158 representatives and 1984 additional variants. All 157 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 158 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. Complete MS21208 size table
+
+The MS21208B recipe now covers all 99 designations across 18 coarse and 15 fine thread sizes. The generator uses the drawing's 180° coil-count datum for coarse sizes 0.750-10 and larger. Smaller coarse sizes and all fine sizes use 90°. The expanded review also corrected F9-20 to 17⅛ free coils. Independent IFC readback passed for all designations. The same catalogue representative retains its verified IFC hash. The combined audit now covers 158 representatives and 2044 additional variants. [DLA MS21208 revision B](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948)
+
+### Item 4.7 continuation. MS21209 screw-locking helical threaded insert
+
+Use the public MS21209 revision E drawing to check grip-coil placement, flat count, installed thread series and free insert dimensions. Track NASM21209 as its successor. [DLA MS21209 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949)

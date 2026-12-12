@@ -1267,7 +1267,7 @@
       "nominal_thread_diameter_in": 0.5625,
       "nominal_length_in": 1.125,
       "length_factor": 2,
-      "free_coils": 17.625,
+      "free_coils": 17.125,
       "coil_count_start_deg": 90,
       "wire_radial_limits_in": [
         0.0555,
@@ -1402,6 +1402,2166 @@
       "free_diameter_in": 0.7445,
       "first_coil_diameter_in": 0.698,
       "tang_extent_in": 0.492,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C5-10": {
+      "thread": "5/16-18 UNC",
+      "threads_per_in": 18,
+      "nominal_thread_diameter_in": 0.3125,
+      "nominal_length_in": 0.3125,
+      "length_factor": 1,
+      "free_coils": 4,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0555,
+        0.0601
+      ],
+      "wire_axial_limits_in": [
+        0.0416,
+        0.0486
+      ],
+      "wire_radial_in": 0.0578,
+      "wire_axial_in": 0.0451,
+      "free_diameter_limits_in": [
+        0.38,
+        0.4
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.227,
+        0.291
+      ],
+      "free_diameter_in": 0.39,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.259,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C5-15": {
+      "thread": "5/16-18 UNC",
+      "threads_per_in": 18,
+      "nominal_thread_diameter_in": 0.3125,
+      "nominal_length_in": 0.46875,
+      "length_factor": 1.5,
+      "free_coils": 6.625,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0555,
+        0.0601
+      ],
+      "wire_axial_limits_in": [
+        0.0416,
+        0.0486
+      ],
+      "wire_radial_in": 0.0578,
+      "wire_axial_in": 0.0451,
+      "free_diameter_limits_in": [
+        0.38,
+        0.4
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.227,
+        0.291
+      ],
+      "free_diameter_in": 0.39,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.259,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C5-20": {
+      "thread": "5/16-18 UNC",
+      "threads_per_in": 18,
+      "nominal_thread_diameter_in": 0.3125,
+      "nominal_length_in": 0.625,
+      "length_factor": 2,
+      "free_coils": 9.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0555,
+        0.0601
+      ],
+      "wire_axial_limits_in": [
+        0.0416,
+        0.0486
+      ],
+      "wire_radial_in": 0.0578,
+      "wire_axial_in": 0.0451,
+      "free_diameter_limits_in": [
+        0.38,
+        0.4
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.227,
+        0.291
+      ],
+      "free_diameter_in": 0.39,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.259,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C6-10": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.375,
+      "length_factor": 1,
+      "free_coils": 4.375,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.221,
+        0.351
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.286,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C6-15": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.5625,
+      "length_factor": 1.5,
+      "free_coils": 7.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.221,
+        0.351
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.286,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C6-20": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.75,
+      "length_factor": 2,
+      "free_coils": 10,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.445,
+        0.482
+      ],
+      "tang_extent_limits_in": [
+        0.221,
+        0.351
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.4635,
+      "tang_extent_in": 0.286,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C7-10": {
+      "thread": "7/16-14 UNC",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.4375,
+      "nominal_length_in": 0.4375,
+      "length_factor": 1,
+      "free_coils": 4.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        0.526,
+        0.551
+      ],
+      "first_coil_diameter_limits_in": [
+        0.514,
+        0.536
+      ],
+      "tang_extent_limits_in": [
+        0.31,
+        0.416
+      ],
+      "free_diameter_in": 0.5385,
+      "first_coil_diameter_in": 0.525,
+      "tang_extent_in": 0.363,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C7-15": {
+      "thread": "7/16-14 UNC",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.4375,
+      "nominal_length_in": 0.65625,
+      "length_factor": 1.5,
+      "free_coils": 7.375,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        0.526,
+        0.551
+      ],
+      "first_coil_diameter_limits_in": [
+        0.514,
+        0.536
+      ],
+      "tang_extent_limits_in": [
+        0.31,
+        0.416
+      ],
+      "free_diameter_in": 0.5385,
+      "first_coil_diameter_in": 0.525,
+      "tang_extent_in": 0.363,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C7-20": {
+      "thread": "7/16-14 UNC",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.4375,
+      "nominal_length_in": 0.875,
+      "length_factor": 2,
+      "free_coils": 10.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        0.526,
+        0.551
+      ],
+      "first_coil_diameter_limits_in": [
+        0.514,
+        0.536
+      ],
+      "tang_extent_limits_in": [
+        0.31,
+        0.416
+      ],
+      "free_diameter_in": 0.5385,
+      "first_coil_diameter_in": 0.525,
+      "tang_extent_in": 0.363,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C8-10": {
+      "thread": "1/2-13 UNC",
+      "threads_per_in": 13,
+      "nominal_thread_diameter_in": 0.5,
+      "nominal_length_in": 0.5,
+      "length_factor": 1,
+      "free_coils": 4.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0747,
+        0.0811
+      ],
+      "wire_axial_limits_in": [
+        0.0591,
+        0.0671
+      ],
+      "wire_radial_in": 0.0779,
+      "wire_axial_in": 0.0631,
+      "free_diameter_limits_in": [
+        0.597,
+        0.622
+      ],
+      "first_coil_diameter_limits_in": [
+        0.586,
+        0.606
+      ],
+      "tang_extent_limits_in": [
+        0.319,
+        0.461
+      ],
+      "free_diameter_in": 0.6095,
+      "first_coil_diameter_in": 0.596,
+      "tang_extent_in": 0.39,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C8-15": {
+      "thread": "1/2-13 UNC",
+      "threads_per_in": 13,
+      "nominal_thread_diameter_in": 0.5,
+      "nominal_length_in": 0.75,
+      "length_factor": 1.5,
+      "free_coils": 7.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0747,
+        0.0811
+      ],
+      "wire_axial_limits_in": [
+        0.0591,
+        0.0671
+      ],
+      "wire_radial_in": 0.0779,
+      "wire_axial_in": 0.0631,
+      "free_diameter_limits_in": [
+        0.597,
+        0.622
+      ],
+      "first_coil_diameter_limits_in": [
+        0.586,
+        0.606
+      ],
+      "tang_extent_limits_in": [
+        0.319,
+        0.461
+      ],
+      "free_diameter_in": 0.6095,
+      "first_coil_diameter_in": 0.596,
+      "tang_extent_in": 0.39,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C8-20": {
+      "thread": "1/2-13 UNC",
+      "threads_per_in": 13,
+      "nominal_thread_diameter_in": 0.5,
+      "nominal_length_in": 1.0,
+      "length_factor": 2,
+      "free_coils": 11,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0747,
+        0.0811
+      ],
+      "wire_axial_limits_in": [
+        0.0591,
+        0.0671
+      ],
+      "wire_radial_in": 0.0779,
+      "wire_axial_in": 0.0631,
+      "free_diameter_limits_in": [
+        0.597,
+        0.622
+      ],
+      "first_coil_diameter_limits_in": [
+        0.586,
+        0.606
+      ],
+      "tang_extent_limits_in": [
+        0.319,
+        0.461
+      ],
+      "free_diameter_in": 0.6095,
+      "first_coil_diameter_in": 0.596,
+      "tang_extent_in": 0.39,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C9-10": {
+      "thread": "9/16-12 UNC",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 0.5625,
+      "nominal_length_in": 0.5625,
+      "length_factor": 1,
+      "free_coils": 5.125,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        0.669,
+        0.694
+      ],
+      "first_coil_diameter_limits_in": [
+        0.656,
+        0.676
+      ],
+      "tang_extent_limits_in": [
+        0.401,
+        0.521
+      ],
+      "free_diameter_in": 0.6815,
+      "first_coil_diameter_in": 0.666,
+      "tang_extent_in": 0.461,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C9-15": {
+      "thread": "9/16-12 UNC",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 0.5625,
+      "nominal_length_in": 0.84375,
+      "length_factor": 1.5,
+      "free_coils": 8.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        0.669,
+        0.694
+      ],
+      "first_coil_diameter_limits_in": [
+        0.656,
+        0.676
+      ],
+      "tang_extent_limits_in": [
+        0.401,
+        0.521
+      ],
+      "free_diameter_in": 0.6815,
+      "first_coil_diameter_in": 0.666,
+      "tang_extent_in": 0.461,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C9-20": {
+      "thread": "9/16-12 UNC",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 0.5625,
+      "nominal_length_in": 1.125,
+      "length_factor": 2,
+      "free_coils": 11.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        0.669,
+        0.694
+      ],
+      "first_coil_diameter_limits_in": [
+        0.656,
+        0.676
+      ],
+      "tang_extent_limits_in": [
+        0.401,
+        0.521
+      ],
+      "free_diameter_in": 0.6815,
+      "first_coil_diameter_in": 0.666,
+      "tang_extent_in": 0.461,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1010": {
+      "thread": "5/8-11 UNC",
+      "threads_per_in": 11,
+      "nominal_thread_diameter_in": 0.625,
+      "nominal_length_in": 0.625,
+      "length_factor": 1,
+      "free_coils": 5.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0895,
+        0.0984
+      ],
+      "wire_axial_limits_in": [
+        0.0715,
+        0.0795
+      ],
+      "wire_radial_in": 0.09395,
+      "wire_axial_in": 0.0755,
+      "free_diameter_limits_in": [
+        0.742,
+        0.767
+      ],
+      "first_coil_diameter_limits_in": [
+        0.727,
+        0.747
+      ],
+      "tang_extent_limits_in": [
+        0.428,
+        0.572
+      ],
+      "free_diameter_in": 0.7545,
+      "first_coil_diameter_in": 0.737,
+      "tang_extent_in": 0.5,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1015": {
+      "thread": "5/8-11 UNC",
+      "threads_per_in": 11,
+      "nominal_thread_diameter_in": 0.625,
+      "nominal_length_in": 0.9375,
+      "length_factor": 1.5,
+      "free_coils": 8.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0895,
+        0.0984
+      ],
+      "wire_axial_limits_in": [
+        0.0715,
+        0.0795
+      ],
+      "wire_radial_in": 0.09395,
+      "wire_axial_in": 0.0755,
+      "free_diameter_limits_in": [
+        0.742,
+        0.767
+      ],
+      "first_coil_diameter_limits_in": [
+        0.727,
+        0.747
+      ],
+      "tang_extent_limits_in": [
+        0.428,
+        0.572
+      ],
+      "free_diameter_in": 0.7545,
+      "first_coil_diameter_in": 0.737,
+      "tang_extent_in": 0.5,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1020": {
+      "thread": "5/8-11 UNC",
+      "threads_per_in": 11,
+      "nominal_thread_diameter_in": 0.625,
+      "nominal_length_in": 1.25,
+      "length_factor": 2,
+      "free_coils": 11.75,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0895,
+        0.0984
+      ],
+      "wire_axial_limits_in": [
+        0.0715,
+        0.0795
+      ],
+      "wire_radial_in": 0.09395,
+      "wire_axial_in": 0.0755,
+      "free_diameter_limits_in": [
+        0.742,
+        0.767
+      ],
+      "first_coil_diameter_limits_in": [
+        0.727,
+        0.747
+      ],
+      "tang_extent_limits_in": [
+        0.428,
+        0.572
+      ],
+      "free_diameter_in": 0.7545,
+      "first_coil_diameter_in": 0.737,
+      "tang_extent_in": 0.5,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1210": {
+      "thread": "3/4-10 UNC",
+      "threads_per_in": 10,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 0.75,
+      "length_factor": 1,
+      "free_coils": 5.875,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.0992,
+        0.1083
+      ],
+      "wire_axial_limits_in": [
+        0.0795,
+        0.0875
+      ],
+      "wire_radial_in": 0.10375,
+      "wire_axial_in": 0.0835,
+      "free_diameter_limits_in": [
+        0.881,
+        0.906
+      ],
+      "first_coil_diameter_limits_in": [
+        0.823,
+        0.843
+      ],
+      "tang_extent_limits_in": [
+        0.511,
+        0.635
+      ],
+      "free_diameter_in": 0.8935,
+      "first_coil_diameter_in": 0.833,
+      "tang_extent_in": 0.573,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1215": {
+      "thread": "3/4-10 UNC",
+      "threads_per_in": 10,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 1.125,
+      "length_factor": 1.5,
+      "free_coils": 9.375,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.0992,
+        0.1083
+      ],
+      "wire_axial_limits_in": [
+        0.0795,
+        0.0875
+      ],
+      "wire_radial_in": 0.10375,
+      "wire_axial_in": 0.0835,
+      "free_diameter_limits_in": [
+        0.881,
+        0.906
+      ],
+      "first_coil_diameter_limits_in": [
+        0.823,
+        0.843
+      ],
+      "tang_extent_limits_in": [
+        0.511,
+        0.635
+      ],
+      "free_diameter_in": 0.8935,
+      "first_coil_diameter_in": 0.833,
+      "tang_extent_in": 0.573,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1220": {
+      "thread": "3/4-10 UNC",
+      "threads_per_in": 10,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 1.5,
+      "length_factor": 2,
+      "free_coils": 13,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.0992,
+        0.1083
+      ],
+      "wire_axial_limits_in": [
+        0.0795,
+        0.0875
+      ],
+      "wire_radial_in": 0.10375,
+      "wire_axial_in": 0.0835,
+      "free_diameter_limits_in": [
+        0.881,
+        0.906
+      ],
+      "first_coil_diameter_limits_in": [
+        0.823,
+        0.843
+      ],
+      "tang_extent_limits_in": [
+        0.511,
+        0.635
+      ],
+      "free_diameter_in": 0.8935,
+      "first_coil_diameter_in": 0.833,
+      "tang_extent_in": 0.573,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1410": {
+      "thread": "7/8-9 UNC",
+      "threads_per_in": 9,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 0.875,
+      "length_factor": 1,
+      "free_coils": 6.25,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.111,
+        0.1201
+      ],
+      "wire_axial_limits_in": [
+        0.0892,
+        0.0972
+      ],
+      "wire_radial_in": 0.11555,
+      "wire_axial_in": 0.0932,
+      "free_diameter_limits_in": [
+        1.022,
+        1.052
+      ],
+      "first_coil_diameter_limits_in": [
+        0.967,
+        0.992
+      ],
+      "tang_extent_limits_in": [
+        0.578,
+        0.734
+      ],
+      "free_diameter_in": 1.037,
+      "first_coil_diameter_in": 0.9795,
+      "tang_extent_in": 0.656,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1415": {
+      "thread": "7/8-9 UNC",
+      "threads_per_in": 9,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 1.3125,
+      "length_factor": 1.5,
+      "free_coils": 10,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.111,
+        0.1201
+      ],
+      "wire_axial_limits_in": [
+        0.0892,
+        0.0972
+      ],
+      "wire_radial_in": 0.11555,
+      "wire_axial_in": 0.0932,
+      "free_diameter_limits_in": [
+        1.022,
+        1.052
+      ],
+      "first_coil_diameter_limits_in": [
+        0.967,
+        0.992
+      ],
+      "tang_extent_limits_in": [
+        0.578,
+        0.734
+      ],
+      "free_diameter_in": 1.037,
+      "first_coil_diameter_in": 0.9795,
+      "tang_extent_in": 0.656,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1420": {
+      "thread": "7/8-9 UNC",
+      "threads_per_in": 9,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 1.75,
+      "length_factor": 2,
+      "free_coils": 13.75,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.111,
+        0.1201
+      ],
+      "wire_axial_limits_in": [
+        0.0892,
+        0.0972
+      ],
+      "wire_radial_in": 0.11555,
+      "wire_axial_in": 0.0932,
+      "free_diameter_limits_in": [
+        1.022,
+        1.052
+      ],
+      "first_coil_diameter_limits_in": [
+        0.967,
+        0.992
+      ],
+      "tang_extent_limits_in": [
+        0.578,
+        0.734
+      ],
+      "free_diameter_in": 1.037,
+      "first_coil_diameter_in": 0.9795,
+      "tang_extent_in": 0.656,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1610": {
+      "thread": "1-8 UNC",
+      "threads_per_in": 8,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 1.0,
+      "length_factor": 1,
+      "free_coils": 6.375,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1259,
+        0.1351
+      ],
+      "wire_axial_limits_in": [
+        0.1004,
+        0.1094
+      ],
+      "wire_radial_in": 0.1305,
+      "wire_axial_in": 0.1049,
+      "free_diameter_limits_in": [
+        1.166,
+        1.196
+      ],
+      "first_coil_diameter_limits_in": [
+        1.091,
+        1.116
+      ],
+      "tang_extent_limits_in": [
+        0.671,
+        0.781
+      ],
+      "free_diameter_in": 1.181,
+      "first_coil_diameter_in": 1.1035,
+      "tang_extent_in": 0.726,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1615": {
+      "thread": "1-8 UNC",
+      "threads_per_in": 8,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 1.5,
+      "length_factor": 1.5,
+      "free_coils": 10.125,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1259,
+        0.1351
+      ],
+      "wire_axial_limits_in": [
+        0.1004,
+        0.1094
+      ],
+      "wire_radial_in": 0.1305,
+      "wire_axial_in": 0.1049,
+      "free_diameter_limits_in": [
+        1.166,
+        1.196
+      ],
+      "first_coil_diameter_limits_in": [
+        1.091,
+        1.116
+      ],
+      "tang_extent_limits_in": [
+        0.671,
+        0.781
+      ],
+      "free_diameter_in": 1.181,
+      "first_coil_diameter_in": 1.1035,
+      "tang_extent_in": 0.726,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1620": {
+      "thread": "1-8 UNC",
+      "threads_per_in": 8,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 2.0,
+      "length_factor": 2,
+      "free_coils": 14,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1259,
+        0.1351
+      ],
+      "wire_axial_limits_in": [
+        0.1004,
+        0.1094
+      ],
+      "wire_radial_in": 0.1305,
+      "wire_axial_in": 0.1049,
+      "free_diameter_limits_in": [
+        1.166,
+        1.196
+      ],
+      "first_coil_diameter_limits_in": [
+        1.091,
+        1.116
+      ],
+      "tang_extent_limits_in": [
+        0.671,
+        0.781
+      ],
+      "free_diameter_in": 1.181,
+      "first_coil_diameter_in": 1.1035,
+      "tang_extent_in": 0.726,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1810": {
+      "thread": "1-1/8-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 1.125,
+      "length_factor": 1,
+      "free_coils": 6.125,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.315,
+        1.355
+      ],
+      "first_coil_diameter_limits_in": [
+        1.249,
+        1.274
+      ],
+      "tang_extent_limits_in": [
+        0.719,
+        0.843
+      ],
+      "free_diameter_in": 1.335,
+      "first_coil_diameter_in": 1.2615,
+      "tang_extent_in": 0.781,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1815": {
+      "thread": "1-1/8-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 1.6875,
+      "length_factor": 1.5,
+      "free_coils": 9.875,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.315,
+        1.355
+      ],
+      "first_coil_diameter_limits_in": [
+        1.249,
+        1.274
+      ],
+      "tang_extent_limits_in": [
+        0.719,
+        0.843
+      ],
+      "free_diameter_in": 1.335,
+      "first_coil_diameter_in": 1.2615,
+      "tang_extent_in": 0.781,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C1820": {
+      "thread": "1-1/8-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 2.25,
+      "length_factor": 2,
+      "free_coils": 13.625,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.315,
+        1.355
+      ],
+      "first_coil_diameter_limits_in": [
+        1.249,
+        1.274
+      ],
+      "tang_extent_limits_in": [
+        0.719,
+        0.843
+      ],
+      "free_diameter_in": 1.335,
+      "first_coil_diameter_in": 1.2615,
+      "tang_extent_in": 0.781,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2010": {
+      "thread": "1-1/4-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 1.25,
+      "length_factor": 1,
+      "free_coils": 7,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.443,
+        1.483
+      ],
+      "first_coil_diameter_limits_in": [
+        1.374,
+        1.399
+      ],
+      "tang_extent_limits_in": [
+        0.781,
+        0.917
+      ],
+      "free_diameter_in": 1.463,
+      "first_coil_diameter_in": 1.3865,
+      "tang_extent_in": 0.849,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2015": {
+      "thread": "1-1/4-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 1.875,
+      "length_factor": 1.5,
+      "free_coils": 11.25,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.443,
+        1.483
+      ],
+      "first_coil_diameter_limits_in": [
+        1.374,
+        1.399
+      ],
+      "tang_extent_limits_in": [
+        0.781,
+        0.917
+      ],
+      "free_diameter_in": 1.463,
+      "first_coil_diameter_in": 1.3865,
+      "tang_extent_in": 0.849,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2020": {
+      "thread": "1-1/4-7 UNC",
+      "threads_per_in": 7,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 2.5,
+      "length_factor": 2,
+      "free_coils": 15.375,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1451,
+        0.1546
+      ],
+      "wire_axial_limits_in": [
+        0.116,
+        0.125
+      ],
+      "wire_radial_in": 0.14985,
+      "wire_axial_in": 0.1205,
+      "free_diameter_limits_in": [
+        1.443,
+        1.483
+      ],
+      "first_coil_diameter_limits_in": [
+        1.374,
+        1.399
+      ],
+      "tang_extent_limits_in": [
+        0.781,
+        0.917
+      ],
+      "free_diameter_in": 1.463,
+      "first_coil_diameter_in": 1.3865,
+      "tang_extent_in": 0.849,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2210": {
+      "thread": "1-3/8-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 1.375,
+      "length_factor": 1,
+      "free_coils": 6.5,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.598,
+        1.641
+      ],
+      "first_coil_diameter_limits_in": [
+        1.551,
+        1.576
+      ],
+      "tang_extent_limits_in": [
+        0.922,
+        1.091
+      ],
+      "free_diameter_in": 1.6195,
+      "first_coil_diameter_in": 1.5635,
+      "tang_extent_in": 1.0065,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2215": {
+      "thread": "1-3/8-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 2.0625,
+      "length_factor": 1.5,
+      "free_coils": 10.5,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.598,
+        1.641
+      ],
+      "first_coil_diameter_limits_in": [
+        1.551,
+        1.576
+      ],
+      "tang_extent_limits_in": [
+        0.922,
+        1.091
+      ],
+      "free_diameter_in": 1.6195,
+      "first_coil_diameter_in": 1.5635,
+      "tang_extent_in": 1.0065,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2220": {
+      "thread": "1-3/8-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 2.75,
+      "length_factor": 2,
+      "free_coils": 14.375,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.598,
+        1.641
+      ],
+      "first_coil_diameter_limits_in": [
+        1.551,
+        1.576
+      ],
+      "tang_extent_limits_in": [
+        0.922,
+        1.091
+      ],
+      "free_diameter_in": 1.6195,
+      "first_coil_diameter_in": 1.5635,
+      "tang_extent_in": 1.0065,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2410": {
+      "thread": "1-1/2-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 1.5,
+      "length_factor": 1,
+      "free_coils": 7.25,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.727,
+        1.772
+      ],
+      "first_coil_diameter_limits_in": [
+        1.676,
+        1.701
+      ],
+      "tang_extent_limits_in": [
+        0.969,
+        1.187
+      ],
+      "free_diameter_in": 1.7495,
+      "first_coil_diameter_in": 1.6885,
+      "tang_extent_in": 1.078,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2415": {
+      "thread": "1-1/2-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 2.25,
+      "length_factor": 1.5,
+      "free_coils": 11.5,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.727,
+        1.772
+      ],
+      "first_coil_diameter_limits_in": [
+        1.676,
+        1.701
+      ],
+      "tang_extent_limits_in": [
+        0.969,
+        1.187
+      ],
+      "free_diameter_in": 1.7495,
+      "first_coil_diameter_in": 1.6885,
+      "tang_extent_in": 1.078,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208C2420": {
+      "thread": "1-1/2-6 UNC",
+      "threads_per_in": 6,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 3.0,
+      "length_factor": 2,
+      "free_coils": 15.875,
+      "coil_count_start_deg": 180,
+      "wire_radial_limits_in": [
+        0.1695,
+        0.1804
+      ],
+      "wire_axial_limits_in": [
+        0.1368,
+        0.1458
+      ],
+      "wire_radial_in": 0.17495,
+      "wire_axial_in": 0.1413,
+      "free_diameter_limits_in": [
+        1.727,
+        1.772
+      ],
+      "first_coil_diameter_limits_in": [
+        1.676,
+        1.701
+      ],
+      "tang_extent_limits_in": [
+        0.969,
+        1.187
+      ],
+      "free_diameter_in": 1.7495,
+      "first_coil_diameter_in": 1.6885,
+      "tang_extent_in": 1.078,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1210": {
+      "thread": "3/4-16 UNF",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 0.75,
+      "length_factor": 1,
+      "free_coils": 9.75,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.876,
+        0.901
+      ],
+      "first_coil_diameter_limits_in": [
+        0.82,
+        0.84
+      ],
+      "tang_extent_limits_in": [
+        0.464,
+        0.557
+      ],
+      "free_diameter_in": 0.8885,
+      "first_coil_diameter_in": 0.83,
+      "tang_extent_in": 0.5105,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1215": {
+      "thread": "3/4-16 UNF",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 1.125,
+      "length_factor": 1.5,
+      "free_coils": 15.125,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.876,
+        0.901
+      ],
+      "first_coil_diameter_limits_in": [
+        0.82,
+        0.84
+      ],
+      "tang_extent_limits_in": [
+        0.464,
+        0.557
+      ],
+      "free_diameter_in": 0.8885,
+      "first_coil_diameter_in": 0.83,
+      "tang_extent_in": 0.5105,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1220": {
+      "thread": "3/4-16 UNF",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.75,
+      "nominal_length_in": 1.5,
+      "length_factor": 2,
+      "free_coils": 20.625,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0629,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.0653,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.876,
+        0.901
+      ],
+      "first_coil_diameter_limits_in": [
+        0.82,
+        0.84
+      ],
+      "tang_extent_limits_in": [
+        0.464,
+        0.557
+      ],
+      "free_diameter_in": 0.8885,
+      "first_coil_diameter_in": 0.83,
+      "tang_extent_in": 0.5105,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1410": {
+      "thread": "7/8-14 UNF",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 0.875,
+      "length_factor": 1,
+      "free_coils": 9.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        1.021,
+        1.051
+      ],
+      "first_coil_diameter_limits_in": [
+        0.955,
+        0.98
+      ],
+      "tang_extent_limits_in": [
+        0.495,
+        0.604
+      ],
+      "free_diameter_in": 1.036,
+      "first_coil_diameter_in": 0.9675,
+      "tang_extent_in": 0.5495,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1415": {
+      "thread": "7/8-14 UNF",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 1.3125,
+      "length_factor": 1.5,
+      "free_coils": 15.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        1.021,
+        1.051
+      ],
+      "first_coil_diameter_limits_in": [
+        0.955,
+        0.98
+      ],
+      "tang_extent_limits_in": [
+        0.495,
+        0.604
+      ],
+      "free_diameter_in": 1.036,
+      "first_coil_diameter_in": 0.9675,
+      "tang_extent_in": 0.5495,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1420": {
+      "thread": "7/8-14 UNF",
+      "threads_per_in": 14,
+      "nominal_thread_diameter_in": 0.875,
+      "nominal_length_in": 1.75,
+      "length_factor": 2,
+      "free_coils": 21.125,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0724,
+        0.0773
+      ],
+      "wire_axial_limits_in": [
+        0.0545,
+        0.0625
+      ],
+      "wire_radial_in": 0.07485,
+      "wire_axial_in": 0.0585,
+      "free_diameter_limits_in": [
+        1.021,
+        1.051
+      ],
+      "first_coil_diameter_limits_in": [
+        0.955,
+        0.98
+      ],
+      "tang_extent_limits_in": [
+        0.495,
+        0.604
+      ],
+      "free_diameter_in": 1.036,
+      "first_coil_diameter_in": 0.9675,
+      "tang_extent_in": 0.5495,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1610": {
+      "thread": "1-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 1.0,
+      "length_factor": 1,
+      "free_coils": 9.625,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.169,
+        1.199
+      ],
+      "first_coil_diameter_limits_in": [
+        1.094,
+        1.114
+      ],
+      "tang_extent_limits_in": [
+        0.526,
+        0.728
+      ],
+      "free_diameter_in": 1.184,
+      "first_coil_diameter_in": 1.104,
+      "tang_extent_in": 0.627,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1615": {
+      "thread": "1-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 1.5,
+      "length_factor": 1.5,
+      "free_coils": 14.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.169,
+        1.199
+      ],
+      "first_coil_diameter_limits_in": [
+        1.094,
+        1.114
+      ],
+      "tang_extent_limits_in": [
+        0.526,
+        0.728
+      ],
+      "free_diameter_in": 1.184,
+      "first_coil_diameter_in": 1.104,
+      "tang_extent_in": 0.627,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1620": {
+      "thread": "1-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.0,
+      "nominal_length_in": 2.0,
+      "length_factor": 2,
+      "free_coils": 20.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.169,
+        1.199
+      ],
+      "first_coil_diameter_limits_in": [
+        1.094,
+        1.114
+      ],
+      "tang_extent_limits_in": [
+        0.526,
+        0.728
+      ],
+      "free_diameter_in": 1.184,
+      "first_coil_diameter_in": 1.104,
+      "tang_extent_in": 0.627,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1810": {
+      "thread": "1-1/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 1.125,
+      "length_factor": 1,
+      "free_coils": 11.125,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.304,
+        1.334
+      ],
+      "first_coil_diameter_limits_in": [
+        1.213,
+        1.244
+      ],
+      "tang_extent_limits_in": [
+        0.557,
+        0.819
+      ],
+      "free_diameter_in": 1.319,
+      "first_coil_diameter_in": 1.2285,
+      "tang_extent_in": 0.688,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1815": {
+      "thread": "1-1/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 1.6875,
+      "length_factor": 1.5,
+      "free_coils": 17.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.304,
+        1.334
+      ],
+      "first_coil_diameter_limits_in": [
+        1.213,
+        1.244
+      ],
+      "tang_extent_limits_in": [
+        0.557,
+        0.819
+      ],
+      "free_diameter_in": 1.319,
+      "first_coil_diameter_in": 1.2285,
+      "tang_extent_in": 0.688,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F1820": {
+      "thread": "1-1/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.125,
+      "nominal_length_in": 2.25,
+      "length_factor": 2,
+      "free_coils": 23.375,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.304,
+        1.334
+      ],
+      "first_coil_diameter_limits_in": [
+        1.213,
+        1.244
+      ],
+      "tang_extent_limits_in": [
+        0.557,
+        0.819
+      ],
+      "free_diameter_in": 1.319,
+      "first_coil_diameter_in": 1.2285,
+      "tang_extent_in": 0.688,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2010": {
+      "thread": "1-1/4-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 1.25,
+      "length_factor": 1,
+      "free_coils": 12.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.439,
+        1.469
+      ],
+      "first_coil_diameter_limits_in": [
+        1.344,
+        1.369
+      ],
+      "tang_extent_limits_in": [
+        0.679,
+        0.941
+      ],
+      "free_diameter_in": 1.454,
+      "first_coil_diameter_in": 1.3565,
+      "tang_extent_in": 0.81,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2015": {
+      "thread": "1-1/4-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 1.875,
+      "length_factor": 1.5,
+      "free_coils": 19.375,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.439,
+        1.469
+      ],
+      "first_coil_diameter_limits_in": [
+        1.344,
+        1.369
+      ],
+      "tang_extent_limits_in": [
+        0.679,
+        0.941
+      ],
+      "free_diameter_in": 1.454,
+      "first_coil_diameter_in": 1.3565,
+      "tang_extent_in": 0.81,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2020": {
+      "thread": "1-1/4-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.25,
+      "nominal_length_in": 2.5,
+      "length_factor": 2,
+      "free_coils": 26.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.439,
+        1.469
+      ],
+      "first_coil_diameter_limits_in": [
+        1.344,
+        1.369
+      ],
+      "tang_extent_limits_in": [
+        0.679,
+        0.941
+      ],
+      "free_diameter_in": 1.454,
+      "first_coil_diameter_in": 1.3565,
+      "tang_extent_in": 0.81,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2210": {
+      "thread": "1-3/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 1.375,
+      "length_factor": 1,
+      "free_coils": 13.75,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.574,
+        1.61
+      ],
+      "first_coil_diameter_limits_in": [
+        1.46,
+        1.48
+      ],
+      "tang_extent_limits_in": [
+        0.789,
+        1.001
+      ],
+      "free_diameter_in": 1.592,
+      "first_coil_diameter_in": 1.47,
+      "tang_extent_in": 0.895,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2215": {
+      "thread": "1-3/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 2.0625,
+      "length_factor": 1.5,
+      "free_coils": 21.375,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.574,
+        1.61
+      ],
+      "first_coil_diameter_limits_in": [
+        1.46,
+        1.48
+      ],
+      "tang_extent_limits_in": [
+        0.789,
+        1.001
+      ],
+      "free_diameter_in": 1.592,
+      "first_coil_diameter_in": 1.47,
+      "tang_extent_in": 0.895,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2220": {
+      "thread": "1-3/8-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.375,
+      "nominal_length_in": 2.75,
+      "length_factor": 2,
+      "free_coils": 28.875,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.574,
+        1.61
+      ],
+      "first_coil_diameter_limits_in": [
+        1.46,
+        1.48
+      ],
+      "tang_extent_limits_in": [
+        0.789,
+        1.001
+      ],
+      "free_diameter_in": 1.592,
+      "first_coil_diameter_in": 1.47,
+      "tang_extent_in": 0.895,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2410": {
+      "thread": "1-1/2-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 1.5,
+      "length_factor": 1,
+      "free_coils": 15.25,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.71,
+        1.745
+      ],
+      "first_coil_diameter_limits_in": [
+        1.594,
+        1.624
+      ],
+      "tang_extent_limits_in": [
+        0.811,
+        1.123
+      ],
+      "free_diameter_in": 1.7275,
+      "first_coil_diameter_in": 1.609,
+      "tang_extent_in": 0.967,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2415": {
+      "thread": "1-1/2-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 2.25,
+      "length_factor": 1.5,
+      "free_coils": 23.5,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.71,
+        1.745
+      ],
+      "first_coil_diameter_limits_in": [
+        1.594,
+        1.624
+      ],
+      "tang_extent_limits_in": [
+        0.811,
+        1.123
+      ],
+      "free_diameter_in": 1.7275,
+      "first_coil_diameter_in": 1.609,
+      "tang_extent_in": 0.967,
+      "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
+    },
+    "MS21208F2420": {
+      "thread": "1-1/2-12 UNF",
+      "threads_per_in": 12,
+      "nominal_thread_diameter_in": 1.5,
+      "nominal_length_in": 3.0,
+      "length_factor": 2,
+      "free_coils": 31.625,
+      "coil_count_start_deg": 90,
+      "wire_radial_limits_in": [
+        0.0852,
+        0.0902
+      ],
+      "wire_axial_limits_in": [
+        0.0649,
+        0.0729
+      ],
+      "wire_radial_in": 0.0877,
+      "wire_axial_in": 0.0689,
+      "free_diameter_limits_in": [
+        1.71,
+        1.745
+      ],
+      "first_coil_diameter_limits_in": [
+        1.594,
+        1.624
+      ],
+      "tang_extent_limits_in": [
+        0.811,
+        1.123
+      ],
+      "free_diameter_in": 1.7275,
+      "first_coil_diameter_in": 1.609,
+      "tang_extent_in": 0.967,
       "source": "MS21208 revision B sheets 1 to 3. Nominal length is an installation reference. The free wire section, pitch and tang bend use CAD selections within or derived from the drawing dimensions. The wire flank and drive tang are simplified, with no break-off notch. Inactive for design after 15 October 1969.",
       "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39948"
     }
