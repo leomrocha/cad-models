@@ -4469,6 +4469,84 @@ def malleable_threaded_junction(dimensions, size, form="tee", bore_mode="pitch",
     return tuple(scripts),result
 
 
+def cast_threaded_coupling_mesh(length, left, right, taper):
+    a_depth,b_depth = (port["thread_depth_mm"] for port in (left,right))
+    a_relief,b_relief = (.25*port["npt_pitch_mm"] for port in (left,right))
+    a_body,b_body = a_depth+a_relief,length-b_depth-b_relief
+    a_width,b_width = (port["band_width_mm"] for port in (left,right))
+    a_band,b_band = (port["band_outside_diameter_mm"]/2 for port in (left,right))
+    bend_in = min(a_width/3,(length-a_width-b_width)/4)
+    bend_out = min(b_width/3,(length-a_width-b_width)/4)
+    if not 0 < a_body < b_body < length or min(bend_in,bend_out) <= 0:
+        raise ValueError("The coupling length must leave space for both threaded ports and their end bands")
+
+    def blend(a,b,t):
+        return a+(b-a)*t
+
+    def inner_at(z, port, depth, relief):
+        face = port["npt_bore_at_face_mm"]/2
+        if z <= depth:
+            return face-z/(2*taper)
+        return blend(port["npt_bore_at_thread_end_mm"]/2,port["body_bore_mm"]/2,(z-depth)/relief)
+
+    stations = sorted({round(z,10) for z in (
+        0,a_width,a_width+bend_in,a_depth,a_body,length-b_width-bend_out,
+        length-b_width,b_body,length-b_depth,length,
+        *((a_body+(b_body-a_body)*i/16) for i in range(1,16)),
+    )})
+    vertices = []
+    tolerance = 1e-9
+    for z in stations:
+        t = min(1,max(0,(z-a_body)/(b_body-a_body)))
+        body_bore = blend(left["body_bore_mm"],right["body_bore_mm"],t)/2
+        if z <= a_body+tolerance:
+            bore = inner_at(z,left,a_depth,a_relief)
+        elif z >= b_body-tolerance:
+            bore = inner_at(length-z,right,b_depth,b_relief)
+        else:
+            bore = body_bore
+        core = body_bore+blend(left["body_wall_mm"],right["body_wall_mm"],t)
+        ridge = blend(a_band,b_band,t)
+        land = min(1,max(0,(z-a_width)/bend_in),max(0,(length-b_width-z)/bend_out))
+        base = blend(ridge,core,land)
+        rib_thickness = blend(left["rib_thickness_mm"],right["rib_thickness_mm"],t)
+        crest = math.asin(rib_thickness/(2*ridge))
+        flank = crest+math.radians(2)
+        arc = [(-math.pi/4+(math.pi/4-flank)*i/8,base) for i in range(8)]
+        sector = arc+[(-flank,base),(-crest,ridge),(0,ridge),(crest,ridge),(flank,base)]
+        sector.extend((-a,r) for a,r in reversed(arc[1:]))
+        outline = [(a+q*math.pi/2,r) for q in range(4) for a,r in sector]
+        for section in (outline,[(a,bore) for a,_ in outline]):
+            vertices.extend(f"v {r*math.cos(a):.15g} {r*math.sin(a):.15g} {z:.15g}\n" for a,r in section)
+    return "".join(vertices+annular_ring_faces(len(stations),len(outline)))
+
+
+def malleable_threaded_coupling(dimensions, size, reduced_size=None, length=None, bore_mode="pitch"):
+    left = malleable_threaded_dimensions(dimensions,size,bore_mode,None,None)
+    size = left["size"]
+    reduced_size = size if reduced_size is None else reduced_size.strip().replace(" ","-")
+    reducing = size != reduced_size
+    if reducing and reduced_size not in left["reduced_sizes"]:
+        raise ValueError("The first size must be the larger opening of a listed concentric reduction")
+    right = malleable_threaded_dimensions(dimensions,reduced_size,bore_mode,None,None) if reducing else left
+    nominal = left["reducing_length_mm" if reducing else "straight_length_mm"]
+    tolerance = left["end_to_end_tolerance_mm"]
+    length = nominal if length is None else positive_mm(length,"Coupling length")
+    if not nominal-tolerance-1e-10 <= length <= nominal+tolerance+1e-10:
+        raise ValueError(f"Coupling length must be {nominal:g} ± {tolerance:g} mm")
+    mesh = cast_threaded_coupling_mesh(length,left,right,dimensions["npt_diameter_taper"])
+    result = dict(standard=MALLEABLE_THREADED_ELBOW_STANDARD,size=size,reduced_size=reduced_size,
+                  source=left["source"],source_url=dimensions["table_url"],npt_source_url=dimensions["npt_source_url"],
+                  length_mm=length,nominal_length_mm=nominal,length_tolerance_mm=tolerance,thread_mode=bore_mode,
+                  ends=[{k:port[k] for k in ("size","npt_bore_at_face_mm","npt_bore_at_thread_end_mm",
+                                             "body_bore_mm","body_wall_mm","rib_thickness_mm",
+                                             "band_outside_diameter_mm","band_width_mm","thread_depth_mm")}
+                        for port in (left,right)],
+                  datum="Large or first opening at Z = 0 mm, with both openings concentric on Z",
+                  representation=f"Cast {'concentric reducing' if reducing else 'straight'} coupling with four ribs and smooth tapered NPT envelopes")
+    return 'units("mm")\nCoupling = load("profile.obj")\n',mesh,result
+
+
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
                      center_to_bottom=None, bend_radius=None):
     row, result = sourced_row(dimensions, SOCKET_WELD_ELBOW_STANDARD, size)
@@ -10994,6 +11072,7 @@ def main():
         "socket-weld-elbow": (SOCKET_WELD_ELBOW_STANDARD,),
         "malleable-threaded-elbow": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-junction": (MALLEABLE_THREADED_ELBOW_STANDARD,),
+        "malleable-threaded-coupling": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11366,6 +11445,10 @@ def main():
             component.add_argument("--bend-radius-mm", type=float)
         if name == "malleable-threaded-junction":
             component.add_argument("--form", choices=("tee","cross"), default="tee")
+        if name == "malleable-threaded-coupling":
+            component.add_argument("--reduced-size", help="Second and smaller NPS for a concentric reduction")
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--bore-mode", choices=("minor","pitch","major"), default="pitch")
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11935,6 +12018,10 @@ def main():
             elif args.command == "malleable-threaded-junction":
                 script, result = malleable_threaded_junction(
                     dimensions,args.size,args.form,args.bore_mode,args.body_bore_mm,args.wall_mm,
+                )
+            elif args.command == "malleable-threaded-coupling":
+                script, obj_mesh, result = malleable_threaded_coupling(
+                    dimensions,args.size,args.reduced_size,args.length_mm,args.bore_mode,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(
