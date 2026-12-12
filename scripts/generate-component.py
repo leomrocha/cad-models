@@ -2660,14 +2660,23 @@ def staple(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = extrude2d({profile}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n', result
 
 
-def wood_screw(dimensions, size, length, standard):
+def wood_screw(dimensions, size, length, standard, thread_length=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
     crest = result["diameter_mm"] / 2
     root = positive_mm(row["root_diameter_mm"], "Thread root diameter") / 2
     shank = positive_mm(row["shank_diameter_mm"], "Plain shank diameter") / 2
     pitch = positive_mm(row["pitch_mm"], "Thread pitch")
-    threaded = positive_mm(row["thread_length_mm"][f"{length:g}"], "Nominal threaded length")
+    fraction = row.get("minimum_thread_length_fraction")
+    if fraction is None:
+        if thread_length is not None:
+            raise ValueError(f"{size} uses the threaded length specified in the dimension recipe")
+        threaded = positive_mm(row["thread_length_mm"][f"{length:g}"], "Nominal threaded length")
+    else:
+        minimum = round(length * positive_number(fraction, "Minimum thread length fraction"), 9)
+        threaded = minimum if thread_length is None else thread_length
+        if not minimum <= threaded < length:
+            raise ValueError(f"Thread length must be at least {minimum:g} mm and shorter than {length:g} mm")
     point = positive_mm(row["point_length_mm"], "CAD point length")
     height = positive_mm(row["head_height_mm"], "Head height")
     if not root < crest or not root <= shank <= crest or not point < threaded < length:
@@ -2710,9 +2719,11 @@ def wood_screw(dimensions, size, length, standard):
         form = "90-degree flat countersunk head with hexalobular drive"
     if start <= plain_start + overlap:
         raise ValueError("The shank must extend past the head before the thread starts")
-    plain = f"cyl({shank}, {start - plain_start + overlap}, segs=64, z0={plain_start})"
+    # Keep the joins inside the end facets of the thread, away from the adjacent ring of vertices.
+    thread_overlap = min(overlap, pitch / 16)
+    plain = f"cyl({shank}, {start - plain_start + thread_overlap}, segs=64, z0={plain_start})"
     thread = f"thread({root}, {crest}, {pitch}, {turns}, segs=64) | move(0,0,{start})"
-    tip = f"revolve({[(root, tip_start - overlap), (root, tip_start), (0, length)]}, segs=64)"
+    tip = f"revolve({[(root, tip_start - thread_overlap), (root, tip_start), (0, length)]}, segs=64)"
     script = f'units("mm")\ncomponent = {head} | union({plain}) | union({thread}) | union({tip}){recess}\n'
     result.update(length_mm=length, head_height_mm=height, shank_diameter_mm=2 * shank,
                   root_diameter_mm=2 * root, pitch_mm=pitch, threaded_length_mm=threaded,
@@ -5126,6 +5137,8 @@ def main():
                                    help="Distance from the working bore to the screw tip")
         if name == "nail":
             component.add_argument("--head-diameter-mm", type=float, help="Head diameter option from the drawing")
+        if name == "wood-screw":
+            component.add_argument("--thread-length-mm", type=float, help="Partial thread length when the recipe permits it")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -5348,6 +5361,9 @@ def main():
             elif args.command == "nail":
                 script, result = nail(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                       standard, head_diameter=args.head_diameter_mm)
+            elif args.command == "wood-screw":
+                script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                            standard, thread_length=args.thread_length_mm)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
@@ -5379,8 +5395,6 @@ def main():
                     build = timber_section
                 elif args.command == "staple":
                     build = staple
-                elif args.command == "wood-screw":
-                    build = wood_screw
                 elif args.command in HEADED_COMMANDS:
                     build = headed_fastener
                 else:
