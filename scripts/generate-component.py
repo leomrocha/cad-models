@@ -156,6 +156,7 @@ BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
 DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
+C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -3392,12 +3393,7 @@ def filleted_outline(vertices, radii):
     return profile
 
 
-def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None):
-    row, result = sourced_row(dimensions, DIN_RAIL_SERIES, size)
-    length = positive_mm(length, "Rail cut length")
-    maximum = positive_mm(dimensions["maximum_stock_length_mm"], "Maximum stock length")
-    if length > maximum:
-        raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
+def top_hat_rail_outline(row):
     flange, height = row["width_mm"] / 2, row["height_mm"]
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
     inner_bend = row["inside_bend_radius_mm"]
@@ -3418,14 +3414,55 @@ def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None
     ]
     radii = [0, outer_bend, inner_bend, inner_bend, outer_bend, 0, 0, *bevel_radii,
              inner_bend, outer_bend, outer_bend, inner_bend, *bevel_radii, 0]
-    outline = filleted_outline(profile, radii)
+    return filleted_outline(profile, radii), dict(
+        body_width_mm=2 * body, inside_bend_radius_mm=inner_bend, outside_bend_radius_mm=outer_bend,
+        lip_tip_thickness_mm=row["lip_tip_thickness_mm"], lip_taper_angle_deg=row["lip_taper_angle_deg"],
+    )
+
+
+def c_section_rail_outline(row):
+    half_width = row["width_mm"] / 2
+    half_opening = row["opening_mm"] / 2
+    height, wall = row["height_mm"], row["wall_mm"]
+    inner, outer = row["inside_bend_radius_mm"], row["inside_bend_radius_mm"] + wall
+    return_depth = row["return_depth_mm"]
+    if return_depth is None:
+        tips = [(half_opening, height), (half_opening, height - wall)]
+        tip_radii = [0, 0]
+    else:
+        tips = [(half_opening, height), (half_opening, height - return_depth),
+                (half_opening + wall, height - return_depth), (half_opening + wall, height - wall)]
+        tip_radii = [outer, 0, 0, inner]
+    side = [(half_width, 0), (half_width, height), *tips,
+            (half_width - wall, height - wall), (half_width - wall, wall)]
+    side_radii = [outer, outer, *tip_radii, inner, inner]
+    outline = filleted_outline(side + [(-x, y) for x, y in reversed(side)], side_radii + side_radii[::-1])
+    return outline, dict(opening_mm=2 * half_opening, inside_bend_radius_mm=inner,
+                         outside_bend_radius_mm=outer, return_depth_mm=return_depth)
+
+
+def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None):
+    standard = dimensions["standard"]
+    row, result = sourced_row(dimensions, standard, size)
+    length = positive_mm(length, "Rail cut length")
+    maximum = positive_mm(dimensions.get("maximum_stock_length_mm", dimensions.get("maximum_cut_length_mm")),
+                          "Maximum cut length")
+    if length > maximum:
+        raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
+    width, height, wall = row["width_mm"], row["height_mm"], row["wall_mm"]
+    if standard == C_SECTION_RAIL_SERIES:
+        outline, section = c_section_rail_outline(row)
+        representation = "Steel C-section mounting rail with rounded bends"
+    else:
+        outline, section = top_hat_rail_outline(row)
+        representation = "Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots"
     script = f'extrude2d({outline}, 0, {length})'
     centers = []
     if slot_pattern is None:
         if first_slot_center is not None:
             raise ValueError("A first slot centre requires a slot pattern")
     else:
-        if slot_pattern not in row["slots"]:
+        if slot_pattern not in row.get("slots", {}):
             raise ValueError(f"{size} has no {slot_pattern} mounting slot pattern")
         slot = row["slots"][slot_pattern]
         slot_length, slot_width, pitch = slot["length_mm"], slot["width_mm"], slot["pitch_mm"]
@@ -3447,12 +3484,10 @@ def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None
             slot_source_url=slot["source_url"],
         )
     result.update(
-        length_mm=length, width_mm=2 * flange, height_mm=height, body_width_mm=2 * body, wall_mm=wall,
-        inside_bend_radius_mm=inner_bend, outside_bend_radius_mm=outer_bend,
-        lip_tip_thickness_mm=row["lip_tip_thickness_mm"], lip_taper_angle_deg=row["lip_taper_angle_deg"],
+        length_mm=length, width_mm=width, height_mm=height, wall_mm=wall, **section,
         slot_pattern=slot_pattern, slot_centers_mm=centers,
         datum="Rail along Z with its first cut face at Z = 0 mm and mounting underside at Y = 0 mm",
-        representation="Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots",
+        representation=representation,
     )
     return f'units("mm")\ncomponent = {script}\n', result
 
@@ -6790,7 +6825,7 @@ def main():
         "clt-panel": (CLT_PANEL_SERIES,),
         "lvl-panel": (LVL_PANEL_SERIES,),
         "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
-        "din-rail": (DIN_RAIL_SERIES,),
+        "din-rail": (DIN_RAIL_SERIES, C_SECTION_RAIL_SERIES),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7086,6 +7121,13 @@ def main():
                 result.update(
                     maximum_stock_length_mm=dimensions["maximum_stock_length_mm"],
                     sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "wall_mm", "slots")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == C_SECTION_RAIL_SERIES:
+                result.update(
+                    maximum_cut_length_mm=dimensions["maximum_cut_length_mm"],
+                    sizes={size: {name: row[name] for name in
+                                  ("width_mm", "height_mm", "wall_mm", "opening_mm", "return_depth_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == FLAT_GASKET_SERIES:

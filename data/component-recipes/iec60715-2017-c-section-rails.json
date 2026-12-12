@@ -1,0 +1,47 @@
+{
+  "standard": "IEC 60715:2017 C-section steel mounting rails",
+  "standard_url": "https://webstore.iec.ch/en/publication/29026",
+  "maximum_cut_length_mm": 2000,
+  "sizes": {
+    "C 20": {
+      "width_mm": 20,
+      "height_mm": 10,
+      "opening_mm": 11,
+      "wall_mm": 1,
+      "inside_bend_radius_mm": 1,
+      "return_depth_mm": null,
+      "source": "IEC 60715:2017 Annex A.5 Figure A.7 and Table A.1. The model selects the maximum listed inside bend radius.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_210683.png"
+    },
+    "C 30": {
+      "width_mm": 30,
+      "height_mm": 15,
+      "opening_mm": 16,
+      "wall_mm": 1.5,
+      "inside_bend_radius_mm": 1.5,
+      "return_depth_mm": null,
+      "source": "IEC 60715:2017 Annex A.5 Figure A.7 and Table A.1. The model selects the maximum listed inside bend radius.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_210683.png"
+    },
+    "C 40": {
+      "width_mm": 40,
+      "height_mm": 22.5,
+      "opening_mm": 18,
+      "wall_mm": 2,
+      "inside_bend_radius_mm": 2,
+      "return_depth_mm": 5.5,
+      "source": "IEC 60715:2017 Annex A.5 Figure A.7 and Table A.1. The model selects the maximum listed inside bend radius.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_210683.png"
+    },
+    "C 50": {
+      "width_mm": 50,
+      "height_mm": 30,
+      "opening_mm": 22,
+      "wall_mm": 3,
+      "inside_bend_radius_mm": 3,
+      "return_depth_mm": 7,
+      "source": "IEC 60715:2017 Annex A.5 Figure A.7 and Table A.1. The model selects the maximum listed inside bend radius.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_210683.png"
+    }
+  }
+}
