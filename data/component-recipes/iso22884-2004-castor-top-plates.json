@@ -1,0 +1,98 @@
+{
+  "standard": "ISO 22884:2004 castor top plates",
+  "standard_url": "https://www.iso.org/standard/36543.html",
+  "clearance_standard_url": "https://www.iso.org/standard/4183.html",
+  "clearance_source_url": "https://cdn.standards.iteh.ai/samples/8249/1499a931691544b1935937354a5b8a41/SIST-EN-20273-1996.pdf#page=8",
+  "clearance_medium_mm": {
+    "6": 6.6,
+    "8": 9,
+    "10": 11,
+    "12": 13.5,
+    "14": 15.5,
+    "16": 17.5,
+    "20": 22
+  },
+  "sizes": {
+    "R51": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        160,
+        120
+      ],
+      "bolt_pitch_mm": [
+        105,
+        80
+      ],
+      "fixing_bolt_diameters_mm": [
+        10,
+        12
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": null,
+      "source": "ISO 22884:2004 Figure 1 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=6"
+    },
+    "R52": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        180,
+        160
+      ],
+      "bolt_pitch_mm": [
+        140,
+        105
+      ],
+      "fixing_bolt_diameters_mm": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": null,
+      "source": "ISO 22884:2004 Figure 1 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=6"
+    },
+    "R53": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        230,
+        180
+      ],
+      "bolt_pitch_mm": [
+        160,
+        120
+      ],
+      "fixing_bolt_diameters_mm": [
+        12,
+        14,
+        16,
+        20
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": null,
+      "source": "ISO 22884:2004 Figure 1 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=6"
+    },
+    "R54": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        270,
+        230
+      ],
+      "bolt_pitch_mm": [
+        210,
+        160
+      ],
+      "fixing_bolt_diameters_mm": [
+        14,
+        16,
+        20
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": null,
+      "source": "ISO 22884:2004 Figure 1 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36543/3cff9d0f352c4b4fa768cc76b83f3ed4/ISO-22884-2004.pdf#page=6"
+    }
+  }
+}

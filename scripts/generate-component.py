@@ -56,6 +56,7 @@ IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pul
 SPUR_GEAR_STANDARD = "ISO 53:1998 and ISO 54:1996 external spur gears"
 STRAIGHT_GEAR_RACK_STANDARD = "ISO 53:1998 and ISO 54:1996 straight gear racks"
 CASTOR_PLATE_STANDARD = "ISO 22883:2004 castor top plates"
+HIGHER_SPEED_CASTOR_PLATE_STANDARD = "ISO 22884:2004 castor top plates"
 CASTOR_STEM_STANDARD = "ISO 22883:2004 solid castor stems"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
@@ -2915,11 +2916,16 @@ def castor_plate_outline(dimensions, row, size, bolt, slot_span, corner_radius):
 
 
 def castor_top_plate(dimensions, size, thickness, bolt=None, wheel=None, slot_span=0, corner_radius=0):
-    row, result = sourced_row(dimensions, CASTOR_PLATE_STANDARD, size)
+    standard = dimensions["standard"]
+    if standard not in (CASTOR_PLATE_STANDARD,HIGHER_SPEED_CASTOR_PLATE_STANDARD):
+        raise ValueError(f"Expected dimension data for {CASTOR_PLATE_STANDARD} or {HIGHER_SPEED_CASTOR_PLATE_STANDARD}")
+    row, result = sourced_row(dimensions, standard, size)
     thickness = positive_mm(thickness,"Top plate thickness")
     wheels = row["compatible_wheel_diameters_mm"]
-    if wheel is not None and wheel not in wheels:
-        raise ValueError(f"{size} permits wheel diameters of {', '.join(map(str,wheels))} mm")
+    if wheel is not None:
+        wheel = positive_mm(wheel,"Wheel diameter")
+        if wheels is not None and wheel not in wheels:
+            raise ValueError(f"{size} permits wheel diameters of {', '.join(map(str,wheels))} mm")
     outline,holes,axes,bolt,clearance = castor_plate_outline(dimensions,row,size,bolt,slot_span,corner_radius)
     result.update(
         plate_class=size, plate_shape=row["shape"], nominal_outer_dimensions_mm=row["outer_dimensions_mm"],
@@ -9066,7 +9072,7 @@ def main():
         "imperial-timing-pulley": (IMPERIAL_TIMING_PULLEY_STANDARD,),
         "spur-gear": (SPUR_GEAR_STANDARD,),
         "straight-gear-rack": (STRAIGHT_GEAR_RACK_STANDARD,),
-        "castor-top-plate": (CASTOR_PLATE_STANDARD,),
+        "castor-top-plate": (CASTOR_PLATE_STANDARD,HIGHER_SPEED_CASTOR_PLATE_STANDARD),
         "castor-solid-stem": (CASTOR_STEM_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
@@ -9221,7 +9227,7 @@ def main():
         if name == "castor-top-plate":
             component.add_argument("--thickness-mm", type=float, required=True)
             component.add_argument("--bolt-mm", type=float, help="Nominal fixing bolt diameter")
-            component.add_argument("--wheel-mm", type=float, help="Compatible wheel diameter for the selected plate")
+            component.add_argument("--wheel-mm", type=float, help="Wheel diameter, checked against the selected class where specified")
             component.add_argument("--slot-span-mm", type=float, default=0, help="Distance between slot end centres")
             component.add_argument("--corner-radius-mm", type=float, default=0)
         if name == "castor-solid-stem":
@@ -9596,7 +9602,7 @@ def main():
                                                           "dedendum_coefficient",radius_field)}
                     for size,row in dimensions["sizes"].items()
                 }
-            if dimensions["standard"] == CASTOR_PLATE_STANDARD:
+            if dimensions["standard"] in (CASTOR_PLATE_STANDARD,HIGHER_SPEED_CASTOR_PLATE_STANDARD):
                 result["sizes"] = {
                     size: {field: row[field] for field in ("outer_dimensions_mm","bolt_pitch_mm","fixing_bolt_diameters_mm",
                                                           "slotted_minimum_span_mm","compatible_wheel_diameters_mm")}
