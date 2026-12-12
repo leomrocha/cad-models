@@ -154,6 +154,7 @@ ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
+WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -2593,6 +2594,55 @@ def butt_weld_cap(dimensions, size, wall, length=None):
         representation="Nominal end cap with a 2:1 ellipsoidal inner head and a normal wall offset",
     )
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def fabric_bar_positions(dimension, pitch, overhangs, radius, label):
+    start, end = [positive_mm(overhang, f"{label} end overhang") for overhang in overhangs]
+    span_count = (dimension - start - end) / pitch
+    spans = round(span_count)
+    if min(start, end) < radius or spans < 1 or not math.isclose(span_count, spans, rel_tol=0, abs_tol=1e-8):
+        raise ValueError(f"{label} overhangs must clear the bars and leave one or more full pitches")
+    return [start + index * pitch for index in range(spans + 1)]
+
+
+def welded_fabric(dimensions, size, length=None, width=None, longitudinal_overhangs=None, transverse_overhangs=None):
+    row, result = sourced_row(dimensions, WELDED_FABRIC_SERIES, size)
+    stock_length, stock_width = dimensions["stock_length_mm"], dimensions["stock_width_mm"]
+    length = stock_length if length is None else positive_mm(length, "Fabric cut length")
+    width = stock_width if width is None else positive_mm(width, "Fabric cut width")
+    if length > stock_length or width > stock_width:
+        raise ValueError(f"{size} permits cut sizes up to {stock_length:g} × {stock_width:g} mm")
+    longitudinal_radius = positive_mm(row["longitudinal_diameter_mm"], "Longitudinal diameter") / 2
+    transverse_radius = positive_mm(row["transverse_diameter_mm"], "Transverse diameter") / 2
+    longitudinal_pitch = positive_mm(row["longitudinal_pitch_mm"], "Longitudinal bar pitch")
+    transverse_pitch = positive_mm(row["transverse_pitch_mm"], "Transverse bar pitch")
+    longitudinal_overhangs = row["longitudinal_overhangs_mm"] if longitudinal_overhangs is None else longitudinal_overhangs
+    transverse_overhangs = row["transverse_overhangs_mm"] if transverse_overhangs is None else transverse_overhangs
+    longitudinal_positions = fabric_bar_positions(width, longitudinal_pitch, transverse_overhangs,
+                                                  longitudinal_radius, "Transverse")
+    transverse_positions = fabric_bar_positions(length, transverse_pitch, longitudinal_overhangs,
+                                                transverse_radius, "Longitudinal")
+    script = ['units("mm")\n']
+    for index, y in enumerate(longitudinal_positions, 1):
+        script.append(f"longitudinal_{index:02d} = cyl({longitudinal_radius}, {length}, segs=32, z0=0)"
+                      f" | rot(0,90,0) | move(0,{y},{longitudinal_radius})\n")
+    transverse_height = 2 * longitudinal_radius + transverse_radius
+    for index, x in enumerate(transverse_positions, 1):
+        script.append(f"transverse_{index:02d} = cyl({transverse_radius}, {width}, segs=32, z0=0)"
+                      f" | rot(-90,0,0) | move({x},0,{transverse_height})\n")
+    result.update(
+        fabric_class=row["fabric_class"], generally_special_order=row["generally_special_order"],
+        length_mm=length, width_mm=width, thickness_mm=2 * (longitudinal_radius + transverse_radius),
+        longitudinal_diameter_mm=2 * longitudinal_radius, transverse_diameter_mm=2 * transverse_radius,
+        longitudinal_pitch_mm=longitudinal_pitch, transverse_pitch_mm=transverse_pitch,
+        longitudinal_overhangs_mm=longitudinal_overhangs, transverse_overhangs_mm=transverse_overhangs,
+        longitudinal_bar_count=len(longitudinal_positions), transverse_bar_count=len(transverse_positions),
+        nominal_longitudinal_area_mm2_per_m=row["nominal_longitudinal_area_mm2_per_m"],
+        nominal_transverse_area_mm2_per_m=row["nominal_transverse_area_mm2_per_m"],
+        datum="X along the longitudinal wires, Y along the transverse wires, underside at Z = 0 mm",
+        representation="Welded fabric layout with separate smooth bars tangent at the nominal weld positions",
+    )
+    return "".join(script), result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6673,6 +6723,7 @@ def main():
         "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD, LVL_STANDARD),
         "clt-panel": (CLT_PANEL_SERIES,),
         "lvl-panel": (LVL_PANEL_SERIES,),
+        "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -6836,6 +6887,11 @@ def main():
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
             component.add_argument("--layered", action="store_true", help="Export each physical ply as a separate solid")
+        if name == "welded-reinforcement-fabric":
+            component.add_argument("--length-mm", type=float, help="Defaults to the stock sheet length")
+            component.add_argument("--width-mm", type=float, help="Defaults to the stock sheet width")
+            component.add_argument("--longitudinal-overhangs-mm", type=float, nargs=2, metavar=("X_START", "X_END"))
+            component.add_argument("--transverse-overhangs-mm", type=float, nargs=2, metavar=("Y_START", "Y_END"))
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6948,6 +7004,13 @@ def main():
                         for size, row in dimensions["sizes"].items()
                     },
                 )
+            if dimensions["standard"] == WELDED_FABRIC_SERIES:
+                result.update(stock_length_mm=dimensions["stock_length_mm"], stock_width_mm=dimensions["stock_width_mm"],
+                              sizes={
+                                  size: {field: row[field] for field in ("longitudinal_diameter_mm", "longitudinal_pitch_mm",
+                                                                         "transverse_diameter_mm", "transverse_pitch_mm")}
+                                  for size, row in dimensions["sizes"].items()
+                              })
             if dimensions["standard"] == FLAT_GASKET_SERIES:
                 result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
@@ -7075,6 +7138,9 @@ def main():
                 script, result = clt_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
             elif args.command == "lvl-panel":
                 script, result = lvl_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
+            elif args.command == "welded-reinforcement-fabric":
+                script, result = welded_fabric(dimensions, args.size, args.length_mm, args.width_mm,
+                                               args.longitudinal_overhangs_mm, args.transverse_overhangs_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

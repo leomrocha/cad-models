@@ -1,0 +1,338 @@
+{
+  "standard": "BS 4483:2025 CARES preferred stock fabric",
+  "standard_url": "https://knowledge.bsigroup.com/products/steel-fabric-for-the-reinforcement-of-concrete-specification-1",
+  "stock_length_mm": 4800,
+  "stock_width_mm": 2400,
+  "sizes": {
+    "A393": {
+      "fabric_class": "Square mesh",
+      "longitudinal_diameter_mm": 10.0,
+      "longitudinal_pitch_mm": 200,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 12,
+      "transverse_diameter_mm": 10.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 393.0,
+      "nominal_transverse_area_mm2_per_m": 393.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "A252": {
+      "fabric_class": "Square mesh",
+      "longitudinal_diameter_mm": 8.0,
+      "longitudinal_pitch_mm": 200,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 12,
+      "transverse_diameter_mm": 8.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 252.0,
+      "nominal_transverse_area_mm2_per_m": 252.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "A193": {
+      "fabric_class": "Square mesh",
+      "longitudinal_diameter_mm": 7.0,
+      "longitudinal_pitch_mm": 200,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 12,
+      "transverse_diameter_mm": 7.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 193.0,
+      "nominal_transverse_area_mm2_per_m": 193.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "A142": {
+      "fabric_class": "Square mesh",
+      "longitudinal_diameter_mm": 6.0,
+      "longitudinal_pitch_mm": 200,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 12,
+      "transverse_diameter_mm": 6.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 142.0,
+      "nominal_transverse_area_mm2_per_m": 142.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "B1131": {
+      "fabric_class": "Structural mesh",
+      "longitudinal_diameter_mm": 12.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 8.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 1131.0,
+      "nominal_transverse_area_mm2_per_m": 252.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "B785": {
+      "fabric_class": "Structural mesh",
+      "longitudinal_diameter_mm": 10.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 8.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 785.0,
+      "nominal_transverse_area_mm2_per_m": 252.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "B503": {
+      "fabric_class": "Structural mesh",
+      "longitudinal_diameter_mm": 8.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 8.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 503.0,
+      "nominal_transverse_area_mm2_per_m": 252.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "B385": {
+      "fabric_class": "Structural mesh",
+      "longitudinal_diameter_mm": 7.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 7.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 385.0,
+      "nominal_transverse_area_mm2_per_m": 193.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "B283": {
+      "fabric_class": "Structural mesh",
+      "longitudinal_diameter_mm": 6.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        100,
+        100
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 7.0,
+      "transverse_pitch_mm": 200,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 24,
+      "nominal_longitudinal_area_mm2_per_m": 283.0,
+      "nominal_transverse_area_mm2_per_m": 193.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "C785": {
+      "fabric_class": "Long mesh",
+      "longitudinal_diameter_mm": 10.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        200,
+        200
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 6.0,
+      "transverse_pitch_mm": 400,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 12,
+      "nominal_longitudinal_area_mm2_per_m": 785.0,
+      "nominal_transverse_area_mm2_per_m": 70.8,
+      "generally_special_order": true,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "C636": {
+      "fabric_class": "Long mesh",
+      "longitudinal_diameter_mm": 9.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        200,
+        200
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 6.0,
+      "transverse_pitch_mm": 400,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 12,
+      "nominal_longitudinal_area_mm2_per_m": 636.0,
+      "nominal_transverse_area_mm2_per_m": 70.8,
+      "generally_special_order": true,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "C503": {
+      "fabric_class": "Long mesh",
+      "longitudinal_diameter_mm": 8.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        200,
+        200
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 5.0,
+      "transverse_pitch_mm": 400,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 12,
+      "nominal_longitudinal_area_mm2_per_m": 503.0,
+      "nominal_transverse_area_mm2_per_m": 49.0,
+      "generally_special_order": true,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "C385": {
+      "fabric_class": "Long mesh",
+      "longitudinal_diameter_mm": 7.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        200,
+        200
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 5.0,
+      "transverse_pitch_mm": 400,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 12,
+      "nominal_longitudinal_area_mm2_per_m": 385.0,
+      "nominal_transverse_area_mm2_per_m": 49.0,
+      "generally_special_order": true,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "C283": {
+      "fabric_class": "Long mesh",
+      "longitudinal_diameter_mm": 6.0,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        200,
+        200
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 5.0,
+      "transverse_pitch_mm": 400,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 12,
+      "nominal_longitudinal_area_mm2_per_m": 283.0,
+      "nominal_transverse_area_mm2_per_m": 49.0,
+      "generally_special_order": true,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    },
+    "D49": {
+      "fabric_class": "Wrapping mesh",
+      "longitudinal_diameter_mm": 2.5,
+      "longitudinal_pitch_mm": 100,
+      "longitudinal_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_longitudinal_bar_count": 24,
+      "transverse_diameter_mm": 2.5,
+      "transverse_pitch_mm": 100,
+      "transverse_overhangs_mm": [
+        50,
+        50
+      ],
+      "stock_transverse_bar_count": 48,
+      "nominal_longitudinal_area_mm2_per_m": 49.0,
+      "nominal_transverse_area_mm2_per_m": 49.0,
+      "generally_special_order": false,
+      "source": "CARES Welded reinforcement fabric Part 7, Figure 1 and Table 1 citing BS 4483:2025.",
+      "source_url": "https://www.carescertification.com/content/HtmlContent/8f1c1746-f707-4485-882f-b6ffd23de879/fdbcfe35-7065-4ef6-ad61-dc2863c48504/Part%207%20%E2%80%93%20Welded%20reinforcement%20fabric%28mesh%29.pdf#page=3"
+    }
+  }
+}
