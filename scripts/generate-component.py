@@ -43,6 +43,7 @@ DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
 O_RING_STANDARD = "ISO 3601-1:2012"
 RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
+V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -1917,6 +1918,57 @@ def roller_chain_sprocket(dimensions, size, teeth, bore, tip_diameter=None):
                   tooth_side_radius_mm=pitch, datum="Sprocket axis along Z, centered at Z = 0 mm",
                   representation="Type A roller-chain sprocket with ISO 606 minimum tooth gap and nominal tooth-side relief")
     return mesh, result
+
+
+def v_belt_pulley(dimensions, size, diameter, grooves, bore, face_margin=None):
+    row, result = sourced_row(dimensions, V_BELT_PULLEY_STANDARD, size)
+    if diameter not in row["datum_diameters_mm"]:
+        raise ValueError(f"{size} requires a preferred datum diameter from the recipe")
+    if not 1 <= grooves <= 64:
+        raise ValueError("Choose 1 to 64 grooves")
+    datum_width = positive_mm(row["datum_width_mm"], "Groove datum width")
+    rim = positive_mm(row["rim_above_datum_mm"], "Rim above datum")
+    depth = positive_mm(row["groove_below_datum_mm"], "Groove depth below datum")
+    spacing = positive_mm(row["groove_spacing_mm"], "Groove centre spacing")
+    minimum_margin = positive_mm(row["min_face_margin_mm"], "Minimum face margin")
+    margin = minimum_margin if face_margin is None else positive_mm(face_margin, "Face margin")
+    if margin < minimum_margin:
+        raise ValueError(f"{size} requires a face margin of at least {minimum_margin:g} mm")
+    small_angle, large_angle = row["angles_deg"]
+    angle = small_angle if diameter <= row["angle_transition_diameter_mm"] else large_angle
+    slope = math.tan(math.radians(angle / 2))
+    mouth_half = datum_width / 2 + slope * rim
+    root_half = datum_width / 2 - slope * depth
+    outer = diameter / 2 + rim
+    root = diameter / 2 - depth
+    if not math.isfinite(bore) or not 0 <= bore / 2 < root:
+        raise ValueError(f"Bore diameter must be nonnegative and below the {2 * root:g} mm groove root diameter")
+    if not 0 < root_half < mouth_half < min(margin, spacing / 2):
+        raise ValueError("The grooves must leave material at the sides and between successive grooves")
+    face_width = 2 * margin + (grooves - 1) * spacing
+    end = face_width / 2
+    profile = [(bore / 2, -end), (outer, -end)]
+    for i in range(grooves):
+        z = (i - (grooves - 1) / 2) * spacing
+        profile.extend([(outer, z - mouth_half), (root, z - root_half),
+                        (root, z + root_half), (outer, z + mouth_half)])
+    profile += [(outer, end), (bore / 2, end)]
+    if bore:
+        profile.append(profile[0])
+    result.update(
+        datum_diameter_mm=diameter, datum_diameter_tolerance_percent=.8, groove_datum_width_mm=datum_width,
+        groove_angle_deg=angle, groove_angle_tolerance_deg=.5, groove_count=grooves,
+        groove_spacing_mm=spacing, groove_spacing_tolerance_mm=row["groove_spacing_tolerance_mm"],
+        total_spacing_tolerance_mm=row["total_spacing_tolerance_mm"],
+        between_groove_diameter_max_mm=row["between_groove_diameter_max_mm"],
+        rim_above_datum_mm=rim, groove_below_datum_mm=depth, groove_depth_mm=rim + depth,
+        groove_mouth_width_mm=2 * mouth_half, groove_root_width_mm=2 * root_half,
+        face_margin_mm=margin, overall_width_mm=face_width, outside_diameter_mm=2 * outer,
+        root_diameter_mm=2 * root, bore_mm=bore,
+        datum="Pulley axis along Z, centered at Z = 0 mm",
+        representation="Solid V-groove pulley with nominal flanks, flat groove roots and a plain or blank bore",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -5944,6 +5996,7 @@ def main():
         "radial-shaft-seal": (RADIAL_SHAFT_SEAL_SERIES,),
         "roller-chain": (ROLLER_CHAIN_SERIES,),
         "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,),
+        "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6021,6 +6074,11 @@ def main():
             component.add_argument("--teeth", type=int, required=True)
             component.add_argument("--bore-mm", type=float, required=True, help="Finished bore diameter; use zero for an unbored blank")
             component.add_argument("--tip-diameter-mm", type=float, help="Optional tip diameter within the ISO 606 limits")
+        if name == "v-belt-pulley":
+            component.add_argument("--datum-diameter-mm", type=float, required=True)
+            component.add_argument("--grooves", type=int, required=True)
+            component.add_argument("--bore-mm", type=float, required=True, help="Use zero for an unbored blank")
+            component.add_argument("--face-margin-mm", type=float, help="Groove centre to end face, defaults to the standard minimum")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6086,7 +6144,7 @@ def main():
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
-                                                   "grades", "thread_classes")
+                                                   "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6202,6 +6260,9 @@ def main():
                 obj_mesh, result = roller_chain_sprocket(dimensions, args.size, args.teeth,
                                                         args.bore_mm, args.tip_diameter_mm)
                 script = None
+            elif args.command == "v-belt-pulley":
+                script, result = v_belt_pulley(dimensions, args.size, args.datum_diameter_mm,
+                                               args.grooves, args.bore_mm, args.face_margin_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
