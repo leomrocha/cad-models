@@ -1,0 +1,410 @@
+{
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-9-factory-made-wrought-buttwelding-fittings",
+  "weld_end_standard": "ASME B16.25-2022",
+  "weld_end_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-25-buttwelding-ends",
+  "weld_end_figures_url": "https://www.talholland.nl/wp-content/uploads/2022/05/04_B16.25.pdf#page=3",
+  "standard": "ASME B16.9-2024 Table 6.1-9 lap joint stub ends",
+  "tolerance_source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=39",
+  "pipe_od_source_url": "https://webstore.ansi.org/standards/asme/ASMEB36102022",
+  "sizes": {
+    "1/2": {
+      "outside_diameter_at_bevel_mm": 21.336,
+      "barrel_outside_diameter_range_mm": [
+        20.5,
+        22.8
+      ],
+      "length_by_pattern_mm": {
+        "short": 51.0,
+        "long": 76.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 35.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 3.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "3/4": {
+      "outside_diameter_at_bevel_mm": 26.67,
+      "barrel_outside_diameter_range_mm": [
+        25.9,
+        28.1
+      ],
+      "length_by_pattern_mm": {
+        "short": 51.0,
+        "long": 76.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 43.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 3.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "1": {
+      "outside_diameter_at_bevel_mm": 33.401,
+      "barrel_outside_diameter_range_mm": [
+        32.6,
+        35.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 51.0,
+        "long": 102.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 51.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 3.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "1-1/4": {
+      "outside_diameter_at_bevel_mm": 42.164,
+      "barrel_outside_diameter_range_mm": [
+        41.4,
+        43.6
+      ],
+      "length_by_pattern_mm": {
+        "short": 51.0,
+        "long": 102.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 64.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 5.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "1-1/2": {
+      "outside_diameter_at_bevel_mm": 48.26,
+      "barrel_outside_diameter_range_mm": [
+        47.5,
+        49.9
+      ],
+      "length_by_pattern_mm": {
+        "short": 51.0,
+        "long": 102.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 73.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 6.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "2": {
+      "outside_diameter_at_bevel_mm": 60.325,
+      "barrel_outside_diameter_range_mm": [
+        59.5,
+        62.4
+      ],
+      "length_by_pattern_mm": {
+        "short": 64.0,
+        "long": 152.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 92.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 8.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "2-1/2": {
+      "outside_diameter_at_bevel_mm": 73.025,
+      "barrel_outside_diameter_range_mm": [
+        72.2,
+        75.3
+      ],
+      "length_by_pattern_mm": {
+        "short": 64.0,
+        "long": 152.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 105.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 8.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "3": {
+      "outside_diameter_at_bevel_mm": 88.9,
+      "barrel_outside_diameter_range_mm": [
+        88.1,
+        91.3
+      ],
+      "length_by_pattern_mm": {
+        "short": 64.0,
+        "long": 152.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 127.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 10.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "3-1/2": {
+      "outside_diameter_at_bevel_mm": 101.6,
+      "barrel_outside_diameter_range_mm": [
+        100.8,
+        104.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 76.0,
+        "long": 152.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 140.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 10.0,
+      "fillet_radius_negative_tolerance_mm": 1,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "4": {
+      "outside_diameter_at_bevel_mm": 114.3,
+      "barrel_outside_diameter_range_mm": [
+        113.5,
+        116.7
+      ],
+      "length_by_pattern_mm": {
+        "short": 76.0,
+        "long": 152.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 157.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 11.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "5": {
+      "outside_diameter_at_bevel_mm": 141.3002,
+      "barrel_outside_diameter_range_mm": [
+        140.5,
+        144.3
+      ],
+      "length_by_pattern_mm": {
+        "short": 76.0,
+        "long": 203.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 186.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 11.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "6": {
+      "outside_diameter_at_bevel_mm": 168.275,
+      "barrel_outside_diameter_range_mm": [
+        167.5,
+        171.3
+      ],
+      "length_by_pattern_mm": {
+        "short": 89.0,
+        "long": 203.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 216.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "8": {
+      "outside_diameter_at_bevel_mm": 219.075,
+      "barrel_outside_diameter_range_mm": [
+        218.3,
+        222.1
+      ],
+      "length_by_pattern_mm": {
+        "short": 102.0,
+        "long": 203.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 270.0,
+      "lap_diameter_negative_tolerance_mm": 1,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 1.6,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "10": {
+      "outside_diameter_at_bevel_mm": 273.05,
+      "barrel_outside_diameter_range_mm": [
+        272.3,
+        277.2
+      ],
+      "length_by_pattern_mm": {
+        "short": 127.0,
+        "long": 254.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 324.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "12": {
+      "outside_diameter_at_bevel_mm": 323.85,
+      "barrel_outside_diameter_range_mm": [
+        323.1,
+        328.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 254.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 381.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "14": {
+      "outside_diameter_at_bevel_mm": 355.6,
+      "barrel_outside_diameter_range_mm": [
+        354.8,
+        359.9
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 413.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "16": {
+      "outside_diameter_at_bevel_mm": 406.4,
+      "barrel_outside_diameter_range_mm": [
+        405.6,
+        411.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 470.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "18": {
+      "outside_diameter_at_bevel_mm": 457.2,
+      "barrel_outside_diameter_range_mm": [
+        456.0,
+        462.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 533.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "20": {
+      "outside_diameter_at_bevel_mm": 508.0,
+      "barrel_outside_diameter_range_mm": [
+        507.0,
+        514.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 584.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "22": {
+      "outside_diameter_at_bevel_mm": 558.8,
+      "barrel_outside_diameter_range_mm": [
+        558.0,
+        565.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 641.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    },
+    "24": {
+      "outside_diameter_at_bevel_mm": 609.6,
+      "barrel_outside_diameter_range_mm": [
+        609.0,
+        616.0
+      ],
+      "length_by_pattern_mm": {
+        "short": 152.0,
+        "long": 305.0
+      },
+      "length_tolerance_mm": 2,
+      "lap_outside_diameter_mm": 692.0,
+      "lap_diameter_negative_tolerance_mm": 2,
+      "fillet_radius_mm": 13.0,
+      "fillet_radius_negative_tolerance_mm": 2,
+      "lap_thickness_positive_tolerance_mm": 3.2,
+      "source": "ASME B16.9-2024 Table 6.1-9 and Table 11.2-1 with the nominal pipe outside diameter from ASME B36.10-2022 Table 2-1",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=31"
+    }
+  }
+}

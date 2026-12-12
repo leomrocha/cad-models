@@ -83,6 +83,7 @@ STRAIGHT_CROSS_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Cross"
 REDUCING_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-8 Reducing Outlet Tee"
 BUTT_WELD_REDUCER_STANDARD = "ASME B16.9-2024 Table 6.1-11"
 BUTT_WELD_CAP_STANDARD = "ASME B16.9-2024 Table 6.1-10"
+LAP_JOINT_STUB_END_STANDARD = "ASME B16.9-2024 Table 6.1-9 lap joint stub ends"
 SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
 SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
@@ -3621,6 +3622,61 @@ def butt_weld_cap(dimensions, size, wall, length=None):
         representation="Nominal end cap with a 2:1 ellipsoidal inner head and a normal wall offset",
     )
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def lap_joint_stub_end(dimensions, size, pattern, wall, length=None, lap_thickness=None,
+                       lap_diameter=None, fillet_radius=None, weld_end="prepared"):
+    row, result = sourced_row(dimensions, LAP_JOINT_STUB_END_STANDARD, size)
+    if pattern not in row["length_by_pattern_mm"]:
+        raise ValueError(f"{size} permits the short or long stub-end pattern")
+    nominal_length = row["length_by_pattern_mm"][pattern]
+    length = nominal_length if length is None else positive_mm(length,"Agreed length")
+    if length < nominal_length:
+        raise ValueError(f"{size} {pattern} pattern length must be at least {nominal_length:g} mm")
+    wall = positive_mm(wall,"Pipe wall thickness")
+    barrel = row["outside_diameter_at_bevel_mm"]
+    outer = barrel/2
+    inner = outer-wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+    t = wall if lap_thickness is None else positive_mm(lap_thickness,"Lap thickness")
+    if t < wall:
+        raise ValueError("Lap thickness must be at least the nominal pipe wall thickness")
+    nominal_g = row["lap_outside_diameter_mm"]
+    nominal_r = row["fillet_radius_mm"]
+    g = nominal_g if lap_diameter is None else positive_mm(lap_diameter,"Lap diameter")
+    r = nominal_r if fillet_radius is None else positive_mm(fillet_radius,"Lap fillet radius")
+    if not 0 <= round(nominal_g-g,12) <= row["lap_diameter_negative_tolerance_mm"]:
+        raise ValueError(f"{size} lap diameter is outside its permitted tolerance")
+    if not 0 <= round(nominal_r-r,12) <= row["fillet_radius_negative_tolerance_mm"]:
+        raise ValueError(f"{size} lap fillet radius is outside its permitted tolerance")
+    if weld_end == "prepared":
+        end_outline, angles, root = weld_end_profile(inner,outer,wall)
+    elif weld_end == "square":
+        end_outline, angles, root = [(0,outer)],[],wall
+    else:
+        raise ValueError("Choose prepared or square stock at the weld end")
+    bevel_depth = end_outline[-1][0]
+    if not outer+r < g/2 or not t+r < length-bevel_depth:
+        raise ValueError("The lap shoulder must leave a flat bearing land and clear the weld end")
+    arc = [(outer+r*(1-math.sin(math.pi*i/32)),t+r*(1-math.cos(math.pi*i/32))) for i in range(17)]
+    profile = ([(inner,0),(g/2,0),(g/2,t)] + arc
+               + [(radius,length-depth) for depth,radius in reversed(end_outline)] + [(inner,length),(inner,0)])
+    result.update(
+        nps=size, pattern=pattern, length_mm=length, tabulated_length_mm=nominal_length,
+        agreed_length_increase_mm=length-nominal_length, length_tolerance_mm=row["length_tolerance_mm"],
+        outside_diameter_at_bevel_mm=barrel, barrel_outside_diameter_range_mm=row["barrel_outside_diameter_range_mm"],
+        wall_thickness_mm=wall, bore_mm=2*inner, lap_thickness_mm=t,
+        lap_thickness_positive_tolerance_mm=row["lap_thickness_positive_tolerance_mm"],
+        lap_outside_diameter_mm=g, lap_diameter_negative_tolerance_mm=row["lap_diameter_negative_tolerance_mm"],
+        lap_fillet_radius_mm=r, fillet_radius_negative_tolerance_mm=row["fillet_radius_negative_tolerance_mm"],
+        weld_end=weld_end, weld_end_angles_deg=angles, root_face_mm=root, weld_end_depth_mm=bevel_depth,
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        tolerance_source_url=dimensions["tolerance_source_url"],
+        datum="Stub axis along Z, gasket face at Z = 0 mm and the weld end at positive Z",
+        representation="Lap joint stub end with a flat gasket face and a rounded lap shoulder",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
 def socket_weld_end(row, size, socket_bore, socket_depth, socket_wall):
@@ -8726,6 +8782,7 @@ def main():
         "butt-weld-cross": (STRAIGHT_CROSS_STANDARD,),
         "butt-weld-reducer": (BUTT_WELD_REDUCER_STANDARD,),
         "butt-weld-cap": (BUTT_WELD_CAP_STANDARD,),
+        "lap-joint-stub-end": (LAP_JOINT_STUB_END_STANDARD,),
         "socket-weld-coupling": (SOCKET_WELD_COUPLING_STANDARD,),
         "socket-weld-cap": (SOCKET_WELD_CAP_STANDARD,),
         "socket-weld-elbow": (SOCKET_WELD_ELBOW_STANDARD,),
@@ -8896,6 +8953,14 @@ def main():
         if name == "butt-weld-cap":
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
             component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
+        if name == "lap-joint-stub-end":
+            component.add_argument("--pattern", choices=("short","long"), required=True)
+            component.add_argument("--wall-mm", type=float, required=True, help="Nominal pipe wall thickness")
+            component.add_argument("--length-mm", type=float, help="Agreed overall length at or above the pattern length")
+            component.add_argument("--lap-thickness-mm", type=float, help="Defaults to the selected pipe wall thickness")
+            component.add_argument("--lap-diameter-mm", type=float, help="Lap diameter within the table tolerance")
+            component.add_argument("--fillet-radius-mm", type=float, help="Lap fillet radius within the table tolerance")
+            component.add_argument("--weld-end", choices=("prepared","square"), default="prepared")
         if name in ("socket-weld-coupling", "socket-weld-cap", "socket-weld-elbow", "socket-weld-tee", "socket-weld-cross"):
             component.add_argument("--socket-bore-mm", type=float, help="Defaults to the socket bore tolerance midpoint")
             component.add_argument("--socket-depth-mm", type=float, help="Defaults to the minimum depth")
@@ -9148,6 +9213,12 @@ def main():
                                                           "bore_corner_radius_mm")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == LAP_JOINT_STUB_END_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("length_by_pattern_mm", "barrel_outside_diameter_range_mm",
+                                                          "lap_outside_diameter_mm", "fillet_radius_mm")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == OPEN_TIMING_BELT_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pitch_mm", "widths_mm",
@@ -9394,6 +9465,9 @@ def main():
                                                             args.small_wall_mm, args.alignment)
             elif args.command == "butt-weld-cap":
                 script, result = butt_weld_cap(dimensions, args.size, args.wall_mm, args.length_mm)
+            elif args.command == "lap-joint-stub-end":
+                script, result = lap_joint_stub_end(dimensions, args.size, args.pattern,args.wall_mm,args.length_mm,
+                                                    args.lap_thickness_mm,args.lap_diameter_mm,args.fillet_radius_mm,args.weld_end)
             elif args.command == "socket-weld-coupling":
                 script, result = socket_weld_coupling(
                     dimensions, args.size, args.form, args.socket_bore_mm, args.body_bore_mm,
