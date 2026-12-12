@@ -1530,3 +1530,9 @@ Sculta produced closed IFC balls for all 78 verified diameters. Readback checked
 Generate all 112 preferred diameter and length pairs from Table 2, across 11 diameters. Use the rounded-end form in Figure 2 and select hemispherical ends. Match each supported length to its diameter from the table. [ISO 3096:2018](https://www.iso.org/standard/67519.html), [ISO 3096 Figure 2 and Table 2](https://preview.sist.si/sist-preview/67519/8ef4abfef2164853b643007d89adb482/ISO-3096-2018.pdf#page=10)
 
 Sculta produced all 112 IFC variants. Independent readback verified closed geometry, overall length, cylinder diameter and the selected curvature and junction planes of both ends. The Ø3 × 13.8 mm representative retained its IFC and preview bytes.
+
+### Item 4.4 continuation. Expand ISO 12297-1 straight-profile cylindrical steel rollers
+
+Use the nine diameter and length pairs from the reviewed first page of Table 1, spanning 3 to 4.5 mm diameter. Select circular end corners inside the pair's tabulated radial and axial limits. The `--corner-radius-mm` argument accepts other values in that range and rejects values outside it before generating geometry. Coverage beyond the nine reviewed rows requires evidence from the continuation of Table 1. [ISO 12297-1:2021](https://www.iso.org/standard/76434.html), [ISO 12297-1 Figure 1b and Table 1 preview](https://cdn.standards.iteh.ai/samples/76434/7d5bbd61c74143edb988017c82a500eb/ISO-12297-1-2021.pdf#page=11)
+
+Readback verified 28 closed IFC variants at default, minimum, maximum and one custom radius. Each check covered diameter, length, both curved transitions and flat end faces. The Ø4 × 6 mm representative retained its IFC and preview bytes.

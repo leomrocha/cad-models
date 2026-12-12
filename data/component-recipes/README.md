@@ -97,6 +97,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [SKF 6116 SA and SAA male spherical rod ends](skf-6116-sa-male-rod-ends.json) | `rod-end` | `--size 'SA 20 ES' --tilt-deg 6` or `--size 'SAL 20 ES'` |
 | [ISO 3290-1:2014 steel bearing balls, qualified nominal sizes](iso3290-1-2014-steel-bearing-balls.json) | `bearing-ball` | `--size 6.35` |
 | [ISO 3096:2018 rounded-end steel needle rollers](iso3096-2018-rounded-needle-rollers.json) | `needle-roller` | `--size 3 --length-mm 13.8` |
+| [ISO 12297-1:2021 cylindrical steel rollers, qualified straight-profile sizes](iso12297-1-2021-cylindrical-rollers.json) | `cylindrical-roller` | `--size 4 --length-mm 6 --corner-radius-mm 0.4` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

@@ -3763,7 +3763,7 @@ def floating_nutplate_dimple(hole, mouth, center, height):
             f" | cut(revolve({tool}, segs=64) | move({center},0,0))")
 
 
-def bearing_roller(dimensions, size, length, standard):
+def bearing_roller(dimensions, size, length, standard, *, corner_radius=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
@@ -3779,7 +3779,15 @@ def bearing_roller(dimensions, size, length, standard):
                       datum="Small end Z = 0 mm, larger end along +Z",
                       representation="Tapered roller fit envelope with flat end faces and nominal cone")
         return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
-    corner = positive_mm(row["corner_mm"], "End corner radius")
+    corner = positive_mm(row["corner_mm"] if corner_radius is None else corner_radius, "End corner radius")
+    corner_limits = row.get("corner_limits_mm", {}).get(f"{length:g}")
+    if corner_limits is not None:
+        lower, upper = corner_limits
+        if not lower <= corner <= upper:
+            raise ValueError(f"{size} × {length:g} permits a circular end corner from {lower:g} to {upper:g} mm")
+        result.update(min_corner_radius_mm=lower, max_corner_radius_mm=upper)
+    elif corner_radius is not None:
+        raise ValueError("A custom corner radius requires verified limits for the selected diameter and length")
     if corner >= radius or 2 * corner >= length:
         raise ValueError("Both corners must fit within the roller envelope")
     profile = []
@@ -5059,6 +5067,9 @@ def main():
         if name == "steel-bar":
             component.add_argument("--corner-radius-mm", type=float,
                                    help="Optional longitudinal corner radius for square and hexagonal bars")
+        if name == "cylindrical-roller":
+            component.add_argument("--corner-radius-mm", type=float,
+                                   help="Choose the circular end corner within the size's tabulated limits")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -5241,6 +5252,9 @@ def main():
             elif args.command == "steel-bar":
                 script, result = steel_bar(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                            corner_radius=args.corner_radius_mm)
+            elif args.command == "cylindrical-roller":
+                script, result = bearing_roller(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                                 standard, corner_radius=args.corner_radius_mm)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
