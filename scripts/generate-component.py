@@ -3556,13 +3556,15 @@ def aircraft_bolt(dimensions, size, grip_code, standard):
     return script, result
 
 
-def aircraft_screw(dimensions, size, length_code, standard):
+def aircraft_screw(dimensions, size, length_code, standard, material_code=None):
+    if standard == FLUSH_AIRCRAFT_SCREW_DRAWING:
+        return flush_aircraft_screw(dimensions, size, length_code, material_code)
+    if material_code is not None:
+        raise ValueError("--material-code is available for MS24693K screws")
     row, result = sourced_row(dimensions, standard, size)
     if str(length_code) not in row["length_sizes"]:
         raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
     variant = row["length_sizes"][str(length_code)]
-    if standard == FLUSH_AIRCRAFT_SCREW_DRAWING:
-        return flush_aircraft_screw(row, result, variant, length_code)
     length = positive_number(variant["length_in"], "Under-head length (in)") * MM_PER_INCH
     grip = positive_number(variant["grip_in"], "Grip (in)") * MM_PER_INCH
     diameter = positive_number(row["body_diameter_in"], "Grip diameter (in)") * MM_PER_INCH
@@ -3584,7 +3586,32 @@ def aircraft_screw(dimensions, size, length_code, standard):
     return f'units("mm")\nfastener = {head} | union(revolve({shaft}, segs=64)){recess}\n', result
 
 
-def flush_aircraft_screw(row, result, variant, length_code):
+def flush_aircraft_screw(dimensions, size, length_code, material_code):
+    lookup_size = size.removesuffix(" CRES") if "materials" in dimensions else size
+    row, result = sourced_row(dimensions, FLUSH_AIRCRAFT_SCREW_DRAWING, lookup_size)
+    if str(length_code) not in row["length_sizes"]:
+        raise ValueError(f"{size} does not have a reviewed length dash number {length_code}")
+    variant = row["length_sizes"][str(length_code)]
+    material_code = "C" if material_code is None else material_code
+    materials = dimensions.get("materials")
+    if materials is None:
+        if material_code != "C":
+            raise ValueError("This MS24693K recipe documents only the C material code")
+        material = {key: row[key] for key in ("material", "surface_finish")}
+        part_number = variant["designation"]
+    else:
+        if material_code not in materials:
+            raise ValueError(f"Unknown MS24693K material code: {material_code}")
+        if size.endswith(" CRES") and material_code not in ("C", "suffix-B"):
+            raise ValueError(f"Material code {material_code} is incompatible with {size}")
+        material = materials[material_code]
+        dash = f"{length_code}B" if material_code == "suffix-B" else f"{material_code}{length_code}"
+        part_number = f"MS24693-{dash}"
+        result.update(
+            sharp_head_limits_mm=[limit * MM_PER_INCH for limit in row["sharp_head_limits_in"]],
+            length_tolerance_mm=[-variant["length_minus_tolerance_in"] * MM_PER_INCH, 0],
+        )
+    result["size"] = size
     length = positive_number(variant["length_in"], "Overall length (in)") * MM_PER_INCH
     major = positive_number(row["thread_diameter_in"], "Thread nominal diameter (in)") * MM_PER_INCH
     pitch = MM_PER_INCH / positive_number(row["threads_per_in"], "Threads per inch")
@@ -3594,7 +3621,7 @@ def flush_aircraft_screw(row, result, variant, length_code):
     width = positive_mm(row["recess_width_mm"], "Cross recess arm width")
     depth = positive_mm(row["recess_depth_mm"], "Cross recess depth")
     height = (head - major) / (2 * math.tan(math.radians(50)))
-    thread_start = height + pitch
+    thread_start = height + pitch if variant["length_in"] <= 2 else length - 1.75 * MM_PER_INCH
     if not width < span < head or not depth < height < thread_start < length:
         raise ValueError("The screw length must accommodate the countersunk head, recess and thread runout")
     profile = [(head / 2, 0), (major / 2, height), (major / 2, thread_start),
@@ -3605,10 +3632,10 @@ def flush_aircraft_screw(row, result, variant, length_code):
     overshoot = depth / 10
     entry = [(x * 1.05, y * 1.05) for x, y in mouth]
     cavity = [(-overshoot, entry), (depth, floor)]
-    result.update(length_mm=length, length_code=length_code, part_number=variant["designation"],
+    result.update(length_mm=length, length_code=length_code, part_number=part_number,
                   head_height_mm=height, head_diameter_mm=head, countersink_angle_deg=100,
                   pitch_mm=pitch, pitch_diameter_mm=thread, thread_start_mm=thread_start,
-                  thread_class=row["thread_class"], material=row["material"], surface_finish=row["surface_finish"],
+                  thread_class=row["thread_class"], material_code=material_code, **material,
                   recess_type="cross", recess_span_mm=span, recess_width_mm=width, recess_depth_mm=depth,
                   datum="Head top Z = 0 mm, tip along +Z",
                   representation="100-degree flat countersunk machine screw with a simplified cross recess and smooth thread envelope")
@@ -5974,6 +6001,7 @@ def main():
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         if name == "aircraft-screw":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number from the drawing")
+            component.add_argument("--material-code", help="MS24693K material prefix (default C) or suffix-B")
         if name in ("blind-rivet", "aircraft-bolt"):
             component.add_argument("--grip-code", type=int, required=True, help="Grip dash number from the series")
         component.add_argument("--sculta-ifc", default="sculta-ifc", help="Exporter executable")
@@ -6004,6 +6032,8 @@ def main():
                 }
             if dimensions["standard"] == UNHARDENED_PIN_STANDARD:
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
+            if dimensions["standard"] == FLUSH_AIRCRAFT_SCREW_DRAWING and "materials" in dimensions:
+                result["material_codes"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
                 result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions:
@@ -6075,7 +6105,7 @@ def main():
             elif args.command == "aircraft-bolt":
                 script, result = aircraft_bolt(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-screw":
-                script, result = aircraft_screw(dimensions, args.size, args.length_code, standard)
+                script, result = aircraft_screw(dimensions, args.size, args.length_code, standard, args.material_code)
             elif args.command == "beveled-washer":
                 script, result = beveled_washer(dimensions, args.size, standard,
                                                 transverse_width=args.transverse_width_mm)

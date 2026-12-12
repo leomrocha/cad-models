@@ -1,23 +1,552 @@
 {
   "standard": "MS24693K",
+  "standard_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=40616",
+  "successor_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611",
+  "drawing_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf",
+  "materials": {
+    "A": {
+      "material": "Aluminium alloy",
+      "surface_finish": "Anodized"
+    },
+    "B": {
+      "material": "Brass",
+      "surface_finish": "Uncoated"
+    },
+    "BB": {
+      "material": "Brass",
+      "surface_finish": "Black chemical finish"
+    },
+    "C": {
+      "material": "Corrosion-resistant steel",
+      "surface_finish": "Cleaned and descaled"
+    },
+    "CB": {
+      "material": "Brass",
+      "surface_finish": "Cadmium plated"
+    },
+    "N": {
+      "material": "Nickel-copper alloy",
+      "surface_finish": "Uncoated"
+    },
+    "NB": {
+      "material": "Brass",
+      "surface_finish": "Nickel plated"
+    },
+    "S": {
+      "material": "Carbon steel",
+      "surface_finish": "Cadmium plated"
+    },
+    "U": {
+      "material": "Copper-silicon alloy",
+      "surface_finish": "Uncoated"
+    },
+    "suffix-B": {
+      "material": "Corrosion-resistant steel",
+      "surface_finish": "Black oxide"
+    }
+  },
   "sizes": {
-    "10-32 CRES": {
-      "thread_diameter_in": 0.190,
-      "threads_per_in": 32,
+    "0-80": {
+      "thread_diameter_in": 0.06,
+      "threads_per_in": 80,
       "thread_class": "UNF-2A",
+      "head_diameter_in": 0.1115,
+      "sharp_head_limits_in": [
+        0.104,
+        0.119
+      ],
+      "recess_span_mm": 1.43871,
+      "recess_width_mm": 0.3297,
+      "recess_depth_mm": 0.41962,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "217": {"length_in": 0.093, "length_minus_tolerance_in": 0.015},
+        "218": {"length_in": 0.125, "length_minus_tolerance_in": 0.015},
+        "219": {"length_in": 0.156, "length_minus_tolerance_in": 0.015},
+        "420": {"length_in": 0.187, "length_minus_tolerance_in": 0.031},
+        "421": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "422": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "423": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "424": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "425": {"length_in": 0.5, "length_minus_tolerance_in": 0.031}
+      }
+    },
+    "2-56": {
+      "thread_diameter_in": 0.086,
+      "threads_per_in": 56,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.164,
+      "sharp_head_limits_in": [
+        0.156,
+        0.172
+      ],
+      "recess_span_mm": 2.11613,
+      "recess_width_mm": 0.48495,
+      "recess_depth_mm": 0.6172,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "15": {"length_in": 0.093, "length_minus_tolerance_in": 0.015},
+        "16": {"length_in": 0.125, "length_minus_tolerance_in": 0.015},
+        "17": {"length_in": 0.156, "length_minus_tolerance_in": 0.015}
+      }
+    },
+    "4-40": {
+      "thread_diameter_in": 0.112,
+      "threads_per_in": 40,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.216,
+      "sharp_head_limits_in": [
+        0.207,
+        0.225
+      ],
+      "recess_span_mm": 2.7871,
+      "recess_width_mm": 0.63871,
+      "recess_depth_mm": 0.8129,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "1": {"length_in": 0.187, "length_minus_tolerance_in": 0.031},
+        "2": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "3": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "4": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "5": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "6": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "7": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "8": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "9": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "10": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "11": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "12": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "14": {"length_in": 1.5, "length_minus_tolerance_in": 0.062}
+      }
+    },
+    "4-48": {
+      "thread_diameter_in": 0.112,
+      "threads_per_in": 48,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.216,
+      "sharp_head_limits_in": [
+        0.207,
+        0.225
+      ],
+      "recess_span_mm": 2.7871,
+      "recess_width_mm": 0.63871,
+      "recess_depth_mm": 0.8129,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "201": {"length_in": 0.187, "length_minus_tolerance_in": 0.031},
+        "202": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "203": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "204": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "205": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "206": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "207": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "208": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "209": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "210": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "211": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "212": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "213": {"length_in": 1.375, "length_minus_tolerance_in": 0.062},
+        "214": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "215": {"length_in": 1.625, "length_minus_tolerance_in": 0.062},
+        "216": {"length_in": 1.75, "length_minus_tolerance_in": 0.062}
+      }
+    },
+    "6-32": {
+      "thread_diameter_in": 0.138,
+      "threads_per_in": 32,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.268,
+      "sharp_head_limits_in": [
+        0.257,
+        0.279
+      ],
+      "recess_span_mm": 3.45806,
+      "recess_width_mm": 0.79247,
+      "recess_depth_mm": 1.0086,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "23": {"length_in": 0.187, "length_minus_tolerance_in": 0.031},
+        "24": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "25": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "26": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "27": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "28": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "29": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "30": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "31": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "32": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "33": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "34": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "36": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "38": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "40": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "42": {"length_in": 2.5, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "6-40": {
+      "thread_diameter_in": 0.138,
+      "threads_per_in": 40,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.268,
+      "sharp_head_limits_in": [
+        0.257,
+        0.279
+      ],
+      "recess_span_mm": 3.45806,
+      "recess_width_mm": 0.79247,
+      "recess_depth_mm": 1.0086,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "224": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "225": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "226": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "227": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "228": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "229": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "230": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "231": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "232": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "233": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "234": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "235": {"length_in": 1.375, "length_minus_tolerance_in": 0.062},
+        "236": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "237": {"length_in": 1.625, "length_minus_tolerance_in": 0.062},
+        "238": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "239": {"length_in": 1.875, "length_minus_tolerance_in": 0.062},
+        "240": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "241": {"length_in": 2.25, "length_minus_tolerance_in": 0.093},
+        "242": {"length_in": 2.5, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "8-32": {
+      "thread_diameter_in": 0.164,
+      "threads_per_in": 32,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.32,
+      "sharp_head_limits_in": [
+        0.308,
+        0.332
+      ],
+      "recess_span_mm": 4.12903,
+      "recess_width_mm": 0.94624,
+      "recess_depth_mm": 1.2043,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "46": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "47": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "48": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "49": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "50": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "51": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "52": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "53": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "54": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "55": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "56": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "58": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "60": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "62": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "64": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "66": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "8-36": {
+      "thread_diameter_in": 0.164,
+      "threads_per_in": 36,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.32,
+      "sharp_head_limits_in": [
+        0.308,
+        0.332
+      ],
+      "recess_span_mm": 4.12903,
+      "recess_width_mm": 0.94624,
+      "recess_depth_mm": 1.2043,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "246": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "247": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "248": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "249": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "250": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "251": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "252": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "253": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "254": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "255": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "256": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "257": {"length_in": 1.375, "length_minus_tolerance_in": 0.062},
+        "258": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "259": {"length_in": 1.625, "length_minus_tolerance_in": 0.062},
+        "260": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "261": {"length_in": 1.875, "length_minus_tolerance_in": 0.062},
+        "262": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "263": {"length_in": 2.25, "length_minus_tolerance_in": 0.093},
+        "264": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "265": {"length_in": 2.75, "length_minus_tolerance_in": 0.093},
+        "266": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "10-24": {
+      "thread_diameter_in": 0.19,
+      "threads_per_in": 24,
+      "thread_class": "UNC-2A",
       "head_diameter_in": 0.372,
+      "sharp_head_limits_in": [
+        0.359,
+        0.385
+      ],
       "recess_span_mm": 4.8,
       "recess_width_mm": 1.1,
       "recess_depth_mm": 1.4,
-      "material": "Corrosion-resistant steel",
-      "surface_finish": "Cleaned and descaled",
-      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp head diameter within limits; cross recess is a CAD approximation.",
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
       "length_sizes": {
-        "270": {"designation": "MS24693-C270", "length_in": 0.375},
-        "271": {"designation": "MS24693-C271", "length_in": 0.437},
-        "272": {"designation": "MS24693-C272", "length_in": 0.500},
-        "273": {"designation": "MS24693-C273", "length_in": 0.625},
-        "274": {"designation": "MS24693-C274", "length_in": 0.750}
+        "69": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "70": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "71": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "72": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "73": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "74": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "75": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "76": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "77": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "78": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "80": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "82": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "84": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "86": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "88": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "10-32": {
+      "thread_diameter_in": 0.19,
+      "threads_per_in": 32,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.372,
+      "sharp_head_limits_in": [
+        0.359,
+        0.385
+      ],
+      "recess_span_mm": 4.8,
+      "recess_width_mm": 1.1,
+      "recess_depth_mm": 1.4,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "268": {"length_in": 0.25, "length_minus_tolerance_in": 0.031},
+        "269": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "270": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "271": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "272": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "273": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "274": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "275": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "276": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "277": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "278": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "279": {"length_in": 1.375, "length_minus_tolerance_in": 0.062},
+        "280": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "281": {"length_in": 1.625, "length_minus_tolerance_in": 0.062},
+        "282": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "283": {"length_in": 1.875, "length_minus_tolerance_in": 0.062},
+        "284": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "285": {"length_in": 2.25, "length_minus_tolerance_in": 0.093},
+        "286": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "287": {"length_in": 2.75, "length_minus_tolerance_in": 0.093},
+        "288": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "1/4-20": {
+      "thread_diameter_in": 0.25,
+      "threads_per_in": 20,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.492,
+      "sharp_head_limits_in": [
+        0.477,
+        0.507
+      ],
+      "recess_span_mm": 6.34839,
+      "recess_width_mm": 1.45484,
+      "recess_depth_mm": 1.85161,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "91": {"length_in": 0.312, "length_minus_tolerance_in": 0.031},
+        "92": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "93": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "94": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "95": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "96": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "97": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "98": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "99": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "100": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "102": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "104": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "106": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "108": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "110": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "1/4-28": {
+      "thread_diameter_in": 0.25,
+      "threads_per_in": 28,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.492,
+      "sharp_head_limits_in": [
+        0.477,
+        0.507
+      ],
+      "recess_span_mm": 6.34839,
+      "recess_width_mm": 1.45484,
+      "recess_depth_mm": 1.85161,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "292": {"length_in": 0.375, "length_minus_tolerance_in": 0.031},
+        "293": {"length_in": 0.437, "length_minus_tolerance_in": 0.031},
+        "294": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "295": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "296": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "297": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "298": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "299": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "300": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "301": {"length_in": 1.375, "length_minus_tolerance_in": 0.062},
+        "302": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "303": {"length_in": 1.625, "length_minus_tolerance_in": 0.062},
+        "304": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "305": {"length_in": 1.875, "length_minus_tolerance_in": 0.062},
+        "306": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "307": {"length_in": 2.25, "length_minus_tolerance_in": 0.093},
+        "308": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "309": {"length_in": 2.75, "length_minus_tolerance_in": 0.093},
+        "310": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "5/16-18": {
+      "thread_diameter_in": 0.3125,
+      "threads_per_in": 18,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.6175,
+      "sharp_head_limits_in": [
+        0.6,
+        0.635
+      ],
+      "recess_span_mm": 7.96774,
+      "recess_width_mm": 1.82594,
+      "recess_depth_mm": 2.32392,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "116": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "117": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "118": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "119": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "120": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "121": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "122": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "124": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "126": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "128": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "130": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "132": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "5/16-24": {
+      "thread_diameter_in": 0.3125,
+      "threads_per_in": 24,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.6175,
+      "sharp_head_limits_in": [
+        0.6,
+        0.635
+      ],
+      "recess_span_mm": 7.96774,
+      "recess_width_mm": 1.82594,
+      "recess_depth_mm": 2.32392,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "316": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "317": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "318": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "319": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "320": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "321": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "322": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "324": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "326": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "328": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "330": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "332": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "3/8-16": {
+      "thread_diameter_in": 0.375,
+      "threads_per_in": 16,
+      "thread_class": "UNC-2A",
+      "head_diameter_in": 0.742,
+      "sharp_head_limits_in": [
+        0.722,
+        0.762
+      ],
+      "recess_span_mm": 9.57419,
+      "recess_width_mm": 2.19409,
+      "recess_depth_mm": 2.79247,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "138": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "139": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "140": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "141": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "142": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "143": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "144": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "146": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "148": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "150": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "152": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "154": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
+      }
+    },
+    "3/8-24": {
+      "thread_diameter_in": 0.375,
+      "threads_per_in": 24,
+      "thread_class": "UNF-2A",
+      "head_diameter_in": 0.742,
+      "sharp_head_limits_in": [
+        0.722,
+        0.762
+      ],
+      "recess_span_mm": 9.57419,
+      "recess_width_mm": 2.19409,
+      "recess_depth_mm": 2.79247,
+      "source": "MS24693K Tables I and II and requirements 7 and 11. Selected sharp rim within drawing limits and simplified cross recess.",
+      "source_url": "https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf#page=3",
+      "length_sizes": {
+        "338": {"length_in": 0.5, "length_minus_tolerance_in": 0.031},
+        "339": {"length_in": 0.625, "length_minus_tolerance_in": 0.031},
+        "340": {"length_in": 0.75, "length_minus_tolerance_in": 0.031},
+        "341": {"length_in": 0.875, "length_minus_tolerance_in": 0.031},
+        "342": {"length_in": 1.0, "length_minus_tolerance_in": 0.031},
+        "343": {"length_in": 1.125, "length_minus_tolerance_in": 0.062},
+        "344": {"length_in": 1.25, "length_minus_tolerance_in": 0.062},
+        "346": {"length_in": 1.5, "length_minus_tolerance_in": 0.062},
+        "348": {"length_in": 1.75, "length_minus_tolerance_in": 0.062},
+        "350": {"length_in": 2.0, "length_minus_tolerance_in": 0.062},
+        "352": {"length_in": 2.5, "length_minus_tolerance_in": 0.093},
+        "354": {"length_in": 3.0, "length_minus_tolerance_in": 0.093}
       }
     }
   }

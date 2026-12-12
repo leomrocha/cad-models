@@ -417,7 +417,9 @@ Generated one CR3214-4-03 unset sleeve at the 0.287 in drawing length from the t
 
 ### Item 4.7 continuation. 100° flat cross-recess machine screw
 
-Generated one MS24693-C272 representative and verified the C273 length using the same generator. IFC readback verified closed solids, the 100° cone, the open cross recess, and overall lengths of 0.500 in and 0.625 in. The checked-in recipe supports five 10-32 UNF-2A lengths. The model uses a selected Ø0.372 in sharp head within the drawing limits, one pitch of unthreaded runout, a simplified recess and a smooth pitch-diameter thread envelope. [MS24693K, Tables I and II](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)
+Generate all 231 length dash numbers across the 16 UNC-2A and UNF-2A thread designations in MS24693K Table II. The generator records the drawing's length tolerances and the ten material and finish codes, including the terminal B for black-oxide CRES. It uses a selected diameter within the Table I sharp rim limits, a 100° bearing cone, one pitch of runout through 2.000 in, and a 1.750 in thread envelope on longer sizes. The CAD geometry uses a sharp cone-to-shank transition, a simplified MS9006 cross recess and a smooth pitch-diameter thread envelope. Head marks and finishes are recorded by designation. [MS24693K Tables I and II and material codes](https://globalsupplyinc.com/wp-content/uploads/2020/05/MS24693K.pdf), [DLA drawing history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=40616), [NASM24693 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=208611)
+
+Sculta IFC readback verified all 231 geometries, including closure, head cone and recess, overall length, and the thread envelope. All ten drawing material examples also passed designation and length checks. The representative MS24693-C272 retains its IFC and preview bytes. The legacy `--size '10-32 CRES'` still regenerates the same geometry.
 
 ### Item 4.7 continuation. High-strength countersunk washer
 
