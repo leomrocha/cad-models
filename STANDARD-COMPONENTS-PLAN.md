@@ -214,6 +214,8 @@ Generated one 20 mm external [DIN 471:2011-04](https://www.dinmedia.de/en/standa
 
 Generate the 349 ISO 3601-1:2012 industrial Class B designations listed in Trelleborg Table 34. Use a nominal free-state torus and record the inside and cross-section diameter tolerances in the receipt. IFC readback verified closed ring topology and all three principal dimensions for every size. Keep one 125B draft with a Ø32.99 mm inside diameter, Ø2.62 mm section and Ø38.23 mm outside diameter. The geometry is independent of elastomer selection and gland compression. [ISO 3601-1:2012](https://www.iso.org/standard/58043.html), [Trelleborg Class B dimensional table](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80)
 
+The industrial Class A recipe adds 349 tolerance selections using Trelleborg Table 37. Every Class A IFC passed readback and matches the nominal Class B geometry for its size code. The recipe preserves tabulated exceptions such as 102A, which uses a ±0.13 mm inside tolerance compared with ±0.12 mm on 102B. The catalogue retains the single 125B representative. [Trelleborg Class A dimensional table](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=90)
+
 ### Item 4.4. Steel bearing ball
 
 Generated one nominal Ø6.350 mm [ISO 3290-1:2014](https://www.iso.org/standard/60132.html) representative. IFC readback verified a centered closed mesh, 6.350 mm bounds in all three axes and the nominal vertex radius. Ball gauge and precision grade are distinct source attributes. The representative carries the nominal size only.

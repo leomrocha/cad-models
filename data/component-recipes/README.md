@@ -121,6 +121,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 14399-8:2018 HV hexagon fit bolts](en14399-8-2018-hv-fit-bolts.json) | `hv-fit-bolt` | `--size M16 --length-mm 80` |
 | [EN 14399-10:2018 TCB HRC cup-head bolts](en14399-10-2018-tcb-hrc-cup-head-bolts.json) | `hrc-cup-head-bolt` | `--size M16 --length-mm 80 --state pre-installation` or `--size M16 --length-mm 80 --state installed` |
 | [ISO 3601-1:2012 Class B O-rings](iso3601-1-2012-class-b-o-rings.json) | `o-ring` | `--size 125B` |
+| [ISO 3601-1:2012 Class A O-rings](iso3601-1-2012-class-a-o-rings.json) | `o-ring` | `--size 125A` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
