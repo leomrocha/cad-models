@@ -1,0 +1,159 @@
+{
+  "standard": "EN 10365:2017",
+  "sizes": {
+    "UPE 80": {
+      "form": "UPE",
+      "width_mm": 50.0,
+      "height_mm": 80.0,
+      "web_mm": 4.0,
+      "flange_mm": 7.0,
+      "root_radius_mm": 10.0,
+      "reference_section_area_mm2": 1010.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 100": {
+      "form": "UPE",
+      "width_mm": 55.0,
+      "height_mm": 100.0,
+      "web_mm": 4.5,
+      "flange_mm": 7.5,
+      "root_radius_mm": 10.0,
+      "reference_section_area_mm2": 1250.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 120": {
+      "form": "UPE",
+      "width_mm": 60.0,
+      "height_mm": 120.0,
+      "web_mm": 5.0,
+      "flange_mm": 8.0,
+      "root_radius_mm": 12.0,
+      "reference_section_area_mm2": 1540.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 140": {
+      "form": "UPE",
+      "width_mm": 65.0,
+      "height_mm": 140.0,
+      "web_mm": 5.0,
+      "flange_mm": 9.0,
+      "root_radius_mm": 12.0,
+      "reference_section_area_mm2": 1840.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 160": {
+      "form": "UPE",
+      "width_mm": 70.0,
+      "height_mm": 160.0,
+      "web_mm": 5.5,
+      "flange_mm": 9.5,
+      "root_radius_mm": 12.0,
+      "reference_section_area_mm2": 2170.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 180": {
+      "form": "UPE",
+      "width_mm": 75.0,
+      "height_mm": 180.0,
+      "web_mm": 5.5,
+      "flange_mm": 10.5,
+      "root_radius_mm": 12.0,
+      "reference_section_area_mm2": 2510.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 200": {
+      "form": "UPE",
+      "width_mm": 80.0,
+      "height_mm": 200.0,
+      "web_mm": 6.0,
+      "flange_mm": 11.0,
+      "root_radius_mm": 13.0,
+      "reference_section_area_mm2": 2900.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 220": {
+      "form": "UPE",
+      "width_mm": 85.0,
+      "height_mm": 220.0,
+      "web_mm": 6.5,
+      "flange_mm": 12.0,
+      "root_radius_mm": 13.0,
+      "reference_section_area_mm2": 3390.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 240": {
+      "form": "UPE",
+      "width_mm": 90.0,
+      "height_mm": 240.0,
+      "web_mm": 7.0,
+      "flange_mm": 12.5,
+      "root_radius_mm": 15.0,
+      "reference_section_area_mm2": 3850.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 270": {
+      "form": "UPE",
+      "width_mm": 95.0,
+      "height_mm": 270.0,
+      "web_mm": 7.5,
+      "flange_mm": 13.5,
+      "root_radius_mm": 15.0,
+      "reference_section_area_mm2": 4480.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 300": {
+      "form": "UPE",
+      "width_mm": 100.0,
+      "height_mm": 300.0,
+      "web_mm": 9.5,
+      "flange_mm": 15.0,
+      "root_radius_mm": 15.0,
+      "reference_section_area_mm2": 5660.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 330": {
+      "form": "UPE",
+      "width_mm": 105.0,
+      "height_mm": 330.0,
+      "web_mm": 11.0,
+      "flange_mm": 16.0,
+      "root_radius_mm": 18.0,
+      "reference_section_area_mm2": 6780.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 360": {
+      "form": "UPE",
+      "width_mm": 110.0,
+      "height_mm": 360.0,
+      "web_mm": 12.0,
+      "flange_mm": 17.0,
+      "root_radius_mm": 18.0,
+      "reference_section_area_mm2": 7790.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    },
+    "UPE 400": {
+      "form": "UPE",
+      "width_mm": 115.0,
+      "height_mm": 400.0,
+      "web_mm": 13.5,
+      "flange_mm": 18.0,
+      "root_radius_mm": 18.0,
+      "reference_section_area_mm2": 9190.0,
+      "source": "EN 10365:2017 Table 11 and ArcelorMittal UPE section dimensions and drawing.",
+      "source_url": "https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92"
+    }
+  }
+}

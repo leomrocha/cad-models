@@ -1156,3 +1156,13 @@ The `steel-open-section` command now generates all 73 IPE designations in the ma
 ### Item 5 continuation. IPE catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5583 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand parallel-flange UPE channels
+
+Add all UPE designations from the EN 10365:2017 manufacturer schedule. Verify width, depth, parallel flange thickness, web, root radius and area at different cut lengths. Connect the existing UPE 100 draft to the tracked recipe. [DIN EN 10365:2017-05](https://www.dinmedia.de/en/standard/din-en-10365/256887762), [ArcelorMittal UPE section table](https://orangebook.arcelormittal.com/node/253)
+
+The `steel-open-section` command now generates all 14 UPE designations from UPE 80 to UPE 400 with a caller-selected cut length. The 300 mm UPE 100 draft regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback verified all 14 sections at 100 and 6500 mm lengths, including the envelope, web thickness, parallel flange thickness, root radii and section area. The maximum measured area deviation was 0.280% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [ArcelorMittal dimensional drawing](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=92)
+
+### Item 5 continuation. UPE catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5611 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
