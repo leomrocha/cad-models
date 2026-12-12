@@ -2930,6 +2930,8 @@ def wire_snap_ring(dimensions, size, standard, state):
 
 def timber_ring_connector(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
+    if row.get("type") == "A2":
+        return split_timber_ring(row, result)
     diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
     nominal_height = positive_mm(row["height_mm"], "Nominal connector height")
     nominal_thickness = positive_mm(row["thickness_mm"], "Nominal wall thickness")
@@ -2961,6 +2963,51 @@ def timber_ring_connector(dimensions, size, standard):
                   datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, largest diameter at mid-height",
                   representation="Closed Type A1 timber ring connector with a rounded section and flat end lands")
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
+
+
+def split_timber_ring(row, result):
+    diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    nominal = positive_mm(row["nominal_diameter_mm"], "Nominal connector diameter")
+    height = positive_mm(row["height_mm"], "Connector height")
+    thickness = positive_mm(row["thickness_mm"], "Strip thickness")
+    length = positive_mm(row["tongue_length_mm"], "Tongue length")
+    tongue = positive_mm(row["tongue_depth_mm"], "Tongue depth")
+    slot = positive_mm(row["slot_depth_mm"], "Slot depth")
+    gap = positive_mm(row["cad_side_clearance_mm"], "Selected side clearance")
+    edge = positive_mm(row["cad_edge_radius_mm"], "Selected strip edge radius")
+    outer = diameter / 2
+    if not tongue < slot < height or gap >= length or length / 2 + gap >= outer - thickness:
+        raise ValueError("The tongue and slot must fit within the split ring")
+    if not 2 * edge < min(thickness, height) or thickness >= outer:
+        raise ValueError("The strip edge radius must fit within the ring section")
+
+    inner = outer - thickness
+    profile = []
+    corners = ((outer - edge, edge, -90), (outer - edge, height - edge, 0),
+               (inner + edge, height - edge, 90), (inner + edge, edge, 180))
+    for r, z, start in corners:
+        for index in range(9):
+            angle = math.radians(start + 90 * index / 8)
+            profile.append((r + edge * math.cos(angle), z + edge * math.sin(angle)))
+    profile.append(profile[0])
+
+    left, right = -length / 2, length / 2
+    tongue_low, tongue_high = (height - tongue) / 2, (height + tongue) / 2
+    slot_low, slot_high = (height - slot) / 2, (height + slot) / 2
+    seam = [(left, -1), (left, tongue_low), (right, tongue_low), (right, tongue_high),
+            (left, tongue_high), (left, height + 1), (left + gap, height + 1),
+            (left + gap, slot_high), (right + gap, slot_high), (right + gap, slot_low),
+            (left + gap, slot_low), (left + gap, -1)]
+    script = ('units("mm")\n'
+              f"component = revolve({profile}, segs=128)"
+              f" | cut(extrude2d({seam}, 0, {diameter}) | rot(90,0,0) | rot(0,0,90))\n")
+    result.update(type="A2", nominal_diameter_mm=nominal, outside_diameter_mm=diameter,
+                  height_mm=height, thickness_mm=thickness, tongue_length_mm=length,
+                  tongue_depth_mm=tongue, slot_depth_mm=slot, cad_side_clearance_mm=gap,
+                  cad_edge_radius_mm=edge, material="Fe430 steel strip",
+                  datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, interlock on +X",
+                  representation="Type A2 split timber ring with parallel sides, a tongue and a slot")
+    return script, result
 
 
 def retaining_ring(dimensions, size, standard):
