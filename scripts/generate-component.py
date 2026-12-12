@@ -1625,6 +1625,18 @@ def linear_bush(dimensions, size, standard):
     bore = result.pop("diameter_mm")
     outside = positive_mm(row["outside_diameter_mm"], "Sleeve outside diameter")
     width = positive_mm(row["width_mm"], "Sleeve width")
+    if standard == LINEAR_BUSH_SERIES and row.get("groove_count") == 0:
+        if outside <= bore:
+            raise ValueError("The sleeve outside diameter must exceed its bore")
+        script = (
+            'units("mm")\n'
+            f"component = revolve({[(outside / 2, 0), (outside / 2, width)]}, segs=96)"
+            f" | cut(cyl({bore / 2}, {3 * width}, segs=96, z0={-width}))\n"
+        )
+        result.update(bore_mm=bore, outside_diameter_mm=outside, width_mm=width,
+                      groove_count=0, datum="Mounting end face Z = 0 mm, axis along +Z",
+                      representation="Closed linear ball bush mounting envelope without retaining grooves")
+        return script, result
     groove_diameter = positive_mm(row["groove_diameter_mm"], "Groove diameter")
     groove_width = positive_mm(row["groove_width_mm"], "Groove width")
     if standard == OPEN_LINEAR_BUSH_SERIES:
