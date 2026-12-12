@@ -108,6 +108,7 @@ HEX_BAR_STANDARD = "EN 10061:2003"
 FLAT_BAR_STANDARD = "EN 10058:2018"
 BAR_STANDARDS = (ROUND_BAR_STANDARD, SQUARE_BAR_STANDARD, HEX_BAR_STANDARD, FLAT_BAR_STANDARD)
 STEEL_TUBE_STANDARD = "EN 10210-2:2019"
+COLD_FORMED_TUBE_STANDARD = "EN 10219-2:2019"
 STEEL_ANGLE_STANDARD = "EN 10056-1:2017"
 STEEL_TEE_STANDARD = "EN 10055:1995"
 STEEL_BEAM_STANDARD = "EN 10365:2017"
@@ -2091,7 +2092,8 @@ def stock_tube(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
     wall = positive_mm(row["wall_mm"], "Nominal wall")
     form = row["form"]
-    steel = standard == STEEL_TUBE_STANDARD
+    cold_formed = standard == COLD_FORMED_TUBE_STANDARD
+    steel = standard == STEEL_TUBE_STANDARD or cold_formed
     extend = min(1, length)
     if form == "CHS":
         diameter = positive_mm(row["diameter_mm"], "Tube outside diameter")
@@ -2106,7 +2108,7 @@ def stock_tube(dimensions, size, length, standard):
             outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
             inner = f"cyl({bore / 2}, {length + 2 * extend}, segs=128, z0={-extend})"
         result.update(diameter_mm=diameter, bore_mm=bore)
-    elif form in ("SHS", "RHS"):
+    elif form in ("SHS", "RHS") and not cold_formed:
         width = positive_mm(row["width_mm"], "Tube section width")
         depth = positive_mm(row["depth_mm"], "Tube section depth")
         if (form == "SHS") != (width == depth):
@@ -2139,7 +2141,7 @@ def stock_tube(dimensions, size, length, standard):
         if steel and inner_radius < wall:
             result.update(calculation_inner_radius_mm=wall,
                           calculation_area_mm2=area + (4 - math.pi) * (wall ** 2 - inner_radius ** 2))
-    elif form == "EHS" and steel:
+    elif form == "EHS" and standard == STEEL_TUBE_STANDARD:
         width = positive_mm(row["width_mm"], "Tube major axis")
         depth = positive_mm(row["depth_mm"], "Tube minor axis")
         if not width > depth > 2 * wall:
@@ -2153,6 +2155,8 @@ def stock_tube(dimensions, size, length, standard):
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
     material = "Hot-finished steel" if steel else "Extruded aluminium"
+    if cold_formed:
+        material = "Cold-formed welded steel"
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{material} {form} nominal section with open bore and square cut ends")
@@ -4875,7 +4879,7 @@ def main():
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
-        "steel-tube": (STEEL_TUBE_STANDARD,),
+        "steel-tube": (STEEL_TUBE_STANDARD, COLD_FORMED_TUBE_STANDARD),
         "steel-open-section": OPEN_STEEL_STANDARDS,
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),

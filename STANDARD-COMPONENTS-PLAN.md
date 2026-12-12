@@ -1276,3 +1276,13 @@ The `steel-tube` command now generates all 42 Table B.4 elliptical hollow sectio
 ### Item 5 continuation. EN 10210-2 elliptical hollow section catalogue verification
 
 The staged catalogue contains 172 proposals. All 172 representative IFC hashes matched. The combined geometry audit covers 172 representatives and 8347 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 172 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add cold-formed circular hollow steel sections
+
+Use EN 10219-2:2019 Table B.1 for the cold-formed diameter and wall-thickness schedule and apply the Annex A.2 circular nominal section. Add the cold-formed recipe to the circular tube companion under the existing representative entry. Model the nominal inside and outside diameters across the requested cut length. [SS-EN 10219-2:2019](https://www.sis.se/en/produkter/metallurgy/iron-and-steel-products/steel-profiles/ss-en-10219-22019/), [Annex A.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=14), [Table B.1](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=19)
+
+The `steel-tube` command now generates all 221 circular sections in the EN 10219-2:2019 Table B.1 range, from 21.3 to 1219 mm outside diameter. Sculta generates the nominal smooth bore and square cut ends from the specified diameter, wall and length. Independent IFC readback at 100 and 6500 mm verified the outside diameter, bore, both end areas, length and closed topology for all 221 designations. All calculated areas and masses were within 0.6% of the rounded table values. The existing circular tube companion includes the cold-formed regeneration command. The 148 designations common to both standards generate identical section geometry. [Annex A.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=14), [Table B.1](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=19)
+
+### Item 5 continuation. EN 10219-2 circular hollow section catalogue verification
+
+The staged catalogue contains 172 proposals. All 172 representative IFC hashes matched. The combined geometry audit covers 172 representatives and 8789 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 172 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
