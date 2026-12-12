@@ -1874,3 +1874,9 @@ Sculta IFC readback verified 504 assemblies across the 168 designations, includi
 ### Item 4.5 continuation. Generate ASME B16.20 grooved metal gaskets with covering layers
 
 Read the 136 ASME B16.5 combinations from Table GM-2.1-1. Model opposed concentric grooves, the two conforming covers and a centering ring. Use the Section GM-2 thickness ranges, the 90° groove, the 1.0 mm nominal pitch, and the 0.30 mm nominal depth and bottom radius in Figure GM-2.1-1. Use a one-piece core and centering ring and check the groove geometry, layer thicknesses and assembly topology. Stage one NPS 4 Class 150 gasket. [Groove detail and size table](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=49)
+
+Sculta IFC readback verified 63 assemblies across all 21 NPS sizes at nominal dimensions and the thickness and groove limits. The script generator checked all 136 designations at the three settings. The covers conform to the tessellated grooves, with the selected cover thickness measured above the lands. Keep one three-solid NPS 4 Class 150 draft with 14 grooves per face.
+
+### Item 4.5 continuation. Extend grooved metal gaskets to ASME B16.47 Series A and B
+
+Use the 168 series, size and class designations in the SI portions of Tables GM-2.1-2 and GM-2.1-3. Use the existing core and cover geometry, with finer circumferential tessellation on the larger rings. Exercise both series at the largest sizes and the Class 900 boundary. Keep the existing grooved metal gasket draft. [Series A gasket dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=51), [Series B gasket dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=53)

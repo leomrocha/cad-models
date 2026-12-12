@@ -1,0 +1,1396 @@
+{
+  "standard": "ASME B16.20-2023 grooved metal gaskets for ASME B16.5 flanges",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-20-metallic-gaskets-pipe-flanges?productKey=L03023",
+  "section_source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=49",
+  "materials_source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=55",
+  "core_thickness_mm": [
+    2.97,
+    3.15,
+    3.33
+  ],
+  "covering_thickness_mm": [
+    0.46,
+    0.51,
+    0.56
+  ],
+  "centering_thickness_mm": 1.6,
+  "groove_pitch_mm": [
+    0.9,
+    1,
+    1.1
+  ],
+  "groove_depth_mm": [
+    0.25,
+    0.3,
+    0.35
+  ],
+  "groove_bottom_radius_mm": 0.3,
+  "covering_materials": {
+    "graphite": "Flexible graphite",
+    "ptfe": "Polytetrafluoroethylene",
+    "vermiculite": "Vermiculite",
+    "mica": "Phlogopite mica"
+  },
+  "sizes": {
+    "1/2 Class 150": {
+      "nps": "1/2",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 47.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 150": {
+      "nps": "3/4",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 57.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 150": {
+      "nps": "1",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 66.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 150": {
+      "nps": "1-1/4",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 76.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 150": {
+      "nps": "1-1/2",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 85.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 150": {
+      "nps": "2",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 104.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 150": {
+      "nps": "2-1/2",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 124.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 150": {
+      "nps": "3",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 136.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3-1/2 Class 150": {
+      "nps": "3-1/2",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 111.1,
+      "core_outside_diameter_mm": 136.4,
+      "centering_outside_diameter_mm": 161.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 150": {
+      "nps": "4",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 174.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 150": {
+      "nps": "5",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 196.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 150": {
+      "nps": "6",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 222.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 150": {
+      "nps": "8",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 279.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 150": {
+      "nps": "10",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 339.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 150": {
+      "nps": "12",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 409.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 150": {
+      "nps": "14",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 450.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 150": {
+      "nps": "16",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 514.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 150": {
+      "nps": "18",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 549.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 150": {
+      "nps": "20",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 606.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "22 Class 150": {
+      "nps": "22",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 587.2,
+      "core_outside_diameter_mm": 638.0,
+      "centering_outside_diameter_mm": 660.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 150": {
+      "nps": "24",
+      "pressure_class": 150,
+      "dimensions_class": 150,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 717.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 300": {
+      "nps": "1/2",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 54.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 300": {
+      "nps": "3/4",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 66.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 300": {
+      "nps": "1",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 73.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 300": {
+      "nps": "1-1/4",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 82.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 300": {
+      "nps": "1-1/2",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 95.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 300": {
+      "nps": "2",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 111.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 300": {
+      "nps": "2-1/2",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 130.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 300": {
+      "nps": "3",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 149.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3-1/2 Class 300": {
+      "nps": "3-1/2",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 111.1,
+      "core_outside_diameter_mm": 136.4,
+      "centering_outside_diameter_mm": 165.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 300": {
+      "nps": "4",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 181.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 300": {
+      "nps": "5",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 215.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 300": {
+      "nps": "6",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 251.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 300": {
+      "nps": "8",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 308.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 300": {
+      "nps": "10",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 362.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 300": {
+      "nps": "12",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 422.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 300": {
+      "nps": "14",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 485.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 300": {
+      "nps": "16",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 539.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 300": {
+      "nps": "18",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 596.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 300": {
+      "nps": "20",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 654.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "22 Class 300": {
+      "nps": "22",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 587.2,
+      "core_outside_diameter_mm": 638.0,
+      "centering_outside_diameter_mm": 704.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 300": {
+      "nps": "24",
+      "pressure_class": 300,
+      "dimensions_class": 300,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 774.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 400": {
+      "nps": "1/2",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 54.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 400": {
+      "nps": "3/4",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 66.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 400": {
+      "nps": "1",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 73.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 400": {
+      "nps": "1-1/4",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 82.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 400": {
+      "nps": "1-1/2",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 95.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 400": {
+      "nps": "2",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 111.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 400": {
+      "nps": "2-1/2",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 130.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 400": {
+      "nps": "3",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 149.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3-1/2 Class 400": {
+      "nps": "3-1/2",
+      "pressure_class": 400,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 111.1,
+      "core_outside_diameter_mm": 136.4,
+      "centering_outside_diameter_mm": 161.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 400": {
+      "nps": "4",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 177.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 400": {
+      "nps": "5",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 212.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 400": {
+      "nps": "6",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 247.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 400": {
+      "nps": "8",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 304.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 400": {
+      "nps": "10",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 358.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 400": {
+      "nps": "12",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 419.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 400": {
+      "nps": "14",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 482.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 400": {
+      "nps": "16",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 536.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 400": {
+      "nps": "18",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 593.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 400": {
+      "nps": "20",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 647.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "22 Class 400": {
+      "nps": "22",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 587.2,
+      "core_outside_diameter_mm": 638.0,
+      "centering_outside_diameter_mm": 701.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 400": {
+      "nps": "24",
+      "pressure_class": 400,
+      "dimensions_class": 400,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 768.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 600": {
+      "nps": "1/2",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 54.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 600": {
+      "nps": "3/4",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 66.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 600": {
+      "nps": "1",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 73.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 600": {
+      "nps": "1-1/4",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 82.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 600": {
+      "nps": "1-1/2",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 95.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 600": {
+      "nps": "2",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 111.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 600": {
+      "nps": "2-1/2",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 130.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 600": {
+      "nps": "3",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 149.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3-1/2 Class 600": {
+      "nps": "3-1/2",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 111.1,
+      "core_outside_diameter_mm": 136.4,
+      "centering_outside_diameter_mm": 161.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 600": {
+      "nps": "4",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 193.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 600": {
+      "nps": "5",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 241.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 600": {
+      "nps": "6",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 266.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 600": {
+      "nps": "8",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 320.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 600": {
+      "nps": "10",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 400.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 600": {
+      "nps": "12",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 457.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 600": {
+      "nps": "14",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 492.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 600": {
+      "nps": "16",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 565.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 600": {
+      "nps": "18",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 612.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 600": {
+      "nps": "20",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 682.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "22 Class 600": {
+      "nps": "22",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 587.2,
+      "core_outside_diameter_mm": 638.0,
+      "centering_outside_diameter_mm": 733.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 600": {
+      "nps": "24",
+      "pressure_class": 600,
+      "dimensions_class": 600,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 790.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 900": {
+      "nps": "1/2",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 63.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 900": {
+      "nps": "3/4",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 69.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 900": {
+      "nps": "1",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 79.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 900": {
+      "nps": "1-1/4",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 88.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 900": {
+      "nps": "1-1/2",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 98.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 900": {
+      "nps": "2",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 143.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 900": {
+      "nps": "2-1/2",
+      "pressure_class": 900,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 165.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 900": {
+      "nps": "3",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 168.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 900": {
+      "nps": "4",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 206.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 900": {
+      "nps": "5",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 247.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 900": {
+      "nps": "6",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 289.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 900": {
+      "nps": "8",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 358.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 900": {
+      "nps": "10",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 435.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 900": {
+      "nps": "12",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 498.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 900": {
+      "nps": "14",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 520.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 900": {
+      "nps": "16",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 574.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 900": {
+      "nps": "18",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 638.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 900": {
+      "nps": "20",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 698.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 900": {
+      "nps": "24",
+      "pressure_class": 900,
+      "dimensions_class": 900,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 838.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 1500": {
+      "nps": "1/2",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 63.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 1500": {
+      "nps": "3/4",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 69.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 1500": {
+      "nps": "1",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 79.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 1500": {
+      "nps": "1-1/4",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 88.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 1500": {
+      "nps": "1-1/2",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 98.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 1500": {
+      "nps": "2",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 143.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 1500": {
+      "nps": "2-1/2",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 165.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 1500": {
+      "nps": "3",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 174.8,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 1500": {
+      "nps": "4",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 209.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 1500": {
+      "nps": "5",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 254.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 1500": {
+      "nps": "6",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 282.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 1500": {
+      "nps": "8",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 352.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 1500": {
+      "nps": "10",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 435.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 1500": {
+      "nps": "12",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 520.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "14 Class 1500": {
+      "nps": "14",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 371.6,
+      "core_outside_diameter_mm": 409.7,
+      "centering_outside_diameter_mm": 577.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "16 Class 1500": {
+      "nps": "16",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 422.4,
+      "core_outside_diameter_mm": 466.6,
+      "centering_outside_diameter_mm": 641.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "18 Class 1500": {
+      "nps": "18",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 479.3,
+      "core_outside_diameter_mm": 530.1,
+      "centering_outside_diameter_mm": 704.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "24 Class 1500": {
+      "nps": "24",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 631.7,
+      "core_outside_diameter_mm": 682.5,
+      "centering_outside_diameter_mm": 901.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "20 Class 1500": {
+      "nps": "20",
+      "pressure_class": 1500,
+      "dimensions_class": 1500,
+      "core_inside_diameter_mm": 530.1,
+      "core_outside_diameter_mm": 580.9,
+      "centering_outside_diameter_mm": 755.7,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1/2 Class 2500": {
+      "nps": "1/2",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 23.1,
+      "core_outside_diameter_mm": 33.3,
+      "centering_outside_diameter_mm": 69.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3/4 Class 2500": {
+      "nps": "3/4",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 28.7,
+      "core_outside_diameter_mm": 39.6,
+      "centering_outside_diameter_mm": 76.2,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1 Class 2500": {
+      "nps": "1",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 36.6,
+      "core_outside_diameter_mm": 47.5,
+      "centering_outside_diameter_mm": 85.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/4 Class 2500": {
+      "nps": "1-1/4",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 44.5,
+      "core_outside_diameter_mm": 60.2,
+      "centering_outside_diameter_mm": 104.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "1-1/2 Class 2500": {
+      "nps": "1-1/2",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 52.3,
+      "core_outside_diameter_mm": 69.9,
+      "centering_outside_diameter_mm": 117.6,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2 Class 2500": {
+      "nps": "2",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 69.9,
+      "core_outside_diameter_mm": 88.9,
+      "centering_outside_diameter_mm": 146.1,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "2-1/2 Class 2500": {
+      "nps": "2-1/2",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 82.6,
+      "core_outside_diameter_mm": 101.6,
+      "centering_outside_diameter_mm": 168.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "3 Class 2500": {
+      "nps": "3",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 98.3,
+      "core_outside_diameter_mm": 123.7,
+      "centering_outside_diameter_mm": 196.9,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "4 Class 2500": {
+      "nps": "4",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 123.7,
+      "core_outside_diameter_mm": 153.9,
+      "centering_outside_diameter_mm": 235.0,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "5 Class 2500": {
+      "nps": "5",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 150.9,
+      "core_outside_diameter_mm": 182.6,
+      "centering_outside_diameter_mm": 279.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "6 Class 2500": {
+      "nps": "6",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 177.8,
+      "core_outside_diameter_mm": 212.6,
+      "centering_outside_diameter_mm": 317.5,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "8 Class 2500": {
+      "nps": "8",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 228.6,
+      "core_outside_diameter_mm": 266.7,
+      "centering_outside_diameter_mm": 387.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "10 Class 2500": {
+      "nps": "10",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 282.7,
+      "core_outside_diameter_mm": 320.8,
+      "centering_outside_diameter_mm": 476.3,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    },
+    "12 Class 2500": {
+      "nps": "12",
+      "pressure_class": 2500,
+      "dimensions_class": 2500,
+      "core_inside_diameter_mm": 339.6,
+      "core_outside_diameter_mm": 377.7,
+      "centering_outside_diameter_mm": 549.4,
+      "source": "ASME B16.20-2023 Figure GM-2.1-1 and Table GM-2.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=50"
+    }
+  }
+}

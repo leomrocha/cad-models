@@ -54,6 +54,7 @@ SPIRAL_WOUND_GASKET_STANDARDS = (
     "ASME B16.20-2023 spiral-wound gaskets for ASME B16.5 flanges",
     "ASME B16.20-2023 spiral-wound gaskets for ASME B16.47 flanges",
 )
+GROOVED_METAL_GASKET_STANDARD = "ASME B16.20-2023 grooved metal gaskets for ASME B16.5 flanges"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
@@ -2559,6 +2560,71 @@ def spiral_wound_gasket(dimensions, size, filler="graphite", inner_ring=None,
     )
     if "flange_series" in row:
         result["flange_series"] = row["flange_series"]
+    return 'units("mm")\n' + '\n'.join(lines) + '\n', result
+
+
+def grooved_metal_gasket(dimensions, size, covering="graphite", *, core_thickness=None,
+                         covering_thickness=None, centering_thickness=None, pitch=None, depth=None):
+    row, result = sourced_row(dimensions, GROOVED_METAL_GASKET_STANDARD, size)
+    if covering not in dimensions["covering_materials"]:
+        raise ValueError(f"{size} covering must be a material from Table GM-3.1-1")
+    settings = {}
+    for label, value in (("Core thickness", core_thickness), ("Covering thickness", covering_thickness),
+                         ("Groove pitch", pitch), ("Groove depth", depth)):
+        key = label.lower().replace(" ", "_") + "_mm"
+        minimum, nominal, maximum = dimensions[key]
+        value = nominal if value is None else positive_mm(value, label)
+        if not minimum <= value <= maximum:
+            raise ValueError(f"{label} must be {minimum:g} to {maximum:g} mm")
+        settings[key] = value
+    half_core = settings["core_thickness_mm"]/2
+    covering_height = settings["covering_thickness_mm"]
+    pitch = settings["groove_pitch_mm"]
+    depth = settings["groove_depth_mm"]
+    centering = dimensions["centering_thickness_mm"] if centering_thickness is None else positive_mm(
+        centering_thickness, "Centering ring thickness")
+    if centering > 2*half_core:
+        raise ValueError("Centering ring thickness must not exceed the core thickness")
+
+    r_inner, r_outer, r_center = (row[key]/2 for key in
+        ("core_inside_diameter_mm", "core_outside_diameter_mm", "centering_outside_diameter_mm"))
+    radius = dimensions["groove_bottom_radius_mm"]
+    half_mouth = depth + radius*(math.sqrt(2)-1)
+    if not 0 < r_inner < r_outer < r_center or not 2*half_mouth < pitch:
+        raise ValueError(f"{size} groove depth and pitch must leave a positive land")
+    minimum_edge = .15
+    count = 1 + math.floor((r_outer-r_inner-2*half_mouth-2*minimum_edge)/pitch)
+    if count < 1:
+        raise ValueError(f"{size} core is too narrow for the retaining lands and a groove")
+    first = (r_inner+r_outer-(count-1)*pitch)/2
+    top = [(r_inner,half_core)]
+    for i in range(count):
+        x = first+i*pitch
+        top.append((x-half_mouth,half_core))
+        angles = (math.radians(-135+j*90/4) for j in range(5))
+        top.extend((x+radius*math.cos(angle),half_core-depth+radius*(1+math.sin(angle))) for angle in angles)
+        top.append((x+half_mouth,half_core))
+    top.append((r_outer,half_core))
+    bridge = [(r_center,-centering/2), (r_center,centering/2)]
+    if centering < 2*half_core:
+        bridge = [(r_outer,-centering/2), *bridge, (r_outer,centering/2)]
+    core = [(r,-z) for r,z in top] + bridge + top[::-1]
+    cover_top = top + [(r_outer,half_core+covering_height),(r_inner,half_core+covering_height)]
+    cover_bottom = [(r,-z) for r,z in reversed(cover_top)]
+    profiles = {"Core_and_centering_ring": core, "Covering_upper": cover_top, "Covering_lower": cover_bottom}
+    lines = [f"{name} = revolve({profile + profile[:1]}, segs=96)" for name, profile in profiles.items()]
+    result.update(
+        nps=row["nps"], pressure_class=row["pressure_class"], dimensions_class=row["dimensions_class"],
+        core_inside_diameter_mm=2*r_inner, core_outside_diameter_mm=2*r_outer,
+        centering_outside_diameter_mm=2*r_center, centering_thickness_mm=centering,
+        covering_material=dimensions["covering_materials"][covering], groove_angle_deg=90,
+        groove_bottom_radius_mm=radius, grooves_per_face=count, first_groove_radius_mm=first,
+        outer_and_inner_edge_land_mm=first-half_mouth-r_inner,
+        section_source_url=dimensions["section_source_url"], materials_source_url=dimensions["materials_source_url"],
+        datum="Gasket axis along Z, metal core centred on Z = 0 mm",
+        representation="Concentrically grooved metal core with an integral centering ring and two conforming covers",
+        **settings,
+    )
     return 'units("mm")\n' + '\n'.join(lines) + '\n', result
 
 
@@ -8015,6 +8081,7 @@ def main():
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
         "spiral-wound-gasket": SPIRAL_WOUND_GASKET_STANDARDS,
+        "grooved-metal-gasket": (GROOVED_METAL_GASKET_STANDARD,),
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
@@ -8138,6 +8205,13 @@ def main():
             component.add_argument("--inner-ring", choices=("include", "omit"), default="include")
             component.add_argument("--winding-thickness-mm", type=float)
             component.add_argument("--ring-thickness-mm", type=float)
+        if name == "grooved-metal-gasket":
+            component.add_argument("--covering", choices=("graphite", "ptfe", "vermiculite", "mica"), default="graphite")
+            component.add_argument("--core-thickness-mm", type=float)
+            component.add_argument("--covering-thickness-mm", type=float)
+            component.add_argument("--centering-thickness-mm", type=float)
+            component.add_argument("--groove-pitch-mm", type=float)
+            component.add_argument("--groove-depth-mm", type=float)
         if name == "butt-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
         if name in ("butt-weld-elbow", "butt-weld-return", "butt-weld-tee", "butt-weld-cross"):
@@ -8406,6 +8480,12 @@ def main():
                             "inner_ring_required_by_class")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == GROOVED_METAL_GASKET_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in
+                           ("core_inside_diameter_mm", "core_outside_diameter_mm", "centering_outside_diameter_mm")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
                 result["sizes"] = {
                     size: {name: row[name] for name in
@@ -8548,6 +8628,12 @@ def main():
             elif args.command == "spiral-wound-gasket":
                 script, result = spiral_wound_gasket(dimensions, args.size, args.filler, args.inner_ring,
                                                                      args.winding_thickness_mm, args.ring_thickness_mm)
+            elif args.command == "grooved-metal-gasket":
+                script, result = grooved_metal_gasket(
+                    dimensions, args.size, args.covering, core_thickness=args.core_thickness_mm,
+                    covering_thickness=args.covering_thickness_mm, centering_thickness=args.centering_thickness_mm,
+                    pitch=args.groove_pitch_mm, depth=args.groove_depth_mm,
+                )
             elif args.command == "butt-weld-elbow":
                 obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
                 script = None
@@ -8724,6 +8810,9 @@ def main():
                     (args.command == "v-ribbed-belt" and args.ribs > 16)):
                 # Large rounded profiles multiply indexed vertices by the number of grooves.
                 export_limit *= 3
+            if args.command == "grooved-metal-gasket":
+                # Both grooves and conforming covers contribute indexed face records.
+                export_limit = max(export_limit, (2*result["grooves_per_face"] + 8)*1024**2)
             result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh,
                                                 export_limit=export_limit)
             result["output"] = str(output)
