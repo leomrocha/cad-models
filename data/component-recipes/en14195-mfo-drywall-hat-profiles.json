@@ -1,0 +1,26 @@
+{
+  "standard": "EN 14195:2014 MFO drywall hat profiles",
+  "standard_url": "https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992",
+  "thickness_range_mm": [0.5, 0.6],
+  "sizes": {
+    "71/48/15": {
+      "width_mm": 71,
+      "width_tolerance_mm": 0.5,
+      "body_width_mm": 48,
+      "body_width_tolerance_mm": 0.5,
+      "nominal_inside_width_mm": 47,
+      "height_mm": 15.5,
+      "height_tolerance_mm": 0.5,
+      "hem_nominal_mm": 3,
+      "hem_tolerance_mm": 1,
+      "selected_hem_inside_radius_mm": 0.15,
+      "selected_inside_bend_radius_mm": 0.6,
+      "selected_web_bead_span_mm": 6,
+      "selected_web_bead_height_mm": 1,
+      "selected_web_bead_bend_radius_mm": 0.2,
+      "stock_lengths_mm": [3000],
+      "source": "MFO drywall framing catalogue, 71/48/15 section. The packaging table gives 300 linear metres per 100 pieces.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=10"
+    }
+  }
+}

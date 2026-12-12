@@ -1810,3 +1810,9 @@ Sculta IFC readback verified 27 combinations of sheet thickness, lip length and 
 Use the 28.2 mm web of the MFO 1S UD 27 and 1E UD sections. Preserve the 27 mm standard flange and accept eco flange heights from 23 to 25 mm. Use the drawn 9 mm offsets to form the central web band, with a selected 0.6 mm rise and bend radii. Accept 0.50 to 0.60 mm sheet and cuts up to 4000 mm. [EN 13964:2014](https://knowledge.bsigroup.com/products/suspended-ceilings-requirements-and-test-methods), [MFO UD section drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=4)
 
 Sculta IFC readback verified 36 flange, sheet and cut-length configurations, covering the open flange ends, raised band, sheet wall, volume and closed topology. Stage one 160 mm 1S UD 27 section.
+
+### Item 4.5 continuation. Generate EN 14195 MFO drywall hat profiles
+
+Use the 71/48/15 section drawing with 71 mm overall width, 48 mm body width, 15.5 mm height and 3 ± 1 mm flange hems. Default to the 0.50 mm thickness that yields the nominal 47 mm inside opening. Accept 0.50 to 0.60 mm sheet and cuts up to 3000 mm, derived from the package's 300 linear metres per 100 pieces. Use selected bend radii, hem clearance and centre bead geometry. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO hat section drawing](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=10)
+
+Sculta IFC readback verified 27 combinations of sheet thickness, hem length and cut length. Checks covered the exact section envelope, web bead, fold width and clearance, cut faces, volume and closed topology. Stage one 160 mm section.

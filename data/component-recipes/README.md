@@ -111,6 +111,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 10162 MFO UA door jambs](en10162-mfo-ua-door-jambs.json) | `door-jamb-profile` | `--size 'UA 75' --length-mm 3000` or `--size 'UA 50' --length-mm 2500 --first-slot-center-mm 35` |
 | [EN 13964 MFO CD ceiling channels](en13964-mfo-cd-ceiling-channels.json) | `ceiling-cd-profile` | `--size '1S CD 60' --length-mm 3000` or `--size '1S CD 60' --length-mm 4000 --lip-length-mm 7` |
 | [EN 13964 MFO UD ceiling channels](en13964-mfo-ud-ceiling-channels.json) | `ceiling-ud-profile` | `--size '1S UD 27' --length-mm 3000` or `--size '1E UD' --length-mm 2600 --flange-height-mm 23` |
+| [EN 14195 MFO drywall hat profiles](en14195-mfo-drywall-hat-profiles.json) | `drywall-hat-profile` | `--size 71/48/15 --length-mm 1500` or `--size 71/48/15 --length-mm 3000 --thickness-mm 0.6 --hem-length-mm 4` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF metric SY and SYJ cast pillow-block units](skf-13728-metric-pillow-blocks.json) | `pillow-block` | `--size 'SY 25 TF'` or `--size 'SYJ 75 TF'` |
 | [SKF metric FY and FYJ cast square-flanged units](skf-13728-metric-square-flange-units.json) | `square-flanged-bearing` | `--size 'FY 25 TF'` or `--size 'FYJ 75 TF'` |

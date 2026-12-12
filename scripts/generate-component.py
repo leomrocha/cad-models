@@ -169,6 +169,7 @@ DRYWALL_TRACK_SERIES = "EN 14195:2014 MFO UW cold-formed drywall tracks"
 DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
 CD_CEILING_SERIES = "EN 13964:2014 MFO CD ceiling channels"
 UD_CEILING_SERIES = "EN 13964:2014 MFO UD ceiling channels"
+DRYWALL_HAT_SERIES = "EN 14195:2014 MFO drywall hat profiles"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -3877,8 +3878,12 @@ def formed_strip_outline(centerline, thickness, inside_radii):
         left.append((x+dx, y+dy))
         right.append((x-dx, y-dy))
         turn = before[0]*after[1] - before[1]*after[0]
-        left_radii.append(radius + thickness if turn < 0 else radius)
-        right_radii.append(radius + thickness if turn > 0 else radius)
+        if radius is None:
+            left_radii.append(0)
+            right_radii.append(0)
+        else:
+            left_radii.append(radius + thickness if turn < 0 else radius)
+            right_radii.append(radius + thickness if turn > 0 else radius)
     return filleted_outline(left + right[::-1], left_radii + right_radii[::-1])
 
 
@@ -4060,6 +4065,51 @@ def ceiling_ud_profile(dimensions, size, length, thickness=None, height=None):
         flange_height_mm=height, datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
         representation="UD galvanised ceiling channel with straight flanges and a raised central web band",
         detail="The web rise and bend radii are selected for the fit model. The CAD uses smooth flange surfaces.",
+    )
+    return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
+
+
+def drywall_hat_profile(dimensions, size, length, thickness=None, hem_length=None):
+    row, result = sourced_row(dimensions, DRYWALL_HAT_SERIES, size)
+    length = positive_mm(length, "Hat profile cut length")
+    maximum_length = max(row["stock_lengths_mm"])
+    if length > maximum_length:
+        raise ValueError(f"{size} permits cut lengths up to {maximum_length:g} mm")
+    minimum, maximum = dimensions["thickness_range_mm"]
+    thickness = minimum if thickness is None else positive_mm(thickness, "Sheet thickness")
+    if not minimum <= thickness <= maximum:
+        raise ValueError(f"{size} requires sheet thickness between {minimum:g} and {maximum:g} mm")
+    hem_nominal, hem_tolerance = row["hem_nominal_mm"], row["hem_tolerance_mm"]
+    hem_length = hem_nominal if hem_length is None else positive_mm(hem_length, "Hem return length")
+    if not hem_nominal-hem_tolerance <= hem_length <= hem_nominal+hem_tolerance:
+        raise ValueError(f"{size} hem return length is {hem_nominal:g} ± {hem_tolerance:g} mm")
+    width, body, height = (row[k] for k in ("width_mm", "body_width_mm", "height_mm"))
+    half_wall = thickness/2
+    r = row["selected_hem_inside_radius_mm"] + half_wall
+    # Account for the sheet offset at the polygonal hem so its outside width is exact.
+    folds = 32
+    x = -width/2 + r + half_wall/math.cos(math.pi/(2*folds))
+    y = height-half_wall-r
+    arc = [(x+r*math.cos(angle), y+r*math.sin(angle))
+           for angle in (-math.pi/2 - math.pi*i/folds for i in range(folds+1))]
+    half_body = body/2-half_wall
+    toe = row["selected_web_bead_span_mm"]/2
+    h = row["selected_web_bead_height_mm"]
+    left = [(-width/2+hem_length, y-r), *arc, (-half_body, height-half_wall), (-half_body, half_wall),
+            (-toe, half_wall)]
+    bend = row["selected_inside_bend_radius_mm"]
+    bead_bend = row["selected_web_bead_bend_radius_mm"]
+    left_radii = [0, *([None]*(folds+1)), bend, bend, bead_bend]
+    centerline = [*left, (0, half_wall+h), *((-xx, yy) for xx, yy in reversed(left))]
+    radii = [*left_radii, bead_bend, *left_radii[::-1]]
+    profile = formed_strip_outline(centerline, thickness, radii)
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update(
+        length_mm=length, thickness_mm=thickness, thickness_range_mm=dimensions["thickness_range_mm"],
+        hem_length_mm=hem_length, inner_web_width_mm=body-2*thickness,
+        datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
+        representation="Galvanised drywall hat profile with folded flange hems and raised web bead",
+        detail="The bend radii, bead geometry and 0.3 mm clear gap in each hem are selected for the fit model.",
     )
     return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
 
@@ -7531,6 +7581,7 @@ def main():
         "door-jamb-profile": (DOOR_JAMB_SERIES,),
         "ceiling-cd-profile": (CD_CEILING_SERIES,),
         "ceiling-ud-profile": (UD_CEILING_SERIES,),
+        "drywall-hat-profile": (DRYWALL_HAT_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7740,6 +7791,10 @@ def main():
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
             component.add_argument("--flange-height-mm", type=float, help="Defaults to the midpoint of the documented range")
+        if name == "drywall-hat-profile":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--thickness-mm", type=float, help="Defaults to the 0.5 mm sheet that gives a 47 mm inside web")
+            component.add_argument("--hem-length-mm", type=float, help="Defaults to the drawing's 3 mm nominal hem")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7897,6 +7952,13 @@ def main():
                 result.update(
                     thickness_range_mm=dimensions["thickness_range_mm"],
                     sizes={size: {name: row[name] for name in ("width_mm", "flange_height_range_mm", "stock_lengths_mm")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == DRYWALL_HAT_SERIES:
+                result.update(
+                    thickness_range_mm=dimensions["thickness_range_mm"],
+                    sizes={size: {name: row[name] for name in
+                                  ("width_mm", "body_width_mm", "height_mm", "hem_nominal_mm", "hem_tolerance_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -8082,6 +8144,9 @@ def main():
             elif args.command == "ceiling-ud-profile":
                 script, result = ceiling_ud_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
                                                     args.flange_height_mm)
+            elif args.command == "drywall-hat-profile":
+                script, result = drywall_hat_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
+                                                     args.hem_length_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
