@@ -137,6 +137,8 @@ NUTPLATE_DRAWING = "MS21047F"
 CORNER_NUTPLATE_DRAWING = "MS21055G"
 REDUCED_NUTPLATE_DRAWING = "MS21069G"
 KEY_LOCKED_INSERT_DRAWING = "MS51830G"
+HEAVY_KEY_LOCKED_INSERT_DRAWING = "MS51831H"
+KEY_LOCKED_INSERT_DRAWINGS = (KEY_LOCKED_INSERT_DRAWING, HEAVY_KEY_LOCKED_INSERT_DRAWING)
 KEY_LOCKED_INSERT_MATERIALS = {
     "-": ("CRES 303 or 303SE", "Passivated"),
     "CA": ("CRES A286", "Passivated"),
@@ -1091,7 +1093,7 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
-    if standard == KEY_LOCKED_INSERT_DRAWING:
+    if standard in KEY_LOCKED_INSERT_DRAWINGS:
         return key_locked_insert(dimensions, size, standard)
     if standard in (CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING):
         return fixed_nutplate(dimensions, size, standard)
@@ -2903,15 +2905,18 @@ def fixed_nutplate(dimensions, size, standard):
 
 
 def key_locked_insert(dimensions, size, standard):
-    designation = re.fullmatch(r"MS51830(-|CA|A|QX)(\d{3})(LM|L)?", size)
+    prefix = standard[:-1]
+    designation = re.fullmatch(rf"{prefix}(-|CA|A|QX)(\d{{3}})(LM|L)?", size)
     if designation is None:
-        raise ValueError(f"Expected an MS51830 part designation, got {size}")
+        raise ValueError(f"Expected a {prefix} part designation, got {size}")
     material_code, dash, lock = designation.groups()
     row, result = sourced_row(dimensions, standard, dash)
-    outside, root, bore, entrance, length, key_span, projection = (
+    outside, root, bore, entrance, key_span, projection = (
         positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)")
-        for key in ("major", "minor", "cad_bore", "entry", "length", "key_span", "key_projection")
+        for key in ("major", "minor", "cad_bore", "entry", "key_span", "key_projection")
     )
+    nominal_length = row.get("locked_length_in", row["length_in"]) if lock else row["length_in"]
+    length = positive_number(nominal_length, "Body length (in)")
     miniature = row["shoulder_in"] is not None
     key_width = row["cad_miniature_key_width_in"] if miniature else row["key_width_in"]
     key_radial = row["cad_miniature_key_radial_in"] if miniature else row["key_radial_in"]
@@ -2967,8 +2972,9 @@ def key_locked_insert(dimensions, size, standard):
             f" | move({center},0,0){rotation}"
         )
     material, finish = KEY_LOCKED_INSERT_MATERIALS[material_code]
+    form = "Miniature" if miniature else row.get("form", "Lightweight")
     result.update(
-        size=size, form="Miniature" if miniature else "Lightweight", body_length_in=length,
+        size=size, form=form, body_length_in=length,
         external_major_in=outside, external_minor_in=root, internal_entry_in=entrance,
         internal_thread=row["internal_thread"], external_thread=row["external_thread"],
         material=material, surface_finish=finish, key_material="CRES 302", key_count=count,
@@ -4357,7 +4363,7 @@ def main():
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "nutplate": (NUTPLATE_DRAWING, CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING),
-        "key-locked-insert": (KEY_LOCKED_INSERT_DRAWING,),
+        "key-locked-insert": KEY_LOCKED_INSERT_DRAWINGS,
         "floating-nutplate": (FLOATING_NUTPLATE_DRAWING, ONE_LUG_FLOATING_NUTPLATE_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
@@ -4442,9 +4448,10 @@ def main():
                     for size, row in dimensions["sizes"].items()
                 },
             }
-            if dimensions["standard"] == KEY_LOCKED_INSERT_DRAWING:
+            if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
+                prefix = dimensions["standard"][:-1]
                 result["sizes"] = {
-                    f"MS51830{material}{dash}{lock}": {
+                    f"{prefix}{material}{dash}{lock}": {
                         "internal_thread": row["internal_thread"], "external_thread": row["external_thread"],
                     }
                     for dash, row in dimensions["sizes"].items()

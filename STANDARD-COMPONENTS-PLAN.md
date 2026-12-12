@@ -922,3 +922,13 @@ The staged catalogue contains 155 proposals, comprising 151 additions and four i
 ### Item 4.7 continuation. MS51831 heavy-duty key-locked threaded insert
 
 Use the active MS51831 revision H drawing to generate the heavy-duty body and keys. Verify the longer locked bodies in the three largest diameters in both thread series. [DLA MS51831 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43405)
+
+The `key-locked-insert` command now generates all 264 MS51831H designations across 22 thread pairs. The MS51831CA209L representative has four separate keys projecting 0.250 in above the 1.250 in long A286 body. Both lock suffixes use the extended length tabulated for the three largest diameters. Thread surfaces are smooth fit envelopes. Key shanks, slots and lock relief are simplified. Independent IFC readback verified closed solids, diameters, bore profile, body lengths, key positions and locking relief. All 192 MS51830 script and receipt pairs matched the earlier version. [DLA MS51831 revision H](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43405), [Checked recipe](data/component-recipes/ms51831h.json)
+
+### Item 5 continuation. MS51831 catalogue verification
+
+The staged catalogue contains 156 proposals, comprising 152 additions and four improvements to existing records. The combined geometry audit covers 156 representatives and 1683 additional variants. All 155 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 156 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS51832 extra-heavy-duty key-locked threaded insert
+
+Use the MS51832 revision E tables for external thread diameters, key dimensions and locked body lengths. Verify the change to four keys at 0.250 in internal thread diameter. [DLA MS51832 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43406)
