@@ -191,6 +191,7 @@ SHACKLE_STANDARD = "ISO 2415:2022"
 WIRE_ROPE_THIMBLE_STANDARD = "EN 13411-1:2002+A1:2008"
 SOLID_THIMBLE_STANDARD = "EN 13411-9:2021"
 OVAL_WIRE_ROPE_FERRULE_STANDARD = "EN 13411-3:2022 Annex A"
+WIRE_ROPE_GRIP_DESIGN_1_STANDARD = "EN 13411-5:2003+A1:2008 Annex A"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7770,6 +7771,91 @@ def oval_wire_rope_ferrule(dimensions, size, length=None, bore_minor=None, bore_
     return 'units("mm")\nFerrule = load("profile.obj")\n',mesh,result
 
 
+def wire_rope_grip_bridge(row):
+    length,width,height = (row[k] for k in ("bridge_length_mm","bridge_width_mm","bridge_height_mm"))
+    saddle,ridge,bottom = (row[k] for k in ("saddle_radius_mm","ridge_radius_mm","saddle_bottom_mm"))
+    plan_radius = row["bridge_plan_radius_mm"]
+    centre_x = length/2-plan_radius
+    plan = capsule_outline((-centre_x,0),(centre_x,0),plan_radius)
+    valley_z,ridge_z = bottom+saddle,height-ridge
+    draft = math.radians(15)
+    ridge_x = (saddle+ridge)/math.cos(draft)+(ridge_z-valley_z)*math.tan(draft)
+    valley = [(saddle*math.sin(a),valley_z-saddle*math.cos(a))
+              for a in ((math.pi/2-draft)*i/16 for i in range(-16,17))]
+    angles = [math.pi-draft-(math.pi/2-draft)*i/12 for i in range(12)]
+    angles += [math.pi/2-math.radians(35)*i/12 for i in range(13)]
+    peak = [(ridge_x+ridge*math.cos(a),ridge_z+ridge*math.sin(a)) for a in angles]
+    runout = (length/2+1,max(.25*bottom,peak[-1][1]-(length/2+1-peak[-1][0])*math.tan(math.radians(55))))
+    right = peak+[runout]
+    profile = [(-runout[0],0),(runout[0],0)]+list(reversed(right))+list(reversed(valley))+[(-x,z) for x,z in right]
+    # Keep a transverse passage above the central web, with bearing lands on both sides.
+    passage_depth = .57*(height-bottom)
+    passage_radius = .34*width
+    relief_top = height+.09*bottom
+    passage = [(0,relief_top-passage_depth)]
+    for angle in (math.pi*i/32 for i in range(1,17)):
+        passage.append((passage_radius*math.sin(angle),relief_top-passage_depth*math.cos(angle)))
+    tool_profile = [(-y,z) for y,z in reversed(passage[1:])]+passage+[(passage_radius,relief_top+1),(-passage_radius,relief_top+1)]
+    return (
+        f"extrude2d({plan},-1,{height+1})"
+        f" | intersect(extrude2d({profile},{-width},{width}) | rot(90,0,0))"
+        f" | cut(extrude2d({tool_profile},{-length},{length}) | rot(90,0,90))"
+    )
+
+
+def wire_rope_grip_design_1(dimensions, size, bridge_base=None):
+    row,result = sourced_row(dimensions,WIRE_ROPE_GRIP_DESIGN_1_STANDARD,size.replace(",","."))
+    spacing = row["leg_spacing_mm"]/2
+    diameter = float(row["thread_designation"][1:])
+    radius = diameter/2
+    crown_z = row["bolt_height_mm"]-spacing-radius
+    thread_length = row["thread_length_mm"]
+    bridge_height = row["bridge_height_mm"]
+    nut_height = row["nut_height_mm"]
+    drill_radius = row["bridge_hole_mm"]/2
+    clear_rise = math.sqrt((spacing-radius)**2-(spacing-drill_radius)**2)
+    nut_base_min = nut_height
+    bridge_base_max = min(thread_length,crown_z+.98*clear_rise-bridge_height)
+    if bridge_base_max < nut_base_min:
+        raise ValueError("The bridge and nuts must clear the U-bolt bend")
+    bridge_base = (nut_base_min+bridge_base_max)/2 if bridge_base is None else positive_mm(bridge_base,"Bridge base")
+    if not nut_base_min <= bridge_base <= bridge_base_max:
+        raise ValueError(f"Bridge base must be {nut_base_min:g} to {bridge_base_max:g} mm above the leg tips")
+    arc = [(spacing*math.cos(a),crown_z+spacing*math.sin(a),math.cos(a),math.sin(a))
+           for a in (math.pi*i/64 for i in range(64,-1,-1))]
+    left = [(-spacing,z,-1,0) for z in (0,thread_length)]
+    right = [(spacing,z,1,0) for z in (thread_length,0)]
+    mesh = shackle_arm_mesh(left+arc+right,radius)
+    bridge = wire_rope_grip_bridge(row)
+    for x in (-spacing,spacing):
+        bridge += f" | cut(cyl({drill_radius},{bridge_height+2},segs=64,z0=-1) | move({x},0,0))"
+    collar_radius = row["nut_collar_diameter_mm"]/2
+    collar_height = row["nut_collar_height_mm"]
+    flats = row["nut_flats_mm"]
+    corner = flats/math.sqrt(3)
+    # On the assembly the collar faces the bridge, with the nut hex below it.
+    hex_height = nut_height-collar_height
+    bevel_size = .21*(corner-flats/2)
+    bevel_profile = [(corner-bevel_size,0),(corner+1,bevel_size+1),(corner+1,nut_height)]
+    nut = (
+        f"cyl({corner},{hex_height+.1},segs=6) | intersect(revolve({bevel_profile},segs=96))"
+        f" | union(cyl({collar_radius},{collar_height},segs=64,z0={hex_height}))"
+        f" | cut(cyl({radius},{nut_height+2},segs=48,z0=-1))"
+    )
+    script = (
+        'units("mm")\nU_Bolt = load("profile.obj")\n'
+        f'Bridge = {bridge} | move(0,0,{bridge_base})\n'
+        f'Nut_Left = {nut} | move({-spacing},0,{bridge_base-nut_height})\n'
+        f'Nut_Right = {nut} | move({spacing},0,{bridge_base-nut_height})\n'
+    )
+    result.update(row,source_url=dimensions["table_url"],bolt_diameter_mm=diameter,bridge_base_mm=bridge_base,
+                  bridge_base_range_mm=[nut_base_min,bridge_base_max],
+                  axial_opening_mm=row["bolt_height_mm"]-diameter-bridge_base-row["saddle_bottom_mm"],
+                  datum="Leg tips at Z = 0 mm, rope axis along Y and U-bolt lying in the XZ plane",
+                  representation="U-bolt grip assembly with smooth thread envelopes, saddle bridge and two collar nuts")
+    return script,mesh,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -10539,6 +10625,7 @@ def main():
         "wire-rope-thimble": (WIRE_ROPE_THIMBLE_STANDARD,),
         "solid-wire-rope-thimble": (SOLID_THIMBLE_STANDARD,),
         "oval-wire-rope-ferrule": (OVAL_WIRE_ROPE_FERRULE_STANDARD,),
+        "wire-rope-grip": (WIRE_ROPE_GRIP_DESIGN_1_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10747,6 +10834,8 @@ def main():
             component.add_argument("--bore-minor-mm", type=float)
             component.add_argument("--bore-major-mm", type=float)
             component.add_argument("--wall-mm", type=float)
+        if name == "wire-rope-grip":
+            component.add_argument("--bridge-base-mm", type=float, help="Bridge base above the leg tips")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11091,7 +11180,7 @@ def main():
                 result["size_parameter"] = "Nominal rope diameter in mm"
                 result["outside_width_to_rope_diameter_range"] = dimensions["outside_width_to_rope_diameter_range"]
                 result["outside_length_to_width_range"] = dimensions["outside_length_to_width_range"]
-            if dimensions["standard"] == OVAL_WIRE_ROPE_FERRULE_STANDARD:
+            if dimensions["standard"] in (OVAL_WIRE_ROPE_FERRULE_STANDARD,WIRE_ROPE_GRIP_DESIGN_1_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -11695,6 +11784,8 @@ def main():
                 script, obj_mesh, result = oval_wire_rope_ferrule(
                     dimensions,args.size,args.length_mm,args.bore_minor_mm,args.bore_major_mm,args.wall_mm,
                 )
+            elif args.command == "wire-rope-grip":
+                script, obj_mesh, result = wire_rope_grip_design_1(dimensions,args.size,args.bridge_base_mm)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
