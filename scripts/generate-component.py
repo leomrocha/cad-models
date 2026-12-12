@@ -3153,9 +3153,9 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_lay
         return square_bored_timber_plate(row, result, nail_holes, tooth_layout)
     if tooth_layout is not None:
         raise ValueError("Tooth layout selection is available for EN 912 Type C8")
-    if row["type"] == "C10":
+    if row["type"] in ("C10", "C11"):
         if nail_holes:
-            raise ValueError("Type C10 has no optional nail holes")
+            raise ValueError("Optional nail holes are unavailable for this cast spiked plate")
         return cast_spiked_timber_plate(row, result, spike_alignment)
     if row["type"] == "C9":
         return square_bored_timber_plate(row, result, nail_holes, None)
@@ -3169,7 +3169,7 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_lay
         return square_timber_plate(row, result)
     plate_type = row["type"]
     if plate_type not in ("C1", "C6"):
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C10")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C11")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3492,6 +3492,7 @@ def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
 
 
 def cast_spiked_timber_plate(row, result, spike_alignment):
+    single_sided = row["type"] == "C11"
     outer = positive_mm(row["outside_diameter_mm"], "Ring outside diameter") / 2
     bore = positive_mm(row["inside_diameter_mm"], "Ring inside diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3506,11 +3507,13 @@ def cast_spiked_timber_plate(row, result, spike_alignment):
         raise ValueError("Spike count must divide equally into the spike circles")
     count_per_circle = count // len(rings)
     step = math.tau / count_per_circle
-    alignment = spike_alignment or ("aligned" if row["faces_must_align"] else "staggered")
-    if alignment not in ("aligned", "staggered") or (row["faces_must_align"] and alignment != "aligned"):
-        raise ValueError("This size requires aligned spikes" if row["faces_must_align"] else "Invalid spike alignment")
+    alignment = None
+    if not single_sided:
+        alignment = spike_alignment or ("aligned" if row["faces_must_align"] else "staggered")
+        if alignment not in ("aligned", "staggered") or (row["faces_must_align"] and alignment != "aligned"):
+            raise ValueError("This size requires aligned spikes" if row["faces_must_align"] else "Invalid spike alignment")
 
-    projection = (height - stock) / 2
+    projection = height - stock if single_sided else (height - stock) / 2
     draft = math.tan(math.radians(7.5))
     cap_slope = math.tan(math.radians(60))
     cap_height = (root - projection * draft - tip) / (cap_slope - draft)
@@ -3528,23 +3531,63 @@ def cast_spiked_timber_plate(row, result, spike_alignment):
              (tip, projection), (0, projection), (0, -stock / 4)]
     half_stock = stock / 2
     web = [(bore, -half_stock), (outer, -half_stock), (outer, half_stock), (bore, half_stock), (bore, -half_stock)]
+    face_z = half_stock
+    sides = (1, -1)
+    if single_sided:
+        web = cast_spiked_plate_collar(row, result, outer, bore, stock, projection, rings[0] - root)
+        face_z = stock
+        sides = (1,)
     additions = []
-    for side in (1, -1):
+    for side in sides:
         for ring_index, radius in enumerate(rings):
             phase = step * (ring_index + (side < 0 and alignment == "staggered")) / 2
             for index in range(count_per_circle):
                 angle = phase + step * index
                 x, y = radius * math.cos(angle), radius * math.sin(angle)
                 flip = "" if side > 0 else " | rot(180,0,0)"
-                additions.append(f" | union(revolve({spike}, segs=32){flip} | move({x},{y},{side * half_stock}))")
-    result.update(type="C10", outside_diameter_mm=2 * outer, inside_diameter_mm=2 * bore,
+                additions.append(f" | union(revolve({spike}, segs=32){flip} | move({x},{y},{side * face_z}))")
+    result.update(type=row["type"], outside_diameter_mm=2 * outer, inside_diameter_mm=2 * bore,
                   height_mm=height, thickness_mm=stock, material="EN-GJMB-350-10 malleable cast iron",
                   spikes_per_face=count, spike_root_diameter_mm=2 * root, cad_spike_tip_diameter_mm=2 * tip,
                   spike_projection_mm=projection, spike_draft_deg=7.5, spike_tip_included_angle_deg=120,
                   inner_spike_circle_mm=2 * rings[0], outer_spike_circle_mm=row["outer_spike_circle_mm"],
                   spike_alignment=alignment, datum="Ring axis X = Y = 0 mm, web midplane Z = 0 mm",
                   representation="Type C10 malleable cast iron ring with conical spikes on both faces")
+    if single_sided:
+        result.update(datum="Bolt axis X = Y = 0 mm, flat underside Z = 0 mm",
+                      representation="Type C11 malleable cast iron plate with a bore collar and conical spikes on one face")
     return f'units("mm")\ncomponent = revolve({web}, segs=128)' + "".join(additions) + "\n", result
+
+
+def cast_spiked_plate_collar(row, result, outer, bore, stock, projection, radial_limit):
+    rise = positive_mm(row["collar_rise_mm"], "Collar height above the web")
+    top_radius = positive_mm(row["collar_diameter_mm"], "Collar diameter") / 2
+    if not (bore <= top_radius < radial_limit and rise < projection):
+        raise ValueError("The collar must fit around the bore and below the spikes")
+    fillet, angle = None, None
+    if row["collar_radius_mm"] is None:
+        angle = positive_number(row["collar_transition_deg"], "Collar transition angle")
+        if angle >= 90:
+            raise ValueError("The collar transition must slope at an acute angle to the web")
+        collar_root = top_radius + rise / math.tan(math.radians(angle))
+        wall = [(top_radius, stock + rise)]
+    else:
+        fillet = positive_mm(row["collar_radius_mm"], "Collar radius")
+        if rise > fillet or top_radius <= bore:
+            raise ValueError("The rounded collar must leave a top land around the bore")
+        sweep = math.acos(1 - rise / fillet)
+        collar_root = top_radius + fillet * math.sin(sweep)
+        angles = (sweep * step / 16 for step in range(16, 0, -1))
+        wall = [(collar_root - fillet * math.sin(a), stock + fillet * (1 - math.cos(a))) for a in angles]
+    if collar_root >= radial_limit:
+        raise ValueError("The collar transition overlaps the spike roots")
+    web = [(bore, 0), (outer, 0), (outer, stock), (collar_root, stock)] + list(reversed(wall))
+    if top_radius > bore:
+        web.append((bore, stock + rise))
+    web.append(web[0])
+    result.update(collar_diameter_mm=2 * top_radius, collar_rise_mm=rise, collar_radius_mm=fillet,
+                  collar_transition_deg=angle)
+    return web
 
 
 def square_timber_outline(peak, root, run, zigzag_edges):
