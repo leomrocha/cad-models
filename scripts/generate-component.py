@@ -42,6 +42,7 @@ HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
 O_RING_STANDARD = "ISO 3601-1:2012"
 RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
+ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -1685,6 +1686,107 @@ def radial_shaft_seal(dimensions, size, design, compound):
         f"elastomer = revolve({rubber},segs=96) | cut(steel_insert)"
         f" | cut(torus({spring_centre},{1.07 * spring_radius},segs=96,rings=16) | move(0,0,{spring_z}))\n"
     ), result
+
+
+def roller_chain_outline(pitch, height, straight):
+    radius = height / 2
+    left = [(radius * math.cos(angle), radius * math.sin(angle))
+            for angle in (math.pi / 2 + i * math.pi / 16 for i in range(17))]
+    right = [(pitch - x, -y) for x, y in left]
+    if straight:
+        return [*left, *right]
+    waist = [(pitch * i / 8, radius * (1 - 0.18 * math.sin(math.pi * i / 8) ** 2))
+             for i in range(1, 8)]
+    return [*left, *((x, -y) for x, y in waist), *right, *reversed(waist)]
+
+
+def roller_chain(dimensions, size, links, start_link):
+    row, result = sourced_row(dimensions, ROLLER_CHAIN_SERIES, size)
+    if type(links) is not int or links < 1:
+        raise ValueError("The chain requires at least one complete link")
+    if start_link not in ("inner", "outer"):
+        raise ValueError("The initial link must be inner or outer")
+    pitch = positive_mm(row["pitch_mm"], "Longitudinal pitch")
+    roller = positive_mm(row["roller_diameter_mm"], "Roller diameter") / 2
+    pin = positive_mm(row["pin_diameter_mm"], "Pin diameter") / 2
+    span = positive_mm(row["inner_width_mm"], "Width between inner plates")
+    inner_plate = positive_mm(row["inner_plate_thickness_mm"], "Inner plate thickness")
+    outer_plate = positive_mm(row["outer_plate_thickness_mm"], "Outer plate thickness")
+    pin_length = positive_mm(row["pin_length_mm"], "Overall riveted pin length")
+    height = positive_mm(row["plate_height_mm"], "Inner plate height")
+    strands = row["strands"]
+    transverse = positive_mm(row["transverse_pitch_mm"], "Transverse pitch") if strands > 1 else 0
+    side_gap = 0.02 * min(inner_plate, outer_plate)
+    radial_gap = 0.02 * (roller - pin)
+    bush = pin + 0.45 * (roller - pin)
+    if not pin < bush < roller or 2 * bush >= height:
+        raise ValueError("The roller and side plate must contain the selected bush section")
+    positions = [(i - (strands - 1) / 2) * transverse for i in range(strands)]
+    inboard = span / 2 + inner_plate + side_gap
+    outer_faces = [positions[0] - inboard - outer_plate, positions[-1] + inboard]
+    if strands > 1:
+        if transverse <= 2 * inboard + outer_plate:
+            raise ValueError("Transverse pitch must leave room for the intermediate outer plates")
+        outer_faces.extend((left + right) / 2 - outer_plate / 2 for left, right in zip(positions, positions[1:]))
+    if max(abs(outer_faces[0]), outer_faces[1] + outer_plate) > pin_length / 2:
+        raise ValueError("The catalogue pin length must span the two outside plates")
+    straight = row["straight_side_plates"]
+    sections = {
+        "inner": (roller_chain_outline(pitch, height, straight), bush),
+        "outer": (roller_chain_outline(pitch, height * 0.94, straight), pin),
+    }
+    holes = {}
+    for kind, (_, radius) in sections.items():
+        holes[kind] = [[(x + radius * math.cos(math.tau * i / 48), radius * math.sin(math.tau * i / 48))
+                        for i in range(48)] for x in (0, pitch)]
+    script = ['units("mm")\n']
+    counts = dict(inner_plates=0, outer_plates=0, bushes=0, rollers=0, pins=0)
+    for index in range(links):
+        x0 = index * pitch
+        inner_link = (index % 2 == 0) == (start_link == "inner")
+        kind = "inner" if inner_link else "outer"
+        outline, _ = sections[kind]
+        if inner_link:
+            faces = [centre + offset for centre in positions for offset in (-span / 2 - inner_plate, span / 2)]
+            thickness = inner_plate
+        else:
+            faces = outer_faces
+            thickness = outer_plate
+        for z0 in faces:
+            name = f"{kind}_plate_{counts[kind + '_plates']}"
+            script.append(f"{name} = extrude2d({outline},{z0},{z0 + thickness},holes={holes[kind]}) | move({x0},0,0)\n")
+            counts[kind + "_plates"] += 1
+        if inner_link:
+            for x in (x0, x0 + pitch):
+                for centre in positions:
+                    bush_z = centre - span / 2 - inner_plate
+                    bush_length = span + 2 * inner_plate
+                    roller_z = centre - span / 2 + side_gap
+                    roller_length = span - 2 * side_gap
+                    for part, r_out, r_in, z0, length in (
+                        ("bush", bush, pin + radial_gap, bush_z, bush_length),
+                        ("roller", roller, bush + radial_gap, roller_z, roller_length),
+                    ):
+                        plural = "bushes" if part == "bush" else "rollers"
+                        name = f"{part}_{counts[plural]}"
+                        script.append(
+                            f"{name} = cyl({r_out},{length},segs=48,z0={z0})"
+                            f" | cut(cyl({r_in},{length + 2},segs=48,z0={z0 - 1})) | move({x},0,0)\n"
+                        )
+                        counts[plural] += 1
+        else:
+            for x in (x0, x0 + pitch):
+                script.append(f"pin_{counts['pins']} = cyl({pin},{pin_length},segs=48,z0={-pin_length / 2}) | move({x},0,0)\n")
+                counts["pins"] += 1
+    result.update(strands=strands, link_count=links, start_link=start_link, pitch_mm=pitch,
+                  centre_span_mm=links * pitch, transverse_pitch_mm=transverse if strands > 1 else None,
+                  roller_diameter_mm=2 * roller, pin_diameter_mm=2 * pin, pin_length_mm=pin_length,
+                  inner_width_mm=span, plate_height_mm=height, inner_plate_thickness_mm=inner_plate,
+                  outer_plate_thickness_mm=outer_plate, bush_diameter_mm=2 * bush,
+                  straight_side_plates=straight, part_counts=counts,
+                  datum="Pins along Z, chain pitch line along +X from the first pin axis",
+                  representation="Straight alternating roller chain links with separate plates, pins, bushes and rollers")
+    return "".join(script), result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -5604,6 +5706,7 @@ def main():
         "dti-face-washer": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "o-ring": (O_RING_STANDARD,),
         "radial-shaft-seal": (RADIAL_SHAFT_SEAL_SERIES,),
+        "roller-chain": (ROLLER_CHAIN_SERIES,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5674,6 +5777,9 @@ def main():
         if name == "radial-shaft-seal":
             component.add_argument("--design", choices=("HMS5", "HMSA10"), default="HMS5")
             component.add_argument("--compound", choices=("RG", "V"), default="RG")
+        if name == "roller-chain":
+            component.add_argument("--links", type=int, required=True, help="Number of complete pitches in the straight segment")
+            component.add_argument("--start-link", choices=("inner", "outer"), default="outer")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5840,6 +5946,8 @@ def main():
                 script, result = o_ring(dimensions, args.size, standard)
             elif args.command == "radial-shaft-seal":
                 script, result = radial_shaft_seal(dimensions, args.size, args.design, args.compound)
+            elif args.command == "roller-chain":
+                script, result = roller_chain(dimensions, args.size, args.links, args.start_link)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
