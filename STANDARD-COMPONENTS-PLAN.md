@@ -1166,3 +1166,13 @@ The `steel-open-section` command now generates all 14 UPE designations from UPE 
 ### Item 5 continuation. UPE catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5611 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand wide-flange HE sections
+
+Use the EN 10365:2017 manufacturer schedule to add HE sizes with letter and mass designations. Verify the flange and web thicknesses, root radii, nominal areas and cut lengths. Connect the existing HE 100 A draft to the tracked recipe. [DIN EN 10365:2017-05](https://www.dinmedia.de/en/standard/din-en-10365/256887762), [ArcelorMittal HE dimensional tables](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=52), [Orange Book section properties](https://orangebook.arcelormittal.com/node/16)
+
+The `steel-open-section` command now generates all 124 HE designations in the manufacturer tables, including AA, A, B, C and M forms and sections named by nominal mass per metre. The existing 300 mm HE 100 A draft regenerates the same mesh and keeps its IFC and preview bytes. Independent IFC readback verified all 124 sections at 100 and 6500 mm lengths, including the envelope, nominal web and flange dimensions, root radii, and section areas. The maximum measured area deviation was 0.219% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [ArcelorMittal HE series](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=52)
+
+### Item 5 continuation. HE catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5859 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
