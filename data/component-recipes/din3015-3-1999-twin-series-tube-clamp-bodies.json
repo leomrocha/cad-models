@@ -1,0 +1,14 @@
+{
+  "standard": "DIN 3015-3:1999-01",
+  "standard_url": "https://www.dinmedia.de/en/standard/din-3015-3/5162623",
+  "geometry_source": "STAUFF twin-series body engineering tables, pages 60 and 61",
+  "profiled_source_url": "https://cdn-assets.stauff.com/pdfcatalogs/en/STAUFF-Catalogue-1-STAUFF-Clamps-English.pdf#page=60",
+  "smooth_source_url": "https://cdn-assets.stauff.com/pdfcatalogs/en/STAUFF-Catalogue-1-STAUFF-Clamps-English.pdf#page=60",
+  "sizes": {
+    "1": {"length_mm": 36, "tube_axis_spacing_mm": 20, "profiled_height_mm": 27, "smooth_height_mm": 26.5, "gap_mm": 0.6, "depth_mm": 30, "metric_mount_thread_mm": 6, "mounting_bore_mm": 6.6, "diameters_mm": [6, 6.4, 8, 9.5, 10, 12], "profiled_only_mm": []},
+    "2": {"length_mm": 53, "tube_axis_spacing_mm": 29, "profiled_height_mm": 27, "smooth_height_mm": 26, "gap_mm": 0.7, "depth_mm": 30, "metric_mount_thread_mm": 8, "mounting_bore_mm": 9, "diameters_mm": [12.7, 13.5, 14, 15, 16, 17.2, 18], "profiled_only_mm": []},
+    "3": {"length_mm": 67, "tube_axis_spacing_mm": 36, "profiled_height_mm": 37, "smooth_height_mm": 36.5, "gap_mm": 0.7, "depth_mm": 30, "metric_mount_thread_mm": 8, "mounting_bore_mm": 9, "diameters_mm": [19, 20, 21.3, 22, 25, 25.4], "profiled_only_mm": []},
+    "4": {"length_mm": 80, "tube_axis_spacing_mm": 45, "profiled_height_mm": 40, "smooth_height_mm": 38, "gap_mm": 0.7, "depth_mm": 30, "metric_mount_thread_mm": 8, "mounting_bore_mm": 9, "diameters_mm": [26.9, 28, 30], "profiled_only_mm": []},
+    "5": {"length_mm": 106, "tube_axis_spacing_mm": 56, "profiled_height_mm": 53, "smooth_height_mm": 52, "gap_mm": 0.7, "depth_mm": 30, "metric_mount_thread_mm": 8, "mounting_bore_mm": 9, "diameters_mm": [32, 33.7, 35, 38, 40, 42], "profiled_only_mm": []}
+  }
+}

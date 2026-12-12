@@ -194,6 +194,7 @@ OVAL_WIRE_ROPE_FERRULE_STANDARD = "EN 13411-3:2022 Annex A"
 WIRE_ROPE_GRIP_DESIGN_1_STANDARD = "EN 13411-5:2003+A1:2008 Annex A"
 STANDARD_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-1:1999-01"
 HEAVY_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-2:1999-01"
+TWIN_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-3:1999-01"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7858,8 +7859,24 @@ def wire_rope_grip_design_1(dimensions, size, bridge_base=None):
     return script,mesh,result
 
 
+def tube_clamp_saddle(bore, depth, rib_count, relief):
+    if not rib_count:
+        return f"cyl({bore},{depth+2},segs=64,z0={-depth/2-1})"
+    pitch = depth/rib_count
+    land = .44*pitch
+    transition = .12*pitch
+    groove = bore+relief
+    profile = [(groove,-depth/2-1)]
+    for i in range(rib_count):
+        centre = -depth/2+(i+.5)*pitch
+        start,end = centre-land/2,centre+land/2
+        profile.extend(((groove,start-transition),(bore,start),(bore,end),(groove,end+transition)))
+    profile.append((groove,depth/2+1))
+    return f"revolve({profile},segs=64)"
+
+
 def tube_clamp_body(dimensions, size, surface="profiled", mounting_bore=None, *,
-                    standard=STANDARD_TUBE_CLAMP_BODY_STANDARD):
+                    standard=STANDARD_TUBE_CLAMP_BODY_STANDARD, second_diameter=None):
     if dimensions["standard"] != standard:
         raise ValueError(f"Expected dimension data for {standard}")
     designation = size.lower().replace("×","x").replace(",",".").split("x")
@@ -7874,38 +7891,37 @@ def tube_clamp_body(dimensions, size, surface="profiled", mounting_bore=None, *,
         raise ValueError(f"Tube diameter {diameter:g} mm is unavailable in group {group} with this surface")
     width,depth = row["length_mm"],row["depth_mm"]
     split = row["gap_mm"] if profiled else 0
-    spacing = row["bolt_offset_or_spacing_mm"]
-    tube_x = 10-width/2 if group == "0" else 0
-    bolts = [width/2-spacing] if group == "0" else [-spacing/2,spacing/2]
+    twin = standard == TWIN_TUBE_CLAMP_BODY_STANDARD
+    if twin:
+        second_diameter = diameter if second_diameter is None else positive_mm(second_diameter,"Second tube diameter")
+        if second_diameter not in row["diameters_mm"]:
+            raise ValueError(f"Second tube diameter {second_diameter:g} mm is unavailable in group {group}")
+        spacing = row["tube_axis_spacing_mm"]
+        tube_x = -spacing/2
+        saddles = [(tube_x,diameter),(spacing/2,second_diameter)]
+        bolts = [0]
+    else:
+        spacing = row["bolt_offset_or_spacing_mm"]
+        tube_x = 10-width/2 if group == "0" else 0
+        saddles = [(tube_x,diameter)]
+        bolts = [width/2-spacing] if group == "0" else [-spacing/2,spacing/2]
     default_mounting_bore = row.get("mounting_bore_mm",6.6)
     mounting_bore = default_mounting_bore if mounting_bore is None else positive_mm(mounting_bore,"Mounting bore")
     seat = max(mounting_bore/2+.5,4.75*default_mounting_bore/6.6)
     recess = min(3.6*default_mounting_bore/6.6,(height-split)/4)
     if mounting_bore >= default_mounting_bore+3.4 or 2*seat >= width-2*max(abs(x) for x in bolts):
         raise ValueError("The mounting bore and seat must leave material at the clamp edge")
-    bore = diameter/2
     outline = rounded_rectangle(width,depth,1)
+    rib_count,relief = 0,0
     if profiled:
         rib_count = 5
-        pitch = depth/rib_count
-        land = .44*pitch
-        transition = .12*pitch
         # Limit the relief near the mounting bores while retaining a round saddle at the rib crests.
-        web = min(abs(x-tube_x) for x in bolts)-bore-mounting_bore/2
+        web = min(abs(x-centre)-d/2 for centre,d in saddles for x in bolts)-mounting_bore/2
         relief = min(.6,max(.12,web/2))
-        groove = bore+relief
-        profile = [(groove,-depth/2-1)]
-        for i in range(rib_count):
-            centre = -depth/2+(i+.5)*pitch
-            start,end = centre-land/2,centre+land/2
-            profile.extend(((groove,start-transition),(bore,start),(bore,end),(groove,end+transition)))
-        profile.append((groove,depth/2+1))
-        cutter = f"revolve({profile},segs=64)"
-    else:
-        rib_count,relief = 0,0
-        cutter = f"cyl({bore},{depth+2},segs=64,z0={-depth/2-1})"
     script = f'Upper = extrude2d({outline},{split/2},{height/2})'
-    script += f' | cut({cutter} | rot(0,0,2.4) | rot(90,0,0) | move({tube_x},0,0))'
+    for centre,d in saddles:
+        cutter = tube_clamp_saddle(d/2,depth,rib_count,relief)
+        script += f' | cut({cutter} | rot(0,0,2.4) | rot(90,0,0) | move({centre},0,0))'
     for x in bolts:
         # Counterbores face outwards. Keep the unthreaded passage full depth.
         script += (
@@ -7913,7 +7929,9 @@ def tube_clamp_body(dimensions, size, surface="profiled", mounting_bore=None, *,
             f' | cut(cyl({seat},{recess+1},segs=48,z0={height/2-recess}) | move({x},0,0))'
         )
     heavy = standard == HEAVY_TUBE_CLAMP_BODY_STANDARD
-    series = "Heavy-series" if heavy else "Standard-series"
+    series = {HEAVY_TUBE_CLAMP_BODY_STANDARD:"Heavy-series",TWIN_TUBE_CLAMP_BODY_STANDARD:"Twin-series"}.get(
+        standard,"Standard-series",
+    )
     source_key = "profiled_source_url" if profiled else "smooth_source_url"
     if heavy and profiled and int(group) >= 5:
         source_key = "profiled_large_source_url"
@@ -7924,6 +7942,9 @@ def tube_clamp_body(dimensions, size, surface="profiled", mounting_bore=None, *,
                   counterbore_mm=2*seat,counterbore_depth_mm=recess,rib_count=rib_count,rib_relief_mm=relief,
                   datum="Tube along Y at Z = 0 mm and mounting bores parallel to Z",
                   representation=f"{series} tube clamp body pair with a {surface} saddle and nominal mounting seats")
+    if twin:
+        result.update(second_tube_outside_diameter_mm=second_diameter,second_tube_axis_x_mm=spacing/2,
+                      tube_axis_spacing_mm=spacing)
     return f'units("mm")\n{script}\nLower = Upper | rot(180,0,0)\n',result
 
 
@@ -10699,6 +10720,7 @@ def main():
         "wire-rope-grip": (WIRE_ROPE_GRIP_DESIGN_1_STANDARD,),
         "standard-tube-clamp-body": (STANDARD_TUBE_CLAMP_BODY_STANDARD,),
         "heavy-tube-clamp-body": (HEAVY_TUBE_CLAMP_BODY_STANDARD,),
+        "twin-tube-clamp-body": (TWIN_TUBE_CLAMP_BODY_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10909,9 +10931,11 @@ def main():
             component.add_argument("--wall-mm", type=float)
         if name == "wire-rope-grip":
             component.add_argument("--bridge-base-mm", type=float, help="Bridge base above the leg tips")
-        if name in ("standard-tube-clamp-body","heavy-tube-clamp-body"):
+        if name in ("standard-tube-clamp-body","heavy-tube-clamp-body","twin-tube-clamp-body"):
             component.add_argument("--surface", choices=("profiled","smooth"), default="profiled")
             component.add_argument("--mounting-bore-mm", type=float)
+        if name == "twin-tube-clamp-body":
+            component.add_argument("--second-diameter-mm", type=float, help="Defaults to the first tube diameter")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11257,7 +11281,8 @@ def main():
                 result["outside_width_to_rope_diameter_range"] = dimensions["outside_width_to_rope_diameter_range"]
                 result["outside_length_to_width_range"] = dimensions["outside_length_to_width_range"]
             if dimensions["standard"] in (OVAL_WIRE_ROPE_FERRULE_STANDARD,WIRE_ROPE_GRIP_DESIGN_1_STANDARD,
-                                          STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD):
+                                          STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
+                                          TWIN_TUBE_CLAMP_BODY_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -11863,8 +11888,9 @@ def main():
                 )
             elif args.command == "wire-rope-grip":
                 script, obj_mesh, result = wire_rope_grip_design_1(dimensions,args.size,args.bridge_base_mm)
-            elif args.command in ("standard-tube-clamp-body","heavy-tube-clamp-body"):
-                script, result = tube_clamp_body(dimensions,args.size,args.surface,args.mounting_bore_mm,standard=standard)
+            elif args.command in ("standard-tube-clamp-body","heavy-tube-clamp-body","twin-tube-clamp-body"):
+                script, result = tube_clamp_body(dimensions,args.size,args.surface,args.mounting_bore_mm,
+                                                standard=standard,second_diameter=getattr(args,"second_diameter_mm",None))
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
