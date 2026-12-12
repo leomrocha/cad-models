@@ -537,33 +537,47 @@ def headless_fastener(dimensions, size, length, standard):
 
 
 def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
-               hook_length=None, inside_bend_radius=None):
+               hook_length=None, inside_bend_radius=None, grade=None, thread_class=None):
     row, result = sourced_row(dimensions, ANCHOR_ROD_STANDARD, size)
     diameter = positive_number(row["diameter_in"], "Rod diameter (in)") * MM_PER_INCH
     tpi = positive_number(row["threads_per_in"], "Threads per inch")
     total = length * MM_PER_INCH
     bottom = embedment_thread * MM_PER_INCH
     top = projection_thread * MM_PER_INCH
-    if bottom + top >= total:
+    head = row.get("head")
+    hooked = hook_length is not None or inside_bend_radius is not None
+    fully_threaded = not head and not hooked and projection_thread == length and embedment_thread == 0
+    if not fully_threaded and projection_thread + embedment_thread >= length:
         raise ValueError("Both threads must leave an unthreaded body shorter than the rod")
-    grade = row["grade"]
-    if grade not in (36, 55, 105):
-        raise ValueError("Expected ASTM F1554 grade 36, 55 or 105")
+    default_grade = row["grade"]
+    grade = default_grade if grade is None else grade
+    if grade not in row.get("grades", [default_grade]) or grade not in (36, 55, 105):
+        raise ValueError(f"ASTM F1554 grade {grade} is unavailable for {size}")
+    default_class = row["thread_class"]
+    if thread_class is None:
+        designation = default_class
+    else:
+        designation = f"{default_class.rsplit('-', 1)[0]}-{thread_class}"
+        if designation not in row.get("thread_classes", [default_class]):
+            raise ValueError(f"Thread class {thread_class} is unavailable for {size}")
     pitch = MM_PER_INCH / tpi
     radius = diameter / 2
     thread_radius = positive_mm(radius - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
     result.update(length_mm=total, length_in=length, diameter_mm=diameter, pitch_mm=pitch,
-                  pitch_diameter_mm=2 * thread_radius, thread_class=row["thread_class"], grade=grade,
+                  pitch_diameter_mm=2 * thread_radius, thread_class=designation, grade=grade,
                   projection_thread_in=projection_thread, embedment_thread_in=embedment_thread)
-    head = row.get("head")
-    if head and (embedment_thread or hook_length is not None or inside_bend_radius is not None):
+    if head and (embedment_thread or hooked):
         raise ValueError("A headed anchor uses a plain embedded head and one projecting thread")
-    if hook_length is not None or inside_bend_radius is not None:
+    if hooked:
         if embedment_thread:
             raise ValueError("The right-angle hook has a plain embedded leg")
         if hook_length is None or inside_bend_radius is None:
             raise ValueError("Supply both the inside hook length and inside bend radius")
         return bent_anchor_rod(result, total, top, radius, thread_radius, hook_length, inside_bend_radius)
+    if fully_threaded:
+        result.update(datum="Embedded end Z = 0 mm, projecting end along +Z",
+                      representation="Fully threaded straight anchor rod with a smooth pitch-diameter envelope")
+        return f'units("mm")\ncomponent = cyl({thread_radius}, {total}, segs=64, z0=0)\n', result
     profile = [(radius,bottom), (radius,total-top), (thread_radius,total-top), (thread_radius,total)]
     if head:
         flats = positive_number(head["across_flats_in"], "Head width across flats (in)") * MM_PER_INCH
@@ -5200,6 +5214,8 @@ def main():
             component.add_argument("--embedment-thread-in", type=float)
             component.add_argument("--hook-length-in", type=float, help="Inside length of a 90-degree hook")
             component.add_argument("--inside-bend-radius-in", type=float)
+            component.add_argument("--grade", type=int, choices=(36, 55, 105))
+            component.add_argument("--thread-class", choices=("1A", "2A"))
         if name in ("hv-assembly", "hr-assembly"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
@@ -5226,7 +5242,8 @@ def main():
                 "standard": dimensions["standard"],
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
-                                                   "length_sizes", "custom_length_mm", "head_diameters_mm")
+                                                   "length_sizes", "custom_length_mm", "head_diameters_mm",
+                                                   "grades", "thread_classes")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -5272,6 +5289,7 @@ def main():
                     positive_number(args.projection_thread_in, "Projected thread length (in)"),
                     embedded,
                     hook_length=args.hook_length_in, inside_bend_radius=args.inside_bend_radius_in,
+                    grade=args.grade, thread_class=args.thread_class,
                 )
             elif args.command in ("hv-assembly", "hr-assembly"):
                 script, result = structural_bolt_assembly(

@@ -106,6 +106,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [DIN 571:2016-12 partially threaded coach screws](din571-2016-coach-screws.json) | `wood-screw` | `--size 8 --length-mm 50 --thread-length-mm 35` |
 | [SPAX-S flat countersunk wood screws, ETA-12/0114 Annex A1](eta-12-0114-2024-spax-s-countersunk.json) | `wood-screw` | `--size '5 T25 partial' --length-mm 50` or `--size '5 T25 full' --length-mm 50` |
 | [EN 10230-1:1999 round flat-head plain wire nails](en10230-1-1999-round-flat-wire-nails.json) | `nail` | `--size '3.4 flat' --length-mm 70` (overall length) |
+| [ASTM F1554-20 uncoated anchor rods](astm-f1554-2020-anchor-rods.json) | `anchor-rod` | `--size '3/4-10 UNC' --length-in 18 --projection-thread-in 4 --embedment-thread-in 2` or `--size '1 1/2-8 UN' --length-in 24 --projection-thread-in 24 --grade 55` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
