@@ -1,0 +1,210 @@
+{
+  "standard": "ISO 19347:2015 imperial-pitch synchronous pulleys",
+  "standard_url": "https://www.iso.org/standard/64662.html",
+  "diagram_source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=6",
+  "width_source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=9",
+  "iso19347_check_url": "https://ru.scribd.com/document/935606420/ISO-19347",
+  "sizes": {
+    "MXL": {
+      "pitch_mm": 2.032,
+      "minimum_teeth": 10,
+      "flank_half_angle_deg": 20,
+      "groove_virtual_floor_width_mm": 0.84,
+      "groove_depth_mm": 0.69,
+      "groove_floor_radius_maximum_mm": 0.25,
+      "crest_radius_mm": 0.13,
+      "pitch_line_differential_mm": 0.254,
+      "minimum_guide_height_mm": 0.5,
+      "minimum_face_widths_mm": {
+        "3.2": [
+          3.8,
+          5.6
+        ],
+        "4.8": [
+          5.3,
+          7.1
+        ],
+        "6.4": [
+          7.1,
+          8.9
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "XXL": {
+      "pitch_mm": 3.175,
+      "minimum_teeth": 10,
+      "flank_half_angle_deg": 25,
+      "groove_virtual_floor_width_mm": 0.96,
+      "groove_depth_mm": 0.84,
+      "groove_floor_radius_maximum_mm": 0.35,
+      "crest_radius_mm": 0.3,
+      "pitch_line_differential_mm": 0.254,
+      "minimum_guide_height_mm": 0.8,
+      "minimum_face_widths_mm": {
+        "3.2": [
+          3.8,
+          5.6
+        ],
+        "4.8": [
+          5.3,
+          7.1
+        ],
+        "6.4": [
+          7.1,
+          8.9
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "XL": {
+      "pitch_mm": 5.08,
+      "minimum_teeth": 10,
+      "flank_half_angle_deg": 25,
+      "groove_virtual_floor_width_mm": 1.32,
+      "groove_depth_mm": 1.65,
+      "groove_floor_radius_maximum_mm": 0.41,
+      "crest_radius_mm": 0.64,
+      "pitch_line_differential_mm": 0.254,
+      "minimum_guide_height_mm": 1.0,
+      "minimum_face_widths_mm": {
+        "6.4": [
+          7.1,
+          8.9
+        ],
+        "7.9": [
+          8.6,
+          10.4
+        ],
+        "9.5": [
+          10.4,
+          12.2
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "L": {
+      "pitch_mm": 9.525,
+      "minimum_teeth": 10,
+      "flank_half_angle_deg": 20,
+      "groove_virtual_floor_width_mm": 3.05,
+      "groove_depth_mm": 2.67,
+      "groove_floor_radius_maximum_mm": 1.19,
+      "crest_radius_mm": 1.17,
+      "pitch_line_differential_mm": 0.381,
+      "minimum_guide_height_mm": 1.5,
+      "minimum_face_widths_mm": {
+        "12.7": [
+          14,
+          17
+        ],
+        "19.1": [
+          20.3,
+          23.3
+        ],
+        "25.4": [
+          26.7,
+          29.7
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "H": {
+      "pitch_mm": 12.7,
+      "minimum_teeth": 14,
+      "flank_half_angle_deg": 20,
+      "groove_virtual_floor_width_mm": 4.19,
+      "groove_depth_mm": 3.05,
+      "groove_floor_radius_maximum_mm": 1.6,
+      "crest_radius_mm": 1.6,
+      "pitch_line_differential_mm": 0.686,
+      "minimum_guide_height_mm": 2.0,
+      "minimum_face_widths_mm": {
+        "19.1": [
+          20.3,
+          24.8
+        ],
+        "25.4": [
+          26.7,
+          31.2
+        ],
+        "38.1": [
+          39.4,
+          43.9
+        ],
+        "50.8": [
+          52.8,
+          57.3
+        ],
+        "76.2": [
+          79,
+          83.5
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "XH": {
+      "pitch_mm": 22.225,
+      "minimum_teeth": 18,
+      "flank_half_angle_deg": 20,
+      "groove_virtual_floor_width_mm": 7.9,
+      "groove_depth_mm": 7.14,
+      "groove_floor_radius_maximum_mm": 1.98,
+      "crest_radius_mm": 2.39,
+      "pitch_line_differential_mm": 1.397,
+      "minimum_guide_height_mm": 4.8,
+      "minimum_face_widths_mm": {
+        "50.8": [
+          56.6,
+          62.6
+        ],
+        "76.2": [
+          83.8,
+          89.8
+        ],
+        "101.6": [
+          110.7,
+          116.7
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    },
+    "XXH": {
+      "pitch_mm": 31.75,
+      "minimum_teeth": 18,
+      "flank_half_angle_deg": 20,
+      "groove_virtual_floor_width_mm": 12.17,
+      "groove_depth_mm": 10.31,
+      "groove_floor_radius_maximum_mm": 3.96,
+      "crest_radius_mm": 3.18,
+      "pitch_line_differential_mm": 1.524,
+      "minimum_guide_height_mm": 6.1,
+      "minimum_face_widths_mm": {
+        "50.8": [
+          56.6,
+          64.1
+        ],
+        "76.2": [
+          83.8,
+          91.3
+        ],
+        "101.6": [
+          110.7,
+          118.2
+        ],
+        "127": [
+          137.7,
+          145.2
+        ]
+      },
+      "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+    }
+  }
+}

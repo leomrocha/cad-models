@@ -51,6 +51,7 @@ PROFILE_G_BELT_STANDARD = "ISO 13050:2022 profile G endless synchronous belts"
 PROFILE_G_PULLEY_STANDARD = "ISO 13050:2022 profile G synchronous pulleys"
 PROFILE_H_BELT_STANDARD = "ISO 13050:2022 profile H endless synchronous belts"
 IMPERIAL_TIMING_BELT_STANDARD = "ISO 19347:2015 imperial-pitch trapezoidal synchronous belts"
+IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pulleys"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
@@ -2350,6 +2351,25 @@ def profile_g_belt(dimensions, size, teeth, width):
     return f'units("mm")\ncomponent = extrude2d({back}, {-width/2}, {width/2}, holes={[bore]})\n', result
 
 
+def timing_pulley_solids(outline, width, bore, flanges, flange_dimensions, minimum_guide_diameter):
+    bore_angles = [math.tau*i/128 for i in range(128)]
+    holes = [[(bore/2*math.cos(a),bore/2*math.sin(a)) for a in bore_angles]] if bore else []
+    lines = ['units("mm")', f"Pulley = extrude2d({outline}, {-width/2}, {width/2}, holes={holes})"]
+    flange_diameter = flange_thickness = None
+    if flanges:
+        flange_diameter, flange_thickness = (positive_mm(value,label) for value,label in
+                                            zip(flange_dimensions,("Guide flange diameter","Guide flange thickness"),strict=True))
+        if flange_diameter < minimum_guide_diameter:
+            raise ValueError(f"Guide flange diameter must be at least {minimum_guide_diameter:.9g} mm")
+        r = flange_diameter/2
+        for side in (-1,1) if flanges == 2 else (-1,):
+            low,high = sorted((side*width/2,side*(width/2+flange_thickness)))
+            section = [(bore/2,low),(r,low),(r,high),(bore/2,high),(bore/2,low)]
+            label = "Guide_left" if side == -1 else "Guide_right"
+            lines.append(f"{label} = revolve({section}, segs=128)")
+    return '\n'.join(lines)+'\n', flange_diameter, flange_thickness
+
+
 def profile_g_pulley(dimensions, size, teeth, nominal_width, bore, face_width=None, flanges=0, flange_dimensions=None):
     row, result = sourced_row(dimensions, PROFILE_G_PULLEY_STANDARD, size)
     if not isinstance(teeth, int):
@@ -2381,21 +2401,8 @@ def profile_g_pulley(dimensions, size, teeth, nominal_width, bore, face_width=No
     width_scale = (crest_width-chord)/(2*(scale-start))
     left = profile_g_tooth(scale,start,depth,chord,row["crest_radius_mm"],width_scale)
     outline = circular_timing_edge(size,teeth,outer,depth,chord,left)
-    bore_angles = [math.tau*i/128 for i in range(128)]
-    holes = [[(bore/2*math.cos(a),bore/2*math.sin(a)) for a in bore_angles]] if bore else []
-    lines = ['units("mm")', f"Pulley = extrude2d({outline}, {-width/2}, {width/2}, holes={holes})"]
-    flange_diameter = flange_thickness = None
-    if flanges:
-        flange_diameter, flange_thickness = (positive_mm(value,label) for value,label in
-                                            zip(flange_dimensions,("Guide flange diameter","Guide flange thickness"),strict=True))
-        if flange_diameter/2 <= outer:
-            raise ValueError("Guide flange diameter must exceed the pulley outside diameter")
-        r = flange_diameter/2
-        for side in (-1,1) if flanges == 2 else (-1,):
-            low,high = sorted((side*width/2,side*(width/2+flange_thickness)))
-            section = [(bore/2,low),(r,low),(r,high),(bore/2,high),(bore/2,low)]
-            label = "Guide_left" if side == -1 else "Guide_right"
-            lines.append(f"{label} = revolve({section}, segs=128)")
+    script, flange_diameter, flange_thickness = timing_pulley_solids(
+        outline,width,bore,flanges,flange_dimensions,math.nextafter(2*outer,math.inf))
     result.update(
         teeth=teeth, pitch_mm=pitch, pitch_diameter_mm=2*pitch_radius, outside_diameter_mm=2*outer,
         groove_root_diameter_mm=2*root, groove_depth_mm=depth, groove_crest_width_mm=crest_width,
@@ -2406,7 +2413,7 @@ def profile_g_pulley(dimensions, size, teeth, nominal_width, bore, face_width=No
         pulley_tables_url=dimensions["pulley_tables_url"], datum="Pulley axis along Z, toothed face centred on Z = 0 mm",
         representation="Nominal profile G synchronous pulley with flanks fitted to the tabulated crest width and bottom chord",
     )
-    return '\n'.join(lines)+'\n', result
+    return script, result
 
 
 def profile_h_half_tooth(points, root_radius, tip_radius):
@@ -2531,6 +2538,88 @@ def imperial_timing_belt(dimensions, size, teeth, width, layout="single"):
         representation="Endless trapezoidal synchronous belt with tangent root and tip transitions in the nominal section",
     )
     return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={[bore]})\n', result
+
+
+def straight_timing_pulley_profile(outer, floor, floor_width, beta, crest_radius, floor_radius, teeth):
+    sine, cosine = math.sin(beta),math.cos(beta)
+    floor_x = -floor_width/2
+    # Intersect the flank offset with the concentric crest fillet centre locus.
+    centre_radius = outer-crest_radius
+    normal_coordinate = floor_x*cosine + floor*sine
+    centre_normal = normal_coordinate-crest_radius
+    if centre_radius <= abs(centre_normal):
+        raise ValueError("The crest radius cannot fit on the selected pulley")
+    centre_tangent = math.sqrt(centre_radius**2-centre_normal**2)
+    cx = cosine*centre_normal - sine*centre_tangent
+    cy = sine*centre_normal + cosine*centre_tangent
+    crest_start = math.atan2(cy,cx)
+
+    floor_cx = floor_x+floor_radius*(1-sine)/cosine
+    floor_cy = floor+floor_radius
+    floor_end_tangent = (-sine*floor_cx+cosine*floor_cy)
+    if floor_cx >= 0 or floor_end_tangent >= centre_tangent:
+        raise ValueError("The floor and crest fillets must leave a straight flank and flat floor")
+    left = [(cx+crest_radius*math.cos(a),cy+crest_radius*math.sin(a)) for a in
+            (crest_start+(beta-crest_start)*i/8 for i in range(9))]
+    if floor_radius:
+        left.extend((floor_cx+floor_radius*math.cos(a),floor_cy+floor_radius*math.sin(a)) for a in
+                    (math.pi+beta+(math.pi/2-beta)*i/8 for i in range(9)))
+    else:
+        left.append((floor_x,floor))
+    left = [(math.atan2(x,y),math.hypot(x,y)) for x,y in left]
+    half_sector = math.pi/teeth
+    if any(not -half_sector < a < 0 for a,_ in left):
+        raise ValueError("The groove profile must leave a crest land between adjacent grooves")
+    land_angles = [-half_sector+(left[0][0]+half_sector)*i/4 for i in range(4)]
+    sector = ([(a,outer) for a in land_angles] + left + [(0,floor)]
+              + [(-a,r) for a,r in reversed(left)] + [(-a,outer) for a in reversed(land_angles[1:])])
+    return [(r*math.cos(i*2*half_sector+a),r*math.sin(i*2*half_sector+a)) for i in range(teeth) for a,r in sector]
+
+
+def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_width=None, flanges=0,
+                           flange_dimensions=None, floor_radius=None):
+    row, result = sourced_row(dimensions, IMPERIAL_TIMING_PULLEY_STANDARD, size)
+    if not isinstance(teeth,int) or teeth < row["minimum_teeth"]:
+        raise ValueError(f"{size} requires at least {row['minimum_teeth']} whole grooves")
+    if flanges not in (0,1,2) or bool(flanges) != (flange_dimensions is not None):
+        raise ValueError("Choose zero, one or two guide flanges. Supply a diameter and thickness when using flanges")
+    width_key = f"{positive_mm(nominal_width,'Nominal pulley width'):g}"
+    if width_key not in row["minimum_face_widths_mm"]:
+        raise ValueError(f"{size} permits nominal widths of {', '.join(row['minimum_face_widths_mm'])} mm")
+    minimum_width = row["minimum_face_widths_mm"][width_key][0 if flanges else 1]
+    width = minimum_width if face_width is None else positive_mm(face_width,"Pulley face width")
+    if width < minimum_width:
+        raise ValueError(f"{size} requires a face width of at least {minimum_width:g} mm")
+    pitch = row["pitch_mm"]
+    pitch_radius = teeth*pitch/math.tau
+    outer = pitch_radius-row["pitch_line_differential_mm"]
+    depth = row["groove_depth_mm"]
+    floor = outer-depth
+    bore = float(bore)
+    if not 0 <= bore/2 < floor:
+        raise ValueError("The bore must be zero for a blank or smaller than the groove-root diameter")
+    max_floor_radius = row["groove_floor_radius_maximum_mm"]
+    floor_radius = max_floor_radius if floor_radius is None else float(floor_radius)
+    if not 0 <= floor_radius <= max_floor_radius:
+        raise ValueError(f"The groove floor radius must be between 0 and {max_floor_radius:g} mm")
+    beta = row["flank_half_angle_deg"]
+    floor_width, crest_radius = row["groove_virtual_floor_width_mm"],row["crest_radius_mm"]
+    outline = straight_timing_pulley_profile(outer,floor,floor_width,math.radians(beta),crest_radius,floor_radius,teeth)
+    minimum_guide_diameter = 2*(outer+row["minimum_guide_height_mm"])
+    script, flange_diameter, flange_thickness = timing_pulley_solids(
+        outline,width,bore,flanges,flange_dimensions,minimum_guide_diameter)
+    result.update(
+        teeth=teeth, pitch_mm=pitch, pitch_diameter_mm=2*pitch_radius, outside_diameter_mm=2*outer,
+        pitch_line_differential_mm=row["pitch_line_differential_mm"], groove_root_diameter_mm=2*floor,
+        groove_depth_mm=depth, groove_virtual_floor_width_mm=floor_width, flank_half_angle_deg=beta,
+        groove_floor_radius_mm=floor_radius, groove_crest_radius_mm=crest_radius,
+        nominal_width_mm=float(width_key), minimum_face_width_mm=minimum_width, face_width_mm=width, bore_mm=bore,
+        minimum_guide_diameter_mm=minimum_guide_diameter, guide_flange_count=flanges,
+        guide_flange_diameter_mm=flange_diameter, guide_flange_thickness_mm=flange_thickness,
+        width_source_url=dimensions["width_source_url"], datum="Pulley axis along Z, toothed face centred on Z = 0 mm",
+        representation="Nominal synchronous pulley with straight-sided grooves and optional flat guide flanges",
+    )
+    return script, result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -8435,6 +8524,7 @@ def main():
         "profile-g-pulley": (PROFILE_G_PULLEY_STANDARD,),
         "profile-h-belt": (PROFILE_H_BELT_STANDARD,),
         "imperial-timing-belt": (IMPERIAL_TIMING_BELT_STANDARD,),
+        "imperial-timing-pulley": (IMPERIAL_TIMING_PULLEY_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -8555,13 +8645,15 @@ def main():
             component.add_argument("--teeth", type=int, required=True)
         if name == "imperial-timing-belt":
             component.add_argument("--layout", choices=("single", "double-aligned", "double-staggered"), default="single")
-        if name == "profile-g-pulley":
+        if name in ("profile-g-pulley", "imperial-timing-pulley"):
             component.add_argument("--width-mm", type=float, required=True, help="Nominal width designation")
             component.add_argument("--teeth", type=int, required=True)
             component.add_argument("--bore-mm", type=float, required=True, help="Use zero for an unbored blank")
             component.add_argument("--face-width-mm", type=float)
             component.add_argument("--flanges", choices=(0,1,2), type=int, default=0)
             component.add_argument("--guide-flange-mm", nargs=2, type=float, metavar=("DIAMETER","THICKNESS"))
+        if name == "imperial-timing-pulley":
+            component.add_argument("--floor-radius-mm", type=float, help="Defaults to the maximum groove floor radius")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -8867,6 +8959,12 @@ def main():
                     size: {field: row[field] for field in ("pitch_mm", "widths", "listed_length_tolerances_mm")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == IMPERIAL_TIMING_PULLEY_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("pitch_mm", "minimum_teeth", "minimum_face_widths_mm",
+                                                          "groove_floor_radius_maximum_mm")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -9028,6 +9126,10 @@ def main():
                 script, result = profile_h_belt(dimensions, args.size, args.teeth, args.width_mm)
             elif args.command == "imperial-timing-belt":
                 script, result = imperial_timing_belt(dimensions, args.size, args.teeth, args.width_mm, args.layout)
+            elif args.command == "imperial-timing-pulley":
+                script, result = imperial_timing_pulley(dimensions, args.size, args.teeth, args.width_mm, args.bore_mm,
+                                                         args.face_width_mm, args.flanges, args.guide_flange_mm,
+                                                         args.floor_radius_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
@@ -9236,7 +9338,7 @@ def main():
             if args.command == "open-timing-belt":
                 tooth_tracks = 1 if args.layout == "single" else 2
                 export_limit = max(export_limit, math.ceil(result["pitch_count"])*tooth_tracks*256*1024)
-            if args.command in ("profile-g-belt", "profile-g-pulley", "profile-h-belt"):
+            if args.command in ("profile-g-belt", "profile-g-pulley", "profile-h-belt", "imperial-timing-pulley"):
                 export_limit = max(export_limit, args.teeth*256*1024)
             if args.command == "imperial-timing-belt":
                 tooth_tracks = 1 if args.layout == "single" else 2
