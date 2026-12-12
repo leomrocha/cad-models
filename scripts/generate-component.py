@@ -44,6 +44,7 @@ DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
 O_RING_STANDARD = "ISO 3601-1:2012"
 RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
+ANSI_CHAIN_SERIES = "ISO 606:2015 SKF ANSI-series roller and bush chains"
 V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 OPEN_TIMING_BELT_STANDARD = "ISO 17396:2024 open-ended timing belts"
@@ -1780,14 +1781,28 @@ def roller_chain_outline(pitch, height, straight):
     return [*left, *((x, -y) for x, y in waist), *right, *reversed(waist)]
 
 
+def sourced_chain_row(dimensions, size):
+    standard = dimensions["standard"]
+    if standard not in (ROLLER_CHAIN_SERIES,ANSI_CHAIN_SERIES):
+        raise ValueError(f"Expected dimension data for {ROLLER_CHAIN_SERIES} or {ANSI_CHAIN_SERIES}")
+    if standard == ANSI_CHAIN_SERIES and size not in dimensions["sizes"]:
+        size = next((name for name,row in dimensions["sizes"].items() if row.get("ansi_designation")==size),size)
+    row, result = sourced_row(dimensions,standard,size)
+    if "ansi_designation" in row:
+        result["ansi_designation"] = row["ansi_designation"]
+    return row,result
+
+
 def roller_chain(dimensions, size, links, start_link):
-    row, result = sourced_row(dimensions, ROLLER_CHAIN_SERIES, size)
+    row, result = sourced_chain_row(dimensions,size)
     if type(links) is not int or links < 1:
         raise ValueError("The chain requires at least one complete link")
     if start_link not in ("inner", "outer"):
         raise ValueError("The initial link must be inner or outer")
     pitch = positive_mm(row["pitch_mm"], "Longitudinal pitch")
-    roller = positive_mm(row["roller_diameter_mm"], "Roller diameter") / 2
+    has_rollers = "roller_diameter_mm" in row
+    contact_diameter = row["roller_diameter_mm"] if has_rollers else row["bush_outside_diameter_mm"]
+    contact = positive_mm(contact_diameter,"Sprocket contact diameter")/2
     pin = positive_mm(row["pin_diameter_mm"], "Pin diameter") / 2
     span = positive_mm(row["inner_width_mm"], "Width between inner plates")
     inner_plate = positive_mm(row["inner_plate_thickness_mm"], "Inner plate thickness")
@@ -1797,9 +1812,9 @@ def roller_chain(dimensions, size, links, start_link):
     strands = row["strands"]
     transverse = positive_mm(row["transverse_pitch_mm"], "Transverse pitch") if strands > 1 else 0
     side_gap = 0.02 * min(inner_plate, outer_plate)
-    radial_gap = 0.02 * (roller - pin)
-    bush = pin + 0.45 * (roller - pin)
-    if not pin < bush < roller or 2 * bush >= height:
+    radial_gap = 0.02 * (contact - pin)
+    bush = pin + 0.45 * (contact - pin) if has_rollers else contact
+    if not pin < bush <= contact or 2 * bush >= height:
         raise ValueError("The roller and side plate must contain the selected bush section")
     positions = [(i - (strands - 1) / 2) * transverse for i in range(strands)]
     inboard = span / 2 + inner_plate + side_gap
@@ -1843,10 +1858,10 @@ def roller_chain(dimensions, size, links, start_link):
                     bush_length = span + 2 * inner_plate
                     roller_z = centre - span / 2 + side_gap
                     roller_length = span - 2 * side_gap
-                    for part, r_out, r_in, z0, length in (
-                        ("bush", bush, pin + radial_gap, bush_z, bush_length),
-                        ("roller", roller, bush + radial_gap, roller_z, roller_length),
-                    ):
+                    parts = [("bush",bush,pin+radial_gap,bush_z,bush_length)]
+                    if has_rollers:
+                        parts.append(("roller",contact,bush+radial_gap,roller_z,roller_length))
+                    for part, r_out, r_in, z0, length in parts:
                         plural = "bushes" if part == "bush" else "rollers"
                         name = f"{part}_{counts[plural]}"
                         script.append(
@@ -1858,14 +1873,16 @@ def roller_chain(dimensions, size, links, start_link):
             for x in (x0, x0 + pitch):
                 script.append(f"pin_{counts['pins']} = cyl({pin},{pin_length},segs=48,z0={-pin_length / 2}) | move({x},0,0)\n")
                 counts["pins"] += 1
+    representation = ("Straight alternating roller chain links with separate plates, pins, bushes and rollers" if has_rollers
+                      else "Straight alternating bush chain links with separate plates, pins and sprocket-contact bushes")
     result.update(strands=strands, link_count=links, start_link=start_link, pitch_mm=pitch,
                   centre_span_mm=links * pitch, transverse_pitch_mm=transverse if strands > 1 else None,
-                  roller_diameter_mm=2 * roller, pin_diameter_mm=2 * pin, pin_length_mm=pin_length,
+                  roller_diameter_mm=2*contact if has_rollers else None, pin_diameter_mm=2 * pin, pin_length_mm=pin_length,
                   inner_width_mm=span, plate_height_mm=height, inner_plate_thickness_mm=inner_plate,
                   outer_plate_thickness_mm=outer_plate, bush_diameter_mm=2 * bush,
                   straight_side_plates=straight, part_counts=counts,
                   datum="Pins along Z, chain pitch line along +X from the first pin axis",
-                  representation="Straight alternating roller chain links with separate plates, pins, bushes and rollers")
+                  representation=representation)
     return "".join(script), result
 
 
@@ -1906,8 +1923,7 @@ def sprocket_tooth_outline(pitch, roller, teeth, tip, pitch_radius):
     return outline
 
 
-def sprocket_mesh(outline, bore, strands, transverse, width, shroud, relief_start, side_radius):
-    profile_steps = 6
+def sprocket_mesh(outline, bore, strands, transverse, width, shroud, relief_start, side_radius, profile_steps=6):
     columns = []
     vertices = []
     centres = {}
@@ -1950,13 +1966,15 @@ def sprocket_mesh(outline, bore, strands, transverse, width, shroud, relief_star
 
 
 def roller_chain_sprocket(dimensions, size, teeth, bore, tip_diameter=None):
-    row, result = sourced_row(dimensions, ROLLER_CHAIN_SERIES, size)
+    row, result = sourced_chain_row(dimensions,size)
     if type(teeth) is not int or not 9 <= teeth <= 150:
         raise ValueError("ISO 606 specifies sprockets with 9 to 150 teeth")
     if type(bore) not in (int, float) or not math.isfinite(bore) or bore < 0:
         raise ValueError("The finished bore must be non-negative")
     pitch = positive_mm(row["pitch_mm"], "Longitudinal pitch")
-    roller = positive_mm(row["roller_diameter_mm"], "Roller diameter")
+    has_rollers = "roller_diameter_mm" in row
+    contact_diameter = row["roller_diameter_mm"] if has_rollers else row["bush_outside_diameter_mm"]
+    roller = positive_mm(contact_diameter,"Sprocket contact diameter")
     inner_width = positive_mm(row["inner_width_mm"], "Width between inner plates")
     plate_height = positive_mm(row["plate_height_mm"], "Inner plate height")
     strands = row["strands"]
@@ -1985,7 +2003,13 @@ def roller_chain_sprocket(dimensions, size, teeth, bore, tip_diameter=None):
         raise ValueError(f"The bore must be smaller than {2 * bore_limit:.6g} mm to leave a continuous rim")
     outline = sprocket_tooth_outline(pitch, roller, teeth, tip, pitch_radius)
     mesh = sprocket_mesh(outline, bore / 2, strands, transverse, tooth_width, shroud, relief_start, pitch)
-    result.update(teeth=teeth, strands=strands, pitch_mm=pitch, roller_diameter_mm=roller,
+    if mesh.count("\nf ") > 200_000:
+        # Native Sculta's OBJ face limit can be reached by large three-strand wheels.
+        mesh = sprocket_mesh(outline,bore/2,strands,transverse,tooth_width,shroud,relief_start,pitch,profile_steps=5)
+        result["tooth_side_arc_segments"] = 5
+    if not has_rollers:
+        result["bush_outside_diameter_mm"] = roller
+    result.update(teeth=teeth, strands=strands, pitch_mm=pitch, roller_diameter_mm=roller if has_rollers else None,
                   bore_mm=bore, bore_tolerance="H8" if bore else None, pitch_diameter_mm=2 * pitch_radius,
                   root_diameter_mm=2 * root, tip_diameter_mm=2 * tip, tip_diameter_limits_mm=[2 * tip_min, 2 * tip_max],
                   tooth_width_mm=tooth_width, overall_width_mm=wheel_width, transverse_pitch_mm=row["transverse_pitch_mm"],
@@ -1993,7 +2017,8 @@ def roller_chain_sprocket(dimensions, size, teeth, bore, tip_diameter=None):
                   seating_radius_mm=0.505 * roller, seating_angle_deg=140 - 90 / teeth,
                   tooth_flank_radius_mm=0.12 * roller * (teeth + 2), side_relief_mm=side_relief,
                   tooth_side_radius_mm=pitch, datum="Sprocket axis along Z, centered at Z = 0 mm",
-                  representation="Type A roller-chain sprocket with ISO 606 minimum tooth gap and nominal tooth-side relief")
+                  representation=("Type A roller-chain sprocket with ISO 606 minimum tooth gap and nominal tooth-side relief"
+                                  if has_rollers else "Type A bush-chain sprocket with ISO 606 minimum tooth gap and nominal tooth-side relief"))
     return mesh, result
 
 
@@ -8875,8 +8900,8 @@ def main():
         "dti-face-washer": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "o-ring": (O_RING_STANDARD,),
         "radial-shaft-seal": (RADIAL_SHAFT_SEAL_SERIES,),
-        "roller-chain": (ROLLER_CHAIN_SERIES,),
-        "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,),
+        "roller-chain": (ROLLER_CHAIN_SERIES,ANSI_CHAIN_SERIES),
+        "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,ANSI_CHAIN_SERIES),
         "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
         "v-ribbed-pulley": (V_RIBBED_PULLEY_STANDARD,),
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
