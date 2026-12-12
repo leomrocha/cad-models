@@ -980,3 +980,13 @@ The staged catalogue contains 160 proposals, comprising 156 additions and four i
 ### Item 4.3 continuation. Unhardened taper pin with extraction thread
 
 Implement the 1:50 taper, extraction hole, ground and turned finish options and commercial size lengths from ISO 8736:1986. Verify the cone at both bearing shoulders and the blind hole profile. [ISO 8736:1986](https://www.iso.org/standard/16145.html), [EN 28736 adoption preview](https://cdn.standards.iteh.ai/samples/8267/73905bb66b324bc5bbe924e0cfd9788c/SIST-EN-28736-1996.pdf#page=8)
+
+The `tapped-taper-pin` command now generates all 308 commercial ISO 8736 form, diameter and length pairs and accepts lengths above 200 mm in 20 mm steps. The Type B Ø12 × 60 mm draft has a 1:50 taper and an M8 × 1.25 blind extraction hole at its large end. The thread and drill use smooth diameter envelopes, with a CAD-selected drill point. Independent IFC readback verified all 154 distinct commercial geometries and ten 220 mm cases. Each Type A ground and Type B turned pair generates the same geometry with different surface roughness metadata. The 328 ISO 8735 scripts and receipts matched. [ISO 8736:1986](https://www.iso.org/standard/16145.html), [EN 28736 adoption table](https://cdn.standards.iteh.ai/samples/8267/73905bb66b324bc5bbe924e0cfd9788c/SIST-EN-28736-1996.pdf#page=8)
+
+### Item 5 continuation. ISO 8736 catalogue verification
+
+The staged catalogue contains 161 proposals, comprising 157 additions and four improvements to existing records. The combined geometry audit covers 161 representatives and 2808 additional variants. All 160 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 161 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Unhardened taper pin with external thread
+
+Use the ISO 8737:1986 figure and table to model nominal pin length including the external thread and dog point. Verify the 1:50 taper, the thread projection and the stated commercial length ranges. [ISO 8737:1986](https://www.iso.org/standard/16146.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/16146/a40c902787b646f880cc8eabac7b458c/ISO-8737-1986.pdf#page=4)
