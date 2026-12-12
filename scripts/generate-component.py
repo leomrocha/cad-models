@@ -197,6 +197,7 @@ ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 PARTIAL_ARC_STUD_STANDARD = "ISO 13918:2017 Type PD"
 FULL_ARC_STUD_STANDARD = "ISO 13918:2017 Type FD"
+VIRTUAL_FULL_ARC_STUD_STANDARD = "ISO 13918:2017 Type MD"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
@@ -7295,40 +7296,65 @@ def partially_threaded_arc_stud(dimensions, size, installed_length, state="after
 
 
 def fully_threaded_arc_stud(dimensions, size, installed_length, state="after", tip_angle=None, stock_length=None,
-                            collar_diameter=None, collar_height=None, agreed_length=False):
+                            collar_diameter=None, collar_height=None, agreed_length=False, *,
+                            standard=FULL_ARC_STUD_STANDARD, neck_diameter=None):
     size = size.strip().upper()
-    row, result = sourced_row(dimensions,FULL_ARC_STUD_STANDARD,size)
+    row, result = sourced_row(dimensions,standard,size)
     installed_length = positive_mm(installed_length,"Installed-length designation")
     low,high = row["installed_length_range_mm"]
     if not agreed_length and not low <= installed_length <= high:
         raise ValueError(f"{size} permits an installed length of {low:g} to {high:g} mm. Use --agreed-length for a custom length")
     major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
     radius = major/2
-    nominal_stock = installed_length+row["stock_length_addition_mm"]
+    reduced = standard == VIRTUAL_FULL_ARC_STUD_STANDARD
+    neck = radius
+    if reduced:
+        nominal_neck = row["neck_diameter_mm"]
+        tolerance = row["neck_diameter_tolerance_mm"]
+        neck_diameter = nominal_neck if neck_diameter is None else positive_mm(neck_diameter,"Neck diameter")
+        if not nominal_neck-tolerance <= neck_diameter <= nominal_neck+tolerance:
+            raise ValueError(f"{size} permits a neck diameter from {nominal_neck-tolerance:g} to {nominal_neck+tolerance:g} mm")
+        neck = neck_diameter/2
+        y = row["cylindrical_neck_length_mm"]
+        transition = .55*pitch
+
+    addition = row["stock_length_addition_mm"]
+    nominal_stock = installed_length+addition
     if state == "before":
         if collar_diameter is not None or collar_height is not None:
             raise ValueError("The stock stud uses tip geometry. Select the installed state for a weld collar")
-        angle,nose,top = arc_stud_stock_tip(dimensions,radius,nominal_stock,tip_angle,stock_length)
-        profile = [(0,0),(radius,nose)]
+        angle,nose,top = arc_stud_stock_tip(dimensions,neck,nominal_stock,tip_angle,stock_length)
+        profile = [(0,0),(neck,nose)]
         result.update(tip_angle_deg=angle,tip_height_mm=nose,stock_length_mm=top)
     elif state == "after":
         if tip_angle is not None or stock_length is not None:
             raise ValueError("Select the stock state to change the tip angle or stock length")
         top = installed_length
-        profile,collar = arc_stud_weld_collar(row,radius,collar_diameter,collar_height,top)
+        upper = top
+        if reduced:
+            nominal_angle = dimensions["nominal_tip_angle_deg"]
+            nose = neck/math.tan(math.radians(nominal_angle/2))-addition
+            upper = nose+y
+        profile,collar = arc_stud_weld_collar(row,neck,collar_diameter,collar_height,upper)
         result.update(collar)
     else:
         raise ValueError("Choose the before or after welding state")
+    if reduced:
+        neck_end = nose+y
+        profile.extend(((neck,neck_end),(radius,neck_end+transition)))
+        result.update(neck_diameter_mm=neck_diameter,cylindrical_neck_length_mm=y,
+                      neck_end_z_mm=neck_end,runout_length_mm=transition)
     thread_start = profile[-1][1]
     if thread_start >= top:
         raise ValueError("The tip or collar must leave a cylindrical thread envelope")
     profile.extend(((radius,top),(0,top),(0,0)))
+    form = "Type MD virtually fully threaded" if reduced else "Type FD fully threaded"
     result.update(state=state,installed_length_mm=installed_length,stock_nominal_length_at_140_mm=nominal_stock,
                   stock_length_tolerance_at_140_mm=dimensions["stock_length_tolerance_mm"],
                   thread_major_diameter_mm=major,thread_pitch_mm=pitch,thread_start_z_mm=thread_start,
                   agreed_length_selection=agreed_length,amendment_url=dimensions["amendment_url"],
                   datum="Tip apex or installed plate contact at Z = 0 mm, with the thread along positive Z",
-                  representation=f"Type FD fully threaded arc stud in the {state}-welding configuration")
+                  representation=f"{form} arc stud in the {state}-welding configuration")
     return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
 
 
@@ -10107,6 +10133,7 @@ def main():
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "partially-threaded-arc-stud": (PARTIAL_ARC_STUD_STANDARD,),
         "fully-threaded-arc-stud": (FULL_ARC_STUD_STANDARD,),
+        "virtually-threaded-arc-stud": (VIRTUAL_FULL_ARC_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
         "l-rebar": (L_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
@@ -10261,14 +10288,16 @@ def main():
             component.add_argument("--collar-diameter-mm", type=float)
             component.add_argument("--collar-height-mm", type=float)
             component.add_argument("--thread-length-mm", type=float, help="Specify the agreed thread length for a custom selection")
-        if name == "fully-threaded-arc-stud":
-            component.add_argument("--length-mm", type=float, required=True, help="Nominal installed length from Table 3")
+        if name in ("fully-threaded-arc-stud","virtually-threaded-arc-stud"):
+            component.add_argument("--length-mm", type=float, required=True, help="Nominal installed length from Table 3 or 4")
             component.add_argument("--state", choices=("before","after"), default="after")
             component.add_argument("--tip-angle-deg", type=float)
             component.add_argument("--stock-length-mm", type=float)
             component.add_argument("--collar-diameter-mm", type=float)
             component.add_argument("--collar-height-mm", type=float)
             component.add_argument("--agreed-length", action="store_true", help="Use a custom installed length under Section 6.1")
+        if name == "virtually-threaded-arc-stud":
+            component.add_argument("--neck-diameter-mm", type=float)
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11177,10 +11206,11 @@ def main():
                 script, result = partially_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.neck_diameter_mm,
                                                               args.tip_angle_deg,args.stock_length_mm,args.collar_diameter_mm,
                                                               args.collar_height_mm,args.thread_length_mm)
-            elif args.command == "fully-threaded-arc-stud":
+            elif args.command in ("fully-threaded-arc-stud","virtually-threaded-arc-stud"):
                 script, result = fully_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.tip_angle_deg,
                                                           args.stock_length_mm,args.collar_diameter_mm,args.collar_height_mm,
-                                                          args.agreed_length)
+                                                          args.agreed_length,standard=standard,
+                                                          neck_diameter=getattr(args,"neck_diameter_mm",None))
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
