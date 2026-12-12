@@ -1256,3 +1256,13 @@ The `steel-tube` command now generates all 143 square hollow sections in Table B
 ### Item 5 continuation. EN 10210-2 square hollow section catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7921 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand hot-finished rectangular hollow steel sections
+
+Use all Table B.3 long side, short side and wall combinations. Check the printed continuations across page breaks and compare theoretical section properties from Annex A.3 with the listed values. Preserve the 90 × 50 × 4 mm representative entry. [Annex A.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=15), [Table B.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=32)
+
+The `steel-tube` command now generates all 171 rectangular hollow sections listed in Table B.3. The 90 × 50 × 4 × 240 mm representative was regenerated with the bore defined in the section plane and retains its draft entry. IFC readback at 100 and 6500 mm verified both outside sides, wall thickness, both corner radii, both cap areas, the open bore and closed topology for all 171 designations. Four sizes have a tangential bore at the short side. For RHS 80 × 40 × 12.5, the generator uses a 7.5 mm inner radius to fit the 15 mm nominal bore dimension and records the Annex A.3 calculation radius of 12.5 mm separately. The audit records 12 rows whose printed mass or section area differs from the Annex A.3 calculation by more than 0.6%. [Annex A.3 and Table B.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=32)
+
+### Item 5 continuation. EN 10210-2 rectangular hollow section catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 8263 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

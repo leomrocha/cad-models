@@ -2070,11 +2070,16 @@ def rounded_rectangle(width, height, radius):
     x = width / 2 - radius
     y = height / 2 - radius
     corners = ((x, y), (-x, y), (-x, -y), (x, -y))
-    return [
+    outline = [
         (cx + radius * math.cos(angle), cy + radius * math.sin(angle))
         for quadrant, (cx, cy) in enumerate(corners)
         for angle in (math.pi / 2 * (quadrant + step / 16) for step in range(17))
     ]
+    if radius * 2 == min(width, height):
+        # Adjacent arcs share an endpoint when a straight side vanishes.
+        return [point for index, point in enumerate(outline)
+                if math.dist(point, outline[index - 1]) > 1e-10]
+    return outline
 
 
 def stock_tube(dimensions, size, length, standard):
@@ -2104,13 +2109,19 @@ def stock_tube(dimensions, size, length, standard):
         depth = positive_mm(row["depth_mm"], "Tube section depth")
         if (form == "SHS") != (width == depth):
             raise ValueError("SHS needs equal sides and RHS needs unequal sides")
+        inner_width, inner_depth = width - 2 * wall, depth - 2 * wall
+        if min(inner_width, inner_depth) <= 0:
+            raise ValueError("The tube wall must leave an open bore")
         if steel:
             outer_radius, inner_radius = 1.5 * wall, wall
+            # A thick-wall section can have a bore too narrow for the calculation radius.
+            inner_radius = min(inner_radius, min(inner_width, inner_depth) / 2)
         else:
             outer_radius = positive_mm(row["outer_radius_mm"], "Outer corner radius")
             inner_radius = positive_mm(row["inner_radius_mm"], "Inner corner radius")
-        inner_width, inner_depth = width - 2 * wall, depth - 2 * wall
-        if 2 * outer_radius >= min(width, depth) or 2 * inner_radius >= min(inner_width, inner_depth):
+            if 2 * inner_radius >= min(inner_width, inner_depth):
+                raise ValueError("The nominal inner radius must fit within the bore")
+        if 2 * outer_radius >= min(width, depth):
             raise ValueError("The wall and nominal radii must fit with room for an open bore")
         if outer_radius >= inner_radius + (2 + math.sqrt(2)) * wall:
             raise ValueError("The outer corner must contain the inner corner")
@@ -2123,6 +2134,9 @@ def stock_tube(dimensions, size, length, standard):
         area -= (4 - math.pi) * (outer_radius ** 2 - inner_radius ** 2)
         result.update(width_mm=width, depth_mm=depth, outer_radius_mm=outer_radius,
                       inner_radius_mm=inner_radius)
+        if steel and inner_radius < wall:
+            result.update(calculation_inner_radius_mm=wall,
+                          calculation_area_mm2=area + (4 - math.pi) * (wall ** 2 - inner_radius ** 2))
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
     material = "Hot-finished steel" if steel else "Extruded aluminium"
