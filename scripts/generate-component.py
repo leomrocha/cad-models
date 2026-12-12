@@ -195,6 +195,7 @@ WIRE_ROPE_GRIP_DESIGN_1_STANDARD = "EN 13411-5:2003+A1:2008 Annex A"
 STANDARD_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-1:1999-01"
 HEAVY_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-2:1999-01"
 TWIN_TUBE_CLAMP_BODY_STANDARD = "DIN 3015-3:1999-01"
+WORM_HOSE_CLAMP_STANDARD = "DIN 3017-1:2021-09 Form A"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7841,7 +7842,7 @@ def wire_rope_grip_design_1(dimensions, size, bridge_base=None):
     bevel_size = .21*(corner-flats/2)
     bevel_profile = [(corner-bevel_size,0),(corner+1,bevel_size+1),(corner+1,nut_height)]
     nut = (
-        f"cyl({corner},{hex_height+.1},segs=6) | intersect(revolve({bevel_profile},segs=96))"
+        f"cyl({corner},{hex_height+.1},segs=6,z0=0) | intersect(revolve({bevel_profile},segs=96))"
         f" | union(cyl({collar_radius},{collar_height},segs=64,z0={hex_height}))"
         f" | cut(cyl({radius},{nut_height+2},segs=48,z0=-1))"
     )
@@ -7946,6 +7947,90 @@ def tube_clamp_body(dimensions, size, surface="profiled", mounting_bore=None, *,
         result.update(second_tube_outside_diameter_mm=second_diameter,second_tube_axis_x_mm=spacing/2,
                       tube_axis_spacing_mm=spacing)
     return f'units("mm")\n{script}\nLower = Upper | rot(180,0,0)\n',result
+
+
+def hose_clamp_band(radius, width, thickness, tail_angle, start_angle):
+    turn = math.tau+tail_angle
+    lead = min(.55,4*thickness/radius)
+    step_count = math.ceil(math.degrees(turn)/2)
+    # Raise the returning end before it crosses the fixed end of the band.
+    stations = sorted({turn*i/step_count for i in range(step_count+1)}|{math.tau-lead,math.tau})
+    section = ((0,-width/2),(thickness,-width/2),(thickness,width/2),(0,width/2))
+    vertices = []
+    for angle in stations:
+        t = min(1,max(0,(angle-math.tau+lead)/lead))
+        inner = radius+1.12*thickness*t*t*(3-2*t)
+        c,s = math.cos(start_angle+angle),math.sin(start_angle+angle)
+        vertices.extend(f"v {(inner+dr)*c:.15g} {(inner+dr)*s:.15g} {z:.15g}\n" for dr,z in section)
+    faces = ["f 1 2 3 4\n"]
+    for start in range(0,len(vertices)-4,4):
+        for i in range(4):
+            a,b = start+i+1,start+(i+1)%4+1
+            faces.extend((f"f {a} {b+4} {b}\n",f"f {a} {a+4} {b+4}\n"))
+    end = len(vertices)
+    faces.append(f"f {end} {end-1} {end-2} {end-3}\n")
+    return "".join(vertices+faces)
+
+
+def worm_hose_clamp(dimensions, size, diameter=None, thickness=None, flats=None):
+    size = size.lower().replace("×","x").replace("–","-").replace(",",".")
+    row,result = sourced_row(dimensions,WORM_HOSE_CLAMP_STANDARD,size)
+    d_min,d_max = row["diameter_range_mm"]
+    diameter = (d_min+d_max)/2 if diameter is None else positive_mm(diameter,"Installed inner diameter")
+    if not d_min <= diameter <= d_max:
+        raise ValueError(f"Installed inner diameter must be {d_min:g} to {d_max:g} mm")
+    low,high = row["band_thickness_range_mm"]
+    thickness = (low+high)/2 if thickness is None else positive_mm(thickness,"Band thickness")
+    if not low <= thickness <= high:
+        raise ValueError(f"Band thickness must be {low:g} to {high:g} mm")
+    options = row["head_flats_mm"]
+    flats = options[-1] if flats is None else positive_mm(flats,"Screw width across flats")
+    if flats not in options:
+        raise ValueError(f"Choose a screw width across flats from {', '.join(map(str,options))} mm")
+    radius = diameter/2
+    width = row["band_width_mm"]
+    housing_width,housing_height = (row[k] for k in ("housing_width_max_mm","housing_height_max_mm"))
+    housing_length = width+7
+    head_length = row["screw_extension_mm"]
+    shoulder = row["unthreaded_clearance_min_mm"]
+    housing_half = housing_length/2
+    worm_radius = min(.26*housing_height,.43*flats)
+    worm_axis = radius+.6*housing_height
+    start = math.pi/2-math.atan2(.32*housing_length,radius)
+    free_tail = math.pi*(d_max-diameter)+.55*housing_length
+    tail_angle = free_tail/(radius+1.62*thickness)
+    mesh = hose_clamp_band(radius,width,thickness,tail_angle,start)
+    end_outer = housing_width/2
+    outline = rounded_rectangle(housing_width,housing_height,min(1.05,end_outer/3))
+    rotate_housing = " | rot(0,90,0)"
+    housing = (
+        f"extrude2d({outline},{-housing_half},{housing_half}){rotate_housing} | move(0,{radius+housing_height/2},0)"
+        f" | cut(cyl({worm_radius+.25},{housing_length+2},segs=64,z0={-housing_half-1})"
+        f"{rotate_housing} | move(0,{worm_axis},0))"
+        f" | cut(box({housing_length+2},{5*thickness},{width+.35},z0={-(width+.35)/2})"
+        f" | move(0,{radius+thickness},0))"
+    )
+    corner = flats/math.sqrt(3)
+    hex_length = head_length-shoulder
+    screw_length = housing_length+head_length-.7
+    screw = (
+        f"cyl({corner},{hex_length+.12},segs=6,z0=0) | union("
+        f"revolve({[(worm_radius+.22,hex_length),(worm_radius+.22,head_length),(worm_radius,screw_length)]},segs=64))"
+    )
+    if row["slot_width_mm"] is not None:
+        slot_width,slot_depth = (row[k] for k in ("slot_width_mm","slot_depth_mm"))
+        screw += f" | cut(box({2*corner+.2},{slot_width},{slot_depth+.3},z0=-.3))"
+    script = (
+        'units("mm")\nBand = load("profile.obj")\n'
+        f'Worm_Housing = {housing}\n'
+        f'Worm_Screw = {screw} | rot(0,90,0) | move({-housing_half-head_length},{worm_axis},0)\n'
+    )
+    result.update(row,source_url=dimensions["table_url"],installed_diameter_mm=diameter,
+                  band_thickness_mm=thickness,screw_flats_mm=flats,tail_overlap_mm=free_tail,
+                  housing_length_mm=housing_length,screw_axis_y_mm=worm_axis,
+                  datum="Hose bore along Z, screw along X above the band",
+                  representation="Worm-drive hose clamp with an overlapping plain band and a distinct screw envelope")
+    return script,mesh,result
 
 
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
@@ -10721,6 +10806,7 @@ def main():
         "standard-tube-clamp-body": (STANDARD_TUBE_CLAMP_BODY_STANDARD,),
         "heavy-tube-clamp-body": (HEAVY_TUBE_CLAMP_BODY_STANDARD,),
         "twin-tube-clamp-body": (TWIN_TUBE_CLAMP_BODY_STANDARD,),
+        "worm-hose-clamp": (WORM_HOSE_CLAMP_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10936,6 +11022,10 @@ def main():
             component.add_argument("--mounting-bore-mm", type=float)
         if name == "twin-tube-clamp-body":
             component.add_argument("--second-diameter-mm", type=float, help="Defaults to the first tube diameter")
+        if name == "worm-hose-clamp":
+            component.add_argument("--installed-diameter-mm", type=float)
+            component.add_argument("--band-thickness-mm", type=float)
+            component.add_argument("--screw-flats-mm", type=float)
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11282,7 +11372,7 @@ def main():
                 result["outside_length_to_width_range"] = dimensions["outside_length_to_width_range"]
             if dimensions["standard"] in (OVAL_WIRE_ROPE_FERRULE_STANDARD,WIRE_ROPE_GRIP_DESIGN_1_STANDARD,
                                           STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
-                                          TWIN_TUBE_CLAMP_BODY_STANDARD):
+                                          TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -11891,6 +11981,10 @@ def main():
             elif args.command in ("standard-tube-clamp-body","heavy-tube-clamp-body","twin-tube-clamp-body"):
                 script, result = tube_clamp_body(dimensions,args.size,args.surface,args.mounting_bore_mm,
                                                 standard=standard,second_diameter=getattr(args,"second_diameter_mm",None))
+            elif args.command == "worm-hose-clamp":
+                script, obj_mesh, result = worm_hose_clamp(
+                    dimensions,args.size,args.installed_diameter_mm,args.band_thickness_mm,args.screw_flats_mm,
+                )
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
