@@ -1,0 +1,192 @@
+{
+  "standard": "ISO 13918:2017 SD1",
+  "sizes": {
+    "10": {
+      "diameter_mm": 10,
+      "head_diameter_mm": 19,
+      "head_diameters_mm": [
+        19
+      ],
+      "head_height_mm": 7.1,
+      "collar_diameter_mm": 13,
+      "collar_height_mm": 2.5,
+      "lengths_mm": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200
+      ],
+      "length_range_mm": [
+        50,
+        200
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    },
+    "13": {
+      "diameter_mm": 13,
+      "head_diameter_mm": 25,
+      "head_diameters_mm": [
+        25
+      ],
+      "head_height_mm": 8.0,
+      "collar_diameter_mm": 17,
+      "collar_height_mm": 3.0,
+      "lengths_mm": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "length_range_mm": [
+        50,
+        400
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    },
+    "16": {
+      "diameter_mm": 16,
+      "head_diameter_mm": 32,
+      "head_diameters_mm": [
+        32
+      ],
+      "head_height_mm": 8.0,
+      "collar_diameter_mm": 21,
+      "collar_height_mm": 4.5,
+      "lengths_mm": [
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "length_range_mm": [
+        50,
+        525
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    },
+    "19": {
+      "diameter_mm": 19,
+      "head_diameter_mm": 32,
+      "head_diameters_mm": [
+        32
+      ],
+      "head_height_mm": 10.0,
+      "collar_diameter_mm": 23,
+      "collar_height_mm": 6.0,
+      "lengths_mm": [
+        75,
+        80,
+        90,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "length_range_mm": [
+        75,
+        525
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    },
+    "22": {
+      "diameter_mm": 22,
+      "head_diameter_mm": 35,
+      "head_diameters_mm": [
+        35
+      ],
+      "head_height_mm": 10.0,
+      "collar_diameter_mm": 29,
+      "collar_height_mm": 6.0,
+      "lengths_mm": [
+        75,
+        90,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "length_range_mm": [
+        75,
+        525
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    },
+    "25": {
+      "diameter_mm": 25,
+      "head_diameter_mm": 41,
+      "head_diameters_mm": [
+        40,
+        41
+      ],
+      "head_height_mm": 12.0,
+      "collar_diameter_mm": 31,
+      "collar_height_mm": 7.0,
+      "lengths_mm": [
+        75,
+        100,
+        125,
+        150,
+        175,
+        200,
+        225,
+        250,
+        275,
+        300
+      ],
+      "length_range_mm": [
+        75,
+        525
+      ],
+      "material": "S235J2+C470",
+      "source": "ETA-11/0120 (2021), Annex A2 for installed dimensions and Annex A3 for the selected steel. Bolte SD1 technical catalogue for approximate weld collars and example stock lengths within the assessed range.",
+      "source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=6",
+      "material_source_url": "https://www.bolte.gmbh/download/ETA-11-0120-en.pdf#page=7",
+      "collar_source_url": "https://bolte.gmbh/download/Welding_studs_drawn_arc.pdf#page=9"
+    }
+  }
+}

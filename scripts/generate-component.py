@@ -638,11 +638,20 @@ def bent_anchor_rod(result, length, thread_length, radius, thread_radius, hook_l
     ), result
 
 
-def shear_stud(dimensions, size, length, standard):
+def shear_stud(dimensions, size, length, standard, head_diameter=None):
     row, result = sourced_row(dimensions, standard, size)
-    check_length(row, size, length, "mm")
+    if "length_range_mm" in row:
+        low, high = row["length_range_mm"]
+        if not low <= length <= high:
+            raise ValueError(f"Installed length must be {low:g} to {high:g} mm for {size}")
+    else:
+        check_length(row, size, length, "mm")
     shank = positive_mm(row["diameter_mm"], "Stud diameter") / 2
-    head = positive_mm(row["head_diameter_mm"], "Head diameter") / 2
+    default_head = positive_mm(row["head_diameter_mm"], "Head diameter")
+    head_diameter = default_head if head_diameter is None else head_diameter
+    if head_diameter not in row.get("head_diameters_mm", [default_head]):
+        raise ValueError(f"Head diameter {head_diameter:g} mm is unavailable for {size}")
+    head = head_diameter / 2
     thickness = positive_mm(row["head_height_mm"], "Head thickness")
     collar = positive_mm(row["collar_diameter_mm"], "Approximate weld collar diameter") / 2
     collar_height = positive_mm(row["collar_height_mm"], "Approximate weld collar height")
@@ -5209,7 +5218,7 @@ def main():
         if name == "shaft-collar":
             component.add_argument("--tip-clearance-mm", type=float, default=0.1,
                                    help="Distance from the working bore to the screw tip")
-        if name == "nail":
+        if name in ("nail", "shear-stud"):
             component.add_argument("--head-diameter-mm", type=float, help="Head diameter option from the drawing")
         if name == "wood-screw":
             component.add_argument("--thread-length-mm", type=float, help="Partial thread length when the recipe permits it")
@@ -5305,7 +5314,7 @@ def main():
                 "standard": dimensions["standard"],
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
-                                                   "length_sizes", "custom_length_mm", "head_diameters_mm",
+                                                   "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
@@ -5454,6 +5463,9 @@ def main():
             elif args.command == "nail":
                 script, result = nail(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                       standard, head_diameter=args.head_diameter_mm)
+            elif args.command == "shear-stud":
+                script, result = shear_stud(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                            standard, head_diameter=args.head_diameter_mm)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
@@ -5468,8 +5480,6 @@ def main():
                     build = pin_component
                 elif args.command in ROLLER_COMMANDS:
                     build = bearing_roller
-                elif args.command == "shear-stud":
-                    build = shear_stud
                 elif args.command == "parallel-key":
                     build = parallel_key
                 elif args.command == "guide-rail":
