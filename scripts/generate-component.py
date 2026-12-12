@@ -253,6 +253,7 @@ UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
 BLIND_RIVET_SERIES = "CherryMAX CA-1011"
 OPEN_BLIND_RIVET_STANDARD = "ISO 15977:2002"
+COUNTERSUNK_BLIND_RIVET_STANDARD = "ISO 15978:2002"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
@@ -8984,8 +8985,9 @@ def blind_rivet(dimensions, size, grip_code, standard):
     return script, result
 
 
-def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None):
-    row, result = sourced_row(dimensions, OPEN_BLIND_RIVET_STANDARD, size)
+def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
+                    standard=OPEN_BLIND_RIVET_STANDARD):
+    row, result = sourced_row(dimensions, standard, size)
     check_length(row, size, length, "mm")
     shank = row["diameter_mm"] / 2
     head = row["maximum_head_diameter_mm"] / 2
@@ -8998,15 +9000,31 @@ def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None):
     bore = stem + 0.01
     if not 0 < stem < bore < shank < head:
         raise ValueError("The mandrel and clearance bore must fit inside the rivet body")
-    head_profile = [(bore + (head - bore) * math.sin(math.pi / 2 * step / 24),
-                     -height * math.cos(math.pi / 2 * step / 24))
-                    for step in range(24)]
-    body = head_profile + [(head, 0), (shank, 0), (shank, length), (bore, length), head_profile[0]]
+    if standard == COUNTERSUNK_BLIND_RIVET_STANDARD:
+        angle = dimensions["countersink_angle_deg"]
+        cone_end = (head - shank) / math.tan(math.radians(angle / 2))
+        if not 0 < cone_end <= height or cone_end >= length:
+            raise ValueError("The countersunk head must fit within the height and sleeve limits")
+        height = cone_end
+        top = 0
+        head_profile = [(bore, top), (head, top), (shank, cone_end)]
+        datum = "Head top Z = 0 mm, unset tail along +Z"
+        head_description = "120-degree countersunk sleeve head"
+        result["countersink_angle_deg"] = angle
+    else:
+        top = -height
+        head_profile = [(bore + (head - bore) * math.sin(math.pi / 2 * step / 24),
+                         -height * math.cos(math.pi / 2 * step / 24))
+                        for step in range(24)]
+        head_profile.extend(((head, 0), (shank, 0)))
+        datum = "Head bearing face Z = 0 mm, unset tail along +Z"
+        head_description = "rounded sleeve head"
+    body = head_profile + [(shank, length), (bore, length), head_profile[0]]
     blind_extension = row["maximum_blind_length_allowance_mm"]
     blind_length = length + blind_extension
     bulb_start = length + blind_extension / 4
     bulb_radius = (shank + stem) / 2
-    tip = -height - projection
+    tip = top - projection
     mandrel = [(0, tip), (stem, tip + stem), (stem, bulb_start)]
     mandrel.extend((bulb_radius * math.cos(math.pi / 2 * step / 24),
                     bulb_start + (blind_length - bulb_start) * math.sin(math.pi / 2 * step / 24))
@@ -9019,8 +9037,8 @@ def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None):
                   blind_length_mm=blind_length, maximum_blind_length_mm=blind_length + 1,
                   grip_range_mm=row["grip_ranges_mm"][f"{length:g}"], hole_range_mm=row["hole_range_mm"],
                   sleeve_material="Aluminium alloy", mandrel_material="Steel",
-                  datum="Head bearing face Z = 0 mm, unset tail along +Z",
-                  representation="Unset open-end blind rivet with rounded sleeve head and separate break-pull mandrel")
+                  datum=datum,
+                  representation=f"Unset open-end blind rivet with {head_description} and separate break-pull mandrel")
     return script, result
 
 
@@ -11451,7 +11469,7 @@ def main():
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
-        "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD,),
+        "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD, COUNTERSUNK_BLIND_RIVET_STANDARD),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
@@ -12037,7 +12055,7 @@ def main():
                 "standard": dimensions["standard"],
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
-                                                   "partial_thread_lengths_mm",
+                                                   "partial_thread_lengths_mm", "grip_ranges_mm",
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
@@ -12361,7 +12379,7 @@ def main():
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command == "open-blind-rivet":
                 script, result = open_blind_rivet(dimensions, args.size, positive_mm(args.length_mm, "Length"),
-                                                 mandrel_projection=args.mandrel_projection_mm)
+                                                 mandrel_projection=args.mandrel_projection_mm, standard=standard)
             elif args.command == "blind-rivet":
                 script, result = blind_rivet(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-bolt":
