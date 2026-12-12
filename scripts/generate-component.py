@@ -2956,6 +2956,29 @@ def timber_ring_connector(dimensions, size, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
+def timber_block_connector(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if row["type"] != "D1":
+        raise ValueError("This timber block generator supports EN 912 Type D1")
+    outer = positive_mm(row["outside_diameter_mm"], "Midplane diameter") / 2
+    end = positive_mm(row["end_diameter_mm"], "End face diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Connector height")
+    segments = 128
+    bore_corner = bore / math.cos(math.pi / segments)
+    if not bore_corner < end < outer:
+        raise ValueError("The bore and bevel must leave material on both end faces")
+    profile = [(bore_corner, 0), (end, 0), (outer, height / 2),
+               (end, height), (bore_corner, height), (bore_corner, 0)]
+    result.update(type="D1", outside_diameter_mm=2 * outer, end_diameter_mm=2 * end,
+                  bolt_hole_diameter_mm=2 * bore, height_mm=height,
+                  bevel_angle_to_axis_deg=math.degrees(math.atan2(outer - end, height / 2)),
+                  material="Clear oak (Quercus spp.)", grain_direction=[1, 0, 0],
+                  datum="Bolt axis X = Y = 0 mm, lower face Z = 0 mm, nominal grain direction X",
+                  representation="Type D1 double-sided bevelled oak timber connector with an axial bore")
+    return f'units("mm")\ncomponent = revolve({profile}, segs={segments})\n', result
+
+
 def timber_shear_plate(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     if row["type"] == "B1":
@@ -3958,6 +3981,7 @@ def main():
         "wire-snap-ring": (SHAFT_WIRE_RING_STANDARD, BORE_WIRE_RING_STANDARD),
         "timber-ring-connector": (TIMBER_RING_STANDARD,),
         "timber-shear-plate": (TIMBER_RING_STANDARD,),
+        "timber-block-connector": (TIMBER_RING_STANDARD,),
         "timber-toothed-plate": (TIMBER_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
@@ -4136,6 +4160,8 @@ def main():
                 script, result = timber_ring_connector(dimensions, args.size, standard)
             elif args.command == "timber-shear-plate":
                 script, result = timber_shear_plate(dimensions, args.size, standard)
+            elif args.command == "timber-block-connector":
+                script, result = timber_block_connector(dimensions, args.size, standard)
             elif args.command == "timber-toothed-plate":
                 script, result = timber_toothed_plate(dimensions, args.size, standard, args.nail_holes,
                                                       args.tooth_layout, args.spike_alignment)

@@ -854,3 +854,19 @@ The staged catalogue contains 149 proposals, comprising 145 additions and four i
 Before the next component, correct and requalify the two largest Type C1 sizes. DIN Media's EN 912:2011 edition notes specify 2 mm sheet thickness for Ø140 and Ø165. The local C1 dataset currently carries the earlier 1.65 mm and 1.8 mm values. Recheck both nail-hole states and the library audit. The edition notes also confirm that B1 dimensions changed in 2011. The earlier Czech corrigendum is historical evidence for B1 80, so the 2011 hub dimension still requires confirmation. [DIN EN 912:2011 edition notes](https://www.dinmedia.de/en/standard/din-en-912/143104385)
 
 Then model the Type D1 bevelled hardwood connector. Check the major and end-face diameters and central bore against Figure 5.12 and its dimensional table. [Egoin Figure 5.12 and Table 5.15](https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=86)
+
+### Item 4.6 continuation. C1 sheet thickness correction
+
+Updated the local Ø140 and Ø165 Type C1 configurations to 2 mm sheet thickness from the DIN EN 912:2011 edition note. The qualified Ø95 representative retains its original IFC hash. Independent IFC readback passed for all 14 size and nail-hole configurations, including the corrected sheet thickness on the four affected exports. The draft companion and intake record now include the DIN reference. [DIN EN 912:2011 edition notes](https://www.dinmedia.de/en/standard/din-en-912/143104385)
+
+### Item 4.6 continuation. Bevelled oak Type D1 block connector
+
+The `timber-block-connector` command now generates both Type D1 sizes in the handbook. The D1 100 draft has a Ø100 mm midplane, Ø95 mm end faces, a 40 mm height and a Ø14 mm clear bore. The generator records clear oak and a grain direction perpendicular to the bore axis. Independent IFC readback verified both closed solids, the maximum and end diameters, height, bevels and clear bores. [Egoin Figure 5.12 and Table 5.15](https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=86)
+
+### Item 5 continuation. D1 catalogue verification
+
+The staged catalogue contains 150 proposals, comprising 146 additions and four improvements to existing records. The combined geometry audit covers 150 representatives and 1067 variants. All 149 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 150 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. Floating aircraft nutplate source review
+
+The next component is the MS21075 low-height two-lug floating nutplate. Review the public revision H drawing for the rivet pitch, mounting-hole options, joint float and assembled envelope. Use one catalogue representative, with cage and captive nut geometry controlled by the drawing and explicit CAD selections. [MS21075 revision H drawing and Table I](https://www.fastenerz.com/specs/ms21075.pdf#page=1)
