@@ -1066,3 +1066,13 @@ The `unhardened-tapped-dowel-pin` command now generates all 154 commercial diame
 ### Item 5 continuation. ISO 8733 catalogue verification
 
 The staged catalogue contains 166 proposals, comprising 162 additions and four improvements to existing records. All other 165 representative IFC hashes matched. The combined geometry audit covers 166 representatives and 4047 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 166 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Expand unhardened taper pins
+
+Extend the ISO 2339:1986 recipe across its commercial size and length table. Expose ground and turned forms, confirm the 1:50 cone and spherical end allowances, and relink the existing representative to the tracked recipe. [ISO 2339:1986](https://www.iso.org/standard/7174.html), [Dimensioned drawing and commercial length chart](https://cdn.standards.iteh.ai/samples/7174/6d3e6dec32224d188b9d378f45e19cf7/ISO-2339-1986.pdf#page=4), [Material and designation](https://cdn.standards.iteh.ai/samples/7174/6d3e6dec32224d188b9d378f45e19cf7/ISO-2339-1986.pdf#page=5)
+
+The `taper-pin` command now generates all 279 commercial diameter and length pairs from Ø0.6 to Ø50 mm, plus 20 mm steps above 200 mm. Select `--pin-type A` for the ground surface finish or `B` for the turned finish. The CAD retains the nominal h10 datum and 1:50 cone. Its spherical crown radii are derived from the cone shoulders and the tabulated axial allowances. Independent IFC readback verified all 279 commercial geometries and one 220 mm model per diameter. The two finish selections were checked for matching geometry and different roughness and designations. The existing Type A Ø6 × 30 mm draft regenerates the same mesh and keeps its IFC and preview bytes. The two prior diameter datasets reproduced their scripts and receipts. [ISO 2339:1986](https://www.iso.org/standard/7174.html)
+
+### Item 5 continuation. ISO 2339 catalogue verification
+
+The staged catalogue contains 166 proposals. All 166 representative IFC hashes matched. The combined geometry audit covers 166 representatives and 4345 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 166 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

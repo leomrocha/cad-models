@@ -652,10 +652,11 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 def pin_component(dimensions, size, length, standard, *, point_form="A",
                   hole_spacing=None, hole_axis=None, split_hole=None, fit="m6", material_code="St",
-                  material_form=None):
+                  material_form=None, pin_type=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD, CLEVIS_PIN_STANDARD,
-                                UNHARDENED_PIN_STANDARD)
+    taper_series = standard == TAPER_PIN_STANDARD and "pin_types" in dimensions
+    extended_20 = ((taper_series or standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD,
+                                                CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD))
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     hardened_series = standard == DOWEL_PIN_STANDARD and "material_forms" in dimensions
@@ -678,6 +679,18 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
     if standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD:
         return external_thread_taper_pin(row, result, radius, length)
     if standard == TAPER_PIN_STANDARD:
+        if taper_series:
+            types = dimensions["pin_types"]
+            pin_type = pin_type or "A"
+            if pin_type not in types:
+                raise ValueError(f"{standard} requires one of {tuple(types)}")
+            row = {**row, "pin_type": pin_type}
+            result.update(
+                **types[pin_type], material=dimensions["material"],
+                designation=f"ISO 2339 – {pin_type} – {size} × {length:g} – St",
+            )
+        elif pin_type is not None and pin_type != row["pin_type"]:
+            raise ValueError(f"{size} only provides pin type {row['pin_type']}")
         return taper_pin(row, result, radius, length)
     if standard == CLEVIS_PIN_STANDARD:
         return clevis_pin(row, result, radius, length, hole_axis, split_hole)
@@ -4771,6 +4784,8 @@ def main():
         if name == "parallel-dowel-pin":
             component.add_argument("--material-form", choices=("A", "B", "C1"),
                                    help="A for through-hardened steel, B for case-hardened steel, C1 for stainless steel")
+        if name == "taper-pin":
+            component.add_argument("--pin-type", choices=("A", "B"), help="A for ground or B for turned")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -4845,6 +4860,8 @@ def main():
                 result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] == DOWEL_PIN_STANDARD and "material_forms" in dimensions:
                 result["material_forms"] = list(dimensions["material_forms"])
+            if dimensions["standard"] == TAPER_PIN_STANDARD and "pin_types" in dimensions:
+                result["pin_types"] = list(dimensions["pin_types"])
             if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
                 result["sizes"] = {
                     f"{base}{suffix}": {"thread": row["thread"], "nominal_length_in": row["nominal_length_in"]}
@@ -4935,6 +4952,9 @@ def main():
             elif args.command == "parallel-dowel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_form=args.material_form)
+            elif args.command == "taper-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               pin_type=args.pin_type)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
