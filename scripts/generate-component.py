@@ -24,6 +24,7 @@ PAN_STANDARD = "ISO 7045:2011"
 SLOTTED_PAN_STANDARD = "ISO 1580:2011"
 HEXALOBULAR_PAN_STANDARD = "ISO 14583:2011"
 SET_SCREW_STANDARD = "ISO 4026:2003"
+CONE_SET_SCREW_STANDARD = "ISO 4027:2003"
 ROD_STANDARD = "DIN 976-1:2016-09"
 STUD_STANDARD = "DIN 938:2012-12"
 BOLT_STANDARD = "ISO 4014:2022"
@@ -287,7 +288,7 @@ FLOATING_NUTPLATE_DRAWING = "MS21075H"
 ONE_LUG_FLOATING_NUTPLATE_DRAWING = "MS21061G"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
-HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
+HEADLESS_COMMANDS = ("flat-point-set-screw", "cone-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
@@ -613,7 +614,7 @@ def headed_fastener(dimensions, size, length, standard):
     return script, result
 
 
-def flat_set_screw(row, result, length):
+def socket_set_screw(row, result, length, *, cone_point=False):
     radius = result["diameter_mm"] / 2
     pitch = row["pitch_mm"]
     point_radius = row["point_diameter_mm"] / 2
@@ -623,7 +624,10 @@ def flat_set_screw(row, result, length):
     # Use the basic external root diameter to set the drive-face land.
     drive_radius = radius - 17 * math.sqrt(3) * pitch / 48
     drive_chamfer = (radius - drive_radius) / math.tan(math.radians(drive_angle / 2))
-    point_chamfer = radius - point_radius
+    point_angle = drive_angle if cone_point else 90
+    point_chamfer = (radius - point_radius) / math.tan(math.radians(point_angle / 2))
+    if point_angle == 90:
+        point_chamfer = radius - point_radius
     if not (0 < flats / math.sqrt(3) < drive_radius < radius and
             0 < point_radius < radius and drive_chamfer < depth < length - point_chamfer):
         raise ValueError("The hex socket and end chamfers must fit within the screw body")
@@ -633,9 +637,13 @@ def flat_set_screw(row, result, length):
     script = (f"fastener = revolve({profile}, segs=64)"
               f" | cut(cyl({flats / math.sqrt(3):.16g}, {depth + extension}, "
               f"segs=6, z0={-extension}))")
-    result.update(point_diameter_mm=2 * point_radius, point_chamfer_deg=45,
-                  drive_face_diameter_mm=2 * drive_radius, drive_chamfer_angle_deg=drive_angle,
+    result.update(point_diameter_mm=2 * point_radius, drive_face_diameter_mm=2 * drive_radius,
+                  drive_chamfer_angle_deg=drive_angle,
                   socket_flats_mm=flats, socket_depth_mm=depth)
+    if cone_point:
+        result["point_included_angle_deg"] = point_angle
+    else:
+        result["point_chamfer_deg"] = 45
     return script
 
 
@@ -647,10 +655,14 @@ def headless_fastener(dimensions, size, length, standard):
     script = f"fastener = cyl({radius}, {length}, segs=64, z0=0)"
     representation = "Smooth nominal diameter envelope of a Form A threaded rod"
     datum = "Start face Z = 0 mm, opposite end along +Z"
-    if standard == SET_SCREW_STANDARD and "drive_chamfer_angle_deg" in row:
-        script = flat_set_screw(row, result, length)
-        representation = "Flat-point set screw with chamfered ends, hex recess and smooth nominal shaft"
+    if standard == CONE_SET_SCREW_STANDARD or (standard == SET_SCREW_STANDARD and "drive_chamfer_angle_deg" in row):
+        cone_point = standard == CONE_SET_SCREW_STANDARD
+        script = socket_set_screw(row, result, length, cone_point=cone_point)
+        name = "Truncated cone-point" if cone_point else "Flat-point"
+        representation = f"{name} set screw with chamfered ends, hex recess and smooth nominal shaft"
         datum = "Hex socket face Z = 0 mm, flat point along +Z"
+        if cone_point:
+            datum = "Hex socket face Z = 0 mm, truncated cone point along +Z"
     elif standard == SET_SCREW_STANDARD:
         point_radius = positive_mm(row["point_diameter_mm"], "Flat point diameter") / 2
         flats = positive_mm(row["socket_flats_mm"], "Socket width across flats")
@@ -11211,7 +11223,8 @@ def main():
         "cross-pan-screw": (PAN_STANDARD,),
         "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
-        "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
+        "flat-point-set-screw": (SET_SCREW_STANDARD,), "cone-point-set-screw": (CONE_SET_SCREW_STANDARD,),
+        "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
         "unhardened-parallel-pin": (UNHARDENED_PIN_STANDARD,),

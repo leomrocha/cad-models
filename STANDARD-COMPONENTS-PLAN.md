@@ -124,6 +124,7 @@ An isolated catalogue build and sync passed for the existing snapshot. SQLite an
 | Hex socket countersunk screw | ISO 10642:2019 | `countersunk-screw` | Overall length, physical head diameter, 90° cone and hex recess |
 | Hex socket button screw | ISO 7380-1:2022 | `button-screw` | Dome profile, head height, hex recess and shaft |
 | Flat-point set screw | ISO 4026:2003 | `flat-point-set-screw` | All 112 commercial size and length pairs, flat-point and drive-end chamfers, blind hex recess |
+| Truncated cone-point set screw | ISO 4027:2003 | `cone-point-set-screw` | All 112 commercial size and length pairs, 90° or 120° point and drive chamfers, blind hex recess |
 | Form A threaded rod | DIN 976-1:2016-09 | `threaded-rod` | Overall length and nominal thread envelope diameter |
 | Large-series plain washer | ISO 7093-1:2000 | `plain-washer` | Thickness, outside diameter and bore |
 | Hexagon flange nut | ISO 4161:2012 | `hex-nut` | Total height, flange diameter and thickness, wrench flats and bore |
@@ -141,6 +142,8 @@ Generated one M5 × 20 mm pan-head screw for [ISO 7045:2011](https://www.iso.org
 Continue with the remaining drive types, studs and nut and washer forms. The historical ISO 10642 and ISO 4026 generators need their size grids and geometry compared with the [ISO 10642:2026](https://www.iso.org/standard/90795.html) and [ISO 4026:2026](https://www.iso.org/standard/88194.html) editions before advertising those editions.
 
 The full ISO 4026:2003 commercial grid is now available in the tracked recipe. Figure 1 places the 120° short or 90° regular included angle at the socket face and specifies the 45° flat-point chamfer below the thread root. The nominal thread envelope uses that 45° line through the simplified runout. The ISO 4026:2026 edition adds M30 steel and changes some small-size minimum point diameters. Its commercial length grid needs separate verification. The existing M6 × 12 draft illustrates this family. [ISO 4026:2003 Figures and tables](https://cdn.standards.iteh.ai/samples/36431/f53ced64ab1946679bd80f0a0e6cac63/ISO-4026-2003.pdf#page=6)
+
+The ISO 4027:2003 recipe adds the truncated cone point as a generator option within the set screw family. Figure 1 specifies 120° for the shaded short sizes and 90° otherwise above the thread root. The simplified cone continues to the tabulated maximum truncation diameter. The 2026 edition adds M30 and defines new tolerances for the truncation. [ISO 4027:2003 Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/36430/0ce2e4a525564ef8b225669700643455/ISO-4027-2003.pdf#page=6) · [ISO 4027:2026](https://www.iso.org/standard/88195.html)
 
 ### Item 4.2 continuation. Slotted pan-head screw
 
