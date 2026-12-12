@@ -1036,3 +1036,13 @@ The `split-pin` command now generates all 175 commercial diameter and length pai
 ### Item 5 continuation. ISO 1234 catalogue verification
 
 The staged catalogue contains 164 proposals. The updated ISO 1234 draft retains its identifier. All other 163 representative IFC hashes matched. The combined geometry audit covers 164 representatives and 3424 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 164 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Unhardened parallel pin
+
+Model ISO 2338:1997 unhardened parallel pins in the main chamfered-end form. Use the commercial length schedule and expose both standard tolerance classes and materials as parameters. [ISO 2338:1997](https://www.iso.org/standard/20001.html), [Pin drawing](https://cdn.standards.iteh.ai/samples/20001/5b26cece48c448b782c0de1eccb5b16c/ISO-2338-1997.pdf#page=3), [Length schedule](https://cdn.standards.iteh.ai/samples/20001/5b26cece48c448b782c0de1eccb5b16c/ISO-2338-1997.pdf#page=4)
+
+The `unhardened-parallel-pin` command generates 259 commercial pairs across 20 diameters from Ø0.6 to Ø50 mm, with 20 mm length steps above 200 mm. Select `--fit m6` or `h8` and `--material St` or `A1`. The two material and fit selections change the designation, hardness and roughness metadata. The CAD uses nominal diameters and the drawing's flat 15° chamfered ends. Independent IFC readback verified all 259 commercial geometries and one 220 mm model per diameter, including shank radius, length and the four end and chamfer planes. All four material and fit combinations were checked at every tested size and length through the script generator. The catalogue has one Ø12 × 40 mm representative in m6 unhardened steel. [Material and fit requirements](https://cdn.standards.iteh.ai/samples/20001/5b26cece48c448b782c0de1eccb5b16c/ISO-2338-1997.pdf#page=5)
+
+### Item 5 continuation. ISO 2338 catalogue verification
+
+The staged catalogue contains 165 proposals, comprising 161 additions and four improvements to existing records. All other 164 representative IFC hashes matched. The combined geometry audit covers 165 representatives and 3702 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 165 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

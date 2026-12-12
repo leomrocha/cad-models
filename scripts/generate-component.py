@@ -40,6 +40,7 @@ INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
+UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
 TAPPED_TAPER_PIN_STANDARD = "ISO 8736:1986"
 EXTERNAL_THREAD_TAPER_PIN_STANDARD = "ISO 8737:1986"
@@ -167,7 +168,7 @@ HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "tapped-dowel-pin", "tapped-taper-pin", "external-thread-taper-pin",
+PIN_COMMANDS = ("parallel-dowel-pin", "unhardened-parallel-pin", "tapped-dowel-pin", "tapped-taper-pin", "external-thread-taper-pin",
                 "taper-pin", "clevis-pin", "headless-clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
                 "centre-grooved-pin", "round-head-grooved-pin", "countersunk-head-grooved-pin", "split-pin")
@@ -648,9 +649,10 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 
 def pin_component(dimensions, size, length, standard, *, point_form="A",
-                  hole_spacing=None, hole_axis=None, split_hole=None):
+                  hole_spacing=None, hole_axis=None, split_hole=None, fit="m6", material_code="St"):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD, CLEVIS_PIN_STANDARD)
+    extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD, CLEVIS_PIN_STANDARD,
+                                UNHARDENED_PIN_STANDARD)
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     if not (extended_20 or extended_external):
@@ -686,9 +688,21 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
     profile = [(end_radius, 0), (radius, chamfer),
                (radius, length - chamfer), (end_radius, length)]
     result.update(length_mm=length, chamfer_length_mm=chamfer, chamfer_angle_deg=angle,
-                  fit=row["fit"], pin_type=row["pin_type"],
-                  datum="First end face Z = 0 mm, opposite end along +Z",
-                  representation="Hardened parallel dowel pin with nominal cylindrical body and chamfered ends")
+                  datum="First end face Z = 0 mm, opposite end along +Z")
+    if standard == UNHARDENED_PIN_STANDARD:
+        materials = dimensions["materials"]
+        fits = dimensions["fits"]
+        if fit not in fits or material_code not in materials:
+            raise ValueError(f"{standard} requires one of {tuple(fits)} and one of {tuple(materials)}")
+        result.update(
+            fit=fit, material_code=material_code, material=materials[material_code]["name"],
+            hardness_hv30=materials[material_code]["hardness_hv30"], max_roughness_ra_um=fits[fit],
+            designation=f"ISO 2338 – {size} {fit} × {length:g} – {material_code}",
+            representation="Unhardened parallel pin with nominal body and flat chamfered ends",
+        )
+    else:
+        result.update(fit=row["fit"], pin_type=row["pin_type"],
+                      representation="Hardened parallel dowel pin with nominal cylindrical body and chamfered ends")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
@@ -4621,6 +4635,7 @@ def main():
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
+        "unhardened-parallel-pin": (UNHARDENED_PIN_STANDARD,),
         "tapped-dowel-pin": (TAPPED_DOWEL_PIN_STANDARD,),
         "tapped-taper-pin": (TAPPED_TAPER_PIN_STANDARD,),
         "external-thread-taper-pin": (EXTERNAL_THREAD_TAPER_PIN_STANDARD,),
@@ -4716,6 +4731,10 @@ def main():
             component.add_argument("--hole-spacing-mm", type=float, help="Optional type B split-pin hole spacing")
         if name == "clevis-pin":
             component.add_argument("--hole-axis-mm", type=float, help="Optional type B hole position from the head bearing face")
+        if name == "unhardened-parallel-pin":
+            component.add_argument("--fit", choices=("m6", "h8"), default="m6", help="Shaft tolerance class")
+            component.add_argument("--material", choices=("St", "A1"), default="St",
+                                   help="St for unhardened steel or A1 for austenitic stainless steel")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -4784,6 +4803,8 @@ def main():
                     for material in KEY_LOCKED_INSERT_MATERIALS
                     for lock in KEY_LOCKED_INSERT_LOCKS
                 }
+            if dimensions["standard"] == UNHARDENED_PIN_STANDARD:
+                result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
             if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
                 result["sizes"] = {
                     f"{base}{suffix}": {"thread": row["thread"], "nominal_length_in": row["nominal_length_in"]}
@@ -4865,6 +4886,9 @@ def main():
             elif args.command == "clevis-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                hole_axis=args.hole_axis_mm, split_hole=args.split_hole_mm)
+            elif args.command == "unhardened-parallel-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               fit=args.fit, material_code=args.material)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
