@@ -1714,3 +1714,9 @@ Sculta IFC readback verified 29 lengths and slot configurations. Checks covered 
 Use Annex A.5 for C 20, C 30, C 40 and C 50. Select the tabulated maximum inside radius for the nominal rolled bends. Generate plain lips on C 20 and C 30 and returned lips on C 40 and C 50. Use 2000 mm as the generator's cut length limit. [IEC 60715:2017](https://webstore.iec.ch/en/publication/29026), [Annex A.5 and Table A.1](https://standards.iteh.ai/catalog/standards/iec/66c24f6d-156e-4675-b211-a5a11d354792/iec-60715-2017), [Figure A.7 in the national adoption](https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_210683.png)
 
 Sculta IFC readback verified all four sections at 0.5, 160 and 2000 mm. Checks covered the outside dimensions, opening, lips, wall and bend radii, enclosed volume and closed mesh. Stage one 160 mm C 40 draft for the family.
+
+### Item 4.5 continuation. Generate IEC 60715 G 32 mounting rails
+
+Use Annex A.6 for the asymmetric 32 × 15 mm profile with 1.5 mm steel wall, 2 mm inside bend radii, 16.5 mm opening and a 6 mm depth step between the lips. Generate blank cuts up to 2000 mm and complete 15 × 6.2 mm slots on 25 mm pitch using the Phoenix Contact 1201002 schedule. [IEC 60715:2017](https://webstore.iec.ch/en/publication/29026), [Figure A.9 in the national adoption](https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_295553.png), [Phoenix Contact slot drawing](https://www.mouser.com/datasheet/3/507/10/phoenix_contact_1201002_en.pdf#page=2)
+
+Sculta IFC readback verified six blank and slotted configurations. Checks covered the full cross-section, lip stations, volume, closed topology and slot pitch and offsets. Stage one 100 mm perforated rail with four slots.

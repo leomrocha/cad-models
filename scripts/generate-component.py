@@ -157,6 +157,7 @@ L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
 DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
 C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
+G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -3420,25 +3421,42 @@ def top_hat_rail_outline(row):
     )
 
 
-def c_section_rail_outline(row):
-    half_width = row["width_mm"] / 2
-    half_opening = row["opening_mm"] / 2
-    height, wall = row["height_mm"], row["wall_mm"]
-    inner, outer = row["inside_bend_radius_mm"], row["inside_bend_radius_mm"] + wall
-    return_depth = row["return_depth_mm"]
+def channel_rail_side(half_width, opening_edge, height, wall, inner, return_depth):
+    outer = inner + wall
     if return_depth is None:
-        tips = [(half_opening, height), (half_opening, height - wall)]
+        tips = [(opening_edge, height), (opening_edge, height - wall)]
         tip_radii = [0, 0]
     else:
-        tips = [(half_opening, height), (half_opening, height - return_depth),
-                (half_opening + wall, height - return_depth), (half_opening + wall, height - wall)]
+        tips = [(opening_edge, height), (opening_edge, height - return_depth),
+                (opening_edge + wall, height - return_depth), (opening_edge + wall, height - wall)]
         tip_radii = [outer, 0, 0, inner]
     side = [(half_width, 0), (half_width, height), *tips,
             (half_width - wall, height - wall), (half_width - wall, wall)]
-    side_radii = [outer, outer, *tip_radii, inner, inner]
-    outline = filleted_outline(side + [(-x, y) for x, y in reversed(side)], side_radii + side_radii[::-1])
-    return outline, dict(opening_mm=2 * half_opening, inside_bend_radius_mm=inner,
-                         outside_bend_radius_mm=outer, return_depth_mm=return_depth)
+    return side, [outer, outer, *tip_radii, inner, inner]
+
+
+def channel_rail_outline(row):
+    half_width = row["width_mm"] / 2
+    opening = row["opening_mm"]
+    height, wall = row["height_mm"], row["wall_mm"]
+    inner = row["inside_bend_radius_mm"]
+    return_depth = row.get("return_depth_mm")
+    section = dict(opening_mm=opening, inside_bend_radius_mm=inner, outside_bend_radius_mm=inner + wall)
+    if "short_lip_width_mm" in row:
+        short_lip = row["short_lip_width_mm"]
+        step = row["lip_step_mm"]
+        left_edge = half_width - short_lip
+        right_edge = opening - left_edge
+        left_height = height - step
+        section.update(short_lip_width_mm=short_lip, lip_step_mm=step)
+    else:
+        left_edge = right_edge = opening / 2
+        left_height = height
+        section["return_depth_mm"] = return_depth
+    right, right_radii = channel_rail_side(half_width, right_edge, height, wall, inner, return_depth)
+    left, left_radii = channel_rail_side(half_width, left_edge, left_height, wall, inner, return_depth)
+    outline = filleted_outline(right + [(-x, y) for x, y in reversed(left)], right_radii + left_radii[::-1])
+    return outline, section
 
 
 def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None):
@@ -3450,9 +3468,12 @@ def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None
     if length > maximum:
         raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
     width, height, wall = row["width_mm"], row["height_mm"], row["wall_mm"]
-    if standard == C_SECTION_RAIL_SERIES:
-        outline, section = c_section_rail_outline(row)
-        representation = "Steel C-section mounting rail with rounded bends"
+    if standard in (C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES):
+        outline, section = channel_rail_outline(row)
+        if standard == C_SECTION_RAIL_SERIES:
+            representation = "Steel C-section mounting rail with rounded bends"
+        else:
+            representation = "Steel G 32 mounting rail with staggered lips and optional full mounting slots"
     else:
         outline, section = top_hat_rail_outline(row)
         representation = "Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots"
@@ -6825,7 +6846,7 @@ def main():
         "clt-panel": (CLT_PANEL_SERIES,),
         "lvl-panel": (LVL_PANEL_SERIES,),
         "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
-        "din-rail": (DIN_RAIL_SERIES, C_SECTION_RAIL_SERIES),
+        "din-rail": (DIN_RAIL_SERIES, C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7117,7 +7138,7 @@ def main():
                                                                          "transverse_diameter_mm", "transverse_pitch_mm")}
                                   for size, row in dimensions["sizes"].items()
                               })
-            if dimensions["standard"] == DIN_RAIL_SERIES:
+            if dimensions["standard"] in (DIN_RAIL_SERIES, G_SECTION_RAIL_SERIES):
                 result.update(
                     maximum_stock_length_mm=dimensions["maximum_stock_length_mm"],
                     sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "wall_mm", "slots")}

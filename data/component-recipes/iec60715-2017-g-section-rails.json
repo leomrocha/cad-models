@@ -1,0 +1,26 @@
+{
+  "standard": "IEC 60715:2017 G-section steel mounting rails",
+  "standard_url": "https://webstore.iec.ch/en/publication/29026",
+  "maximum_stock_length_mm": 2000,
+  "sizes": {
+    "G 32": {
+      "width_mm": 32,
+      "height_mm": 15,
+      "wall_mm": 1.5,
+      "opening_mm": 16.5,
+      "inside_bend_radius_mm": 2,
+      "short_lip_width_mm": 5,
+      "lip_step_mm": 6,
+      "source": "IEC 60715:2017 Annex A.6 Figure A.9.",
+      "source_url": "https://meganorm.ru/mega_doc/norm/gost_gosudarstvennyj-standart/13/gost_IEC_60715-2021_mezhgosudarstvennyy_standart_apparatura_/meganorm_295553.png",
+      "slots": {
+        "15 x 6.2": {
+          "length_mm": 15,
+          "width_mm": 6.2,
+          "pitch_mm": 25,
+          "source_url": "https://www.mouser.com/datasheet/3/507/10/phoenix_contact_1201002_en.pdf#page=2"
+        }
+      }
+    }
+  }
+}
