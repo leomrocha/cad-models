@@ -1692,13 +1692,13 @@ def linear_bush(dimensions, size, standard):
 
 def spherical_plain_bearing(dimensions, size, standard, tilt=0):
     row, result = sourced_row(dimensions, standard, size)
-    inner, outer = spherical_ring_profiles(row, result, tilt)
+    inner, outer, segments = spherical_ring_profiles(row, result, tilt)
     result.update(datum="Common spherical centre at the origin, outer ring axis along Z",
                   representation="Two separate spherical plain bearing rings with nominal spherical interfaces")
     return (
         'units("mm")\n'
-        f"outer_ring = revolve({outer}, segs=96)\n"
-        f"inner_ring = revolve({inner}, segs=96) | rot(0,{tilt},0)\n"
+        f"outer_ring = revolve({outer}, segs={segments})\n"
+        f"inner_ring = revolve({inner}, segs={segments}) | rot(0,{tilt},0)\n"
     ), result
 
 
@@ -1712,10 +1712,20 @@ def spherical_ring_profiles(row, result, tilt):
     if not math.isfinite(tilt) or abs(tilt) > tilt_limit:
         raise ValueError(f"Tilt must stay within ±{tilt_limit:g} degrees")
     clearance = SPHERICAL_RADIAL_CLEARANCE_MM
-    if not outer_half < inner_half < race or race + clearance >= outside:
+    if not outer_half < inner_half < race:
         raise ValueError("The spherical raceway must fit the ring diameters and widths")
     if math.hypot(bore, inner_half) >= race:
         raise ValueError("The inner spherical ring must clear the bore at both faces")
+
+    # Sculta caps a revolution at 128 segments. Bound the chord error of
+    # the outer race using its widest latitude interval and one azimuth step.
+    half_angle = 2 * math.asin(math.sqrt(clearance / (4 * (race + clearance))))
+    segments = min(128, max(96, 4 * math.ceil(math.pi / (4 * half_angle))))
+    lat_step = math.asin(outer_half / race) - math.asin(outer_half * 31 / (32 * race))
+    projection = math.cos(math.pi / segments) * math.cos(lat_step / 2)
+    clearance = max(clearance, (race + clearance / 4) / projection - race)
+    if race + clearance >= outside:
+        raise ValueError("The spherical raceway must fit the ring diameters and widths")
 
     def race_points(radius, half_width):
         axial = [half_width * i / 32 for i in range(-32, 33)]
@@ -1728,12 +1738,12 @@ def spherical_ring_profiles(row, result, tilt):
                   outer_width_mm=2 * outer_half, raceway_diameter_mm=2 * race, tilt_deg=tilt,
                   catalogue_tilt_limit_deg=tilt_limit, cad_radial_clearance_mm=clearance,
                   material=row["material"])
-    return inner, outer
+    return inner, outer, segments
 
 
 def rod_end(dimensions, size, standard, tilt):
     row, result = sourced_row(dimensions, standard, size)
-    inner, eye = spherical_ring_profiles(row, result, tilt)
+    inner, eye, segments = spherical_ring_profiles(row, result, tilt)
     height = positive_mm(row["centre_height_mm"], "End face to eye centre")
     shoulder = positive_mm(row["shoulder_distance_mm"], "Eye centre to shank shoulder")
     thread = positive_mm(row["thread_diameter_mm"], "Thread nominal diameter")
@@ -1744,7 +1754,7 @@ def rod_end(dimensions, size, standard, tilt):
     head = result["outside_diameter_mm"] / 2
     eye_half = result["outer_width_mm"] / 2
     race = result["raceway_diameter_mm"] / 2
-    start = max(race + SPHERICAL_RADIAL_CLEARANCE_MM + 1, 0.65 * head)
+    start = max(race + result["cad_radial_clearance_mm"] + 1, 0.65 * head)
     if not start < min(shoulder, head) or shank >= head or not shoulder < height - thread_length:
         raise ValueError("The transition and thread must fit between the eye and the shank end")
     neck = min(shank, math.sqrt(head ** 2 - start ** 2) * 0.7)
@@ -1784,9 +1794,9 @@ def rod_end(dimensions, size, standard, tilt):
                   representation=attachment)
     return (
         'units("mm")\n'
-        f"housing = revolve({eye}, segs=96) | union(loft({sections}, segs=64) | rot(90,0,0))"
+        f"housing = revolve({eye}, segs={segments}) | union(loft({sections}, segs=64) | rot(90,0,0))"
         f" | union({segment}){cuts}\n"
-        f"inner_ring = revolve({inner}, segs=96) | rot(0,{tilt},0)\n"
+        f"inner_ring = revolve({inner}, segs={segments}) | rot(0,{tilt},0)\n"
     ), result
 
 

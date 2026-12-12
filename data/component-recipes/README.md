@@ -92,6 +92,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [SAMICK 2402E round-flange LMF linear ball bushes](samick-2402e-lmf-round-flange-linear-bushes.json) | `linear-bush` | `--size LMF20UU` or `--size LMF08SUU` |
 | [HIWIN HGR R top-mounted guide rails, symmetric hole patterns](hiwin-gw-05-8-hgr-r-guide-rails.json) | `guide-rail` | `--size HGR15R --length-mm 180` |
 | [HIWIN HGW and QHW four-hole flanged guide blocks](hiwin-hgw-qhw-flanged-guide-blocks.json) | `guide-block` | `--size HGW15CC` or `--size QHW25HC` |
+| [SKF 6116 unsealed GE E and ES spherical plain bearings](skf-6116-ge-e-es-spherical-plain-bearings.json) | `spherical-plain-bearing` | `--size 'GE 20 ES' --tilt-deg 6` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
