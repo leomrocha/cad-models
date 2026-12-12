@@ -3151,6 +3151,8 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_lay
         return square_bored_timber_plate(row, result, nail_holes, tooth_layout)
     if tooth_layout is not None:
         raise ValueError("Tooth layout selection is available for EN 912 Type C8")
+    if row["type"] == "C9":
+        return square_bored_timber_plate(row, result, nail_holes, None)
     if row["type"] == "C2":
         return single_sided_timber_plate(row, result)
     if row["type"] == "C7":
@@ -3161,7 +3163,7 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_lay
         return square_timber_plate(row, result)
     plate_type = row["type"]
     if plate_type not in ("C1", "C6"):
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C8")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C9")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3411,6 +3413,7 @@ def square_timber_plate(row, result):
 
 
 def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
+    single_sided = row["type"] == "C9"
     side_length = positive_mm(row["side_length_mm"], "Plate side length")
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     stock = positive_mm(row["thickness_mm"], "Sheet thickness")
@@ -3425,7 +3428,12 @@ def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
         raise ValueError("Choose the mixed or parallel Type C8 tooth layout")
     if not (bore + stock < root < corner and 3 * run < root and height > stock and 0 < base_fraction < 1):
         raise ValueError("The bore, web and tooth profiles must fit within the plate dimensions")
-    if layout == "parallel":
+    if single_sided:
+        # Four central fold lines on each edge. The two-part corner chamfer has no teeth.
+        end = root - run
+        right = [(corner, -end), (corner, -2 * run), (root, -run), (corner, 0),
+                 (root, run), (corner, 2 * run), (corner, end), (root, root)]
+    elif layout == "parallel":
         right = [(corner, corner * (index / 4 - 1)) for index in range(8)]
     else:
         right = [(root, -root), (corner, -root + run), (root, -root + 2 * run),
@@ -3434,10 +3442,23 @@ def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
     outline = right + [(-y, x) for x, y in right] + [(-x, -y) for x, y in right] + [(y, -x) for x, y in right]
     segments = 128
     bore_corner = bore / math.cos(math.pi / segments)
-    plate = (f"extrude2d({outline}, {-stock / 2}, {stock / 2})"
-             f" | cut(cyl({bore_corner}, {2 * stock}, segs={segments}, z0={-stock}))")
+    plate = f"extrude2d({outline}, {-stock / 2}, {stock / 2})"
+    cutter_height = 2 * stock
+    translation = ""
+    fold_edges = None
     projection = (height - stock) / 2
-    teeth = timber_plate_teeth(outline, projection, stock, base_fraction)
+    if single_sided:
+        collar = positive_mm(row["collar_height_mm"], "Selected collar height above underside")
+        if not stock < collar < height:
+            raise ValueError("The collar must extend above the web and stay below the tooth tips")
+        plate += (f" | union(cyl({bore_corner + stock}, {collar - stock / 4}, "
+                  f"segs={segments}, z0={-stock / 4}))")
+        cutter_height += collar
+        translation = f" | move(0,0,{stock / 2})"
+        projection = height - stock
+        fold_edges = {index for index in range(len(outline)) if 1 <= index % len(right) <= 4}
+    plate += f" | cut(cyl({bore_corner}, {cutter_height}, segs={segments}, z0={-stock}))"
+    teeth = timber_plate_teeth(outline, projection, stock, base_fraction, single_sided, fold_edges)
     holes = ""
     nail_diameter = nail_spacing = None
     if nail_holes:
@@ -3457,7 +3478,11 @@ def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
                   datum="Bolt axis X = Y = 0 mm, sheet midplane Z = 0 mm, optional nail holes on X",
                   representation="Type C8 square double-sided toothed timber plate",
                   material="Hot-dip galvanized cold-formed low-carbon steel")
-    return f'units("mm")\ncomponent = {plate}{teeth}{holes}\n', result
+    if single_sided:
+        result.update(type="C9", outer_teeth=len(fold_edges), tooth_layout=None, collar_height_mm=collar,
+                      datum="Bolt axis X = Y = 0 mm, underside Z = 0 mm, optional nail holes on X",
+                      representation="Type C9 square single-sided toothed timber plate with a raised collar")
+    return f'units("mm")\ncomponent = {plate}{teeth}{holes}{translation}\n', result
 
 
 def square_timber_outline(peak, root, run, zigzag_edges):
@@ -3467,16 +3492,18 @@ def square_timber_outline(peak, root, run, zigzag_edges):
     return right + [(-y, x) for x, y in right] + [(-x, -y) for x, y in right] + [(y, -x) for x, y in right]
 
 
-def timber_plate_teeth(perimeter, projection, stock, base_fraction, single_sided=False):
+def timber_plate_teeth(perimeter, projection, stock, base_fraction, single_sided=False, fold_edges=None):
     teeth = []
     for index, (x, y) in enumerate(perimeter):
-        if single_sided and index % 2:
+        if fold_edges is not None and index not in fold_edges:
+            continue
+        if fold_edges is None and single_sided and index % 2:
             continue
         next_x, next_y = perimeter[(index + 1) % len(perimeter)]
         dx, dy = next_x - x, next_y - y
         angle = math.degrees(math.atan2(dy, dx))
         half_base = math.hypot(dx, dy) * base_fraction / 2
-        side = 1 if index % 2 == 0 else -1
+        side = 1 if single_sided or index % 2 == 0 else -1
         teeth.append(timber_plate_tooth((x + next_x) / 2, (y + next_y) / 2,
                                         angle, half_base, projection, stock, side))
     return "".join(teeth)
