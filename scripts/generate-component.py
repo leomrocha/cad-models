@@ -2108,7 +2108,7 @@ def stock_tube(dimensions, size, length, standard):
             outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
             inner = f"cyl({bore / 2}, {length + 2 * extend}, segs=128, z0={-extend})"
         result.update(diameter_mm=diameter, bore_mm=bore)
-    elif form in ("SHS", "RHS") and not cold_formed:
+    elif form in ("SHS", "RHS"):
         width = positive_mm(row["width_mm"], "Tube section width")
         depth = positive_mm(row["depth_mm"], "Tube section depth")
         if (form == "SHS") != (width == depth):
@@ -2117,9 +2117,14 @@ def stock_tube(dimensions, size, length, standard):
         if min(inner_width, inner_depth) <= 0:
             raise ValueError("The tube wall must leave an open bore")
         if steel:
-            outer_radius, inner_radius = 1.5 * wall, wall
+            if cold_formed:
+                # EN 10219-2 Annex A.3 uses different radii in three thickness bands.
+                factor = 2 if wall <= 6 else 2.5 if wall <= 10 else 3
+                outer_radius, calculation_radius = factor * wall, (factor - 1) * wall
+            else:
+                outer_radius, calculation_radius = 1.5 * wall, wall
             # A thick-wall section can have a bore too narrow for the calculation radius.
-            inner_radius = min(inner_radius, min(inner_width, inner_depth) / 2)
+            inner_radius = min(calculation_radius, min(inner_width, inner_depth) / 2)
         else:
             outer_radius = positive_mm(row["outer_radius_mm"], "Outer corner radius")
             inner_radius = positive_mm(row["inner_radius_mm"], "Inner corner radius")
@@ -2138,9 +2143,9 @@ def stock_tube(dimensions, size, length, standard):
         area -= (4 - math.pi) * (outer_radius ** 2 - inner_radius ** 2)
         result.update(width_mm=width, depth_mm=depth, outer_radius_mm=outer_radius,
                       inner_radius_mm=inner_radius)
-        if steel and inner_radius < wall:
-            result.update(calculation_inner_radius_mm=wall,
-                          calculation_area_mm2=area + (4 - math.pi) * (wall ** 2 - inner_radius ** 2))
+        if steel and inner_radius < calculation_radius:
+            result.update(calculation_inner_radius_mm=calculation_radius,
+                          calculation_area_mm2=area + (4 - math.pi) * (calculation_radius ** 2 - inner_radius ** 2))
     elif form == "EHS" and standard == STEEL_TUBE_STANDARD:
         width = positive_mm(row["width_mm"], "Tube major axis")
         depth = positive_mm(row["depth_mm"], "Tube minor axis")

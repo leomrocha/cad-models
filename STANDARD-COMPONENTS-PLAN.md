@@ -1286,3 +1286,13 @@ The `steel-tube` command now generates all 221 circular sections in the EN 10219
 ### Item 5 continuation. EN 10219-2 circular hollow section catalogue verification
 
 The staged catalogue contains 172 proposals. All 172 representative IFC hashes matched. The combined geometry audit covers 172 representatives and 8789 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 172 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add cold-formed square hollow steel sections
+
+Use all EN 10219-2:2019 Table B.2 square side and wall combinations. Implement the three Annex A.3 calculation corner-radius bands. Verify the effect of those bands on end-section geometry and retain one representative of the cold-formed corner profile. [Annex A.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=15), [Table B.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=26)
+
+The `steel-tube` command now generates all 142 square hollow sections in EN 10219-2:2019 Table B.2, from 20 to 400 mm sides. The draft representative is SHS 100 × 100 × 8 × 240 mm, with 20 mm outside and 12 mm inside radii. Independent IFC readback at 100 and 6500 mm verified all sections for width, wall, the Annex A.3 corner radii, both end areas, length and an open bore in a closed wall mesh. The nominal areas and theoretical masses were within 0.6% of the rounded table values. [Annex A.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=15), [Table B.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10219-2-2019.pdf#page=26)
+
+### Item 5 continuation. EN 10219-2 square hollow section catalogue verification
+
+The staged catalogue contains 173 proposals. All 173 representative IFC hashes matched. The combined geometry audit covers 173 representatives and 9073 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 173 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
