@@ -1,0 +1,511 @@
+{
+  "standard": "DIN 580:2024-05",
+  "standard_url": "https://www.dinmedia.de/en/standard/din-580/376535165",
+  "drawing_source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=3",
+  "dimension_table_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+  "secondary_dimension_table_url": "https://www.globalfastener.com/standards/detail.php?sid=MjUyNzI%3D",
+  "collar_diagram_url": "https://live-katalog.ganternorm.com/pdf/ganter/EN/580.pdf#page=1",
+  "size_names": "Use x between the major diameter and pitch for the three fine thread designations.",
+  "sizes": {
+    "M6": {
+      "thread_major_diameter_mm": 6,
+      "thread_pitch_mm": 1,
+      "collar_diameter_mm": 20,
+      "eye_outer_diameter_mm": 36,
+      "eye_inner_diameter_mm": 20,
+      "collar_height_mm": 6,
+      "eye_top_height_mm": 36,
+      "eye_width_mm": 8,
+      "neck_width_mm": 10,
+      "shank_length_mm": 13,
+      "shank_length_tolerance_mm": 0.35,
+      "relief_length_max_mm": 2.5,
+      "relief_diameter_mm": [
+        4.22,
+        4.4
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M6, and DIN 580:2024-05 dimension table"
+    },
+    "M8": {
+      "thread_major_diameter_mm": 8,
+      "thread_pitch_mm": 1.25,
+      "collar_diameter_mm": 20,
+      "eye_outer_diameter_mm": 36,
+      "eye_inner_diameter_mm": 20,
+      "collar_height_mm": 6,
+      "eye_top_height_mm": 36,
+      "eye_width_mm": 8,
+      "neck_width_mm": 10,
+      "shank_length_mm": 13,
+      "shank_length_tolerance_mm": 0.35,
+      "relief_length_max_mm": 2.5,
+      "relief_diameter_mm": [
+        5.82,
+        6
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M8, and DIN 580:2024-05 dimension table"
+    },
+    "M10": {
+      "thread_major_diameter_mm": 10,
+      "thread_pitch_mm": 1.5,
+      "collar_diameter_mm": 25,
+      "eye_outer_diameter_mm": 45,
+      "eye_inner_diameter_mm": 25,
+      "collar_height_mm": 8,
+      "eye_top_height_mm": 45,
+      "eye_width_mm": 10,
+      "neck_width_mm": 12,
+      "shank_length_mm": 17,
+      "shank_length_tolerance_mm": 0.35,
+      "relief_length_max_mm": 3,
+      "relief_diameter_mm": [
+        7.48,
+        7.7
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M10, and DIN 580:2024-05 dimension table"
+    },
+    "M12": {
+      "thread_major_diameter_mm": 12,
+      "thread_pitch_mm": 1.75,
+      "collar_diameter_mm": 30,
+      "eye_outer_diameter_mm": 54,
+      "eye_inner_diameter_mm": 30,
+      "collar_height_mm": 10,
+      "eye_top_height_mm": 53,
+      "eye_width_mm": 12,
+      "neck_width_mm": 14,
+      "shank_length_mm": 20.5,
+      "shank_length_tolerance_mm": 0.42,
+      "relief_length_max_mm": 3.5,
+      "relief_diameter_mm": [
+        9.18,
+        9.4
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M12, and DIN 580:2024-05 dimension table"
+    },
+    "M14": {
+      "thread_major_diameter_mm": 14,
+      "thread_pitch_mm": 2,
+      "collar_diameter_mm": 35,
+      "eye_outer_diameter_mm": 63,
+      "eye_inner_diameter_mm": 35,
+      "collar_height_mm": 12,
+      "eye_top_height_mm": 62,
+      "eye_width_mm": 14,
+      "neck_width_mm": 16,
+      "shank_length_mm": 27,
+      "shank_length_tolerance_mm": 0.42,
+      "relief_length_max_mm": 4,
+      "relief_diameter_mm": [
+        10.73,
+        11
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M14, and DIN 580:2024-05 dimension table"
+    },
+    "M16": {
+      "thread_major_diameter_mm": 16,
+      "thread_pitch_mm": 2,
+      "collar_diameter_mm": 35,
+      "eye_outer_diameter_mm": 63,
+      "eye_inner_diameter_mm": 35,
+      "collar_height_mm": 12,
+      "eye_top_height_mm": 62,
+      "eye_width_mm": 14,
+      "neck_width_mm": 16,
+      "shank_length_mm": 27,
+      "shank_length_tolerance_mm": 0.42,
+      "relief_length_max_mm": 4,
+      "relief_diameter_mm": [
+        12.73,
+        13
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M16, and DIN 580:2024-05 dimension table"
+    },
+    "M18": {
+      "thread_major_diameter_mm": 18,
+      "thread_pitch_mm": 2.5,
+      "collar_diameter_mm": 40,
+      "eye_outer_diameter_mm": 72,
+      "eye_inner_diameter_mm": 40,
+      "collar_height_mm": 14,
+      "eye_top_height_mm": 71,
+      "eye_width_mm": 16,
+      "neck_width_mm": 19,
+      "shank_length_mm": 30,
+      "shank_length_tolerance_mm": 0.42,
+      "relief_length_max_mm": 5,
+      "relief_diameter_mm": [
+        14.13,
+        14.4
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M18, and DIN 580:2024-05 dimension table"
+    },
+    "M20": {
+      "thread_major_diameter_mm": 20,
+      "thread_pitch_mm": 2.5,
+      "collar_diameter_mm": 40,
+      "eye_outer_diameter_mm": 72,
+      "eye_inner_diameter_mm": 40,
+      "collar_height_mm": 14,
+      "eye_top_height_mm": 71,
+      "eye_width_mm": 16,
+      "neck_width_mm": 19,
+      "shank_length_mm": 30,
+      "shank_length_tolerance_mm": 0.42,
+      "relief_length_max_mm": 5,
+      "relief_diameter_mm": [
+        16.13,
+        16.4
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M20, and DIN 580:2024-05 dimension table"
+    },
+    "M22": {
+      "thread_major_diameter_mm": 22,
+      "thread_pitch_mm": 2.5,
+      "collar_diameter_mm": 50,
+      "eye_outer_diameter_mm": 90,
+      "eye_inner_diameter_mm": 50,
+      "collar_height_mm": 18,
+      "eye_top_height_mm": 90,
+      "eye_width_mm": 20,
+      "neck_width_mm": 24,
+      "shank_length_mm": 36,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 6,
+      "relief_diameter_mm": [
+        18.07,
+        18.4
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M22, and DIN 580:2024-05 dimension table"
+    },
+    "M24": {
+      "thread_major_diameter_mm": 24,
+      "thread_pitch_mm": 3,
+      "collar_diameter_mm": 50,
+      "eye_outer_diameter_mm": 90,
+      "eye_inner_diameter_mm": 50,
+      "collar_height_mm": 18,
+      "eye_top_height_mm": 90,
+      "eye_width_mm": 20,
+      "neck_width_mm": 24,
+      "shank_length_mm": 36,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 6,
+      "relief_diameter_mm": [
+        19.27,
+        19.6
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M24, and DIN 580:2024-05 dimension table"
+    },
+    "M27": {
+      "thread_major_diameter_mm": 27,
+      "thread_pitch_mm": 3,
+      "collar_diameter_mm": 65,
+      "eye_outer_diameter_mm": 108,
+      "eye_inner_diameter_mm": 60,
+      "collar_height_mm": 22,
+      "eye_top_height_mm": 109,
+      "eye_width_mm": 24,
+      "neck_width_mm": 28,
+      "shank_length_mm": 45,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 7,
+      "relief_diameter_mm": [
+        22.29,
+        22.6
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M27, and DIN 580:2024-05 dimension table"
+    },
+    "M30": {
+      "thread_major_diameter_mm": 30,
+      "thread_pitch_mm": 3.5,
+      "collar_diameter_mm": 65,
+      "eye_outer_diameter_mm": 108,
+      "eye_inner_diameter_mm": 60,
+      "collar_height_mm": 22,
+      "eye_top_height_mm": 109,
+      "eye_width_mm": 24,
+      "neck_width_mm": 28,
+      "shank_length_mm": 45,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 7,
+      "relief_diameter_mm": [
+        24.67,
+        25
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M30, and DIN 580:2024-05 dimension table"
+    },
+    "M33": {
+      "thread_major_diameter_mm": 33,
+      "thread_pitch_mm": 3.5,
+      "collar_diameter_mm": 75,
+      "eye_outer_diameter_mm": 126,
+      "eye_inner_diameter_mm": 70,
+      "collar_height_mm": 26,
+      "eye_top_height_mm": 128,
+      "eye_width_mm": 28,
+      "neck_width_mm": 32,
+      "shank_length_mm": 54,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 8,
+      "relief_diameter_mm": [
+        27.61,
+        28
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M33, and DIN 580:2024-05 dimension table"
+    },
+    "M36": {
+      "thread_major_diameter_mm": 36,
+      "thread_pitch_mm": 4,
+      "collar_diameter_mm": 75,
+      "eye_outer_diameter_mm": 126,
+      "eye_inner_diameter_mm": 70,
+      "collar_height_mm": 26,
+      "eye_top_height_mm": 128,
+      "eye_width_mm": 28,
+      "neck_width_mm": 32,
+      "shank_length_mm": 54,
+      "shank_length_tolerance_mm": 0.5,
+      "relief_length_max_mm": 8,
+      "relief_diameter_mm": [
+        29.91,
+        30.3
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M36, and DIN 580:2024-05 dimension table"
+    },
+    "M39": {
+      "thread_major_diameter_mm": 39,
+      "thread_pitch_mm": 4,
+      "collar_diameter_mm": 85,
+      "eye_outer_diameter_mm": 144,
+      "eye_inner_diameter_mm": 80,
+      "collar_height_mm": 30,
+      "eye_top_height_mm": 147,
+      "eye_width_mm": 32,
+      "neck_width_mm": 38,
+      "shank_length_mm": 63,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 9,
+      "relief_diameter_mm": [
+        32.91,
+        33.3
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M39, and DIN 580:2024-05 dimension table"
+    },
+    "M42": {
+      "thread_major_diameter_mm": 42,
+      "thread_pitch_mm": 4.5,
+      "collar_diameter_mm": 85,
+      "eye_outer_diameter_mm": 144,
+      "eye_inner_diameter_mm": 80,
+      "collar_height_mm": 30,
+      "eye_top_height_mm": 147,
+      "eye_width_mm": 32,
+      "neck_width_mm": 38,
+      "shank_length_mm": 63,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 9,
+      "relief_diameter_mm": [
+        35.21,
+        35.6
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M42, and DIN 580:2024-05 dimension table"
+    },
+    "M45": {
+      "thread_major_diameter_mm": 45,
+      "thread_pitch_mm": 4.5,
+      "collar_diameter_mm": 100,
+      "eye_outer_diameter_mm": 166,
+      "eye_inner_diameter_mm": 90,
+      "collar_height_mm": 35,
+      "eye_top_height_mm": 168,
+      "eye_width_mm": 38,
+      "neck_width_mm": 46,
+      "shank_length_mm": 68,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 10,
+      "relief_diameter_mm": [
+        38.21,
+        38.6
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M45, and DIN 580:2024-05 dimension table"
+    },
+    "M48": {
+      "thread_major_diameter_mm": 48,
+      "thread_pitch_mm": 5,
+      "collar_diameter_mm": 100,
+      "eye_outer_diameter_mm": 166,
+      "eye_inner_diameter_mm": 90,
+      "collar_height_mm": 35,
+      "eye_top_height_mm": 168,
+      "eye_width_mm": 38,
+      "neck_width_mm": 46,
+      "shank_length_mm": 68,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 10,
+      "relief_diameter_mm": [
+        40.61,
+        41
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M48, and DIN 580:2024-05 dimension table"
+    },
+    "M52": {
+      "thread_major_diameter_mm": 52,
+      "thread_pitch_mm": 5,
+      "collar_diameter_mm": 110,
+      "eye_outer_diameter_mm": 184,
+      "eye_inner_diameter_mm": 100,
+      "collar_height_mm": 38,
+      "eye_top_height_mm": 187,
+      "eye_width_mm": 42,
+      "neck_width_mm": 50,
+      "shank_length_mm": 78,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 11,
+      "relief_diameter_mm": [
+        44.54,
+        45
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M52, and DIN 580:2024-05 dimension table"
+    },
+    "M56": {
+      "thread_major_diameter_mm": 56,
+      "thread_pitch_mm": 5.5,
+      "collar_diameter_mm": 110,
+      "eye_outer_diameter_mm": 184,
+      "eye_inner_diameter_mm": 100,
+      "collar_height_mm": 38,
+      "eye_top_height_mm": 187,
+      "eye_width_mm": 42,
+      "neck_width_mm": 50,
+      "shank_length_mm": 78,
+      "shank_length_tolerance_mm": 0.6,
+      "relief_length_max_mm": 11,
+      "relief_diameter_mm": [
+        47.91,
+        48.3
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M56, and DIN 580:2024-05 dimension table"
+    },
+    "M60": {
+      "thread_major_diameter_mm": 60,
+      "thread_pitch_mm": 5.5,
+      "collar_diameter_mm": 120,
+      "eye_outer_diameter_mm": 206,
+      "eye_inner_diameter_mm": 110,
+      "collar_height_mm": 42,
+      "eye_top_height_mm": 208,
+      "eye_width_mm": 48,
+      "neck_width_mm": 58,
+      "shank_length_mm": 90,
+      "shank_length_tolerance_mm": 0.7,
+      "relief_length_max_mm": 12,
+      "relief_diameter_mm": [
+        51.84,
+        52.3
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M60, and DIN 580:2024-05 dimension table"
+    },
+    "M64": {
+      "thread_major_diameter_mm": 64,
+      "thread_pitch_mm": 6,
+      "collar_diameter_mm": 120,
+      "eye_outer_diameter_mm": 206,
+      "eye_inner_diameter_mm": 110,
+      "collar_height_mm": 42,
+      "eye_top_height_mm": 208,
+      "eye_width_mm": 48,
+      "neck_width_mm": 58,
+      "shank_length_mm": 90,
+      "shank_length_tolerance_mm": 0.7,
+      "relief_length_max_mm": 12,
+      "relief_diameter_mm": [
+        55.24,
+        55.7
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M64, and DIN 580:2024-05 dimension table"
+    },
+    "M72x6": {
+      "thread_major_diameter_mm": 72,
+      "thread_pitch_mm": 6,
+      "collar_diameter_mm": 150,
+      "eye_outer_diameter_mm": 260,
+      "eye_inner_diameter_mm": 140,
+      "collar_height_mm": 50,
+      "eye_top_height_mm": 260,
+      "eye_width_mm": 60,
+      "neck_width_mm": 72,
+      "shank_length_mm": 100,
+      "shank_length_tolerance_mm": 0.7,
+      "relief_length_max_mm": 12,
+      "relief_diameter_mm": [
+        63.24,
+        63.7
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M72x6, and DIN 580:2024-05 dimension table"
+    },
+    "M80x6": {
+      "thread_major_diameter_mm": 80,
+      "thread_pitch_mm": 6,
+      "collar_diameter_mm": 170,
+      "eye_outer_diameter_mm": 296,
+      "eye_inner_diameter_mm": 160,
+      "collar_height_mm": 55,
+      "eye_top_height_mm": 298,
+      "eye_width_mm": 68,
+      "neck_width_mm": 80,
+      "shank_length_mm": 112,
+      "shank_length_tolerance_mm": 0.7,
+      "relief_length_max_mm": 12,
+      "relief_diameter_mm": [
+        71.24,
+        71.7
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M80x6, and DIN 580:2024-05 dimension table"
+    },
+    "M100x6": {
+      "thread_major_diameter_mm": 100,
+      "thread_pitch_mm": 6,
+      "collar_diameter_mm": 190,
+      "eye_outer_diameter_mm": 330,
+      "eye_inner_diameter_mm": 180,
+      "collar_height_mm": 60,
+      "eye_top_height_mm": 330,
+      "eye_width_mm": 75,
+      "neck_width_mm": 88,
+      "shank_length_mm": 130,
+      "shank_length_tolerance_mm": 0.8,
+      "relief_length_max_mm": 12,
+      "relief_diameter_mm": [
+        91.16,
+        91.7
+      ],
+      "source_url": "https://www.biat.de/wp-content/uploads/2025/02/DIN580_2024_05_Bedienungsanleitung.pdf#page=4",
+      "source": "BIAT DIN 580 table, row M100x6, and DIN 580:2024-05 dimension table"
+    }
+  }
+}

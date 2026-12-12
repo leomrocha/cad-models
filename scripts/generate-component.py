@@ -184,6 +184,7 @@ WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
+LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -6473,6 +6474,73 @@ def wood_screw(dimensions, size, length, standard, thread_length=None):
     return script, result
 
 
+def lifting_eye_bolt(dimensions, size, shank_length=None, relief_length=None, relief_diameter=None):
+    size = size.strip().upper().replace("×","x").replace("X","x")
+    row, result = sourced_row(dimensions,LIFTING_EYE_BOLT_STANDARD,size)
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    nominal_length,length_tol = row["shank_length_mm"],row["shank_length_tolerance_mm"]
+    length = nominal_length if shank_length is None else positive_mm(shank_length,"Shank length")
+    if not nominal_length-length_tol <= length <= nominal_length+length_tol:
+        raise ValueError(f"{size} permits a shank length of {nominal_length-length_tol:g} to {nominal_length+length_tol:g} mm")
+    max_relief = row["relief_length_max_mm"]
+    relief_length = max_relief/2 if relief_length is None else positive_mm(relief_length,"Relief length")
+    if relief_length > max_relief:
+        raise ValueError(f"{size} permits a relief length of up to {max_relief:g} mm")
+    min_relief,max_relief_diameter = row["relief_diameter_mm"]
+    relief_diameter = max_relief_diameter if relief_diameter is None else positive_mm(relief_diameter,"Relief diameter")
+    if not min_relief <= relief_diameter <= max_relief_diameter:
+        raise ValueError(f"{size} permits a relief diameter of {min_relief:g} to {max_relief_diameter:g} mm")
+    outer,inner = row["eye_outer_diameter_mm"]/2,row["eye_inner_diameter_mm"]/2
+    centre = row["eye_top_height_mm"]-outer
+    collar,collar_height = row["collar_diameter_mm"]/2,row["collar_height_mm"]
+    section_centre,section_radius = (outer+inner)/2,(outer-inner)/2
+    top_width,neck_width = row["eye_width_mm"],row["neck_width_mm"]
+
+    segments,sides = 96,24
+    points = []
+    for i in range(segments):
+        angle = math.tau*i/segments
+        u,v = math.cos(angle),math.sin(angle)
+        half_width = (top_width+(neck_width-top_width)*max(0,-v)**2)/2
+        for j in range(sides):
+            roll = math.tau*j/sides
+            radius = section_centre+section_radius*math.cos(roll)
+            points.append((radius*u,half_width*math.sin(roll),centre+radius*v))
+    mesh = [f"v {x:.15g} {y:.15g} {z:.15g}\n" for x,y,z in points]
+    for i in range(segments):
+        start,next_start = i*sides,(i+1)%segments*sides
+        for j in range(sides):
+            k = (j+1)%sides
+            a,b,c,d = start+j+1,next_start+j+1,next_start+k+1,start+k+1
+            mesh.extend((f"f {a} {c} {b}\n",f"f {a} {d} {c}\n"))
+
+    shank = major/2
+    relief = relief_diameter/2
+    tip = min(.55*pitch,shank/4)
+    ramp = min((shank-relief)/2,relief_length/2)
+    shoulder = min(collar_height/4,(collar-neck_width/2)/2)
+    section = [(0,-length),(shank-tip,-length),(shank,-length+tip),
+               (shank,-relief_length-ramp),(relief,-relief_length),(relief,0),
+               (collar,0),(collar,collar_height-shoulder)]
+    section.extend((collar-shoulder+shoulder*math.cos(math.pi*i/16),
+                    collar_height-shoulder+shoulder*math.sin(math.pi*i/16)) for i in range(1,9))
+    section.extend(((0,collar_height),(0,-length)))
+    # All clipping planes are buried within the collar. Alternate the buried
+    # cut and collar sampling if Sculta encounters a singular CSG triangle.
+    scripts = tuple(
+        'units("mm")\n'
+        f'_eye = load("profile.obj") | cut(box({4*outer},{4*outer},{2*outer},z0={collar_height*fraction-2*outer}))\n'
+        f'Eye_bolt = revolve({section}, segs={samples}) | union(_eye)\n'
+        for fraction,samples in ((.125,96),(.15,80),(.1,128),(.2,72),(.09,112),(.17,64))
+    )
+    result.update(row,shank_length_mm=length,thread_relief_length_mm=relief_length,
+                  thread_relief_diameter_mm=relief_diameter,eye_centre_height_mm=centre,
+                  collar_fillet_radius_mm=shoulder,thread_envelope="Smooth nominal major diameter with lead chamfer",
+                  datum="Collar bearing face at Z = 0 mm, shank below and eye bore along Y",
+                  representation="Nominal DIN 580 lifting eye bolt with simplified forged transitions")
+    return scripts,"".join(mesh),result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9235,6 +9303,7 @@ def main():
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
+        "lifting-eye-bolt": (LIFTING_EYE_BOLT_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9326,6 +9395,10 @@ def main():
             component.add_argument("--head-diameter-mm", type=float, help="Head diameter option from the drawing")
         if name == "wood-screw":
             component.add_argument("--thread-length-mm", type=float, help="Partial thread length when the recipe permits it")
+        if name == "lifting-eye-bolt":
+            component.add_argument("--shank-length-mm", type=float, help="Shank length within the tabulated tolerance")
+            component.add_argument("--relief-length-mm", type=float, help="Under-collar relief length up to the tabulated maximum")
+            component.add_argument("--relief-diameter-mm", type=float, help="Under-collar relief diameter within the tabulated limits")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10201,6 +10274,9 @@ def main():
             elif args.command == "shear-stud":
                 script, result = shear_stud(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, head_diameter=args.head_diameter_mm)
+            elif args.command == "lifting-eye-bolt":
+                script, obj_mesh, result = lifting_eye_bolt(dimensions,args.size,args.shank_length_mm,
+                                                            args.relief_length_mm,args.relief_diameter_mm)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
