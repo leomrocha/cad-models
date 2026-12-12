@@ -44,6 +44,7 @@ O_RING_STANDARD = "ISO 3601-1:2012"
 RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
 V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
+V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -1967,6 +1968,68 @@ def v_belt_pulley(dimensions, size, diameter, grooves, bore, face_margin=None):
         root_diameter_mm=2 * root, bore_mm=bore,
         datum="Pulley axis along Z, centered at Z = 0 mm",
         representation="Solid V-groove pulley with nominal flanks, flat groove roots and a plain or blank bore",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
+
+
+def v_ribbed_pulley(dimensions, size, diameter, grooves, bore, face_margin=None):
+    row, result = sourced_row(dimensions, V_RIBBED_PULLEY_STANDARD, size)
+    diameter = positive_mm(diameter, "Effective diameter")
+    minimum_diameter = positive_mm(row["minimum_effective_diameter_mm"], "Minimum effective diameter")
+    if diameter < minimum_diameter:
+        raise ValueError(f"{size} requires an effective diameter of at least {minimum_diameter:g} mm")
+    if not 1 <= grooves <= 32:
+        raise ValueError("Choose 1 to 32 grooves")
+    pitch = positive_mm(row["groove_pitch_mm"], "Groove pitch")
+    tip_radius = positive_mm(row["transition_radius_mm"], "Transition radius")
+    bottom_radius = positive_mm(row["maximum_bottom_radius_mm"], "Groove bottom radius")
+    ball_diameter = positive_mm(row["checking_ball_diameter_mm"], "Checking ball diameter")
+    gauge_diameter = diameter + positive_mm(row["diameter_over_balls_offset_mm"], "Gauge diameter offset")
+    min_margin = positive_mm(row["min_face_margin_mm"], "Minimum face margin")
+    margin = min_margin if face_margin is None else positive_mm(face_margin, "Face margin")
+    if margin < min_margin:
+        raise ValueError(f"{size} requires a face margin of at least {min_margin:g} mm")
+    half_angle = math.radians(20)
+    inverse_sine = 1 / math.sin(half_angle)
+    # A ball tangent to both straight flanks fixes the virtual sharp groove apex.
+    apex = (gauge_diameter - ball_diameter * (1 + inverse_sine)) / 2
+    bottom_centre = apex + bottom_radius * inverse_sine
+    transition_centre = apex + pitch / (2 * math.tan(half_angle)) - tip_radius * inverse_sine
+    root = bottom_centre - bottom_radius
+    outside = transition_centre + tip_radius
+    gauge_to_outside = gauge_diameter - 2 * outside
+    if not 0 <= gauge_to_outside <= row["max_diameter_over_balls_to_outside_mm"]:
+        raise ValueError("The chosen pulley crest must fit within the gauge clearance")
+    if not math.isfinite(bore) or not 0 <= bore / 2 < root:
+        raise ValueError(f"Bore diameter must be nonnegative and below the {2 * root:g} mm groove root diameter")
+    tangent = math.pi / 2 - half_angle
+    arc = [(math.sin(tangent * i / 4), math.cos(tangent * i / 4)) for i in range(-4, 5)]
+    width = 2 * margin + (grooves - 1) * pitch
+    end = width / 2
+    profile = [(bore / 2, -end), (outside, -end)]
+    for i in range(grooves + 1):
+        crest = (i - grooves / 2) * pitch
+        # The end faces extend from half-crests so the belt sees the same flank on every groove.
+        used_arc = arc[4:] if i == 0 else arc[:5] if i == grooves else arc
+        profile.extend((transition_centre + tip_radius * radial, crest + tip_radius * axial)
+                       for axial, radial in used_arc)
+        if i < grooves:
+            groove = crest + pitch / 2
+            profile.extend((bottom_centre - bottom_radius * radial, groove + bottom_radius * axial)
+                           for axial, radial in arc)
+    profile += [(outside, end), (bore / 2, end)]
+    if bore:
+        profile.append(profile[0])
+    result.update(
+        designation=f"P{grooves}{size}{diameter:g}", effective_diameter_mm=diameter,
+        outside_diameter_mm=2 * outside, root_diameter_mm=2 * root, bore_mm=bore,
+        groove_count=grooves, groove_pitch_mm=pitch, groove_pitch_tolerance_mm=row["groove_pitch_tolerance_mm"],
+        groove_total_pitch_tolerance_mm=.3, groove_angle_deg=40, groove_angle_tolerance_deg=.5,
+        transition_radius_mm=tip_radius, transition_radius_tolerance_mm=row["transition_radius_tolerance_mm"],
+        groove_bottom_radius_mm=bottom_radius, checking_ball_diameter_mm=ball_diameter,
+        gauge_diameter_mm=gauge_diameter, gauge_to_outside_diameter_mm=gauge_to_outside,
+        face_margin_mm=margin, overall_width_mm=width, datum="Pulley axis along Z, centered at Z = 0 mm",
+        representation="Industrial V-ribbed pulley with tangent rounded crests and groove roots",
     )
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
@@ -5854,7 +5917,7 @@ def cap_export_file_size(max_size):
     resource.setrlimit(resource.RLIMIT_FSIZE, (limit, hard_limit))
 
 
-def generate_ifc(script, exporter, output, *, obj_mesh=None):
+def generate_ifc(script, exporter, output, *, obj_mesh=None, export_limit=EXPORT_LIMIT_BYTES):
     if output.suffix.lower() != ".ifc":
         raise ValueError("Output path must end in .ifc")
     if output.exists():
@@ -5862,7 +5925,7 @@ def generate_ifc(script, exporter, output, *, obj_mesh=None):
     free = shutil.disk_usage(output.parent).free
     mesh_bytes = len(obj_mesh) if obj_mesh is not None else 0
     # IFC uses longer indexed polygon and coordinate records than the source OBJ.
-    max_size = max(EXPORT_LIMIT_BYTES, 16 * mesh_bytes)
+    max_size = max(export_limit, 16 * mesh_bytes)
     minimum_free = MIN_FREE_BYTES + 2 * max_size + mesh_bytes
     if free < minimum_free:
         raise OSError(
@@ -5997,6 +6060,7 @@ def main():
         "roller-chain": (ROLLER_CHAIN_SERIES,),
         "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,),
         "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
+        "v-ribbed-pulley": (V_RIBBED_PULLEY_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6074,8 +6138,9 @@ def main():
             component.add_argument("--teeth", type=int, required=True)
             component.add_argument("--bore-mm", type=float, required=True, help="Finished bore diameter; use zero for an unbored blank")
             component.add_argument("--tip-diameter-mm", type=float, help="Optional tip diameter within the ISO 606 limits")
-        if name == "v-belt-pulley":
-            component.add_argument("--datum-diameter-mm", type=float, required=True)
+        if name in ("v-belt-pulley", "v-ribbed-pulley"):
+            diameter_flag = "--datum-diameter-mm" if name == "v-belt-pulley" else "--effective-diameter-mm"
+            component.add_argument(diameter_flag, type=float, required=True)
             component.add_argument("--grooves", type=int, required=True)
             component.add_argument("--bore-mm", type=float, required=True, help="Use zero for an unbored blank")
             component.add_argument("--face-margin-mm", type=float, help="Groove centre to end face, defaults to the standard minimum")
@@ -6144,7 +6209,8 @@ def main():
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
-                                                   "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm")
+                                                   "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
+                                                   "minimum_effective_diameter_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6263,6 +6329,9 @@ def main():
             elif args.command == "v-belt-pulley":
                 script, result = v_belt_pulley(dimensions, args.size, args.datum_diameter_mm,
                                                args.grooves, args.bore_mm, args.face_margin_mm)
+            elif args.command == "v-ribbed-pulley":
+                script, result = v_ribbed_pulley(dimensions, args.size, args.effective_diameter_mm,
+                                                 args.grooves, args.bore_mm, args.face_margin_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
@@ -6374,7 +6443,12 @@ def main():
                 script, result = bored_component(dimensions, args.size, standard,
                                                  washer_form=getattr(args, "washer_form", None))
             output = args.out.absolute()
-            result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh)
+            export_limit = EXPORT_LIMIT_BYTES
+            if args.command == "v-ribbed-pulley" and args.grooves > 16:
+                # Large rounded profiles multiply indexed vertices by the number of grooves.
+                export_limit *= 3
+            result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh,
+                                                export_limit=export_limit)
             result["output"] = str(output)
         print(json.dumps(result, indent=2))
     except (KeyError, OSError, RuntimeError, TypeError, ValueError) as error:
