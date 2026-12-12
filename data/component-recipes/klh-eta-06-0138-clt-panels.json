@@ -1,0 +1,1308 @@
+{
+  "standard": "KLH CLT ETA-06/0138 Standard Panel Types",
+  "technical_assessment_url": "https://www.klhuk.com/wp-content/uploads/2019/10/klh-eta-en.pdf#page=13",
+  "product_source_url": "https://www.klh.at/en/panel-types-surfaces-technical-details/",
+  "related_en_standard_url": "https://www.dinmedia.de/en/standard/din-en-16351/388285455",
+  "maximum_length_mm": 16500,
+  "maximum_width_mm": 3500,
+  "manufacturer": "KLH Massivholz GmbH",
+  "sizes": {
+    "60 3s TT": {
+      "thickness_mm": 60,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "70 3s TT": {
+      "thickness_mm": 70,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "80 3s TT": {
+      "thickness_mm": 80,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "90 3s TT": {
+      "thickness_mm": 90,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "100 3s TT": {
+      "thickness_mm": 100,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "110 3s TT": {
+      "thickness_mm": 110,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "120 3s TT": {
+      "thickness_mm": 120,
+      "panel_type": "TT",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "100 5s TT": {
+      "thickness_mm": 100,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "110 5s TT": {
+      "thickness_mm": 110,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "120 5s TT": {
+      "thickness_mm": 120,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "130 5s TT": {
+      "thickness_mm": 130,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "140 5s TT": {
+      "thickness_mm": 140,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "150 5s TT": {
+      "thickness_mm": 150,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "160 5s TT": {
+      "thickness_mm": 160,
+      "panel_type": "TT",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "60 3s TL": {
+      "thickness_mm": 60,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "70 3s TL": {
+      "thickness_mm": 70,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "80 3s TL": {
+      "thickness_mm": 80,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "90 3s TL": {
+      "thickness_mm": 90,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "100 3s TL": {
+      "thickness_mm": 100,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "110 3s TL": {
+      "thickness_mm": 110,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "120 3s TL": {
+      "thickness_mm": 120,
+      "panel_type": "TL",
+      "construction": "3s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "100 5s TL": {
+      "thickness_mm": 100,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "110 5s TL": {
+      "thickness_mm": 110,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "120 5s TL": {
+      "thickness_mm": 120,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "130 5s TL": {
+      "thickness_mm": 130,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "140 5s TL": {
+      "thickness_mm": 140,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "150 5s TL": {
+      "thickness_mm": 150,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "160 5s TL": {
+      "thickness_mm": 160,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "170 5s TL": {
+      "thickness_mm": 170,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "180 5s TL": {
+      "thickness_mm": 180,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "190 5s TL": {
+      "thickness_mm": 190,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "200 5s TL": {
+      "thickness_mm": 200,
+      "panel_type": "TL",
+      "construction": "5s",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "160 5ss TL": {
+      "thickness_mm": 160,
+      "panel_type": "TL",
+      "construction": "5ss",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "180 7s TL": {
+      "thickness_mm": 180,
+      "panel_type": "TL",
+      "construction": "7s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "200 7s TL": {
+      "thickness_mm": 200,
+      "panel_type": "TL",
+      "construction": "7s",
+      "plies": [
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "220 7s TL": {
+      "thickness_mm": 220,
+      "panel_type": "TL",
+      "construction": "7s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "240 7s TL": {
+      "thickness_mm": 240,
+      "panel_type": "TL",
+      "construction": "7s",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "180 7ss TL": {
+      "thickness_mm": 180,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "200 7ss TL": {
+      "thickness_mm": 200,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "220 7ss TL": {
+      "thickness_mm": 220,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "240 7ss TL": {
+      "thickness_mm": 240,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 20,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "260 7ss TL": {
+      "thickness_mm": 260,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "280 7ss TL": {
+      "thickness_mm": 280,
+      "panel_type": "TL",
+      "construction": "7ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "300 8ss TL": {
+      "thickness_mm": 300,
+      "panel_type": "TL",
+      "construction": "8ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 30,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    },
+    "320 8ss TL": {
+      "thickness_mm": 320,
+      "panel_type": "TL",
+      "construction": "8ss",
+      "plies": [
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 40,
+          "grain": "L"
+        }
+      ],
+      "source": "KLH 2026 structural pre-analysis tables, page 5 standard panel types.",
+      "source_url": "https://www.klh.at/wp-content/uploads/2026/09/klh-structural-pre-analysis-tables.pdf#page=5"
+    }
+  }
+}
