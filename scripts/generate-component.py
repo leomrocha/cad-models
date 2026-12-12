@@ -94,6 +94,7 @@ LAP_JOINT_STUB_END_STANDARD = "ASME B16.9-2024 Table 6.1-9 lap joint stub ends"
 SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
 SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
+MALLEABLE_THREADED_ELBOW_STANDARD = "ASME B16.3-2021 Class 150"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4362,6 +4363,62 @@ def socket_elbow_mesh(bottom, depth, bend, angle, body_r, body_outer, socket_r, 
             body += f" | cut(cyl({socket_r},{depth + 1},segs=96,z0={bottom}) | rot(0,0,{phase}) | {orient})"
         scripts.append(body + "\n")
     return tuple(scripts), mesh
+
+
+def malleable_threaded_elbow(dimensions, size, angle, bore_mode="pitch", body_bore=None, wall=None, bend=None):
+    size = size.strip().replace(" ","-")
+    row,result = sourced_row(dimensions,MALLEABLE_THREADED_ELBOW_STANDARD,size)
+    if str(angle) not in row["center_to_end_mm"]:
+        raise ValueError(f"NPS {size} has no listed {angle} degree elbow")
+    end = row["center_to_end_mm"][str(angle)]
+    lower,upper = row["body_bore_range_mm"]
+    body_bore = (lower+upper)/2 if body_bore is None else positive_mm(body_bore,"Body bore")
+    if not lower <= body_bore <= upper:
+        raise ValueError(f"Body bore must be {lower:g} to {upper:g} mm for NPS {size}")
+    body_r = body_bore/2
+    nominal_wall = row["wall_nominal_mm"]
+    wall = nominal_wall if wall is None else positive_mm(wall,"Body wall")
+    if wall < .9*nominal_wall:
+        raise ValueError(f"Body wall must be at least {.9*nominal_wall:g} mm for NPS {size}")
+    outer_r = body_r+wall
+    depth = row["thread_minimum_mm"]
+    band_width = row["band_width_minimum_mm"]
+    pitch = 25.4/row["npt_threads_per_inch"]
+    pitch_diameter = row["npt_pitch_diameter_at_face_in"]*25.4
+    height = dimensions["npt_basic_thread_height_over_pitch"]*pitch
+    face_r = (pitch_diameter+{"minor":-height,"pitch":0,"major":height}[bore_mode])/2
+    small_r = face_r-depth/(2*dimensions["npt_diameter_taper"])
+    band_r = max(row["band_diameter_minimum_mm"]/2,outer_r+.08*pitch,face_r+wall)
+    relief = .25*pitch
+    angle_r = math.radians(angle)
+    ratio = math.tan(angle_r/2)
+    max_bend = (end-depth-relief)/ratio
+    bend = (outer_r+max_bend)/2 if bend is None else positive_mm(bend,"Bend radius")
+    if not outer_r < bend < max_bend or band_r*ratio >= end-band_width:
+        raise ValueError("The bend and collars must clear each other and leave space for the threaded ends")
+    tangent = bend*ratio
+    steps = angle*64//90
+    angles = [angle_r*i/steps for i in range(steps+1)]
+    ca,sa = math.cos(angle_r),math.sin(angle_r)
+
+    def stations(profile, cross_radius):
+        return (
+            [(-distance,0,0,radius) for distance,radius in profile]
+            + [(-tangent+bend*math.sin(a),bend*(1-math.cos(a)),a,cross_radius) for a in angles]
+            + [(distance*ca,distance*sa,angle_r,radius) for distance,radius in reversed(profile)]
+        )
+
+    outside = stations([(end,band_r),(end-band_width,band_r),(end-band_width,outer_r)],outer_r)
+    inside = stations([(end,face_r),(end-depth,small_r),(end-depth-relief,body_r)],body_r)
+    mesh = stepped_sweep_mesh(outside,inside)
+    result.update(row,source_url=dimensions["table_url"],npt_source_url=dimensions["npt_source_url"],
+                  angle_deg=angle,center_to_end_mm=end,body_bore_mm=body_bore,body_wall_mm=wall,
+                  band_outside_diameter_mm=2*band_r,band_width_mm=band_width,thread_mode=bore_mode,
+                  npt_pitch_mm=pitch,npt_pitch_diameter_at_face_mm=pitch_diameter,npt_bore_at_face_mm=2*face_r,
+                  npt_bore_at_thread_end_mm=2*small_r,thread_depth_mm=depth,bend_radius_mm=bend,
+                  datum="Opening axes intersect at the origin in XY, with the first face along -X",
+                  representation=f"Equal-end {angle} degree malleable iron elbow with tapered NPT {bore_mode} envelopes")
+    return 'units("mm")\nElbow = load("profile.obj")\n',mesh,result
 
 
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
@@ -10887,6 +10944,7 @@ def main():
         "socket-weld-coupling": (SOCKET_WELD_COUPLING_STANDARD,),
         "socket-weld-cap": (SOCKET_WELD_CAP_STANDARD,),
         "socket-weld-elbow": (SOCKET_WELD_ELBOW_STANDARD,),
+        "malleable-threaded-elbow": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11250,6 +11308,12 @@ def main():
         if name == "socket-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
             component.add_argument("--bend-radius-mm", type=float, help="Optional circular bending radius within the available span")
+        if name == "malleable-threaded-elbow":
+            component.add_argument("--angle-deg", type=int, choices=(45,90), required=True)
+            component.add_argument("--bore-mode", choices=("minor","pitch","major"), default="pitch")
+            component.add_argument("--body-bore-mm", type=float)
+            component.add_argument("--wall-mm", type=float)
+            component.add_argument("--bend-radius-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11373,6 +11437,8 @@ def main():
             if dimensions["standard"] in (OVAL_WIRE_ROPE_FERRULE_STANDARD,WIRE_ROPE_GRIP_DESIGN_1_STANDARD,
                                           STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
+                result["sizes"] = dimensions["sizes"]
+            if dimensions["standard"] == MALLEABLE_THREADED_ELBOW_STANDARD:
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -11809,6 +11875,10 @@ def main():
                 script, obj_mesh, result = socket_weld_elbow(
                     dimensions, args.size, args.angle_deg, args.socket_bore_mm, args.body_bore_mm, args.socket_depth_mm,
                     args.socket_wall_mm, args.center_to_bottom_mm, args.bend_radius_mm,
+                )
+            elif args.command == "malleable-threaded-elbow":
+                script, obj_mesh, result = malleable_threaded_elbow(
+                    dimensions,args.size,args.angle_deg,args.bore_mode,args.body_bore_mm,args.wall_mm,args.bend_radius_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(
