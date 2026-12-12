@@ -3064,6 +3064,150 @@ def industrial_castor_wheel(dimensions, size, hub_width=None, axle=None, diamete
     return f'units("mm")\nCore = revolve({core}, segs=128)\nTread = revolve({tread}, segs=128)\n', result
 
 
+def convex_hull_2d(points):
+    def boundary(ordered):
+        chain = []
+        for x,y in ordered:
+            while len(chain) > 1:
+                ax,ay = chain[-2]
+                bx,by = chain[-1]
+                if (bx-ax)*(y-ay)-(by-ay)*(x-ax) > 0:
+                    break
+                chain.pop()
+            chain.append((x,y))
+        return chain[:-1]
+
+    ordered = sorted(set(points))
+    return boundary(ordered)+boundary(reversed(ordered))
+
+
+def castor_fork_mesh(offset, axle_z, axle_radius, boss, half_bridge_x, bridge_bottom, thickness):
+    # Split the convex outline at bore-sector rays before tessellating the
+    # cheek. The pre-triangulated faces stay valid after arbitrary swivel yaw.
+    angles = [math.tau*i/128 for i in range(128)]
+    circle = [(math.cos(a),math.sin(a)) for a in angles]
+    bore = [(axle_radius*x,axle_radius*y) for x,y in circle]
+    outline = convex_hull_2d([(boss*x,boss*y) for x,y in circle]+[
+        (-half_bridge_x-offset,bridge_bottom-axle_z),(half_bridge_x-offset,bridge_bottom-axle_z),
+    ])
+    for x,y in outline:
+        angle = math.atan2(y,x)%math.tau
+        if all(abs(math.remainder(angle-a,math.tau))>1e-10 for a in angles):
+            angles.append(angle)
+    angles.sort()
+
+    def ring(poly):
+        edges = [(x,y,xx-x,yy-y) for (x,y),(xx,yy) in zip(poly,poly[1:]+poly[:1])]
+        points = []
+        for angle in angles:
+            u,v = math.cos(angle),math.sin(angle)
+            # The centre lies inside a convex ring, so its forward ray ends
+            # at the nearest edge's supporting line.
+            radius = min((x*dy-y*dx)/normal for x,y,dx,dy in edges
+                         if (normal:=u*dy-v*dx)>0)
+            points.append((offset+radius*u,axle_z+radius*v))
+        return points
+
+    outer,inner = ring(outline),ring(bore)
+    count = len(angles)
+    vertices = [(x,y,z) for z in (0,thickness) for loop in (outer,inner) for x,y in loop]
+    obj = [f"v {x:.15g} {y:.15g} {z:.15g}\n" for x,y,z in vertices]
+    for i in range(1,count+1):
+        j = i%count+1
+        oi,oj,ii,ij = i,j,i+count,j+count
+        ti,tj,ui,uj = oi+2*count,oj+2*count,ii+2*count,ij+2*count
+        for a,b,c,d in ((oi,ii,ij,oj),(ti,tj,uj,ui),(oi,oj,tj,ti),(ii,ui,uj,ij)):
+            for triangle in ((a,b,c),(a,c,d)):
+                # Put the short edge first so a slender triangle's normal is
+                # computed from a short and a long vector after placement.
+                index = min(range(3),key=lambda k:math.dist(vertices[triangle[k]-1],vertices[triangle[(k+1)%3]-1]))
+                u,v,w = triangle[index:]+triangle[:index]
+                obj.append(f"f {u} {v} {w}\n")
+    return "".join(obj)
+
+
+
+def industrial_castor(dimensions, wheels, size, wheel_size, *, mode="swivel", bolt=None, hub_width=None, axle=None,
+                      plate_thickness=8, fork_thickness=6, clearance=2, slot_span=0, corner_radius=0,
+                      mount_height=None, offset=None, swivel_height=None, yaw=0):
+    row, result = sourced_row(dimensions,HIGHER_SPEED_CASTOR_PLATE_STANDARD,size)
+    if mode not in ("fixed","swivel"):
+        raise ValueError("Choose a fixed or swivel castor")
+    if not math.isfinite(yaw):
+        raise ValueError("The swivel angle must be finite")
+    yaw %= 360
+    plate_thickness = positive_mm(plate_thickness,"Top plate thickness")
+    fork_thickness = positive_mm(fork_thickness,"Fork thickness")
+    clearance = positive_mm(clearance,"Running clearance")
+    plate,holes,hole_axes,bolt,hole_width = castor_plate_outline(dimensions,row,size,bolt,slot_span,corner_radius)
+    core,tread,wheel = castor_wheel_sections(wheels,wheel_size,hub_width,axle)
+    wheel_radius = wheel["wheel_diameter_mm"]/2
+    axle_radius = wheel["axle_diameter_mm"]/2
+    if mode == "fixed":
+        if (offset is not None and offset != 0) or swivel_height is not None or yaw:
+            raise ValueError("A fixed castor uses zero offset and swivel angle and no pivot")
+        offset, swivel_height = 0,0
+    else:
+        lower,upper = wheels["sizes"][wheel_size]["swivel_offset_mm"]
+        offset = (lower+upper)/2 if offset is None else positive_mm(offset,"Swivel offset")
+        if not lower <= offset <= upper:
+            raise ValueError(f"{wheel_size} mm wheels permit swivel offsets of {lower:g} to {upper:g} mm")
+        swivel_height = fork_thickness if swivel_height is None else positive_mm(swivel_height,"Swivel envelope height")
+    minimum_height = 2*wheel_radius+plate_thickness+swivel_height+fork_thickness+clearance
+    height = minimum_height if mount_height is None else positive_mm(mount_height,"Overall castor height")
+    if height < minimum_height:
+        raise ValueError(f"The castor needs at least {minimum_height:g} mm of overall height")
+
+    bridge_top = -plate_thickness-swivel_height
+    bridge_bottom = bridge_top-fork_thickness
+    axle_z = wheel_radius-height
+    half_inside = wheel["overall_axial_width_mm"]/2+clearance
+    half_fork = half_inside+fork_thickness
+    boss = max(.1*2*wheel_radius,axle_radius+1.25*fork_thickness)
+    half_bridge_x = min(1.3*boss,min(abs(x) for h in holes for x,_ in h)-clearance)
+    if boss >= wheel_radius or half_bridge_x <= 0 or axle_z+boss >= bridge_bottom:
+        raise ValueError("The fork must leave a bridge, axle boss and clearance from the mounting holes")
+    heading = f" | rot(0,0,{yaw})" if yaw else ""
+    wheel_transform = f" | rot(90,0,0) | move({offset},0,{axle_z}){heading}"
+    mounting = [
+        'units("mm")',
+        f"Mounting_plate = extrude2d({plate}, {-plate_thickness}, 0, holes={holes})",
+        f"Bridge = box({2*half_bridge_x},{2*half_fork},{fork_thickness},z0={bridge_bottom}){heading}",
+    ]
+    running_gear = [
+        f"Wheel_core = revolve({core}, segs=128){wheel_transform}",
+        f"Tread = revolve({tread}, segs=128){wheel_transform}",
+        f"Axle = cyl({axle_radius},{2*half_fork},segs=128,z0={-half_fork}){wheel_transform}",
+    ]
+    swivel_outer = None
+    if mode == "swivel":
+        swivel_outer = min(half_bridge_x,half_fork,min(math.hypot(x,y) for h in holes for x,y in h)-clearance)
+        if swivel_outer <= 0:
+            raise ValueError("The swivel envelope must leave clearance to the mounting holes")
+        running_gear.append(f"Pivot = cyl({swivel_outer},{swivel_height},segs=128,z0={bridge_top})")
+    cheek = castor_fork_mesh(offset,axle_z,axle_radius,boss,half_bridge_x,bridge_bottom,fork_thickness)
+    forks = [
+        f'Fork_left = load("profile.obj") | move(0,0,{half_inside}) | rot(90,0,0){heading}',
+        f'Fork_right = load("profile.obj") | move(0,0,{-half_fork}) | rot(90,0,0){heading}',
+    ]
+    script = '\n'.join([*mounting,*forks,*running_gear])+'\n'
+    centre_x,centre_y = offset*math.cos(math.radians(yaw)),offset*math.sin(math.radians(yaw))
+    result.update(
+        plate_class=size, castor_mode=mode, bolt_diameter_mm=bolt, mounting_clearance_hole_width_mm=hole_width,
+        bolt_pitch_mm=row["bolt_pitch_mm"], mounting_hole_axes_mm=hole_axes, plate_thickness_mm=plate_thickness,
+        slot_centre_span_mm=slot_span, fork_thickness_mm=fork_thickness,
+        axle_boss_diameter_mm=2*boss, bridge_length_mm=2*half_bridge_x, running_clearance_mm=clearance,
+        fork_inner_width_mm=2*half_inside, axle_length_mm=2*half_fork, wheel=wheel, axle_centre_mm=[centre_x,centre_y,axle_z],
+        overall_height_mm=height, minimum_overall_height_mm=minimum_height, swivel_offset_mm=offset,
+        swivel_angle_deg=yaw, swivel_envelope_height_mm=swivel_height,
+        swivel_envelope_diameter_mm=2*swivel_outer if swivel_outer else None,
+        swivel_offset_source_url=wheels["swivel_offset_source_url"],
+        datum="Mounting face at Z = 0 mm, wheel contact at negative Z and swivel axis at X = Y = 0 mm",
+        representation="Industrial castor with a standard mounting and wheel interface, a fork, axle and optional swivel envelope",
+    )
+    return script,cheek,result
+
+
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
     def contour(radius, segments, cx=0, cy=0):
         return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle))
@@ -9137,6 +9281,7 @@ def main():
         "castor-top-plate": (CASTOR_PLATE_STANDARD,HIGHER_SPEED_CASTOR_PLATE_STANDARD),
         "castor-solid-stem": (CASTOR_STEM_STANDARD,),
         "industrial-castor-wheel": (CASTOR_WHEEL_STANDARD,),
+        "industrial-castor": (HIGHER_SPEED_CASTOR_PLATE_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -9310,6 +9455,22 @@ def main():
             component.add_argument("--tread-depth-mm", type=float)
             component.add_argument("--hub-diameter-mm", type=float)
             component.add_argument("--shoulder-radius-mm", type=float)
+        if name == "industrial-castor":
+            component.add_argument("--wheel-dimensions", type=Path, required=True, help="ISO 22884 wheel recipe file")
+            component.add_argument("--wheel-mm", type=float, required=True, help="Nominal wheel diameter")
+            component.add_argument("--mode", choices=("fixed","swivel"), default="swivel")
+            component.add_argument("--bolt-mm", type=float)
+            component.add_argument("--hub-width-mm", type=float)
+            component.add_argument("--axle-mm", type=float)
+            component.add_argument("--plate-thickness-mm", type=float, default=8)
+            component.add_argument("--fork-thickness-mm", type=float, default=6)
+            component.add_argument("--running-clearance-mm", type=float, default=2)
+            component.add_argument("--slot-span-mm", type=float, default=0)
+            component.add_argument("--corner-radius-mm", type=float, default=0)
+            component.add_argument("--overall-height-mm", type=float)
+            component.add_argument("--offset-mm", type=float)
+            component.add_argument("--swivel-height-mm", type=float)
+            component.add_argument("--swivel-angle-deg", type=float, default=0)
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9866,6 +10027,14 @@ def main():
                 script, result = industrial_castor_wheel(dimensions, args.size,args.hub_width_mm,args.axle_mm,
                                                          args.actual_diameter_mm,args.actual_hub_width_mm,args.tread_width_mm,
                                                          args.tread_depth_mm,args.hub_diameter_mm,args.shoulder_radius_mm)
+            elif args.command == "industrial-castor":
+                wheels = json.loads(args.wheel_dimensions.read_text(encoding="utf-8"))
+                script, obj_mesh, result = industrial_castor(
+                    dimensions,wheels,args.size,f"{args.wheel_mm:g}",mode=args.mode,bolt=args.bolt_mm,hub_width=args.hub_width_mm,
+                    axle=args.axle_mm,plate_thickness=args.plate_thickness_mm,fork_thickness=args.fork_thickness_mm,
+                    clearance=args.running_clearance_mm,slot_span=args.slot_span_mm,corner_radius=args.corner_radius_mm,
+                    mount_height=args.overall_height_mm,offset=args.offset_mm,swivel_height=args.swivel_height_mm,yaw=args.swivel_angle_deg,
+                )
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
