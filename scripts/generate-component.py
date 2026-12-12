@@ -54,6 +54,8 @@ SPIGOT_RECESS_GASKET_SERIES = "EN 1514-1:1997 Type SR"
 LONG_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-1"
 SHORT_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-4"
 THREE_D_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-6"
+LONG_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-3"
+SHORT_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-5"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2284,7 +2286,10 @@ def elbow_mesh(center_to_end, bend_radius, angle, inner, outer, end_profile):
         stations.append((x, y, direction, outer))
     stations.extend(((center_to_end - depth) * math.cos(angle), (center_to_end - depth) * math.sin(angle),
                      angle, radius) for depth, radius in reversed(end_profile[:-1]))
+    return annular_sweep_mesh(stations, inner)
 
+
+def annular_sweep_mesh(stations, inner):
     sides = 96
     ring = [(math.cos(math.tau * j / sides), math.sin(math.tau * j / sides)) for j in range(sides)]
     vertices = []
@@ -2308,19 +2313,7 @@ def elbow_mesh(center_to_end, bend_radius, angle, inner, outer, end_profile):
     return "".join(vertices + faces)
 
 
-def butt_weld_elbow(dimensions, size, angle, wall):
-    standard = dimensions["standard"]
-    row, result = sourced_row(dimensions, standard, size)
-    centers = row["center_to_end_mm"]
-    if str(angle) not in centers:
-        raise ValueError(f"{standard} NPS {size} supports {' or '.join(centers)} degrees")
-    center_to_end = positive_mm(centers[str(angle)], "Center-to-end")
-    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
-    wall = positive_mm(wall, "Nominal wall thickness")
-    inner = outer - wall
-    if not 0 < inner < outer:
-        raise ValueError("The nominal wall thickness must leave an open bore")
-
+def weld_end_profile(inner, outer, wall):
     root_face = 1.6 if wall > 3 else wall
     end_profile = [(0, inner + root_face)]
     bevel_angles = []
@@ -2333,7 +2326,22 @@ def butt_weld_elbow(dimensions, size, angle, wall):
             depth += (wall - transition) * math.tan(math.radians(10))
             end_profile.append((depth, outer))
             bevel_angles.append(10)
+    return end_profile, bevel_angles, root_face
 
+
+def butt_weld_elbow(dimensions, size, angle, wall):
+    standard = dimensions["standard"]
+    row, result = sourced_row(dimensions, standard, size)
+    centers = row["center_to_end_mm"]
+    if str(angle) not in centers:
+        raise ValueError(f"{standard} NPS {size} supports {' or '.join(centers)} degrees")
+    center_to_end = positive_mm(centers[str(angle)], "Center-to-end")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
+    wall = positive_mm(wall, "Nominal wall thickness")
+    inner = outer - wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+    end_profile, bevel_angles, root_face = weld_end_profile(inner, outer, wall)
     direction = math.radians(angle)
     end_depth = end_profile[-1][0]
     bend_radius = (center_to_end - end_depth) / math.tan(direction / 2)
@@ -2347,6 +2355,43 @@ def butt_weld_elbow(dimensions, size, angle, wall):
         weld_end_angles_deg=bevel_angles, root_face_mm=root_face, weld_end_depth_mm=end_depth,
         datum="Pipe tangents intersect at the origin. Inlet axis along +X and bend in the XY plane toward +Y",
         representation="Round constant-bore elbow with nominal weld ends for a joint without backing rings",
+    )
+    return mesh, result
+
+
+def butt_weld_return(dimensions, size, wall):
+    row, result = sourced_row(dimensions, dimensions["standard"], size)
+    center_to_center = positive_mm(row["center_to_center_mm"], "Center-to-center")
+    back_to_face = positive_mm(row["back_to_face_mm"], "Back-to-face")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
+    wall = positive_mm(wall, "Nominal wall thickness")
+    inner = outer - wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+    end_profile, bevel_angles, root_face = weld_end_profile(inner, outer, wall)
+    end_depth = end_profile[-1][0]
+    radius_x = center_to_center / 2
+    radius_y = back_to_face - outer - end_depth
+    if radius_y <= 0 or min(radius_x**2 / radius_y, radius_y**2 / radius_x) <= outer:
+        raise ValueError("The weld ends and pipe diameter must fit the tabulated return envelope")
+
+    # This half ellipse meets both tabulated dimensions independently and is tangent to the weld ends.
+    stations = [(radius_x, depth, math.pi / 2, radius) for depth, radius in end_profile[:-1]]
+    for i in range(129):
+        angle = math.pi * i / 128
+        x, y = radius_x * math.cos(angle), end_depth + radius_y * math.sin(angle)
+        direction = math.atan2(radius_y * math.cos(angle), -radius_x * math.sin(angle))
+        stations.append((x, y, direction, outer))
+    stations.extend((-radius_x, depth, -math.pi / 2, radius) for depth, radius in reversed(end_profile[:-1]))
+    mesh = annular_sweep_mesh(stations, inner)
+    result.update(
+        nps=size, angle_deg=180, center_to_center_mm=center_to_center, back_to_face_mm=back_to_face,
+        outside_diameter_at_bevel_mm=2 * outer, bore_mm=2 * inner, wall_thickness_mm=wall,
+        bend_centerline_semi_axes_mm=[radius_x, radius_y],
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        weld_end_angles_deg=bevel_angles, root_face_mm=root_face, weld_end_depth_mm=end_depth,
+        datum="Both weld ends at Y = 0 mm with their midpoint at the origin. Crown along +Y",
+        representation="Round constant-bore 180 degree return with nominal weld ends for a joint without backing rings",
     )
     return mesh, result
 
@@ -6385,6 +6430,7 @@ def main():
                         SPIGOT_RECESS_GASKET_SERIES),
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
+        "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6483,6 +6529,7 @@ def main():
             component.add_argument("--material", help="Optional KLINGERSIL material code")
         if name == "butt-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
+        if name in ("butt-weld-elbow", "butt-weld-return"):
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness at both weld ends")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
@@ -6552,7 +6599,7 @@ def main():
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
                                                    "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm",
-                                                   "center_to_end_mm")
+                                                   "center_to_end_mm", "center_to_center_mm", "back_to_face_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6686,6 +6733,9 @@ def main():
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "butt-weld-elbow":
                 obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
+                script = None
+            elif args.command == "butt-weld-return":
+                obj_mesh, result = butt_weld_return(dimensions, args.size, args.wall_mm)
                 script = None
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
