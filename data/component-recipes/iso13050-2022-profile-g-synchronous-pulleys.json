@@ -1,0 +1,156 @@
+{
+  "standard": "ISO 13050:2022 profile G synchronous pulleys",
+  "standard_url": "https://www.iso.org/standard/82453.html",
+  "pulley_tables_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+  "sizes": {
+    "G8M": {
+      "pitch_mm": 8,
+      "pitch_line_differential_mm": 0.8,
+      "groove_ranges": [
+        {
+          "minimum_teeth": 22,
+          "maximum_teeth": 89,
+          "crest_width_mm": 5.4
+        },
+        {
+          "minimum_teeth": 90,
+          "maximum_teeth": 250,
+          "crest_width_mm": 5.66
+        }
+      ],
+      "groove_depth_mm": 3.43,
+      "crest_radius_mm": 0.8,
+      "curve_scale_mm": 2.29,
+      "flank_start_coordinate_mm": 0.379,
+      "bottom_chord_mm": 1.6,
+      "minimum_face_widths_mm": {
+        "12": [
+          14,
+          22
+        ],
+        "21": [
+          23,
+          30
+        ],
+        "36": [
+          40,
+          47
+        ],
+        "62": [
+          66,
+          74
+        ]
+      },
+      "listed_outside_diameters_mm": {
+        "22": 54.42,
+        "25": 62.06,
+        "28": 69.7,
+        "30": 74.79,
+        "32": 79.89,
+        "34": 84.98,
+        "36": 90.07,
+        "38": 95.17,
+        "40": 100.26,
+        "42": 105.35,
+        "45": 112.99,
+        "48": 120.63,
+        "50": 125.72,
+        "53": 133.36,
+        "56": 141,
+        "60": 151.19,
+        "63": 158.83,
+        "64": 161.37,
+        "67": 169.01,
+        "71": 179.2,
+        "75": 189.39,
+        "80": 202.12,
+        "90": 227.58,
+        "112": 283.61,
+        "140": 354.91,
+        "180": 456.77,
+        "192": 487.32,
+        "224": 568.81
+      },
+      "source": "ISO 13050:2022 Equation 2, Equations 3 and 4 and Tables 6 through 8.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/82453/0e1d2bcffa7845508a40c1398697a52b/ISO-13050-2022.pdf#page=15"
+    },
+    "G14M": {
+      "pitch_mm": 14,
+      "pitch_line_differential_mm": 1.4,
+      "groove_ranges": [
+        {
+          "minimum_teeth": 28,
+          "maximum_teeth": null,
+          "crest_width_mm": 9.45
+        }
+      ],
+      "groove_depth_mm": 6,
+      "crest_radius_mm": 1.4,
+      "curve_scale_mm": 4,
+      "flank_start_coordinate_mm": 0.661,
+      "bottom_chord_mm": 2.8,
+      "minimum_face_widths_mm": {
+        "20": [
+          26,
+          35
+        ],
+        "37": [
+          44,
+          52
+        ],
+        "68": [
+          76,
+          85
+        ],
+        "90": [
+          99,
+          107
+        ],
+        "125": [
+          134,
+          143
+        ]
+      },
+      "listed_outside_diameters_mm": {
+        "28": 121.98,
+        "29": 126.43,
+        "30": 130.89,
+        "31": 135.35,
+        "32": 139.8,
+        "33": 144.26,
+        "34": 148.72,
+        "35": 153.17,
+        "36": 157.63,
+        "37": 162.08,
+        "38": 166.54,
+        "39": 171,
+        "40": 175.45,
+        "43": 188.82,
+        "44": 193.28,
+        "45": 197.74,
+        "48": 211.1,
+        "50": 220.02,
+        "53": 233.39,
+        "56": 246.75,
+        "60": 264.58,
+        "63": 277.95,
+        "64": 282.41,
+        "67": 295.77,
+        "71": 313.6,
+        "72": 318.06,
+        "75": 331.43,
+        "80": 353.71,
+        "90": 398.27,
+        "112": 496.31,
+        "140": 621.09,
+        "168": 745.86,
+        "180": 799.34,
+        "192": 852.82,
+        "200": 888.47,
+        "224": 995.42
+      },
+      "source": "ISO 13050:2022 Equation 2, Equations 3 and 4 and Tables 6 through 8.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/82453/0e1d2bcffa7845508a40c1398697a52b/ISO-13050-2022.pdf#page=15"
+    }
+  }
+}
