@@ -1,0 +1,80 @@
+{
+  "standard": "DIN 6885-1:2021-11",
+  "sizes": {
+    "8x7 A": {
+      "source": "DIN 6885-1:2021-11 deep-pattern parallel keys; engineering section table and keyway drawing",
+      "form": "A",
+      "width_mm": 8,
+      "height_mm": 7,
+      "shaft_keyway_depth_mm": 4,
+      "hub_keyway_depth_mm": 3.3,
+      "lengths_mm": [
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        70,
+        80,
+        90
+      ]
+    },
+    "8x7 B": {
+      "source": "DIN 6885-1:2021-11 deep-pattern parallel keys; engineering section table and keyway drawing",
+      "form": "B",
+      "width_mm": 8,
+      "height_mm": 7,
+      "shaft_keyway_depth_mm": 4,
+      "hub_keyway_depth_mm": 3.3,
+      "lengths_mm": [
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        70,
+        80,
+        90
+      ]
+    },
+    "8x7 AB": {
+      "source": "DIN 6885-1:2021-11 deep-pattern parallel keys; engineering section table and keyway drawing",
+      "form": "AB",
+      "width_mm": 8,
+      "height_mm": 7,
+      "shaft_keyway_depth_mm": 4,
+      "hub_keyway_depth_mm": 3.3,
+      "lengths_mm": [
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        70,
+        80,
+        90
+      ]
+    }
+  }
+}

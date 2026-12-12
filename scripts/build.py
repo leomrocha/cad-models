@@ -47,12 +47,23 @@ def prepare_assets(record):
     if (native.suffix.lower() not in cad_formats or native not in assets or
             companion not in assets or not native.is_relative_to("models")):
         raise ValueError(f"Expected a CAD file and same-basename companion for {model}")
+    alternate_cad = []
     for asset in assets:
         source = package_source / asset
+        is_cad = asset.suffix.lower() in cad_formats
         if (asset.parent != native.parent or asset.is_absolute() or ".." in asset.parts or
                 source.resolve() != source or not source.is_file() or
-                (asset != native and asset.suffix.lower() not in (image_formats | {".md"}))):
+                (not is_cad and asset.suffix.lower() not in (image_formats | {".md"}))):
             raise ValueError(f"Invalid asset path for {model}: {asset}")
+        if is_cad and asset != native:
+            alternate_companion = asset.with_suffix(".md")
+            if alternate_companion not in assets:
+                raise ValueError(f"Missing companion for alternate CAD asset {asset}")
+            alternate_cad.append(dict(
+                format=asset.suffix[1:].upper(),
+                download=RAW_BASE + repository_path(asset),
+                companion=RAW_BASE + repository_path(alternate_companion),
+            ))
         if asset in asset_paths:
             raise ValueError(f"Asset listed more than once: {asset}")
         with source.open("rb") as stream:
@@ -61,6 +72,8 @@ def prepare_assets(record):
             raise ValueError(f"Duplicate asset bytes: {hashes[digest]} and {asset} ({model})")
         hashes[digest] = asset
         asset_paths.add(asset)
+    if alternate_cad:
+        record["alternate_cad"] = alternate_cad
 
     def image_url(value):
         path = Path(value)

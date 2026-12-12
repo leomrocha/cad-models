@@ -1,0 +1,33 @@
+{
+  "standard": "ISO 4762:2004",
+  "sizes": {
+    "M6": {
+      "grade": "A",
+      "source": "ISO 4762:2004 Table 1, plain head maximum diameter and height, minimum recess depth",
+      "diameter_mm": 6,
+      "pitch_mm": 1,
+      "head_diameter_mm": 10,
+      "head_height_mm": 6,
+      "socket_flats_mm": 5,
+      "socket_depth_mm": 3,
+      "lengths_mm": [
+        16,
+        20
+      ]
+    },
+    "M8": {
+      "grade": "A",
+      "source": "ISO 4762:2004 Table 1, plain head maximum diameter and height, minimum recess depth",
+      "diameter_mm": 8,
+      "pitch_mm": 1.25,
+      "head_diameter_mm": 13,
+      "head_height_mm": 8,
+      "socket_flats_mm": 6,
+      "socket_depth_mm": 4,
+      "lengths_mm": [
+        20,
+        25
+      ]
+    }
+  }
+}

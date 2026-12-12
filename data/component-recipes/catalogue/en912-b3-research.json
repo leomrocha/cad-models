@@ -1,0 +1,25 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "B3 102": {
+      "type": "B3",
+      "outside_diameter_mm": 102,
+      "bolt_hole_diameter_mm": 20.5,
+      "height_mm": 15.7,
+      "web_thickness_mm": 5,
+      "flange_thickness_mm": 6,
+      "cad_hub_diameter_mm": 37,
+      "cad_hub_height_mm": 11.5,
+      "cad_aperture_rim_land_mm": 0.5,
+      "cad_aperture_diameter_mm": 28.8,
+      "cad_aperture_center_x_mm": 20.5,
+      "cad_aperture_center_y_mm": 31.5,
+      "cad_slot_width_mm": 29,
+      "cad_slot_shoulder_radius_mm": 31.5,
+      "cad_slot_end_diameter_mm": 6,
+      "cad_slot_end_center_mm": 29,
+      "source": "Egoin timber connections handbook Table 5.4 gives envelope, web and flange thickness and bolt bore. Figure 5.3 depicts the same-face hub and flange, four apertures and two nail slots. The remaining dimensions are CAD estimates and the rim land is a CAD selection.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    }
+  }
+}

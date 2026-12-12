@@ -1,0 +1,3 @@
+{"standard":"MS21042M","sizes":{
+  "MS21042-3":{"height_in":0.172,"flats_in":0.2475,"ring_diameter_in":0.310,"cad_ring_height_in":0.018,"cad_transition_in":0.025,"cad_bore_in":0.174,"entrance_diameter_in":0.205,"relief_depth_in":0.0155,"thread_class":"0.1900-32 UNJF-3B","material":"Non-corrosion-resistant steel","surface_finish":"Cadmium plated","source":"MS21042 Rev. M Table I reduced hex, base, height and relief limits. Selected midpoint sizing, CAD shoulder and a smooth bore."}
+}}

@@ -1,0 +1,35 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "A3 64": {
+      "nominal_diameter_mm": 64,
+      "outside_diameter_mm": 72,
+      "height_mm": 19,
+      "thickness_mm": 4.1,
+      "straight_height_mm": 6.5,
+      "milled_edge_radius_mm": 1.5,
+      "tongue_length_mm": 9,
+      "tongue_depth_mm": 6.5,
+      "slot_depth_mm": 7,
+      "type": "A3",
+      "cad_side_clearance_mm": 0.25,
+      "source": "EN 912:2011 Annex A Figure and Table A.3. The horizontal clearance of the interlock is selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A3 102": {
+      "nominal_diameter_mm": 102,
+      "outside_diameter_mm": 112,
+      "height_mm": 25.4,
+      "thickness_mm": 4.9,
+      "straight_height_mm": 8.3,
+      "milled_edge_radius_mm": 1.7,
+      "tongue_length_mm": 9,
+      "tongue_depth_mm": 8.3,
+      "slot_depth_mm": 9,
+      "type": "A3",
+      "cad_side_clearance_mm": 0.25,
+      "source": "EN 912:2011 Annex A Figure and Table A.3. The horizontal clearance of the interlock is selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    }
+  }
+}

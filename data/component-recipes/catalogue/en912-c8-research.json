@@ -1,0 +1,109 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "C8 38 / 10.5": {
+      "type": "C8",
+      "side_length_mm": 38,
+      "height_mm": 12,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 10.5,
+      "cad_fold_inset_mm": 4.56,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 2.4,
+      "cad_nail_spacing_mm": 20.900000000000002,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 38 / 14.5": {
+      "type": "C8",
+      "side_length_mm": 38,
+      "height_mm": 12,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_fold_inset_mm": 4.56,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 2.4,
+      "cad_nail_spacing_mm": 20.900000000000002,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 50 / 12.5": {
+      "type": "C8",
+      "side_length_mm": 50,
+      "height_mm": 14,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_fold_inset_mm": 6.0,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 27.500000000000004,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 50 / 14.5": {
+      "type": "C8",
+      "side_length_mm": 50,
+      "height_mm": 14,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_fold_inset_mm": 6.0,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 27.500000000000004,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 63 / 12.5": {
+      "type": "C8",
+      "side_length_mm": 63,
+      "height_mm": 17,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_fold_inset_mm": 7.56,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 34.650000000000006,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 63 / 14.5": {
+      "type": "C8",
+      "side_length_mm": 63,
+      "height_mm": 17,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_fold_inset_mm": 7.56,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 34.650000000000006,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 75 / 12.5": {
+      "type": "C8",
+      "side_length_mm": 75,
+      "height_mm": 20,
+      "thickness_mm": 1.6,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_fold_inset_mm": 9.0,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 41.25,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C8 75 / 14.5": {
+      "type": "C8",
+      "side_length_mm": 75,
+      "height_mm": 20,
+      "thickness_mm": 1.6,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_fold_inset_mm": 9.0,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 41.25,
+      "source": "Egoin Figure 5.9 and Table 5.11 give the outline, eight teeth per edge, bolt-hole diameter endpoints, envelope and sheet thickness. The mixed layout follows Figure 5.9. The all-parallel layout interprets the parallel fold-line option as a square web. Fold inset, tooth base widths, sharp bend geometry and optional nail-hole geometry are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    }
+  }
+}

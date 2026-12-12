@@ -1,0 +1,93 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "A4 60": {
+      "outside_diameter_mm": 60,
+      "height_mm": 18,
+      "thickness_mm": 5,
+      "section_radius_mm": 36,
+      "cut_width_mm": 0,
+      "type": "A4",
+      "cut_angle_deg": null,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 80": {
+      "outside_diameter_mm": 80,
+      "height_mm": 22,
+      "thickness_mm": 6,
+      "section_radius_mm": 48,
+      "cut_width_mm": 2,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 100": {
+      "outside_diameter_mm": 100,
+      "height_mm": 26,
+      "thickness_mm": 7,
+      "section_radius_mm": 60,
+      "cut_width_mm": 2,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 120": {
+      "outside_diameter_mm": 120,
+      "height_mm": 30,
+      "thickness_mm": 8,
+      "section_radius_mm": 72,
+      "cut_width_mm": 2,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 140": {
+      "outside_diameter_mm": 140,
+      "height_mm": 36,
+      "thickness_mm": 9,
+      "section_radius_mm": 84,
+      "cut_width_mm": 4,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 160": {
+      "outside_diameter_mm": 160,
+      "height_mm": 40,
+      "thickness_mm": 10,
+      "section_radius_mm": 96,
+      "cut_width_mm": 4,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 180": {
+      "outside_diameter_mm": 180,
+      "height_mm": 46,
+      "thickness_mm": 10,
+      "section_radius_mm": 108,
+      "cut_width_mm": 4,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    },
+    "A4 200": {
+      "outside_diameter_mm": 200,
+      "height_mm": 50,
+      "thickness_mm": 11,
+      "section_radius_mm": 120,
+      "cut_width_mm": 4,
+      "type": "A4",
+      "cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.4. The 60 mm diameter is supplied without a cut.",
+      "source_url": "https://www.iteh.eu/catalog/standards/cen/ad0a4962-a502-4775-8b32-19ba89717732/en-912-2011"
+    }
+  }
+}

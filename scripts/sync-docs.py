@@ -17,6 +17,11 @@ for record in records:
         raise ValueError(f"Invalid repository links for {record['id']}; run the catalogue build")
     images = {RAW_BASE + repository_path(Path(asset)) for asset in record["package_assets"]
               if Path(asset).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".svg", ".gif", ".avif", ".ico", ".bmp"}}
+    if record.get("alternate_cad"):
+        asset_urls = {RAW_BASE + repository_path(Path(asset)) for asset in record["package_assets"]}
+        for alternate in record["alternate_cad"]:
+            if alternate["download"] not in asset_urls or alternate["companion"] not in asset_urls:
+                raise ValueError(f"Invalid alternate CAD link for {record['id']}")
     for view in [*record["gallery"], record["preview"]]:
         if view and view["url"] not in images:
             raise ValueError(f"Invalid repository image for {record['id']}")

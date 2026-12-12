@@ -1,0 +1,95 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "A5 88": {
+      "outside_diameter_mm": 88,
+      "height_mm": 20,
+      "thickness_mm": 4,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 108": {
+      "outside_diameter_mm": 108,
+      "height_mm": 24,
+      "thickness_mm": 4,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 130": {
+      "outside_diameter_mm": 130,
+      "height_mm": 27,
+      "thickness_mm": 5,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 152": {
+      "outside_diameter_mm": 152,
+      "height_mm": 30,
+      "thickness_mm": 6,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 174": {
+      "outside_diameter_mm": 174,
+      "height_mm": 33,
+      "thickness_mm": 7,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 196": {
+      "outside_diameter_mm": 196,
+      "height_mm": 36,
+      "thickness_mm": 8,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 216": {
+      "outside_diameter_mm": 216,
+      "height_mm": 40,
+      "thickness_mm": 8,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 236": {
+      "outside_diameter_mm": 236,
+      "height_mm": 45,
+      "thickness_mm": 8,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    },
+    "A5 260": {
+      "outside_diameter_mm": 260,
+      "height_mm": 50,
+      "thickness_mm": 10,
+      "type": "A5",
+      "cad_tangential_cut_mm": 2,
+      "cad_cut_angle_deg": 45,
+      "source": "EN 912:2011 Annex A Table A.5 and material clause A.5.2. The CAD cut angle and gap are selected.",
+      "source_url": "https://standards.iteh.ai/catalog/standards/sist/bce3f67c-d019-4d4e-8357-ae7bfa9cdb09/sist-en-912-2012"
+    }
+  }
+}

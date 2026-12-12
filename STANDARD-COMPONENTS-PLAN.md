@@ -61,6 +61,10 @@ Complete one family before starting the next. Within each family, review the sou
 
 ## Execution log
 
+### Integrate standard components into the main catalogue
+
+The main catalogue includes 274 new standard component records and generated IFCs on six existing records. Existing CAD downloads and IDs are preserved. Each generated model has a companion and an isometric preview stored in its catalogue package. Companions use checked-in recipes and the headless Sculta IFC exporter on the caller's path. The `standard-component` tag finds all 280 records in both main search indexes.
+
 ### Item 1. Catalogue and source inventory in progress
 
 Local catalogue searches on 2026-12-11 found these starting references:

@@ -61,6 +61,12 @@ function showModel(container, record) {
       link(record.download, 'Download ' + record.file.split('.').at(-1).toUpperCase() + ' CAD model'),
       ' · ', link(record.companion, 'Companion'));
     container.append(links);
+    for (const alternate of record.alternate_cad ?? []) {
+      const alternateLinks = element('p');
+      alternateLinks.append(link(alternate.download, 'Download ' + alternate.format + ' CAD model'),
+        ' · ', link(alternate.companion, alternate.format + ' companion'));
+      container.append(alternateLinks);
+    }
   } else if (record.state) {
     container.append(element('p', record.state));
   }

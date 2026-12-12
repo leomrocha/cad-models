@@ -1,0 +1,19 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "C3 73 x 130": {
+      "type": "C3",
+      "length_mm": 130,
+      "width_mm": 73,
+      "thickness_mm": 1.5,
+      "high_tooth_mm": 13.25,
+      "low_tooth_mm": 8,
+      "bolt_hole_diameter_mm": 26,
+      "side_hole_diameter_mm": 16,
+      "cad_side_hole_offset_mm": 30,
+      "cad_tooth_base_fraction": 0.76,
+      "source": "Egoin Table 5.8 gives the EN 912 overall dimensions and bores. DIN 1052 Figure G.5 and Table G.18 give the tooth dimensions and locations. Outline stations, sharp bends, tooth base widths and side-hole spacing are CAD selections.",
+      "source_url": "https://www.niedersachsen.de/download/65982/Nds._MBl._Nr._16_2006_-_Anlage_S._467-501.pdf#page=25"
+    }
+  }
+}

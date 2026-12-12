@@ -1,0 +1,3 @@
+{"standard":"NAS6203THRU6220 Rev 10","sizes":{
+  "NAS6204":{"body_diameter_in":0.2490,"thread_diameter_in":0.250,"threads_per_in":28,"thread_class":"UNJF-3A","head_flats_in":0.434,"head_height_in":0.1325,"material":"Alloy steel","surface_finish":"Cadmium plated","source":"NAS6203 through NAS6220 Rev 10 Tables I and bolt configuration, corroborated by AIRFASCO NAS6204 series engineering data. Selected midpoint diameters and head size.","grip_sizes":{"8":{"grip_in":0.5,"length_in":0.870,"designation":"NAS6204-8"},"10":{"grip_in":0.625,"length_in":0.995,"designation":"NAS6204-10"},"12":{"grip_in":0.75,"length_in":1.120,"designation":"NAS6204-12"}}}
+}}

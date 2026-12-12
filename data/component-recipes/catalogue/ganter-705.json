@@ -1,0 +1,70 @@
+{
+  "standard": "Ganter GN 705 A",
+  "sizes": {
+    "GN 705-12-A": {
+      "bore_mm": 12,
+      "outside_diameter_mm": 22,
+      "width_mm": 12,
+      "cad_chamfer_mm": 0.75,
+      "screw_diameter_mm": 6,
+      "screw_length_mm": 8,
+      "screw_pitch_mm": 1,
+      "slot_width_mm": 1.1,
+      "slot_depth_mm": 1.8,
+      "point_diameter_mm": 1.5,
+      "source": "Ganter GN 705 Type A dimension drawing, with selected slotted cone-point set screw geometry checked against ISO 7434 dimensional references."
+    },
+    "GN 705-20-A": {
+      "bore_mm": 20,
+      "outside_diameter_mm": 32,
+      "width_mm": 14,
+      "cad_chamfer_mm": 0.75,
+      "screw_diameter_mm": 6,
+      "screw_length_mm": 8,
+      "screw_pitch_mm": 1,
+      "slot_width_mm": 1.1,
+      "slot_depth_mm": 1.8,
+      "point_diameter_mm": 1.5,
+      "source": "Ganter GN 705 Type A dimension drawing, with selected slotted cone-point set screw geometry checked against ISO 7434 dimensional references."
+    },
+    "GN 705-25-A": {
+      "bore_mm": 25,
+      "outside_diameter_mm": 40,
+      "width_mm": 16,
+      "cad_chamfer_mm": 0.75,
+      "screw_diameter_mm": 8,
+      "screw_length_mm": 10,
+      "screw_pitch_mm": 1.25,
+      "slot_width_mm": 1.4,
+      "slot_depth_mm": 2.25,
+      "point_diameter_mm": 2,
+      "source": "Ganter GN 705 Type A dimension drawing, with selected slotted cone-point set screw geometry checked against ISO 7434 dimensional references."
+    },
+    "GN 705-30-A": {
+      "bore_mm": 30,
+      "outside_diameter_mm": 45,
+      "width_mm": 16,
+      "cad_chamfer_mm": 0.75,
+      "screw_diameter_mm": 8,
+      "screw_length_mm": 10,
+      "screw_pitch_mm": 1.25,
+      "slot_width_mm": 1.4,
+      "slot_depth_mm": 2.25,
+      "point_diameter_mm": 2,
+      "source": "Ganter GN 705 Type A dimension drawing, with selected slotted cone-point set screw geometry checked against ISO 7434 dimensional references."
+    },
+    "GN 705-40-A": {
+      "bore_mm": 40,
+      "outside_diameter_mm": 63,
+      "width_mm": 18,
+      "cad_chamfer_mm": 0.75,
+      "screw_diameter_mm": 10,
+      "screw_length_mm": 16,
+      "screw_pitch_mm": 1.5,
+      "slot_width_mm": 1.8,
+      "slot_depth_mm": 2.7,
+      "point_diameter_mm": 2.5,
+      "source": "Ganter GN 705 Type A dimension drawing, with selected slotted cone-point set screw geometry checked against ISO 7434 dimensional references."
+    }
+  }
+}

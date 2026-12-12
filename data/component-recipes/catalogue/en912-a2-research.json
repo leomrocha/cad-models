@@ -1,0 +1,19 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "A2 64": {
+      "type": "A2",
+      "nominal_diameter_mm": 64,
+      "outside_diameter_mm": 72,
+      "height_mm": 19,
+      "thickness_mm": 4.1,
+      "tongue_length_mm": 9,
+      "tongue_depth_mm": 6.5,
+      "slot_depth_mm": 7,
+      "cad_side_clearance_mm": 0.25,
+      "cad_edge_radius_mm": 1,
+      "source": "EN 912:2011 Annex A Figure and Table A.2. The slit clearance and strip edge radius are selected geometry.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/35162/6375f6498e5c4981b38e608bcc8b7600/SIST-EN-912-2012.pdf#page=12"
+    }
+  }
+}

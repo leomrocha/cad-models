@@ -1,0 +1,39 @@
+{
+  "standard": "ISO 4017:2022",
+  "sizes": {
+    "M6": {
+      "grade": "A",
+      "source": "ISO 4017:2022 Table 1, M6 grade A",
+      "diameter_mm": 6,
+      "pitch_mm": 1,
+      "across_flats_mm": 10,
+      "head_height_mm": 4,
+      "lengths_mm": [
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ]
+    },
+    "M10": {
+      "grade": "A",
+      "source": "ISO 4017:2022 Table 2, M10 validation cases",
+      "diameter_mm": 10,
+      "pitch_mm": 1.5,
+      "across_flats_mm": 16,
+      "head_height_mm": 6.4,
+      "lengths_mm": [
+        20,
+        35,
+        100
+      ]
+    }
+  }
+}

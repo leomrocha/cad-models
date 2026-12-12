@@ -1,0 +1,23 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "D1 66": {
+      "type": "D1",
+      "outside_diameter_mm": 66,
+      "end_diameter_mm": 60,
+      "height_mm": 32,
+      "bolt_hole_diameter_mm": 14,
+      "source": "Egoin Figure 5.12 identifies Type D1. The accompanying Table 5.15 lists the dimensions. The figure places the major diameter at the midplane and the minor diameter at both end faces.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=86"
+    },
+    "D1 100": {
+      "type": "D1",
+      "outside_diameter_mm": 100,
+      "end_diameter_mm": 95,
+      "height_mm": 40,
+      "bolt_hole_diameter_mm": 14,
+      "source": "Egoin Figure 5.12 identifies Type D1. The accompanying Table 5.15 lists the dimensions. The figure places the major diameter at the midplane and the minor diameter at both end faces.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=86"
+    }
+  }
+}

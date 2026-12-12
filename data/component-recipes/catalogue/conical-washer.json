@@ -1,0 +1,125 @@
+{
+  "standard": "DIN 6796:2009-08",
+  "sizes": {
+    "M3": {
+      "bore_mm": 3.2,
+      "outside_diameter_mm": 7,
+      "stock_thickness_mm": 0.6,
+      "height_min_mm": 0.72,
+      "height_max_mm": 0.85,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M3.5": {
+      "bore_mm": 3.7,
+      "outside_diameter_mm": 8,
+      "stock_thickness_mm": 0.8,
+      "height_min_mm": 0.92,
+      "height_max_mm": 1.06,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M4": {
+      "bore_mm": 4.3,
+      "outside_diameter_mm": 9,
+      "stock_thickness_mm": 1,
+      "height_min_mm": 1.12,
+      "height_max_mm": 1.3,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M5": {
+      "bore_mm": 5.3,
+      "outside_diameter_mm": 11,
+      "stock_thickness_mm": 1.2,
+      "height_min_mm": 1.35,
+      "height_max_mm": 1.55,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M6": {
+      "bore_mm": 6.4,
+      "outside_diameter_mm": 14,
+      "stock_thickness_mm": 1.5,
+      "height_min_mm": 1.7,
+      "height_max_mm": 2,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M8": {
+      "bore_mm": 8.4,
+      "outside_diameter_mm": 18,
+      "stock_thickness_mm": 2,
+      "height_min_mm": 2.24,
+      "height_max_mm": 2.6,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M10": {
+      "bore_mm": 10.5,
+      "outside_diameter_mm": 23,
+      "stock_thickness_mm": 2.5,
+      "height_min_mm": 2.8,
+      "height_max_mm": 3.2,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M12": {
+      "bore_mm": 13,
+      "outside_diameter_mm": 29,
+      "stock_thickness_mm": 3,
+      "height_min_mm": 3.43,
+      "height_max_mm": 3.95,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M14": {
+      "bore_mm": 15,
+      "outside_diameter_mm": 35,
+      "stock_thickness_mm": 3.5,
+      "height_min_mm": 4.04,
+      "height_max_mm": 4.65,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M16": {
+      "bore_mm": 17,
+      "outside_diameter_mm": 39,
+      "stock_thickness_mm": 4,
+      "height_min_mm": 4.58,
+      "height_max_mm": 5.25,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M20": {
+      "bore_mm": 21,
+      "outside_diameter_mm": 45,
+      "stock_thickness_mm": 5,
+      "height_min_mm": 5.6,
+      "height_max_mm": 6.4,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    },
+    "M24": {
+      "bore_mm": 25,
+      "outside_diameter_mm": 56,
+      "stock_thickness_mm": 6,
+      "height_min_mm": 6.77,
+      "height_max_mm": 7.75,
+      "material": "Spring steel",
+      "surface_finish": "Mechanically zinc-plated",
+      "source": "Böllhoff DIN 6796 mechanically zinc-plated spring steel washer data sheet, d1, d2, h and s."
+    }
+  }
+}

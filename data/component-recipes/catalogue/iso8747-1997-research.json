@@ -1,0 +1,210 @@
+{
+  "standard": "ISO 8747:1997",
+  "sizes": {
+    "1.4": {
+      "diameter_mm": 1.4,
+      "expanded_diameter_mm": 1.5,
+      "head_diameter_mm": 2.5,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 0.42,
+      "lengths_mm": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "1.6": {
+      "diameter_mm": 1.6,
+      "expanded_diameter_mm": 1.7,
+      "head_diameter_mm": 2.8,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 0.48,
+      "lengths_mm": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "2": {
+      "diameter_mm": 2,
+      "expanded_diameter_mm": 2.15,
+      "head_diameter_mm": 3.5,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 0.6,
+      "lengths_mm": [
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "2.5": {
+      "diameter_mm": 2.5,
+      "expanded_diameter_mm": 2.7,
+      "head_diameter_mm": 4.4,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 0.75,
+      "lengths_mm": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "3": {
+      "diameter_mm": 3,
+      "expanded_diameter_mm": 3.2,
+      "head_diameter_mm": 5.2,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 0.9,
+      "lengths_mm": [
+        5,
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "4": {
+      "diameter_mm": 4,
+      "expanded_diameter_mm": 4.25,
+      "head_diameter_mm": 7.0,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 1.2,
+      "lengths_mm": [
+        6,
+        8,
+        10,
+        12,
+        16,
+        20
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "5": {
+      "diameter_mm": 5,
+      "expanded_diameter_mm": 5.25,
+      "head_diameter_mm": 8.8,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 1.5,
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        16,
+        20,
+        25
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "6": {
+      "diameter_mm": 6,
+      "expanded_diameter_mm": 6.3,
+      "head_diameter_mm": 10.5,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 1.8,
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        16,
+        20,
+        25,
+        30
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "8": {
+      "diameter_mm": 8,
+      "expanded_diameter_mm": 8.3,
+      "head_diameter_mm": 14.0,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 2.4,
+      "lengths_mm": [
+        10,
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "10": {
+      "diameter_mm": 10,
+      "expanded_diameter_mm": 10.35,
+      "head_diameter_mm": 15.45,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 3,
+      "lengths_mm": [
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "12": {
+      "diameter_mm": 12,
+      "expanded_diameter_mm": 12.35,
+      "head_diameter_mm": 18.35,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 3.6,
+      "lengths_mm": [
+        16,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "16": {
+      "diameter_mm": 16,
+      "expanded_diameter_mm": 16.4,
+      "head_diameter_mm": 24.85,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 4.8,
+      "lengths_mm": [
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    },
+    "20": {
+      "diameter_mm": 20,
+      "expanded_diameter_mm": 20.5,
+      "head_diameter_mm": 31.1,
+      "countersink_angle_deg": 75,
+      "point_length_mm": 6,
+      "lengths_mm": [
+        25,
+        30,
+        35,
+        40
+      ],
+      "source": "ISO 8747:1997 Figure 1 and Table 1, steel. Head diameter is the midpoint of its specified limits."
+    }
+  }
+}

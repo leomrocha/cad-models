@@ -1,0 +1,21 @@
+{
+  "standard": "ISO 7089:2000",
+  "sizes": {
+    "M6": {
+      "grade": "A",
+      "source": "ISO 7089:2000 Table 1, M6 nominal",
+      "diameter_mm": 6,
+      "bore_mm": 6.4,
+      "outside_diameter_mm": 12,
+      "thickness_mm": 1.6
+    },
+    "M10": {
+      "grade": "A",
+      "source": "ISO 7089:2000 Table 1, M10 nominal",
+      "diameter_mm": 10,
+      "bore_mm": 10.5,
+      "outside_diameter_mm": 20,
+      "thickness_mm": 2.0
+    }
+  }
+}

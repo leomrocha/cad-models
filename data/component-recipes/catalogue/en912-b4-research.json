@@ -1,0 +1,85 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "B4 80": {
+      "type": "B4",
+      "outside_diameter_mm": 80,
+      "bolt_hole_diameter_mm": 41,
+      "height_mm": 14,
+      "thickness_mm": 6,
+      "cad_flange_face_radius_mm": 44.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 100": {
+      "type": "B4",
+      "outside_diameter_mm": 100,
+      "bolt_hole_diameter_mm": 56,
+      "height_mm": 16.5,
+      "thickness_mm": 7,
+      "cad_flange_face_radius_mm": 55.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 120": {
+      "type": "B4",
+      "outside_diameter_mm": 120,
+      "bolt_hole_diameter_mm": 56,
+      "height_mm": 19,
+      "thickness_mm": 8,
+      "cad_flange_face_radius_mm": 66.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 140": {
+      "type": "B4",
+      "outside_diameter_mm": 140,
+      "bolt_hole_diameter_mm": 71,
+      "height_mm": 22.5,
+      "thickness_mm": 9,
+      "cad_flange_face_radius_mm": 77.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 140 / 21": {
+      "type": "B4",
+      "outside_diameter_mm": 140,
+      "bolt_hole_diameter_mm": 21,
+      "height_mm": 22.5,
+      "thickness_mm": 9,
+      "cad_flange_face_radius_mm": 77.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 160": {
+      "type": "B4",
+      "outside_diameter_mm": 160,
+      "bolt_hole_diameter_mm": 71,
+      "height_mm": 25,
+      "thickness_mm": 10,
+      "cad_flange_face_radius_mm": 88.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 160 / 21": {
+      "type": "B4",
+      "outside_diameter_mm": 160,
+      "bolt_hole_diameter_mm": 21,
+      "height_mm": 25,
+      "thickness_mm": 10,
+      "cad_flange_face_radius_mm": 88.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    },
+    "B4 180": {
+      "type": "B4",
+      "outside_diameter_mm": 180,
+      "bolt_hole_diameter_mm": 91,
+      "height_mm": 28,
+      "thickness_mm": 10,
+      "cad_flange_face_radius_mm": 99.0,
+      "source": "Egoin Table 5.4 gives envelope, bore and thickness. Lignum Figure 2 identifies two flange faces with equal radii and their center plane. A selected radius of 0.55 times the outside diameter is estimated from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "standard": "ISO 4032:2023",
+  "sizes": {
+    "M6": {
+      "grade": "A",
+      "source": "ISO 4032:2023 Table 1, M6, upper thickness",
+      "diameter_mm": 6,
+      "pitch_mm": 1,
+      "across_flats_mm": 10,
+      "thickness_mm": 5.2
+    },
+    "M10": {
+      "grade": "A",
+      "source": "ISO 4032:2023 Table 1, M10, upper thickness",
+      "diameter_mm": 10,
+      "pitch_mm": 1.5,
+      "across_flats_mm": 16,
+      "thickness_mm": 8.4
+    }
+  }
+}

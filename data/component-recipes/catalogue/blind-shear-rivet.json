@@ -1,0 +1,20 @@
+{
+  "standard": "CherryMAX CA-1011",
+  "sizes": {
+    "CR3214-4": {
+      "head": "flush shear",
+      "diameter_in": 0.126,
+      "head_diameter_in": 0.192,
+      "head_setback_in": 0.004,
+      "cad_bore_in": 0.070,
+      "hole_range_in": [0.129, 0.132],
+      "alloy": "5056 aluminium",
+      "stem_material": "8740 alloy steel",
+      "source": "Cherry Aerospace CR3214 Rev AB, Tables I and III. L is modeled at its drawing value. The sleeve bore is selected CAD geometry.",
+      "grip_sizes": {
+        "3": {"sleeve_length_in": 0.287, "grip_range_in": [0.126, 0.187]},
+        "4": {"sleeve_length_in": 0.349, "grip_range_in": [0.188, 0.250]}
+      }
+    }
+  }
+}

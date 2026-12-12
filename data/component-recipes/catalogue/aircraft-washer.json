@@ -1,0 +1,4 @@
+{"standard":"NAS1149","sizes":{
+  "NAS1149F0332P":{"diameter_mm":4.826,"bore_mm":5.1562,"outside_diameter_mm":11.1252,"thickness_mm":0.8128,"material":"Carbon steel","surface_finish":"Cadmium plated","source":"NAS1149F0332P / AN960-10L nominal 0.203 in ID × 0.438 in OD × 0.032 in thickness; Boeing technical guide and Spencer dimensional cross-reference"},
+  "NAS1149F0363P":{"diameter_mm":4.826,"bore_mm":5.1562,"outside_diameter_mm":11.1252,"thickness_mm":1.6002,"material":"Carbon steel","surface_finish":"Cadmium plated","source":"NAS1149F0363P / AN960-10 nominal 0.203 in ID × 0.438 in OD × 0.063 in thickness; Boeing technical guide and Spencer dimensional cross-reference"}
+}}

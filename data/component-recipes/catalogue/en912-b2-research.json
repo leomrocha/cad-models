@@ -1,0 +1,18 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "B2 67": {
+      "type": "B2",
+      "outside_diameter_mm": 66.7,
+      "bolt_hole_diameter_mm": 20.5,
+      "height_mm": 10.7,
+      "web_thickness_mm": 4.4,
+      "flange_thickness_mm": 4.4,
+      "cad_inside_bend_radius_mm": 2,
+      "cad_nail_hole_diameter_mm": 4,
+      "cad_nail_hole_spacing_mm": 41.5,
+      "source": "Egoin timber connections handbook Table 5.4 gives the outside diameter, bolt hole, height and thicknesses. Figure 5.3 depicts the curved flange and opposed holes. Bend radius, nail hole diameter and spacing are CAD estimates from the schematic.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=78"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"standard":"MS16555C","sizes":{
+  "MS16555-29":{"diameter_in":0.1252,"point_diameter_in":0.113,"point_angle_deg":10,"crown_radius_in":0.025,"length_in":0.75,"material":"Carbon or alloy steel","surface_finish":"Plain","source":"MS16555C Table I nominal 0.125 row and Table II carbon or alloy steel plain dash 29. Midpoint body and point and selected crown within table limits."},
+  "MS16555-28":{"diameter_in":0.1252,"point_diameter_in":0.113,"point_angle_deg":10,"crown_radius_in":0.025,"length_in":0.625,"material":"Carbon or alloy steel","surface_finish":"Plain","source":"MS16555C Table II dash 28. Same selected Table I cross-section as dash 29."}
+}}

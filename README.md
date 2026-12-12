@@ -38,6 +38,9 @@ JSON receipt with the resolved dimensions and free-space checks. Use the
 [example recipes](data/component-recipes/README.md) to generate a component
 from a fresh checkout. The [implementation plan](STANDARD-COMPONENTS-PLAN.md)
 records the other component families, dimensional sources and geometry checks.
+The [standard component models](data/packages/models/standard-components/)
+include an IFC and a companion with the generation command for each family.
+Existing catalogue records with a generated IFC list it alongside their original CAD download.
 
 ## Search from an agent or script
 
@@ -47,6 +50,7 @@ library and searches the database already included in the checkout.
 ```sh
 python scripts/search.py --data data 'LS-PS310K'
 python scripts/search.py --data data --filter tags caster --limit 10
+python scripts/search.py --data data --filter tags standard-component --limit 300
 ```
 
 For DuckDB, use an interpreter with the dependencies from `requirements.txt`

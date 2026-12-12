@@ -1,0 +1,33 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "C5 100": {
+      "type": "C5",
+      "side_length_mm": 100,
+      "height_mm": 16,
+      "thickness_mm": 1.35,
+      "opening_side_mm": 40,
+      "cad_outer_root_mm": 40.0,
+      "cad_inner_peak_mm": 30.0,
+      "cad_nail_diameter_mm": 4,
+      "cad_nail_offset_mm": 41.0,
+      "cad_tooth_base_fraction": 0.76,
+      "source": "DIN 1052 Figure G.7 and Table G.20 give the layout and dimensions. The outline proportions, tooth widths, sharp bends and corner nail-hole sizes and locations are selected CAD geometry.",
+      "source_url": "https://www.niedersachsen.de/download/65982/Nds._MBl._Nr._16_2006_-_Anlage_S._467-501.pdf#page=27"
+    },
+    "C5 130": {
+      "type": "C5",
+      "side_length_mm": 130,
+      "height_mm": 20,
+      "thickness_mm": 1.5,
+      "opening_side_mm": 52,
+      "cad_outer_root_mm": 52.0,
+      "cad_inner_peak_mm": 39.0,
+      "cad_nail_diameter_mm": 4,
+      "cad_nail_offset_mm": 53.3,
+      "cad_tooth_base_fraction": 0.76,
+      "source": "DIN 1052 Figure G.7 and Table G.20 give the layout and dimensions. The outline proportions, tooth widths, sharp bends and corner nail-hole sizes and locations are selected CAD geometry.",
+      "source_url": "https://www.niedersachsen.de/download/65982/Nds._MBl._Nr._16_2006_-_Anlage_S._467-501.pdf#page=27"
+    }
+  }
+}

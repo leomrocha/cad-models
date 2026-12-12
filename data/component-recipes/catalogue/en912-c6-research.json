@@ -1,0 +1,109 @@
+{
+  "standard": "EN 912:2011",
+  "sizes": {
+    "C6 38 / 10.5": {
+      "type": "C6",
+      "outside_diameter_mm": 38,
+      "height_mm": 12,
+      "thickness_mm": 0.9,
+      "bolt_hole_diameter_mm": 10.5,
+      "cad_outer_root_diameter_mm": 30.78,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 2,
+      "cad_nail_spacing_mm": 19.0,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 38 / 14.5": {
+      "type": "C6",
+      "outside_diameter_mm": 38,
+      "height_mm": 12,
+      "thickness_mm": 0.9,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_outer_root_diameter_mm": 30.78,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 2,
+      "cad_nail_spacing_mm": 19.0,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 50 / 12.5": {
+      "type": "C6",
+      "outside_diameter_mm": 50,
+      "height_mm": 15,
+      "thickness_mm": 0.9,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_outer_root_diameter_mm": 40.5,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 25.0,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 50 / 14.5": {
+      "type": "C6",
+      "outside_diameter_mm": 50,
+      "height_mm": 15,
+      "thickness_mm": 0.9,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_outer_root_diameter_mm": 40.5,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 25.0,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 63 / 12.5": {
+      "type": "C6",
+      "outside_diameter_mm": 63,
+      "height_mm": 18.5,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_outer_root_diameter_mm": 51.03,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 31.5,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 63 / 14.5": {
+      "type": "C6",
+      "outside_diameter_mm": 63,
+      "height_mm": 18.5,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_outer_root_diameter_mm": 51.03,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 31.5,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 75 / 12.5": {
+      "type": "C6",
+      "outside_diameter_mm": 75,
+      "height_mm": 20.5,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 12.5,
+      "cad_outer_root_diameter_mm": 60.75000000000001,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 37.5,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    },
+    "C6 75 / 14.5": {
+      "type": "C6",
+      "outside_diameter_mm": 75,
+      "height_mm": 20.5,
+      "thickness_mm": 1.2,
+      "bolt_hole_diameter_mm": 14.5,
+      "cad_outer_root_diameter_mm": 60.75000000000001,
+      "cad_tooth_base_fraction": 0.76,
+      "cad_nail_diameter_mm": 3.2,
+      "cad_nail_spacing_mm": 37.5,
+      "source": "Egoin Figure 5.8 and Table 5.10 give the shape, bolt-hole diameter endpoints, envelope and sheet thickness. The root diameter, tooth base widths, sharp bend geometry and optional nail-hole diameters are CAD selections.",
+      "source_url": "https://egoin.com/wp-content/uploads/2021/03/Guia-calculo_uniones_estructuras.pdf#page=83"
+    }
+  }
+}
