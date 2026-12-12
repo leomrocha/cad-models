@@ -39,6 +39,7 @@ INCH_BOLT_STANDARD = "ASME B18.2.1-2012"
 INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
+DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -3156,6 +3157,44 @@ def beveled_washer(dimensions, size, standard, *, transverse_width=None):
     ), result
 
 
+def direct_tension_indicator(dimensions, size, standard, designation, bump_count, bump_height):
+    row, result = sourced_row(dimensions, standard, size)
+    if designation not in dimensions["property_designations"]:
+        raise ValueError(f"{designation} is not available in this indicator recipe")
+    if not 4 <= bump_count <= 12:
+        raise ValueError("The CAD indicator supports four to twelve equally spaced protrusions")
+    bore, outside = (sum(row[field]) / 2 for field in ("bore_limits_mm", "outside_limits_mm"))
+    thickness = positive_mm(row["minimum_body_thickness_mm"], "Body thickness")
+    bump_height = positive_mm(bump_height, "Protrusion height")
+    if (bump_height < row["minimum_protrusion_height_mm"]
+            or thickness + bump_height > row["maximum_total_height_mm"]):
+        raise ValueError("The protrusion height is outside the tabulated limits")
+    near = row["minimum_protrusion_inner_diameter_mm"] / 2 + 0.15
+    envelope = row["maximum_protrusion_outer_diameter_mm"] / 2
+    if not bore / 2 < near < envelope < outside / 2:
+        raise ValueError("The protrusion envelope must fit on the annular bearing face")
+    half_width = min(0.7 * (envelope - near), 0.75 * near * math.tan(math.pi / bump_count))
+    # Keep the outer corners within the maximum protrusion radius.
+    far = math.sqrt(envelope ** 2 - half_width ** 2) - 0.15
+    span = positive_mm(far - near, "Radial protrusion width")
+    overlap = 0.25
+    bump = (f"box({span},{2 * half_width},{bump_height + overlap},z0={thickness - overlap})"
+            f" | move({(far + near) / 2},0,0)")
+    body = (f"cyl({outside / 2},{thickness},segs=96,z0=0)"
+            f" | cut(cyl({bore / 2},{thickness + 2},segs=96,z0=-1))")
+    bumps = "".join(f" | union({bump} | rot(0,0,{360 * index / bump_count}))"
+                    for index in range(bump_count))
+    result.update(property_designation=designation, bore_mm=bore, outside_diameter_mm=outside,
+                  thickness_mm=thickness, height_over_protrusions_mm=thickness + bump_height,
+                  protrusion_count=bump_count, protrusion_height_mm=bump_height,
+                  protrusion_radial_width_mm=span, protrusion_tangential_width_mm=2 * half_width,
+                  protrusion_inner_diameter_mm=2 * near,
+                  protrusion_outer_diameter_mm=2 * math.hypot(far, half_width),
+                  datum="Uncompressed bottom bearing face Z = 0 mm",
+                  representation="Uncompressed direct tension indicator with schematic rectangular protrusions")
+    return f'units("mm")\ncomponent = {body}{bumps}\n', result
+
+
 def spring_washer(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     bore = positive_number(row["bore_in"], "Selected bore diameter (in)") * MM_PER_INCH
@@ -5240,6 +5279,7 @@ def main():
                          HARDENED_WASHER_STANDARD, AIRCRAFT_WASHER_STANDARD, CLEVIS_WASHER_STANDARD),
         "countersunk-washer": (COUNTERSUNK_WASHER_DRAWING,),
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
+        "direct-tension-indicator": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5303,6 +5343,10 @@ def main():
         if name == "beveled-washer":
             component.add_argument("--transverse-width-mm", type=float,
                                    help="Extend the width across the slope for a rectangular washer")
+        if name == "direct-tension-indicator":
+            component.add_argument("--property-designation", choices=("H8", "H10"), default="H10")
+            component.add_argument("--protrusion-count", type=int, default=6)
+            component.add_argument("--protrusion-height-mm", type=float, default=1.2)
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5441,6 +5485,11 @@ def main():
             elif args.command == "beveled-washer":
                 script, result = beveled_washer(dimensions, args.size, standard,
                                                 transverse_width=args.transverse_width_mm)
+            elif args.command == "direct-tension-indicator":
+                script, result = direct_tension_indicator(
+                    dimensions, args.size, standard, args.property_designation,
+                    args.protrusion_count, args.protrusion_height_mm,
+                )
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

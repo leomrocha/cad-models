@@ -115,6 +115,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Bolte SD1 installed shear studs, ETA-11/0120](iso13918-2017-bolte-sd1-installed-studs.json) | `shear-stud` | `--size 22 --length-mm 125` or `--size 25 --length-mm 163.5 --head-diameter-mm 40` |
 | [ASTM F436/F436M-24 square and rectangular beveled washers](astm-f436-2024-beveled-washers.json) | `beveled-washer` | `--size "3/4 square beveled"` or `--size "M16 clipped square beveled" --transverse-width-mm 50` |
 | [ASTM F436/F436M-24 circular hardened washers](astm-f436-2024-circular-washers.json) | `plain-washer` | `--size M16 --washer-form clipped` or `--size "1/2" --washer-form extra-thick` |
+| [EN 14399-9:2018 direct tension indicators](en14399-9-2018-direct-tension-indicators.json) | `direct-tension-indicator` | `--size M20 --property-designation H10 --protrusion-count 6 --protrusion-height-mm 1.2` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

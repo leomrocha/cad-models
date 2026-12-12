@@ -1,0 +1,147 @@
+{
+  "standard": "EN 14399-9:2018",
+  "property_designations": [
+    "H8",
+    "H10"
+  ],
+  "drawing_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=11",
+  "modeling_notes": "Table 2 gives the pre-installation envelope. CAD uses midpoint bore and OD, minimum body thickness and parametrized simplified rectangular protrusions. H8 and H10 use the same Table 2 envelopes. The CAD describes geometry before compression.",
+  "sizes": {
+    "M12": {
+      "bore_limits_mm": [
+        12.75,
+        12.85
+      ],
+      "outside_limits_mm": [
+        26,
+        32.5
+      ],
+      "minimum_body_thickness_mm": 2.5,
+      "maximum_total_height_mm": 5.5,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 20,
+      "minimum_protrusion_inner_diameter_mm": 13.85,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M16": {
+      "bore_limits_mm": [
+        16.75,
+        16.85
+      ],
+      "outside_limits_mm": [
+        35,
+        36.8
+      ],
+      "minimum_body_thickness_mm": 3,
+      "maximum_total_height_mm": 6,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 25,
+      "minimum_protrusion_inner_diameter_mm": 17.85,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M20": {
+      "bore_limits_mm": [
+        20.95,
+        21.05
+      ],
+      "outside_limits_mm": [
+        41,
+        46
+      ],
+      "minimum_body_thickness_mm": 3.5,
+      "maximum_total_height_mm": 6.5,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 29,
+      "minimum_protrusion_inner_diameter_mm": 22.05,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M22": {
+      "bore_limits_mm": [
+        23.05,
+        23.15
+      ],
+      "outside_limits_mm": [
+        46.5,
+        50.6
+      ],
+      "minimum_body_thickness_mm": 4,
+      "maximum_total_height_mm": 7,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 33,
+      "minimum_protrusion_inner_diameter_mm": 24.15,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M24": {
+      "bore_limits_mm": [
+        25.15,
+        25.25
+      ],
+      "outside_limits_mm": [
+        50,
+        55.2
+      ],
+      "minimum_body_thickness_mm": 4,
+      "maximum_total_height_mm": 7,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 38,
+      "minimum_protrusion_inner_diameter_mm": 26.25,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M27": {
+      "bore_limits_mm": [
+        28.3,
+        28.4
+      ],
+      "outside_limits_mm": [
+        54,
+        62.1
+      ],
+      "minimum_body_thickness_mm": 4,
+      "maximum_total_height_mm": 7,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 43,
+      "minimum_protrusion_inner_diameter_mm": 29.4,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M30": {
+      "bore_limits_mm": [
+        31.45,
+        31.55
+      ],
+      "outside_limits_mm": [
+        59,
+        69
+      ],
+      "minimum_body_thickness_mm": 4,
+      "maximum_total_height_mm": 7,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 46.5,
+      "minimum_protrusion_inner_diameter_mm": 32.55,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    },
+    "M36": {
+      "bore_limits_mm": [
+        37.75,
+        37.85
+      ],
+      "outside_limits_mm": [
+        78,
+        83
+      ],
+      "minimum_body_thickness_mm": 4,
+      "maximum_total_height_mm": 7.5,
+      "minimum_protrusion_height_mm": 0.8,
+      "maximum_protrusion_outer_diameter_mm": 56,
+      "minimum_protrusion_inner_diameter_mm": 38.85,
+      "source": "EN 14399-9:2018 Figure 1 and Table 2, uncompressed direct tension indicators.",
+      "source_url": "https://preview.sist.si/sist-preview/59427/2aee5f91d4a54cce80bfcee47fa400b3/SIST-EN-14399-9-2018.pdf#page=12"
+    }
+  }
+}
