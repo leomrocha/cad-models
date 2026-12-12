@@ -126,6 +126,7 @@ An isolated catalogue build and sync passed for the existing snapshot. SQLite an
 | Flat-point set screw | ISO 4026:2003 | `flat-point-set-screw` | All 112 commercial size and length pairs, flat-point and drive-end chamfers, blind hex recess |
 | Truncated cone-point set screw | ISO 4027:2003 | `cone-point-set-screw` | All 112 commercial size and length pairs, 90° or 120° point and drive chamfers, blind hex recess |
 | Dog-point set screw | ISO 4028:2003 | `dog-point-set-screw` | All 106 commercial size and length pairs, short and long dog dimensions and optional projection within tolerance |
+| Cup-point set screw | ISO 4029:2003 | `cup-point-set-screw` | All 112 commercial size and length pairs, 120° concave cup, lip diameter and blind hex recess |
 | Form A threaded rod | DIN 976-1:2016-09 | `threaded-rod` | Overall length and nominal thread envelope diameter |
 | Large-series plain washer | ISO 7093-1:2000 | `plain-washer` | Thickness, outside diameter and bore |
 | Hexagon flange nut | ISO 4161:2012 | `hex-nut` | Total height, flange diameter and thickness, wrench flats and bore |
@@ -147,6 +148,8 @@ The full ISO 4026:2003 commercial grid is now available in the tracked recipe. F
 The ISO 4027:2003 recipe adds the truncated cone point as a generator option within the set screw family. Figure 1 specifies 120° for the shaded short sizes and 90° otherwise above the thread root. The simplified cone continues to the tabulated maximum truncation diameter. The 2026 edition adds M30 and defines new tolerances for the truncation. [ISO 4027:2003 Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/36430/0ce2e4a525564ef8b225669700643455/ISO-4027-2003.pdf#page=6) · [ISO 4027:2026](https://www.iso.org/standard/88195.html)
 
 The ISO 4028:2003 recipe measures overall length through the end of the dog point. The shaded short-length cells select the short projection and shallower socket. Users can select either projection limit or a value between them. The small dog-edge radii are unspecified and represented by sharp edges. The dog point is generated on demand within the same catalogue family. [ISO 4028:2003 Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/36432/747ac323337a46f7a02c6211e6675ce6/ISO-4028-2003.pdf#page=6)
+
+The ISO 4029:2003 cup uses the Figure 1 nominal 120° included angle and the Table 1 maximum rim diameter. The resulting recess is concave and opens at the overall length datum. The outer 45° chamfer continues through the smooth nominal thread envelope. The cup point is generated on demand within the same catalogue family. [ISO 4029:2003 Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/36433/032b959384a34a56ae44e6845922430d/ISO-4029-2003.pdf#page=6)
 
 ### Item 4.2 continuation. Slotted pan-head screw
 
