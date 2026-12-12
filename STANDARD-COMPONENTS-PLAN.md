@@ -410,6 +410,8 @@ The ISO 15973:2000 closed-end recipe covers 20 reported size and length pairs. T
 
 The ISO 15974:2000 countersunk closed-end recipe covers 17 combinations. Figure 1 locates the 120° cone and sleeve length at the top face. The size-specific grip intervals follow Table 1, including the minimum grip changes for 4 × 8 mm and 4.8 × 8.5 mm. This head option uses the closed-end family's existing catalogue representative. [ISO 15974:2000](https://www.iso.org/standard/29616.html) · [Figure 1](https://cdn.standards.iteh.ai/samples/29616/9bdc4d0dc8324b5c9a3f01a41854dfde/ISO-15974-2000.pdf#page=5)
 
+The ISO 15975:2002 recipe adds 10 closed-end combinations with commercially pure aluminium sleeves and aluminium alloy mandrels. The grip schedule includes the 4 × 11.5 mm size and 4.8 × 18 mm with a 9.5–13.5 mm grip. [ISO 15975:2002](https://www.iso.org/standard/29617.html) · [Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/29617/486136d308574a63b980132270aed8ee/ISO-15975-2002.pdf#page=6)
+
 Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent IFC readbacks verified closed annular meshes, the 0.224 in sleeve dimension, Ø0.126 in shank and the Ø0.250 in universal or Ø0.225 in flush head. The receipt records the grip band and mounting hole range. Sleeve opening is selected CAD geometry. Stem, lock collar and set geometry require their own source drawings. [Cherry Aerospace CA-1011, pages 9 and 10](https://www.cherryaerospace.com/docs/catalogs/CA-1011.pdf#page=9)
 
 ### Item 4.7 continuation. Airframe and close-tolerance hex bolts

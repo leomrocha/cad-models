@@ -23,6 +23,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 15980:2002](iso15980-2002.json) | `open-blind-rivet` | `--size 4 --length-mm 16` |
 | [ISO 15973:2000](iso15973-2000.json) | `closed-blind-rivet` | `--size 4 --length-mm 12.5` |
 | [ISO 15974:2000](iso15974-2000.json) | `closed-blind-rivet` | `--size 4 --length-mm 12.5` |
+| [ISO 15975:2002](iso15975-2002.json) | `closed-blind-rivet` | `--size 4.8 --length-mm 11` |
 | [MS20470H](ms20470h.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS20426L](ms20426l.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS16555C](ms16555c.json) | `precision-dowel` | `--size MS16555-29` |

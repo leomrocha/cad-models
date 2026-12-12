@@ -258,6 +258,7 @@ STEEL_OPEN_BLIND_RIVET_STANDARD = "ISO 15979:2002"
 STEEL_COUNTERSUNK_BLIND_RIVET_STANDARD = "ISO 15980:2002"
 CLOSED_BLIND_RIVET_STANDARD = "ISO 15973:2000"
 COUNTERSUNK_CLOSED_BLIND_RIVET_STANDARD = "ISO 15974:2000"
+ALUMINIUM_CLOSED_BLIND_RIVET_STANDARD = "ISO 15975:2002"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
@@ -9057,7 +9058,8 @@ def metric_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
                   mandrel_diameter_mm=2 * stem, mandrel_projection_mm=projection, cad_bore_mm=2 * bore,
                   blind_length_mm=blind_length, maximum_blind_length_mm=blind_length + 1,
                   grip_range_mm=row["grip_ranges_mm"][f"{length:g}"], hole_range_mm=row["hole_range_mm"],
-                  sleeve_material=dimensions.get("sleeve_material", "Aluminium alloy"), mandrel_material="Steel",
+                  sleeve_material=dimensions.get("sleeve_material", "Aluminium alloy"),
+                  mandrel_material=dimensions.get("mandrel_material", "Steel"),
                   datum=datum,
                   representation=f"Unset {end}-end blind rivet with {head_description} and separate break-pull mandrel")
     return script, result
@@ -11492,7 +11494,8 @@ def main():
         "blind-rivet": (BLIND_RIVET_SERIES,),
         "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD, COUNTERSUNK_BLIND_RIVET_STANDARD,
                              STEEL_OPEN_BLIND_RIVET_STANDARD, STEEL_COUNTERSUNK_BLIND_RIVET_STANDARD),
-        "closed-blind-rivet": (CLOSED_BLIND_RIVET_STANDARD, COUNTERSUNK_CLOSED_BLIND_RIVET_STANDARD),
+        "closed-blind-rivet": (CLOSED_BLIND_RIVET_STANDARD, COUNTERSUNK_CLOSED_BLIND_RIVET_STANDARD,
+                               ALUMINIUM_CLOSED_BLIND_RIVET_STANDARD),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
