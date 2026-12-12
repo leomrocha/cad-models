@@ -3153,15 +3153,16 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
         return oblong_timber_plate(row, result)
     if row["type"] == "C5":
         return square_timber_plate(row, result)
-    if row["type"] != "C1":
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C5")
+    plate_type = row["type"]
+    if plate_type not in ("C1", "C6"):
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C6")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
     stock = positive_mm(row["thickness_mm"], "Sheet thickness")
-    outer_teeth = row["outer_teeth"]
-    inner_teeth = row["inner_teeth"]
-    inner_height = row["inner_tooth_height_mm"]
+    outer_teeth = 24 if plate_type == "C6" else row["outer_teeth"]
+    inner_teeth = 0 if plate_type == "C6" else row["inner_teeth"]
+    inner_height = None if plate_type == "C6" else row["inner_tooth_height_mm"]
     root = positive_mm(row["cad_outer_root_diameter_mm"], "Selected outside root diameter") / 2
     base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
     if not (isinstance(outer_teeth, int) and outer_teeth >= 4 and outer_teeth % 2 == 0
@@ -3200,13 +3201,15 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
             raise ValueError("Nail holes must fit between the tooth rows")
         holes = "".join(f" | cut(cyl({nail_radius}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
                         for x in (-location, location))
-    result.update(type="C1", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+    result.update(type=plate_type, outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
                   height_mm=height, thickness_mm=stock, outer_teeth=outer_teeth, inner_teeth=inner_teeth,
                   outer_tooth_height_mm=outer_height, inner_tooth_height_mm=inner_height,
                   cad_outer_root_diameter_mm=2 * root, cad_tooth_base_fraction=base_fraction,
                   nail_holes=nail_holes, cad_nail_diameter_mm=nail_diameter, cad_nail_spacing_mm=nail_spacing,
                   datum="Bolt axis X = Y = 0 mm, sheet midplane Z = 0 mm, optional nail holes on X",
-                  representation="Type C1 stamped timber plate with alternating triangular teeth on both sides")
+                  representation=f"Type {plate_type} stamped timber plate with alternating triangular teeth on both sides")
+    if plate_type == "C6":
+        result["material"] = "Hot-dip galvanized cold-formed low-carbon steel"
     return f'units("mm")\ncomponent = {plate}{additions}{holes}\n', result
 
 
