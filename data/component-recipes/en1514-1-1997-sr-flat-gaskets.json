@@ -1,0 +1,749 @@
+{
+  "standard": "EN 1514-1:1997 Type SR",
+  "gasket_type": "SR",
+  "compatible_flange_facings": [
+    "E",
+    "F"
+  ],
+  "technical_drawing_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2",
+  "size_range_source_url": "https://upload.digoodcms.com/465/file_1576070574_Flange-gasket-full-size.pdf#page=10",
+  "current_standard_url": "https://www.dinmedia.de/de/norm/din-en-1514-1/382417441",
+  "sizes": {
+    "DN10 PN10": {
+      "dn": 10,
+      "pn": "10",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 34,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN10 PN16": {
+      "dn": 10,
+      "pn": "16",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 34,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN10 PN25": {
+      "dn": 10,
+      "pn": "25",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 34,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN10 PN40": {
+      "dn": 10,
+      "pn": "40",
+      "inside_diameter_mm": 18,
+      "outside_diameter_mm": 34,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN15 PN10": {
+      "dn": 15,
+      "pn": "10",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 39,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN15 PN16": {
+      "dn": 15,
+      "pn": "16",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 39,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN15 PN25": {
+      "dn": 15,
+      "pn": "25",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 39,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN15 PN40": {
+      "dn": 15,
+      "pn": "40",
+      "inside_diameter_mm": 22,
+      "outside_diameter_mm": 39,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN20 PN10": {
+      "dn": 20,
+      "pn": "10",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 50,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN20 PN16": {
+      "dn": 20,
+      "pn": "16",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 50,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN20 PN25": {
+      "dn": 20,
+      "pn": "25",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 50,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN20 PN40": {
+      "dn": 20,
+      "pn": "40",
+      "inside_diameter_mm": 27,
+      "outside_diameter_mm": 50,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN25 PN10": {
+      "dn": 25,
+      "pn": "10",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 57,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN25 PN16": {
+      "dn": 25,
+      "pn": "16",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 57,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN25 PN25": {
+      "dn": 25,
+      "pn": "25",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 57,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN25 PN40": {
+      "dn": 25,
+      "pn": "40",
+      "inside_diameter_mm": 34,
+      "outside_diameter_mm": 57,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN32 PN10": {
+      "dn": 32,
+      "pn": "10",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 65,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN32 PN16": {
+      "dn": 32,
+      "pn": "16",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 65,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN32 PN25": {
+      "dn": 32,
+      "pn": "25",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 65,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN32 PN40": {
+      "dn": 32,
+      "pn": "40",
+      "inside_diameter_mm": 43,
+      "outside_diameter_mm": 65,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN40 PN10": {
+      "dn": 40,
+      "pn": "10",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 75,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN40 PN16": {
+      "dn": 40,
+      "pn": "16",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 75,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN40 PN25": {
+      "dn": 40,
+      "pn": "25",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 75,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN40 PN40": {
+      "dn": 40,
+      "pn": "40",
+      "inside_diameter_mm": 49,
+      "outside_diameter_mm": 75,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN50 PN10": {
+      "dn": 50,
+      "pn": "10",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 87,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN50 PN16": {
+      "dn": 50,
+      "pn": "16",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 87,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN50 PN25": {
+      "dn": 50,
+      "pn": "25",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 87,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN50 PN40": {
+      "dn": 50,
+      "pn": "40",
+      "inside_diameter_mm": 61,
+      "outside_diameter_mm": 87,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN65 PN10": {
+      "dn": 65,
+      "pn": "10",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 109,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN65 PN16": {
+      "dn": 65,
+      "pn": "16",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 109,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN65 PN25": {
+      "dn": 65,
+      "pn": "25",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 109,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN65 PN40": {
+      "dn": 65,
+      "pn": "40",
+      "inside_diameter_mm": 77,
+      "outside_diameter_mm": 109,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN80 PN10": {
+      "dn": 80,
+      "pn": "10",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 120,
+      "source": "EN 1514-1:1997 Table 8 gives the DN 80 bore of 89 mm. KWO page 2 footnote 2 documents its 92 mm deviation.",
+      "source_url": "https://pgn-spb.ru/pdf/ploskie/BS%20EN%201514-1-1997.%20%D0%9F%D1%80%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%20%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9D%D0%B5%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5.pdf#page=17"
+    },
+    "DN80 PN16": {
+      "dn": 80,
+      "pn": "16",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 120,
+      "source": "EN 1514-1:1997 Table 8 gives the DN 80 bore of 89 mm. KWO page 2 footnote 2 documents its 92 mm deviation.",
+      "source_url": "https://pgn-spb.ru/pdf/ploskie/BS%20EN%201514-1-1997.%20%D0%9F%D1%80%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%20%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9D%D0%B5%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5.pdf#page=17"
+    },
+    "DN80 PN25": {
+      "dn": 80,
+      "pn": "25",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 120,
+      "source": "EN 1514-1:1997 Table 8 gives the DN 80 bore of 89 mm. KWO page 2 footnote 2 documents its 92 mm deviation.",
+      "source_url": "https://pgn-spb.ru/pdf/ploskie/BS%20EN%201514-1-1997.%20%D0%9F%D1%80%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%20%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9D%D0%B5%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5.pdf#page=17"
+    },
+    "DN80 PN40": {
+      "dn": 80,
+      "pn": "40",
+      "inside_diameter_mm": 89,
+      "outside_diameter_mm": 120,
+      "source": "EN 1514-1:1997 Table 8 gives the DN 80 bore of 89 mm. KWO page 2 footnote 2 documents its 92 mm deviation.",
+      "source_url": "https://pgn-spb.ru/pdf/ploskie/BS%20EN%201514-1-1997.%20%D0%9F%D1%80%D0%BE%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8%20%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9D%D0%B5%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5.pdf#page=17"
+    },
+    "DN100 PN10": {
+      "dn": 100,
+      "pn": "10",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 149,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN100 PN16": {
+      "dn": 100,
+      "pn": "16",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 149,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN100 PN25": {
+      "dn": 100,
+      "pn": "25",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 149,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN100 PN40": {
+      "dn": 100,
+      "pn": "40",
+      "inside_diameter_mm": 115,
+      "outside_diameter_mm": 149,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN125 PN10": {
+      "dn": 125,
+      "pn": "10",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 175,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN125 PN16": {
+      "dn": 125,
+      "pn": "16",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 175,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN125 PN25": {
+      "dn": 125,
+      "pn": "25",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 175,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN125 PN40": {
+      "dn": 125,
+      "pn": "40",
+      "inside_diameter_mm": 141,
+      "outside_diameter_mm": 175,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN150 PN10": {
+      "dn": 150,
+      "pn": "10",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 203,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN150 PN16": {
+      "dn": 150,
+      "pn": "16",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 203,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN150 PN25": {
+      "dn": 150,
+      "pn": "25",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 203,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN150 PN40": {
+      "dn": 150,
+      "pn": "40",
+      "inside_diameter_mm": 169,
+      "outside_diameter_mm": 203,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN200 PN10": {
+      "dn": 200,
+      "pn": "10",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 259,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN200 PN16": {
+      "dn": 200,
+      "pn": "16",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 259,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN200 PN25": {
+      "dn": 200,
+      "pn": "25",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 259,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN200 PN40": {
+      "dn": 200,
+      "pn": "40",
+      "inside_diameter_mm": 220,
+      "outside_diameter_mm": 259,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN250 PN10": {
+      "dn": 250,
+      "pn": "10",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 312,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN250 PN16": {
+      "dn": 250,
+      "pn": "16",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 312,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN250 PN25": {
+      "dn": 250,
+      "pn": "25",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 312,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN250 PN40": {
+      "dn": 250,
+      "pn": "40",
+      "inside_diameter_mm": 273,
+      "outside_diameter_mm": 312,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN300 PN10": {
+      "dn": 300,
+      "pn": "10",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 363,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN300 PN16": {
+      "dn": 300,
+      "pn": "16",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 363,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN300 PN25": {
+      "dn": 300,
+      "pn": "25",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 363,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN300 PN40": {
+      "dn": 300,
+      "pn": "40",
+      "inside_diameter_mm": 324,
+      "outside_diameter_mm": 363,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN350 PN10": {
+      "dn": 350,
+      "pn": "10",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 421,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN350 PN16": {
+      "dn": 350,
+      "pn": "16",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 421,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN350 PN25": {
+      "dn": 350,
+      "pn": "25",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 421,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN350 PN40": {
+      "dn": 350,
+      "pn": "40",
+      "inside_diameter_mm": 356,
+      "outside_diameter_mm": 421,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN400 PN10": {
+      "dn": 400,
+      "pn": "10",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN400 PN16": {
+      "dn": 400,
+      "pn": "16",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN400 PN25": {
+      "dn": 400,
+      "pn": "25",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN400 PN40": {
+      "dn": 400,
+      "pn": "40",
+      "inside_diameter_mm": 407,
+      "outside_diameter_mm": 473,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN450 PN10": {
+      "dn": 450,
+      "pn": "10",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 523,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN450 PN16": {
+      "dn": 450,
+      "pn": "16",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 523,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN450 PN25": {
+      "dn": 450,
+      "pn": "25",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 523,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN450 PN40": {
+      "dn": 450,
+      "pn": "40",
+      "inside_diameter_mm": 458,
+      "outside_diameter_mm": 523,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN500 PN10": {
+      "dn": 500,
+      "pn": "10",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 575,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN500 PN16": {
+      "dn": 500,
+      "pn": "16",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 575,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN500 PN25": {
+      "dn": 500,
+      "pn": "25",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 575,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN500 PN40": {
+      "dn": 500,
+      "pn": "40",
+      "inside_diameter_mm": 508,
+      "outside_diameter_mm": 575,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN600 PN10": {
+      "dn": 600,
+      "pn": "10",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 675,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN600 PN16": {
+      "dn": 600,
+      "pn": "16",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 675,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN600 PN25": {
+      "dn": 600,
+      "pn": "25",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 675,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN600 PN40": {
+      "dn": 600,
+      "pn": "40",
+      "inside_diameter_mm": 610,
+      "outside_diameter_mm": 675,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN700 PN10": {
+      "dn": 700,
+      "pn": "10",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 777,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN700 PN16": {
+      "dn": 700,
+      "pn": "16",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 777,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN700 PN25": {
+      "dn": 700,
+      "pn": "25",
+      "inside_diameter_mm": 712,
+      "outside_diameter_mm": 777,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN800 PN10": {
+      "dn": 800,
+      "pn": "10",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 882,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN800 PN16": {
+      "dn": 800,
+      "pn": "16",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 882,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN800 PN25": {
+      "dn": 800,
+      "pn": "25",
+      "inside_diameter_mm": 813,
+      "outside_diameter_mm": 882,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN900 PN10": {
+      "dn": 900,
+      "pn": "10",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 987,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN900 PN16": {
+      "dn": 900,
+      "pn": "16",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 987,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN900 PN25": {
+      "dn": 900,
+      "pn": "25",
+      "inside_diameter_mm": 915,
+      "outside_diameter_mm": 987,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN1000 PN10": {
+      "dn": 1000,
+      "pn": "10",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1092,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN1000 PN16": {
+      "dn": 1000,
+      "pn": "16",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1092,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    },
+    "DN1000 PN25": {
+      "dn": 1000,
+      "pn": "25",
+      "inside_diameter_mm": 1016,
+      "outside_diameter_mm": 1092,
+      "source": "KWO Rev. 002, page 2, SR diameter columns and EN 1514-1:1997 Table 1 scope.",
+      "source_url": "https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2"
+    }
+  }
+}

@@ -1541,6 +1541,10 @@ Generate 159 DN/PN combinations from the Garlock Form FF schedule for PN 10, 16,
 
 Use the Garlock Form TG inside and outside diameters, cross-checked against the KWO schedule, for all 92 DN/PN combinations in the 1997 edition. PN 10, 16 and 25 reach DN 1000 and PN 40 reaches DN 600. Record the C/D flange facings and generate the annulus at a caller-selected positive free thickness. Sculta IFC readback passed 185 checks including both range endpoints and the DN100 PN16 × 2 mm representative. [Garlock Form TG table](https://www.garlockeurope.com/wp-content/uploads/Garlock_Catalog_Gasketing_Gasket-Dimensions_20078_EN-EU_LR.pdf#page=23), [KWO dimensional cross-check](https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2), [EN 1514-1:1997 Table 1](https://upload.digoodcms.com/465/file_1576070574_Flange-gasket-full-size.pdf#page=10)
 
+### Item 4.5 continuation. EN 1514-1:1997 spigot-and-recess flat gaskets
+
+Use the 24 SR diameter pairs and the Table 1 limits to cover 92 DN/PN designations. Apply the 89 mm DN 80 inside diameter from the historical standard and KWO footnote 2. Record the E/F flange facings and generate the annulus at the selected positive free thickness. Sculta IFC readback passed 185 checks including the DN100 PN16 × 2 mm representative. [KWO Form SR table](https://www.kwo-ptfe.de/downloads/masstabellen/20240205_tbs_dimension_tables_flat_gaskets_din_en_1514_rev.002.pdf#page=2), [EN 1514-1:1997 Table 1](https://upload.digoodcms.com/465/file_1576070574_Flange-gasket-full-size.pdf#page=10)
+
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
