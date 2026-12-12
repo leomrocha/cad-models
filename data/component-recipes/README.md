@@ -82,6 +82,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 1092-1:2018 Type 01 steel plate flanges](en1092-1-2018-type01-plate-flanges.json) | `plate-flange` | `--size 'DN100 PN16' --facing B1` or `--size 'DN1200 PN10' --bore-mm 1224` |
 | [EN 1092-1:2018 Type 05 steel blind flanges](en1092-1-2018-type05-blind-flanges.json) | `blind-flange` | `--size 'DN100 PN16' --facing B1` or `--size 'DN200 PN400'` |
 | [EN 1514-1 KLINGER IBC flat gaskets](en1514-1-klinger-ibc-flat-gaskets.json) | `flat-gasket` | `--size 'DN100 PN16' --thickness-mm 2 --material C-4430` |
+| [EN 1514-1 full-face flat gaskets](en1514-1-ff-flat-gaskets.json) | `flat-gasket` | `--size 'DN100 PN16' --thickness-mm 2` or `--size 'DN80 PN6' --thickness-mm 1.5` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

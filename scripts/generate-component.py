@@ -48,6 +48,7 @@ V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
+FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2126,6 +2127,26 @@ def v_ribbed_belt(dimensions, size, length, ribs, mounted_diameter=None):
     return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', None, result
 
 
+def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
+    def contour(radius, segments, cx=0, cy=0):
+        return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle))
+                for angle in (math.tau * i / segments for i in range(segments))]
+
+    first_hole = math.pi / hole_count
+    centres = [(bolt_circle * math.cos(angle), bolt_circle * math.sin(angle))
+               for angle in (first_hole + math.tau * i / hole_count for i in range(hole_count))]
+    holes = [contour(bore / 2, 128)] if bore else []
+    extrusion_holes = 32 - len(holes)
+    holes.extend(contour(hole, 48, x, y) for x, y in centres[:extrusion_holes])
+    shape = f"extrude2d({contour(outside, 128)}, 0, {thickness}, holes={holes})"
+    if extra_centres := centres[extrusion_holes:]:
+        # Sculta limits an extruded outline to 32 holes, including the bore.
+        tools = [f"cyl({hole}, {thickness + 2}, segs=48, z0=-1) | move({x},{y},0)" for x, y in extra_centres]
+        cutter = tools[0] + "".join(f" | union({tool})" for tool in tools[1:])
+        shape += f" | cut({cutter})"
+    return shape, first_hole
+
+
 def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, standard=PLATE_FLANGE_STANDARD):
     row, result = sourced_row(dimensions, standard, size)
     blind = standard == BLIND_FLANGE_STANDARD
@@ -2165,22 +2186,7 @@ def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, st
     if face is not None and not bore / 2 < face < bolt_circle - hole:
         raise ValueError("The raised face must clear the bore and the bolt holes")
 
-    def contour(radius, segments, cx=0, cy=0):
-        return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle))
-                for angle in (math.tau * i / segments for i in range(segments))]
-
-    first_hole = math.pi / hole_count
-    centres = [(bolt_circle * math.cos(angle), bolt_circle * math.sin(angle))
-               for angle in (first_hole + math.tau * i / hole_count for i in range(hole_count))]
-    holes = [contour(bore / 2, 128)] if bore else []
-    extrusion_holes = 32 - len(holes)
-    holes.extend(contour(hole, 48, x, y) for x, y in centres[:extrusion_holes])
-    shape = f"extrude2d({contour(outside, 128)}, 0, {thickness}, holes={holes})"
-    if extra_centres := centres[extrusion_holes:]:
-        # Sculta limits an extruded outline to 32 holes, including the bore.
-        tools = [f"cyl({hole}, {thickness + 2}, segs=48, z0=-1) | move({x},{y},0)" for x, y in extra_centres]
-        cutter = tools[0] + "".join(f" | union({tool})" for tool in tools[1:])
-        shape += f" | cut({cutter})"
+    shape, first_hole = circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness)
     chamfer = 0
     if face is not None:
         chamfer = min(height / 2, (bolt_circle - hole - face) / 2)
@@ -2209,14 +2215,15 @@ def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, st
 
 
 def flat_gasket(dimensions, size, thickness, material=None):
-    row, result = sourced_row(dimensions, FLAT_GASKET_SERIES, size)
+    standard = dimensions["standard"]
+    row, result = sourced_row(dimensions, standard, size)
     thickness = positive_mm(thickness, "Gasket thickness")
     inside = positive_mm(row["inside_diameter_mm"], "Inside diameter")
     outside = positive_mm(row["outside_diameter_mm"], "Outside diameter")
     if inside >= outside:
         raise ValueError("The gasket outside diameter must exceed its inside diameter")
     if material is not None:
-        if material not in dimensions["materials"]:
+        if material not in dimensions.get("materials", {}):
             raise ValueError(f"Unknown gasket material code: {material}")
         sheet = dimensions["materials"][material]
         result.update(
@@ -2224,14 +2231,31 @@ def flat_gasket(dimensions, size, thickness, material=None):
             standard_sheet_thickness=thickness in sheet["standard_sheet_thicknesses_mm"],
         )
     inner, outer = inside / 2, outside / 2
-    profile = [(inner, 0), (outer, 0), (outer, thickness), (inner, thickness), (inner, 0)]
     result.update(
-        gasket_type="IBC", dn=row["dn"], pn=row["pn"], cast_iron_flange_only=row["cast_iron_flange_only"],
-        inside_diameter_mm=inside, outside_diameter_mm=outside, thickness_mm=thickness,
-        datum="Gasket axis along Z, lower face at Z = 0 mm",
-        representation="Flat inside-bolt-circle gasket at the selected free thickness",
+        dn=row["dn"], pn=row["pn"], inside_diameter_mm=inside, outside_diameter_mm=outside,
+        thickness_mm=thickness, datum="Gasket axis along Z, lower face at Z = 0 mm",
     )
-    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
+    if standard == FULL_FACE_GASKET_SERIES:
+        bolt_circle = positive_mm(row["bolt_circle_mm"], "Bolt circle diameter") / 2
+        hole = positive_mm(row["bolt_hole_mm"], "Bolt hole diameter") / 2
+        hole_count = row["bolt_holes"]
+        if not inner < bolt_circle - hole < bolt_circle + hole < outer:
+            raise ValueError("The bore and bolt holes must fit within the gasket ring")
+        shape, first_hole = circular_bolted_plate(inside, outer, bolt_circle, hole, hole_count, thickness)
+        result.update(
+            gasket_type="FF", dimensions_pn=row["dimensions_pn"],
+            bolt_circle_mm=2 * bolt_circle, bolt_hole_mm=2 * hole, bolt_holes=hole_count,
+            first_hole_angle_deg=math.degrees(first_hole),
+            representation="Flat full-face gasket with cylindrical bolt holes at the selected free thickness",
+        )
+    else:
+        profile = [(inner, 0), (outer, 0), (outer, thickness), (inner, thickness), (inner, 0)]
+        shape = f"revolve({profile}, segs=128)"
+        result.update(
+            gasket_type="IBC", cast_iron_flange_only=row["cast_iron_flange_only"],
+            representation="Flat inside-bolt-circle gasket at the selected free thickness",
+        )
+    return f'units("mm")\ncomponent = {shape}\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6264,7 +6288,7 @@ def main():
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
-        "flat-gasket": (FLAT_GASKET_SERIES,),
+        "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
