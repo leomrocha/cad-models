@@ -1382,3 +1382,13 @@ The `aluminium-open-section` command now generates all seven Aliplast 2021 tee d
 ### Item 5 continuation. Aliplast tee catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9992 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add round extruded aluminium bars
+
+Use the Aliplast 2021 round bar die schedule for nominal diameters and theoretical mass comparison. Add the `aluminium-bar` generator with a caller-selected cut length. Use one M1.90135 diameter 18 mm representative. EN 755-3:2008 is the dimensional tolerance reference for extruded round bars. [Aliplast round bar drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12), [DIN EN 755-3:2008-06](https://www.dinmedia.de/en/standard/din-en-755-3/102909507)
+
+The `aluminium-bar` command now generates all nine round bar dies, from diameter 9.6 to 70 mm. The draft representative is M1.90135 diameter 18 × 160 mm. Independent IFC readback at 100 and 6500 mm verified the diameter, cut length, both end areas and closed solid topology. Every nominal perimeter and calculated aluminium mass agreed within 0.6% with the rounded Aliplast values. [Aliplast round bar drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12)
+
+### Item 5 continuation. Aliplast round bar catalogue verification
+
+The staged catalogue contains 175 proposals. All 175 representative IFC hashes matched. The combined geometry audit covers 175 representatives and 10010 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 175 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

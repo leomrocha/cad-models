@@ -1,0 +1,50 @@
+{
+  "standard": "Aliplast standard profiles 2021",
+  "sizes": {
+    "M1.90271": {
+      "diameter_mm": 9.6,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 1. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90074": {
+      "diameter_mm": 10.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 2. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90329": {
+      "diameter_mm": 14.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 3. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90330": {
+      "diameter_mm": 16.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 4. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90135": {
+      "diameter_mm": 18.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 5. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90305": {
+      "diameter_mm": 25.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 6. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90339": {
+      "diameter_mm": 26.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 7. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90221": {
+      "diameter_mm": 28.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 8. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90000": {
+      "diameter_mm": 70.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.10, row 9. Nominal round bar die diameter.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    }
+  }
+}

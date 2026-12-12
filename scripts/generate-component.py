@@ -182,7 +182,7 @@ PIN_COMMANDS = ("parallel-dowel-pin", "unhardened-parallel-pin", "tapped-dowel-p
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
 LENGTH_COMMANDS = HEADED_COMMANDS + HEADLESS_COMMANDS + PIN_COMMANDS + ROLLER_COMMANDS + (
     "parallel-key", "guide-rail", "steel-bar", "steel-tube", "steel-open-section",
-    "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail", "staple",
+    "aluminium-bar", "aluminium-tube", "aluminium-open-section", "aluminium-t-slot", "timber-section", "nail", "staple",
     "wood-screw", "shear-stud",
 )
 
@@ -2086,6 +2086,15 @@ def rounded_rectangle(width, height, radius):
 def ellipse_outline(width, depth):
     angles = (2 * math.pi * step / 128 for step in range(128))
     return [(width / 2 * math.cos(angle), depth / 2 * math.sin(angle)) for angle in angles]
+
+
+def aluminium_bar(dimensions, size, length, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    diameter = positive_mm(row["diameter_mm"], "Bar diameter")
+    result.update(diameter_mm=diameter, length_mm=length, nominal_area_mm2=math.pi * diameter ** 2 / 4,
+                  datum="Section centered in X and Y, cut end at Z = 0 mm",
+                  representation="Round extruded aluminium bar with square cut ends")
+    return f'units("mm")\ncomponent = cyl({diameter / 2}, {length}, segs=96, z0=0)\n', result
 
 
 def stock_tube(dimensions, size, length, standard):
@@ -4893,6 +4902,7 @@ def main():
         "guide-rail": (GUIDE_RAIL_SERIES,),
         "guide-block": (GUIDE_BLOCK_SERIES,),
         "steel-bar": BAR_STANDARDS,
+        "aluminium-bar": (ALIPLAST_SERIES,),
         "steel-tube": (STEEL_TUBE_STANDARD, COLD_FORMED_TUBE_STANDARD),
         "steel-open-section": OPEN_STEEL_STANDARDS,
         "aluminium-tube": (ALIPLAST_SERIES,),
@@ -5170,6 +5180,8 @@ def main():
                     build = parallel_key
                 elif args.command == "guide-rail":
                     build = guide_rail
+                elif args.command == "aluminium-bar":
+                    build = aluminium_bar
                 elif args.command in ("steel-tube", "aluminium-tube"):
                     build = stock_tube
                 elif args.command == "steel-open-section":
