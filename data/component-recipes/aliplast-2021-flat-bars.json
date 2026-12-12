@@ -1,0 +1,390 @@
+{
+  "standard": "Aliplast standard profiles 2021",
+  "sizes": {
+    "M1.90044": {
+      "width_mm": 15.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 1. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90275": {
+      "width_mm": 17.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 2. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90117": {
+      "width_mm": 18.0,
+      "thickness_mm": 7.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 3. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90115": {
+      "width_mm": 20.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 4. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90045": {
+      "width_mm": 20.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 5. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90261": {
+      "width_mm": 25.0,
+      "thickness_mm": 2.0,
+      "corner_radius_mm": 0.25,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 6. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90077": {
+      "width_mm": 25.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 7. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90104": {
+      "width_mm": 25.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 8. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90118": {
+      "width_mm": 25.0,
+      "thickness_mm": 7.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 9. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90136": {
+      "width_mm": 25.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 10. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90187": {
+      "width_mm": 30.0,
+      "thickness_mm": 2.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 11. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90285": {
+      "width_mm": 30.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 12. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90358": {
+      "width_mm": 30.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 13. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90188": {
+      "width_mm": 30.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 14. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90096": {
+      "width_mm": 30.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 15. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90119": {
+      "width_mm": 30.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 16. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90270": {
+      "width_mm": 35.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 17. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90189": {
+      "width_mm": 40.0,
+      "thickness_mm": 2.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 18. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90154": {
+      "width_mm": 40.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 1.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 19. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90341": {
+      "width_mm": 40.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 20. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90318": {
+      "width_mm": 40.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 21. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90245": {
+      "width_mm": 40.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 22. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90317": {
+      "width_mm": 40.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 23. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90156": {
+      "width_mm": 40.0,
+      "thickness_mm": 20.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 24. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90190": {
+      "width_mm": 50.0,
+      "thickness_mm": 2.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 25. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90308": {
+      "width_mm": 50.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 26. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90323": {
+      "width_mm": 50.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 27. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90324": {
+      "width_mm": 50.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 28. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90191": {
+      "width_mm": 50.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 29. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90216": {
+      "width_mm": 55.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 30. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90368": {
+      "width_mm": 57.0,
+      "thickness_mm": 6.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 31. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90192": {
+      "width_mm": 60.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 32. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90210": {
+      "width_mm": 60.0,
+      "thickness_mm": 7.0,
+      "corner_radius_mm": 1.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 33. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90008": {
+      "width_mm": 60.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 34. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90152": {
+      "width_mm": 60.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 35. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90213": {
+      "width_mm": 60.0,
+      "thickness_mm": 20.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 36. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90340": {
+      "width_mm": 70.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 37. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90266": {
+      "width_mm": 70.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 38. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90372": {
+      "width_mm": 72.5,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 39. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90306": {
+      "width_mm": 80.0,
+      "thickness_mm": 5.0,
+      "corner_radius_mm": 0.2,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 40. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90193": {
+      "width_mm": 80.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 41. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90017": {
+      "width_mm": 80.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 42. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90311": {
+      "width_mm": 80.0,
+      "thickness_mm": 15.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 43. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90254": {
+      "width_mm": 90.0,
+      "thickness_mm": 15.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 44. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90314": {
+      "width_mm": 100.0,
+      "thickness_mm": 2.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 45. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90309": {
+      "width_mm": 100.0,
+      "thickness_mm": 3.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 46. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90018": {
+      "width_mm": 100.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 47. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90260": {
+      "width_mm": 100.0,
+      "thickness_mm": 15.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 48. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90302": {
+      "width_mm": 120.0,
+      "thickness_mm": 4.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 49. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90153": {
+      "width_mm": 120.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 50. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90322": {
+      "width_mm": 120.0,
+      "thickness_mm": 12.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 51. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90292": {
+      "width_mm": 150.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 52. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90203": {
+      "width_mm": 160.0,
+      "thickness_mm": 8.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 53. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90200": {
+      "width_mm": 180.0,
+      "thickness_mm": 10.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 54. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    },
+    "M1.90336": {
+      "width_mm": 195.0,
+      "thickness_mm": 2.5,
+      "corner_radius_mm": 1.0,
+      "source": "Aliplast standard profile catalogue 2021 section 1.8, row 55. Nominal rectangular bar die section.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11"
+    }
+  }
+}

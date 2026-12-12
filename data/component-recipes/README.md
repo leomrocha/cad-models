@@ -74,6 +74,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Aliplast 2021 aluminium tees](aliplast-2021-tees.json) | `aluminium-open-section` | `--size M1.90126 --length-mm 160` |
 | [Aliplast 2021 round aluminium bars](aliplast-2021-round-bars.json) | `aluminium-bar` | `--size M1.90135 --length-mm 160` |
 | [Aliplast 2021 square aluminium bars](aliplast-2021-square-bars.json) | `aluminium-bar` | `--size M1.90043 --length-mm 160` |
+| [Aliplast 2021 flat aluminium bars](aliplast-2021-flat-bars.json) | `aluminium-bar` | `--size M1.90152 --length-mm 160` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

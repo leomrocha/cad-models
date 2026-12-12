@@ -1402,3 +1402,13 @@ The `aluminium-bar` command now generates all four square bar dies from the 2021
 ### Item 5 continuation. Aliplast square bar catalogue verification
 
 The staged catalogue contains 176 proposals. All 176 representative IFC hashes matched. The combined geometry audit covers 176 representatives and 10018 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 176 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add flat extruded aluminium bars
+
+Use Aliplast's published rectangular-bar die schedule for width, thickness and corner radius. Provide one M1.90152 60 × 10 mm representative. EN 755-5:2008 is the dimensional tolerance reference. Verify the catalogue cross-section and theoretical mass directly from the nominal geometry. [Aliplast rectangular bar schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11), [DIN EN 755-5:2008-06](https://www.dinmedia.de/en/standard/din-en-755-5/102909580)
+
+The `aluminium-bar` command now generates all 55 rectangular bar dies in the 2021 schedule. The draft representative is M1.90152, 60 × 10 × 160 mm. Independent IFC readback at 100 and 6500 mm verified both sides, the corner radius, cut length, both end areas and closed topology. The 40 × 20 mm M1.90156 nominal geometry gives 2.159 kg/m at 2700 kg/m³, against a published 2.116 kg/m. The other 54 masses and all 55 perimeters agree within 0.6% with the rounded catalogue values. [Aliplast rectangular bar schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=11)
+
+### Item 5 continuation. Aliplast flat bar catalogue verification
+
+The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10128 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
