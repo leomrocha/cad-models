@@ -2,7 +2,7 @@
 
 ## Catalogue and generator scope
 
-Index one generated example per distinct component type. Choose representative sizes from the reviewed data. A distinct type has a different characteristic form or interface, such as an external hex head, countersunk head, internal drive, flanged bushing, tapered roller bearing or I-section. Use one example per distinct head or other defining variant when it helps users identify and select the type. Reuse an existing entry when it represents the same type and meets the evidence and delivery requirements.
+Index one representative per component family. Choose a representative designation from the reviewed data. Generate size, length, head, drive, material and installation-state options through the family recipe. Add a representative when a component has its own function or mating interface, such as a tapered roller bearing, a flanged bushing or an I-section. Reuse an existing entry when it represents the family and meets the evidence and delivery requirements.
 
 The generator covers the supported size series. Diameter, length, pitch and other size options are inputs. Changing a length or diameter within the same type leaves the catalogue entry count unchanged. A catalogue companion links to the generator and shows the exact command for its representative component.
 
@@ -454,6 +454,10 @@ Generate the bolt component defined in EN 14399-7:2018 Figure 1 and Table 2. The
 ### Item 4.6 continuation. HV hexagon fit bolts
 
 Generate the bolt component defined in EN 14399-8:2018 Figure 1 and Table 2. The eight nominal thread sizes cover 136 listed diameter and under-head length combinations, all independently verified through IFC readback. The fit diameter comes from the midpoint of the tabulated b11 limits. It differs from the M-series nominal thread diameter. The single M16 × 80 class 10.9 draft uses a Ø16.795 mm fit diameter, 26.58 mm across flats and a Ø24.9 mm bearing face. CAD includes the head bevel, under-head fillet, fitted section and pitch-diameter thread envelope. [EN 14399-8:2018](https://store.uni.com/en/en-14399-8-2018), [Figure 1](https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=9), [Table 2 first page](https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=10), [Table 2 continuation](https://cdn.standards.iteh.ai/samples/36676/df18bbc1fc144d7ab990c2262b4a8726/SIST-EN-14399-8-2018.pdf#page=11)
+
+### Item 4.6 continuation. HRC cup-head tension control bolts
+
+Generate the manufacturer TCB standard cup-head series to EN 14399-10:2018, with 259 diameter and nominal under-head length combinations across M12, M16, M20, M22, M24, M27, M30 and M36. Each combination generates pre-installation geometry with the bihexagonal spline and installed geometry ending at the modeled shear plane. IFC readback passed for all 518 selections. Keep one M16 × 80 class 10.9 pre-installation draft with a Ø27 mm cup head and 15.5 mm spline extension. The selected crown flat, break-neck and smooth pitch-diameter thread support assembly CAD. Calibrated preload requires physical qualification. [EN 14399-10:2018](https://webstore.ansi.org/preview-pages/DS/preview_M301034CURES.pdf#page=9), [TCB technical drawing](https://www.tcbolts.com/images/downloads/technical/Dimensions-of-Standard-TCBs-to-EN-14399-10.pdf), [TCB length and thread tolerance schedule](https://www.tcbolts.com/images/downloads/technical/Bolt-lengths-and-thread-tolerances-for-standard-TCBs-to-EN-1439910-2018.pdf)
 
 ### Item 4.6 continuation. Direct tension indicators
 

@@ -134,6 +134,7 @@ HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
 HV_FIT_BOLT_STANDARD = "EN 14399-8:2018"
+HRC_BOLT_STANDARD = "EN 14399-10:2018"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
@@ -2982,6 +2983,88 @@ def hv_fit_bolt(dimensions, size, length):
     ), result
 
 
+def hrc_cup_head_bolt(dimensions, size, length, state):
+    row, result = sourced_row(dimensions, HRC_BOLT_STANDARD, size)
+    if length not in row["lengths_mm"]:
+        raise ValueError(f"{length:g} mm is outside the TCB length schedule for {size}")
+    if state not in ("pre-installation", "installed"):
+        raise ValueError("The spline state must be pre-installation or installed")
+    diameter = positive_mm(row["diameter_mm"], "Nominal thread diameter")
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    shank = diameter / 2
+    head = positive_mm(row["minimum_head_diameter_mm"], "Head diameter") / 2
+    bearing = positive_mm(row["minimum_bearing_diameter_mm"], "Bearing diameter") / 2
+    head_height = positive_mm(row["nominal_head_height_mm"], "Head height")
+    dome = positive_mm(row["nominal_dome_radius_mm"], "Dome radius")
+    fillet = positive_mm(row["minimum_fillet_radius_mm"], "Under-head fillet radius")
+    if not shank + fillet < bearing < head < dome:
+        raise ValueError("The dome and bearing face must surround the under-head fillet")
+    crown = 0.55 * head
+    start = math.sqrt(dome ** 2 - crown ** 2)
+    rim = 0.4
+    if start - math.sqrt(dome ** 2 - head ** 2) + rim >= head_height:
+        raise ValueError("The head must leave room for the domed face and rim")
+    top = [(radius, -head_height + start - math.sqrt(dome ** 2 - radius ** 2))
+           for radius in (crown + (head - crown) * i / 12 for i in range(13))]
+    arc = [(shank + fillet * (1 - math.sin(i * math.pi / 16)),
+            fillet * (1 - math.cos(i * math.pi / 16))) for i in range(8)]
+    minimum, maximum = row["runout_limits_mm"][f"{length:g}"]
+    fully_threaded = minimum is None
+    if fully_threaded:
+        plain, thread_start = fillet, min(maximum, fillet + 2 * pitch)
+    else:
+        plain, thread_start = max(minimum, maximum - 2 * pitch), maximum
+    thread_radius = positive_mm(shank - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
+    tip_runout = 0.4 * pitch
+    if not fillet <= plain < thread_start < length - tip_runout or thread_start - plain < 1.5 * pitch:
+        raise ValueError("The length schedule must leave space for the selected thread runout")
+    flats = sum(row["spline_flats_limits_mm"]) / 2
+    crest = flats / math.sqrt(3)
+    valley = flats / (2 * math.cos(math.pi / 12))
+    if 2 * crest < row["spline_corners_minimum_mm"]:
+        raise ValueError("The spline envelope must meet the specified diameter across corners")
+    engagement = positive_mm(row["spline_engagement_minimum_mm"], "Spline engagement length")
+    extra = (row["spline_extension_maximum_mm"] - engagement) / 2
+    positive_mm(extra, "Break-neck and lead allowance")
+    neck = min(flats / 2, thread_radius) * 0.82
+    shear_plane = length + 0.2 * extra
+    spline_start = length + 0.35 * extra
+    end = length + engagement + extra
+    section = [*top, (head, -rim), (bearing, 0), *arc, (shank, fillet)]
+    if plain > fillet:
+        section.append((shank, plain))
+    section.extend([(thread_radius, thread_start), (thread_radius, length - tip_runout), (neck, length),
+                    (neck, shear_plane)])
+    spline = ""
+    if state == "pre-installation":
+        stem = 0.995 * flats / 2
+        overlap = 0.1 * extra
+        section.extend([(stem, spline_start), (stem, spline_start + overlap)])
+        # Two hexagons rotated by 30 degrees give twelve alternating crests and valleys.
+        perimeter = []
+        for i in range(24):
+            radius = valley if i % 2 else crest
+            angle = math.radians(0.75) + i * math.pi / 12
+            perimeter.append((radius * math.cos(angle), radius * math.sin(angle)))
+        lead = [(0.92 * x, 0.92 * y) for x, y in perimeter]
+        loft = [(spline_start, perimeter), (spline_start + engagement, perimeter), (end, lead)]
+        spline = f" | union(loft({loft},segs=24))"
+    result.update(diameter_mm=diameter, length_mm=length, pitch_mm=pitch,
+                  property_class=dimensions["bolt_property_class"], head_diameter_mm=2 * head,
+                  head_height_mm=head_height, minimum_bearing_diameter_mm=2 * bearing,
+                  under_head_fillet_mm=fillet, dome_radius_mm=dome, spline_state=state,
+                  spline_flats_mm=flats, spline_across_corners_mm=2 * crest,
+                  spline_engagement_mm=engagement, spline_extension_mm=engagement + extra,
+                  shear_plane_z_mm=shear_plane, break_neck_diameter_mm=2 * neck,
+                  end_z_mm=end if spline else shear_plane, fully_threaded=fully_threaded,
+                  unthreaded_length_mm=plain, full_thread_start_mm=thread_start,
+                  unthreaded_min_mm=minimum, full_thread_start_max_mm=maximum,
+                  thread_pitch_diameter_mm=2 * thread_radius,
+                  datum="Head bearing plane Z = 0 mm, nominal bolt length excludes the spline",
+                  representation=f"HRC cup-head bolt, {state} geometry, smooth pitch-diameter thread envelope")
+    return f'units("mm")\ncomponent = revolve({section},segs=96){spline}\n', result
+
+
 def rebar(dimensions, size, length, ribs, grade=None):
     row, result = dimension_row(dimensions, REBAR_STANDARD, size, metric_thread=False)
     nominal = result["diameter_mm"]
@@ -5400,6 +5483,7 @@ def main():
         "hr-assembly": (HR_ASSEMBLY_STANDARD,),
         "hr-countersunk-bolt": (HR_COUNTERSUNK_STANDARD,),
         "hv-fit-bolt": (HV_FIT_BOLT_STANDARD,),
+        "hrc-cup-head-bolt": (HRC_BOLT_STANDARD,),
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
@@ -5518,6 +5602,9 @@ def main():
                                    help="Overall length for HR countersunk bolts, under-head length for HV fit bolts")
         if name == "hr-countersunk-bolt":
             component.add_argument("--grade", choices=("8.8", "10.9"), default="10.9")
+        if name == "hrc-cup-head-bolt":
+            component.add_argument("--length-mm", type=float, required=True, help="Nominal under-head bolt length")
+            component.add_argument("--state", choices=("pre-installation", "installed"), default="pre-installation")
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
@@ -5612,6 +5699,9 @@ def main():
             elif args.command == "hv-fit-bolt":
                 script, result = hv_fit_bolt(dimensions, args.size,
                                             positive_mm(args.length_mm, "Under-head bolt length"))
+            elif args.command == "hrc-cup-head-bolt":
+                script, result = hrc_cup_head_bolt(dimensions, args.size,
+                                                 positive_mm(args.length_mm, "Under-head bolt length"), args.state)
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
                                        positive_mm(args.length_mm, "Bar length"), args.ribs, grade=args.grade)
