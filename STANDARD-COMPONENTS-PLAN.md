@@ -1010,3 +1010,13 @@ The staged catalogue contains 163 proposals, comprising 159 additions and four i
 ### Item 4.3 continuation. Headless clevis pin
 
 Use the ISO 2340:1986 figures and table for the headless body, edge form, cotter-hole locations and commercial lengths for Type A and Type B. [ISO 2340:1986](https://www.iso.org/standard/7176.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/7176/c3ebe614cd5a4adc9bbe1e93c5e5054e/ISO-2340-1986.pdf#page=4)
+
+The `headless-clevis-pin` command now generates all 650 commercial form, diameter and length pairs from ISO 2340:1986, plus lengths above 200 mm in 20 mm increments. The single Type B Ø20 × 100 mm representative has two Ø5 mm cotter holes at 8 mm from their respective ends and 30° end chamfers. The command accepts Type B hole diameter and symmetric hole-spacing overrides. The CAD uses nominal diameters and the maximum end chamfer, with the local hole-edge deburring omitted. Independent IFC readback verified all form and diameter length limits, 220 mm cases and alternate hole configurations for all 26 Type B diameters. All 650 standard pairs were checked through the script generator. [ISO 2340:1986](https://www.iso.org/standard/7176.html), [Dimensioned pin drawing](https://cdn.standards.iteh.ai/samples/7176/c3ebe614cd5a4adc9bbe1e93c5e5054e/ISO-2340-1986.pdf#page=4), [Commercial length schedule](https://cdn.standards.iteh.ai/samples/7176/c3ebe614cd5a4adc9bbe1e93c5e5054e/ISO-2340-1986.pdf#page=5)
+
+### Item 5 continuation. ISO 2340 catalogue verification
+
+The staged catalogue contains 164 proposals, comprising 160 additions and four improvements to existing records. The combined geometry audit covers 164 representatives and 3070 additional variants. All 163 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 164 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Expand the headed clevis pin recipe
+
+Check the ISO 2341:1986 tables for Type A and Type B headed clevis pins. Extend the existing generator and connect the existing representatives to the verified recipe. [ISO 2341:1986](https://www.iso.org/standard/7178.html), [Dimension and length table](https://cdn.standards.iteh.ai/samples/7178/68cd81aa0ed540df857a46598d6b460a/ISO-2341-1986.pdf#page=5)
