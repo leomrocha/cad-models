@@ -613,6 +613,32 @@ def headed_fastener(dimensions, size, length, standard):
     return script, result
 
 
+def flat_set_screw(row, result, length):
+    radius = result["diameter_mm"] / 2
+    pitch = row["pitch_mm"]
+    point_radius = row["point_diameter_mm"] / 2
+    flats = row["socket_flats_mm"]
+    depth = row["socket_depth_mm"][f"{length:g}"]
+    drive_angle = row["drive_chamfer_angle_deg"][f"{length:g}"]
+    # Use the basic external root diameter to set the drive-face land.
+    drive_radius = radius - 17 * math.sqrt(3) * pitch / 48
+    drive_chamfer = (radius - drive_radius) / math.tan(math.radians(drive_angle / 2))
+    point_chamfer = radius - point_radius
+    if not (0 < flats / math.sqrt(3) < drive_radius < radius and
+            0 < point_radius < radius and drive_chamfer < depth < length - point_chamfer):
+        raise ValueError("The hex socket and end chamfers must fit within the screw body")
+    profile = [(drive_radius, 0), (radius, drive_chamfer),
+               (radius, length - point_chamfer), (point_radius, length)]
+    extension = depth / 4
+    script = (f"fastener = revolve({profile}, segs=64)"
+              f" | cut(cyl({flats / math.sqrt(3):.16g}, {depth + extension}, "
+              f"segs=6, z0={-extension}))")
+    result.update(point_diameter_mm=2 * point_radius, point_chamfer_deg=45,
+                  drive_face_diameter_mm=2 * drive_radius, drive_chamfer_angle_deg=drive_angle,
+                  socket_flats_mm=flats, socket_depth_mm=depth)
+    return script
+
+
 def headless_fastener(dimensions, size, length, standard):
     row, result = dimension_row(dimensions, standard, size)
     check_length(row, size, length, "mm")
@@ -621,7 +647,11 @@ def headless_fastener(dimensions, size, length, standard):
     script = f"fastener = cyl({radius}, {length}, segs=64, z0=0)"
     representation = "Smooth nominal diameter envelope of a Form A threaded rod"
     datum = "Start face Z = 0 mm, opposite end along +Z"
-    if standard == SET_SCREW_STANDARD:
+    if standard == SET_SCREW_STANDARD and "drive_chamfer_angle_deg" in row:
+        script = flat_set_screw(row, result, length)
+        representation = "Flat-point set screw with chamfered ends, hex recess and smooth nominal shaft"
+        datum = "Hex socket face Z = 0 mm, flat point along +Z"
+    elif standard == SET_SCREW_STANDARD:
         point_radius = positive_mm(row["point_diameter_mm"], "Flat point diameter") / 2
         flats = positive_mm(row["socket_flats_mm"], "Socket width across flats")
         depth = positive_mm(row["socket_depth_mm"][f"{length:g}"], "Socket depth")
