@@ -1176,3 +1176,13 @@ The `steel-open-section` command now generates all 124 HE designations in the ma
 ### Item 5 continuation. HE catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5859 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand steel angles
+
+Extend the EN 10056-1:2017 angle recipe across the reviewed equal and unequal ArcelorMittal profiles and the additional small sizes in the standards preview. Check leg orientation, thickness, nominal heel and toe radii and area at different cut lengths. Connect the existing L 50 × 50 × 5 draft to the tracked recipe. [DIN EN 10056-1:2017-06](https://www.dinmedia.de/en/standard/din-en-10056-1/256887676), [Equal-leg sections](https://orangebook.arcelormittal.com/node/220), [Unequal-leg sections](https://orangebook.arcelormittal.com/node/225), [Standard preview](https://preview.sist.si/sist-preview/39755/0657aceb486b4229b5f56a363891638a/SIST-EN-10056-1-2017.pdf#page=8)
+
+The `steel-open-section` command now generates 230 documented steel angles, including 32 unequal-leg designations, with a caller-selected cut length. The 300 mm L 50 × 50 × 5 draft regenerates the same mesh and keeps its IFC and preview bytes. The larger sections with explicitly specified outside corner radii use the separate manufacturer drawing. Thirteen sections use a reduced modeled toe radius to fit within the selected leg thickness. Their recipes retain the sourced radius. IFC readback verified all 230 sections at 100 and 6500 mm lengths, checking the leg geometry, the radiused roots and edges and the section areas. The maximum measured area deviation was 0.651% against the rounded source values. All previous steel section scripts and receipts matched. [Equal-leg dimensions](https://orangebook.arcelormittal.com/node/220), [Unequal-leg dimensions](https://orangebook.arcelormittal.com/node/225)
+
+### Item 5 continuation. EN 10056-1 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6319 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

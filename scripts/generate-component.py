@@ -2131,10 +2131,16 @@ def steel_open_section(dimensions, size, length, standard):
     if standard == STEEL_ANGLE_STANDARD:
         form = "Angle"
         toe = positive_mm(row["toe_radius_mm"], "Toe radius")
+        outer_toe = positive_mm(row["outer_toe_radius_mm"], "Outside toe radius") if "outer_toe_radius_mm" in row else 0
+        heel = positive_mm(row["heel_radius_mm"], "Outside heel radius") if "heel_radius_mm" in row else 0
         x, y = -b + web, -h + flange
         vertices = [(-b,-h), (b,-h), (b,y), (x,y), (x,h), (-b,h)]
-        radii = [0,0,toe,root,toe,0]
+        radii = [heel,outer_toe,toe,root,toe,outer_toe]
         result.update(toe_radius_mm=toe)
+        if outer_toe or heel:
+            result.update(outer_toe_radius_mm=outer_toe, heel_radius_mm=heel)
+        if "reference_toe_radius_mm" in row:
+            result["reference_toe_radius_mm"] = row["reference_toe_radius_mm"]
     elif standard == STEEL_TEE_STANDARD:
         form = "Tee"
         toe = positive_mm(row["toe_radius_mm"], "Flange toe radius")
