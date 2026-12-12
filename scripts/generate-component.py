@@ -166,6 +166,7 @@ C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 DRYWALL_STUD_SERIES = "EN 14195:2014 MFO CW cold-formed drywall studs"
 DRYWALL_TRACK_SERIES = "EN 14195:2014 MFO UW cold-formed drywall tracks"
+DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -3926,6 +3927,57 @@ def drywall_profile(dimensions, size, length, thickness, standard):
     return f'units("mm")\ncomponent = extrude2d({profile},0,{length})\n', result
 
 
+def complete_slot_centres(length, slot_length, pitch, first):
+    end_limit = length - slot_length / 2
+    if length <= slot_length:
+        raise ValueError("The cut length must enclose at least one complete slot")
+    if first is None:
+        spans = math.ceil((length - slot_length) / pitch) - 1
+        first = (length - spans * pitch) / 2
+    elif not slot_length / 2 < first < end_limit:
+        raise ValueError("The first slot must lie strictly inside the cut ends")
+    count = math.ceil((end_limit - first) / pitch)
+    return [first + i * pitch for i in range(count)]
+
+
+def door_jamb_profile(dimensions, size, length, thickness, first_slot_center=None, unperforated=False):
+    row, result = sourced_row(dimensions, DOOR_JAMB_SERIES, size)
+    length = positive_mm(length, "Jamb cut length")
+    maximum_length = max(row["stock_lengths_mm"])
+    if length > maximum_length:
+        raise ValueError(f"{size} permits cut lengths up to {maximum_length:g} mm")
+    minimum, maximum = dimensions["thickness_range_mm"]
+    thickness = maximum if thickness is None else positive_mm(thickness, "Sheet thickness")
+    if not minimum <= thickness <= maximum:
+        raise ValueError(f"{size} requires sheet thickness between {minimum:g} and {maximum:g} mm")
+    if unperforated and first_slot_center is not None:
+        raise ValueError("A first slot centre requires a perforated web")
+    width, height, bend = row["width_mm"], row["flange_mm"], dimensions["inside_bend_radius_mm"]
+    half_wall = thickness / 2
+    x = width / 2 - half_wall
+    centerline = [(-x, height), (-x, half_wall), (x, half_wall), (x, height)]
+    profile = formed_strip_outline(centerline, thickness, [0, bend, bend, 0])
+    script = f'extrude2d({profile},0,{length})'
+    slot = dimensions["slot"]
+    slot_length, slot_width, pitch = (slot[k] for k in ("length_mm", "width_mm", "pitch_mm"))
+    across = row["slot_rows_x_mm"]
+    centres = []
+    if not unperforated and (length > slot_length or first_slot_center is not None):
+        centres = complete_slot_centres(length, slot_length, pitch, first_slot_center)
+        cutter = f"extrude2d({rounded_rectangle(slot_width, slot_length, slot_width / 2)},{-thickness-1},1) | rot(90,0,0)"
+        script += f" | cut({cutter},at={[(xx, 0, z) for xx in across for z in centres]})"
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update(
+        length_mm=length, thickness_mm=thickness, thickness_range_mm=dimensions["thickness_range_mm"],
+        inside_bend_radius_mm=bend, slot_length_mm=slot_length, slot_width_mm=slot_width, slot_pitch_mm=pitch,
+        slot_centres_z_mm=centres, slot_count=len(centres)*len(across),
+        datum="Section width along X, web underside Y = 0 mm, first cut face Z = 0 mm",
+        representation="UA galvanised steel door-jamb fit section with optional full web slots",
+        detail="Selected 2 mm inside bend. Default phase centres the complete slots in the cut length.",
+    )
+    return f'units("mm")\ncomponent = {script}\n', result
+
+
 def top_hat_rail_outline(row):
     flange, height = row["width_mm"] / 2, row["height_mm"]
     body, wall = row["body_width_mm"] / 2, row["wall_mm"]
@@ -4032,16 +4084,7 @@ def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None
             raise ValueError(f"{size} has no {slot_pattern} mounting slot pattern")
         slot = row["slots"][slot_pattern]
         slot_length, slot_width, pitch = slot["length_mm"], slot["width_mm"], slot["pitch_mm"]
-        end_limit = length - slot_length / 2
-        if length <= slot_length:
-            raise ValueError("The cut length must enclose at least one complete slot")
-        if first_slot_center is None:
-            spans = math.ceil((length - slot_length) / pitch) - 1
-            first_slot_center = (length - spans * pitch) / 2
-        elif not slot_length / 2 < first_slot_center < end_limit:
-            raise ValueError("The first slot must lie strictly inside the cut ends")
-        count = math.ceil((end_limit - first_slot_center) / pitch)
-        centers = [first_slot_center + i * pitch for i in range(count)]
+        centers = complete_slot_centres(length, slot_length, pitch, first_slot_center)
         slot_outline = rounded_rectangle(slot_width, slot_length, slot_width / 2)
         cutter = f"extrude2d({slot_outline}, {-wall - .5}, .5) | rot(90,0,0)"
         script += f" | cut({cutter}, at={[(0, 0, z) for z in centers]})"
@@ -7399,6 +7442,7 @@ def main():
         "din-rail": (DIN_RAIL_SERIES, IEC_TOP_HAT_RAIL_SERIES, C_SECTION_RAIL_SERIES, G_SECTION_RAIL_SERIES),
         "drywall-stud": (DRYWALL_STUD_SERIES,),
         "drywall-track": (DRYWALL_TRACK_SERIES,),
+        "door-jamb-profile": (DOOR_JAMB_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -7595,6 +7639,11 @@ def main():
         if name in ("drywall-stud", "drywall-track"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
+        if name == "door-jamb-profile":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--thickness-mm", type=float, help="Defaults to the nominal 2 mm sheet")
+            component.add_argument("--first-slot-center-mm", type=float, help="Defaults to a centred slot pattern")
+            component.add_argument("--unperforated", action="store_true", help="Generate the plain fit section")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7734,6 +7783,12 @@ def main():
                 result.update(
                     thickness_range_mm=dimensions["thickness_range_mm"],
                     sizes={size: {name: row[name] for name in fields}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == DOOR_JAMB_SERIES:
+                result.update(
+                    thickness_range_mm=dimensions["thickness_range_mm"], slot=dimensions["slot"],
+                    sizes={size: {name: row[name] for name in ("width_mm", "flange_mm", "slot_rows_x_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -7910,6 +7965,9 @@ def main():
                                           args.slot_pattern, args.first_slot_center_mm)
             elif args.command in ("drywall-stud", "drywall-track"):
                 script, result = drywall_profile(dimensions, args.size, args.length_mm, args.thickness_mm, standard)
+            elif args.command == "door-jamb-profile":
+                script, result = door_jamb_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
+                                                    args.first_slot_center_mm, args.unperforated)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

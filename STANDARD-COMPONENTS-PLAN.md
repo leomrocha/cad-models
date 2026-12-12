@@ -1792,3 +1792,9 @@ Sculta IFC readback verified 55 configurations. Checks covered the flange levels
 Use the dimensioned MFO 1S and 1E UW sections for 50, 75 and 100 mm widths, with 40 mm standard or 30 mm eco flanges. Generate two 1.5 mm web ribs and preserve the section through arbitrary cuts up to 4000 mm in 0.50 to 0.60 mm sheet. Use smooth flanges, the selected rib toe offset of 6.6 mm and selected bend radii. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO 1S UW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=6), [MFO 1E UW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=8)
 
 Sculta IFC readback verified 55 configurations covering width, flange heights, rib geometry, wall, cut length, volume and closed topology. Stage one 160 mm cut of MFO 1S U75.
+
+### Item 4.5 continuation. Generate EN 10162 MFO UA door jambs
+
+Use the MFO UA 50, 75 and 100 cross-sections with 40 mm flanges and 1.80 to 2.00 mm galvanised sheet. Use one central slot row on UA 50 and two rows on 34 mm centres for UA 75 and 100. Place 40 × 8.2 mm slots at 60 mm pitch and allow the caller to register the first complete slot or generate a plain section. Use a selected 2 mm inside bend. [EN 10162:2003](https://knowledge.bsigroup.com/products/cold-rolled-steel-sections-technical-delivery-conditions-dimensional-and-cross-sectional-tolerances), [MFO sections and perforations](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=9)
+
+Sculta IFC readback verified 21 stock and cut configurations, including the 4000 mm two-row profile. Checks covered the section, flange bends, wall, slot positions and dimensions, volume and closed topology. The largest measured slot-edge vertex deviation was 0.004 mm. Stage one 160 mm UA 75 with four slots.
