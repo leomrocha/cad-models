@@ -56,6 +56,7 @@ PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
 SOCKET_WELD_FLANGE_STANDARD = "ASME B16.5-2025 socket-welding flanges"
+LAPPED_JOINT_FLANGE_STANDARD = "ASME B16.5-2025 lapped joint flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 TYPE_BX_GASKET_STANDARD = "ASME B16.20-2023 Type BX ring-joint gaskets"
@@ -2910,9 +2911,9 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
     return tuple(scripts), mesh, result
 
 
-def asme_b16_5_bored_flange(dimensions, row, size, bore, taper, facing, counterbore=None):
+def asme_b16_5_bored_flange(dimensions, row, size, bore, taper, facing, counterbore=None, corner_radius=None):
     if not 0 <= taper <= 7:
-        raise ValueError("Slip-on hub taper must be between 0 and 7 degrees")
+        raise ValueError("Flange hub taper must be between 0 and 7 degrees")
     if facing not in ("RF","FF","RTJ"):
         raise ValueError("Choose raised face, flat face, or ring joint")
     inner, hub = bore/2,row["hub_diameter_mm"]/2
@@ -2932,7 +2933,14 @@ def asme_b16_5_bored_flange(dimensions, row, size, bore, taper, facing, counterb
     if not 0 < opening < hub_end <= hub < circle-hole < circle+hole < outside or not length > tf > 0:
         raise ValueError(f"{size} bore, hub and drilling dimensions must leave positive wall and clearance")
     face_profile, face, height, ring = asme_b16_5_jointing_face(row,size,facing,inner,circle-hole)
-    outline = face_profile + ([(face,0)] if face else [(inner,0)])
+    face_opening = inner
+    if corner_radius is not None:
+        face_opening = inner+corner_radius
+        if not 0 < corner_radius < length or not face_opening < circle-hole:
+            raise ValueError(f"{size} bore corner radius must clear the hub end and the bolt holes")
+        angles = (math.pi+math.pi*i/32 for i in range(16))
+        inside_outline.extend((face_opening+corner_radius*math.cos(a),corner_radius*(1+math.sin(a))) for a in angles)
+    outline = face_profile + ([(face,0)] if face else [(face_opening,0)])
     outline += [(outside,0),(outside,tf),(hub,tf),(hub_end,length),*inside_outline,outline[0]]
     count = row["bolt_hole_count"]
     cutter = axial_drill_pattern_mesh(hole,circle,count,-height-1,tf+1)
@@ -2989,6 +2997,22 @@ def socket_welding_flange(dimensions, size, bore=None, socket=None, taper=0, fac
         "socket_diameter_tolerance_mm": socket_tolerance, "socket_depth_mm": depth, "tabulated_through_bore_mm": nominal_bore,
         "through_bore_tolerance_mm": bore_tolerance,
         "representation": "Socket-welding flange with a cylindrical pipe socket, shoulder and nominal smooth jointing face",
+    }
+
+
+def lapped_joint_flange(dimensions, size, bore=None, taper=0):
+    row, source = sourced_row(dimensions, LAPPED_JOINT_FLANGE_STANDARD, size)
+    minimum_bore = row["minimum_lapped_bore_mm"]
+    tolerance = row["lapped_bore_positive_tolerance_mm"]
+    bore = minimum_bore if bore is None else positive_mm(bore,"Lapped flange bore")
+    if not 0 <= round(bore-minimum_bore,12) <= tolerance:
+        raise ValueError(f"{size} lapped flange bore must be between {minimum_bore:g} and {minimum_bore+tolerance:g} mm")
+    radius = positive_mm(row["bore_corner_radius_mm"],"Bore corner radius")
+    script,cutter,result = asme_b16_5_bored_flange(dimensions,row,size,bore,taper,"FF",corner_radius=radius)
+    return script,cutter,{
+        **source, **result, "minimum_lapped_bore_mm": minimum_bore, "lapped_bore_positive_tolerance_mm": tolerance,
+        "bore_corner_radius_mm": radius, "face_opening_diameter_mm": bore+2*radius,
+        "representation": "Lapped joint flange with a flat bearing face and rounded stub-end clearance",
     }
 
 
@@ -8689,6 +8713,7 @@ def main():
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
         "slip-on-flange": (SLIP_ON_FLANGE_STANDARD,),
         "socket-welding-flange": (SOCKET_WELD_FLANGE_STANDARD,),
+        "lapped-joint-flange": (LAPPED_JOINT_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
@@ -8832,6 +8857,9 @@ def main():
         if name == "socket-welding-flange":
             component.add_argument("--bore-mm", type=float, help="Required where the table assigns the bore to the purchaser")
             component.add_argument("--socket-mm", type=float, help="Socket diameter, defaults to the tabulated diameter")
+        if name == "lapped-joint-flange":
+            component.add_argument("--bore-mm", type=float, help="Defaults to the tabulated minimum lapped flange bore")
+            component.add_argument("--hub-taper-deg", type=float, default=0, help="Hub taper angle from 0 to 7 degrees")
         if name in ("slip-on-flange","socket-welding-flange"):
             component.add_argument("--hub-taper-deg", type=float, default=0, help="Hub taper angle from 0 to 7 degrees")
             component.add_argument("--facing", choices=("RF","FF","RTJ"), default="RF")
@@ -9114,6 +9142,12 @@ def main():
                                                           "ring_joint")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == LAPPED_JOINT_FLANGE_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("minimum_lapped_bore_mm", "lapped_bore_positive_tolerance_mm",
+                                                          "bore_corner_radius_mm")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == OPEN_TIMING_BELT_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pitch_mm", "widths_mm",
@@ -9324,6 +9358,8 @@ def main():
             elif args.command == "socket-welding-flange":
                 script, obj_mesh, result = socket_welding_flange(dimensions, args.size, args.bore_mm, args.socket_mm,
                                                                  args.hub_taper_deg,args.facing)
+            elif args.command == "lapped-joint-flange":
+                script, obj_mesh, result = lapped_joint_flange(dimensions, args.size, args.bore_mm,args.hub_taper_deg)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "ring-joint-gasket":
