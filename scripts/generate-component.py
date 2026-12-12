@@ -98,6 +98,7 @@ MALLEABLE_THREADED_ELBOW_STANDARD = "ASME B16.3-2021 Class 150"
 SQUARE_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-1"
 LUG_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-2"
 COUNTERSUNK_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-3"
+REDUCING_PIPE_BUSHING_STANDARD = "ASME B16.14-2024 Table 7-4"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4727,6 +4728,64 @@ def countersunk_pipe_plug(dimensions, size, drive=None, envelope="major", length
                   datum="Small end at Z = 0 mm with the countersunk socket at the large end",
                   representation=f"Countersunk pipe plug with a blind {drive} socket and a smooth tapered {envelope} NPT envelope")
     return f'units("mm")\nPlug = revolve({[(start,0),(end,length)]},segs=96) | cut({socket})\n',result
+
+
+def reducing_pipe_bushing(dimensions, size, head="hex", envelope="pitch", external_length=None, internal_length=None,
+                           head_height=None):
+    size = size.lower().replace("×","x").replace(" x ","x").strip()
+    row,result = sourced_row(dimensions,REDUCING_PIPE_BUSHING_STANDARD,size)
+    external = row["external_length_mm"] if external_length is None else positive_mm(external_length,"External thread length")
+    internal = row["thread_depth_mm"] if internal_length is None else positive_mm(internal_length,"Internal thread length")
+    height = row["head_height_mm"] if head_height is None else positive_mm(head_height,"Head height")
+    if external < row["external_length_mm"] or internal < row["thread_depth_mm"] or height < row["head_height_mm"]:
+        raise ValueError("Both thread lengths and the head height must reach the Table 7-4 minima")
+    total = external+height
+    if internal > total:
+        raise ValueError("Internal thread length cannot exceed the bushing length")
+    male,female = (dimensions["npt_sizes"][row[k]] for k in ("external_size","internal_size"))
+    start,end,root,_ = external_npt_envelope(dimensions,male,external,envelope)
+    female_pitch = 25.4/female["npt_threads_per_inch"]
+    female_height = dimensions["npt_basic_thread_height_over_pitch"]*female_pitch
+    pitch_diameter = 25.4*female["npt_pitch_diameter_at_face_in"]
+    mouth = (pitch_diameter+{"minor":-female_height,"pitch":0,"major":female_height}[envelope])/2
+    taper = 2*dimensions["npt_diameter_taper"]
+    far_end = total-internal
+    shoulder = mouth-internal/taper
+    wall = row["core_wall_mm"]
+    head_flats = row["outside_head_flats_mm"] or row["inside_head_flats_mm"]
+    if head_flats/2 <= mouth or min(start, end) <= shoulder:
+        raise ValueError("The chosen envelopes must leave metal at the bore and head")
+    # Keep the tip on the small end of the external taper and flare only the listed cored designs.
+    core_radius = root-wall if wall is not None else shoulder
+    if row["retain_thread_root_bore"]:
+        core_radius = min(core_radius,(pitch_diameter+female_height)/2)
+    if far_end <= 1e-10:
+        core_radius = shoulder
+        inside = [(shoulder-1/taper,-1),(shoulder,0),(mouth+1/taper,total+1)]
+    else:
+        inside = [(core_radius,-1),(core_radius,0),(shoulder,far_end),(mouth+1/taper,total+1)]
+    if not 0 < core_radius < start:
+        raise ValueError("The cored radius must leave a positive exterior wall")
+    overlap = min(.35,height/8)
+    sides = 6 if head=="hex" else 8
+    corner = head_flats/(2*math.cos(math.pi/sides))
+    script = (
+        'units("mm")\n'
+        f"Bushing = revolve({[(start,0),(end,external),(end,external+overlap)]},segs=96)"
+        f" | union(cyl({corner},{height},segs={sides},z0={external}))"
+        f" | cut(revolve({inside},segs=96))\n"
+    )
+    location = "outside" if row["outside_head_flats_mm"] is not None else "inside"
+    table_url = dimensions["table_url"].split("#",1)[0]+f'#page={row["table_page"]}'
+    result.update(row,source_url=table_url,npt_source_url=dimensions["npt_source_url"],head=head,head_location=location,
+                  thread_envelope=envelope,length_mm=total,external_thread_length_mm=external,
+                  internal_thread_length_mm=internal,head_height_mm=height,head_flats_mm=head_flats,
+                  thread_tip_diameter_mm=2*start,thread_shoulder_diameter_mm=2*end,
+                  female_port_diameter_mm=2*mouth,female_thread_end_mm=far_end,
+                  female_thread_end_diameter_mm=2*shoulder,core_tip_diameter_mm=2*core_radius,
+                  datum="External small end at Z = 0 mm and female face at the upper end",
+                  representation=f"Reducing pipe bushing with an {location} {head} head and smooth tapered NPT envelopes")
+    return script,result
 
 
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
@@ -11259,6 +11318,7 @@ def main():
         "square-pipe-plug": (SQUARE_PIPE_PLUG_STANDARD,),
         "lug-pipe-plug": (LUG_PIPE_PLUG_STANDARD,),
         "countersunk-pipe-plug": (COUNTERSUNK_PIPE_PLUG_STANDARD,),
+        "reducing-pipe-bushing": (REDUCING_PIPE_BUSHING_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11656,6 +11716,12 @@ def main():
             component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="major")
             component.add_argument("--length-mm", type=float)
             component.add_argument("--socket-depth-mm", type=float)
+        if name == "reducing-pipe-bushing":
+            component.add_argument("--head", choices=("hex","octagon"), default="hex")
+            component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="pitch")
+            component.add_argument("--external-thread-length-mm", type=float)
+            component.add_argument("--internal-thread-length-mm", type=float)
+            component.add_argument("--head-height-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11781,7 +11847,7 @@ def main():
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD,
-                                          LUG_PIPE_PLUG_STANDARD,COUNTERSUNK_PIPE_PLUG_STANDARD):
+                                          LUG_PIPE_PLUG_STANDARD,COUNTERSUNK_PIPE_PLUG_STANDARD,REDUCING_PIPE_BUSHING_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -12246,6 +12312,11 @@ def main():
             elif args.command == "countersunk-pipe-plug":
                 script, result = countersunk_pipe_plug(
                     dimensions,args.size,args.drive,args.thread_envelope,args.length_mm,args.socket_depth_mm,
+                )
+            elif args.command == "reducing-pipe-bushing":
+                script, result = reducing_pipe_bushing(
+                    dimensions,args.size,args.head,args.thread_envelope,args.external_thread_length_mm,
+                    args.internal_thread_length_mm,args.head_height_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(

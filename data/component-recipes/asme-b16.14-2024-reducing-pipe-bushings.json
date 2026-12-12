@@ -1,0 +1,168 @@
+{
+  "standard": "ASME B16.14-2024 Table 7-4",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-14-ferrous-pipe-plugs-bushings-locknuts-pipe-threads",
+  "table_url": "https://www.bmicanada.com/products/bmi_crn_malleable_jinan-bmi.pdf#page=26",
+  "npt_source_url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=17",
+  "npt_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b1201-pipe-threads-general-purpose-inch",
+  "npt_diameter_taper": 16,
+  "npt_basic_thread_height_over_pitch": 0.8,
+  "npt_sizes": {
+    "1/8": {
+      "npt_threads_per_inch": 27,
+      "npt_pitch_diameter_at_small_end_in": 0.36351,
+      "npt_pitch_diameter_at_face_in": 0.3736
+    },
+    "1/4": {
+      "npt_threads_per_inch": 18,
+      "npt_pitch_diameter_at_small_end_in": 0.47739,
+      "npt_pitch_diameter_at_face_in": 0.49163
+    },
+    "3/8": {
+      "npt_threads_per_inch": 18,
+      "npt_pitch_diameter_at_small_end_in": 0.61201,
+      "npt_pitch_diameter_at_face_in": 0.62701
+    },
+    "1/2": {
+      "npt_threads_per_inch": 14,
+      "npt_pitch_diameter_at_small_end_in": 0.75843,
+      "npt_pitch_diameter_at_face_in": 0.77843
+    },
+    "3/4": {
+      "npt_threads_per_inch": 14,
+      "npt_pitch_diameter_at_small_end_in": 0.96768,
+      "npt_pitch_diameter_at_face_in": 0.98887
+    },
+    "1": {
+      "npt_threads_per_inch": 11.5,
+      "npt_pitch_diameter_at_small_end_in": 1.21363,
+      "npt_pitch_diameter_at_face_in": 1.23863
+    },
+    "1-1/4": {
+      "npt_threads_per_inch": 11.5,
+      "npt_pitch_diameter_at_small_end_in": 1.55713,
+      "npt_pitch_diameter_at_face_in": 1.58338
+    },
+    "1-1/2": {
+      "npt_threads_per_inch": 11.5,
+      "npt_pitch_diameter_at_small_end_in": 1.79609,
+      "npt_pitch_diameter_at_face_in": 1.82234
+    },
+    "2": {
+      "npt_threads_per_inch": 11.5,
+      "npt_pitch_diameter_at_small_end_in": 2.26902,
+      "npt_pitch_diameter_at_face_in": 2.29627
+    },
+    "2-1/2": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 2.71953,
+      "npt_pitch_diameter_at_face_in": 2.76216
+    },
+    "3": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 3.34063,
+      "npt_pitch_diameter_at_face_in": 3.3885
+    },
+    "3-1/2": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 3.8375,
+      "npt_pitch_diameter_at_face_in": 3.88881
+    },
+    "4": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 4.33438,
+      "npt_pitch_diameter_at_face_in": 4.38713
+    },
+    "5": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 5.39073,
+      "npt_pitch_diameter_at_face_in": 5.44929
+    },
+    "6": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 6.44609,
+      "npt_pitch_diameter_at_face_in": 6.50597
+    },
+    "8": {
+      "npt_threads_per_inch": 8,
+      "npt_pitch_diameter_at_small_end_in": 8.43359,
+      "npt_pitch_diameter_at_face_in": null
+    }
+  },
+  "sizes": {
+    "1/4x1/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1/4", "internal_size": "1/8", "external_length_mm": 11.2, "thread_depth_mm": 6.6, "head_height_mm": 3.6, "outside_head_flats_mm": 16.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": true, "table_page": 26},
+    "3/8x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/8", "internal_size": "1/4", "external_length_mm": 12.2, "thread_depth_mm": 10.2, "head_height_mm": 4.1, "outside_head_flats_mm": 17.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": true, "table_page": 26},
+    "3/8x1/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/8", "internal_size": "1/8", "external_length_mm": 12.2, "thread_depth_mm": 6.4, "head_height_mm": 4.1, "outside_head_flats_mm": 17.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1/2x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1/2", "internal_size": "3/8", "external_length_mm": 14.2, "thread_depth_mm": 10.4, "head_height_mm": 4.8, "outside_head_flats_mm": 22.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": true, "table_page": 26},
+    "1/2x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1/2", "internal_size": "1/4", "external_length_mm": 14.2, "thread_depth_mm": 8.1, "head_height_mm": 4.8, "outside_head_flats_mm": 22.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1/2x1/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1/2", "internal_size": "1/8", "external_length_mm": 14.2, "thread_depth_mm": 6.4, "head_height_mm": 4.8, "outside_head_flats_mm": 22.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "3/4x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/4", "internal_size": "1/2", "external_length_mm": 16.0, "thread_depth_mm": 13.5, "head_height_mm": 5.6, "outside_head_flats_mm": 29.2, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": true, "table_page": 26},
+    "3/4x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/4", "internal_size": "3/8", "external_length_mm": 16.0, "thread_depth_mm": 9.1, "head_height_mm": 5.6, "outside_head_flats_mm": 29.2, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "3/4x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/4", "internal_size": "1/4", "external_length_mm": 16.0, "thread_depth_mm": 8.1, "head_height_mm": 5.6, "outside_head_flats_mm": 29.2, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "3/4x1/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3/4", "internal_size": "1/8", "external_length_mm": 16.0, "thread_depth_mm": 6.4, "head_height_mm": 5.6, "outside_head_flats_mm": 29.2, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1", "internal_size": "3/4", "external_length_mm": 19.1, "thread_depth_mm": 12.7, "head_height_mm": 6.4, "outside_head_flats_mm": 36.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1", "internal_size": "1/2", "external_length_mm": 19.1, "thread_depth_mm": 10.9, "head_height_mm": 6.4, "outside_head_flats_mm": 36.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1", "internal_size": "3/8", "external_length_mm": 19.1, "thread_depth_mm": 9.1, "head_height_mm": 7.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1", "internal_size": "1/4", "external_length_mm": 19.1, "thread_depth_mm": 8.1, "head_height_mm": 7.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1x1/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1", "internal_size": "1/8", "external_length_mm": 19.1, "thread_depth_mm": 6.4, "head_height_mm": 7.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/4x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/4", "internal_size": "1", "external_length_mm": 20.3, "thread_depth_mm": 14.7, "head_height_mm": 7.1, "outside_head_flats_mm": 44.7, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/4x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/4", "internal_size": "3/4", "external_length_mm": 20.3, "thread_depth_mm": 12.7, "head_height_mm": 7.1, "outside_head_flats_mm": 44.7, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/4x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/4", "internal_size": "1/2", "external_length_mm": 20.3, "thread_depth_mm": 10.9, "head_height_mm": 8.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 34.0, "core_wall_mm": 4.8, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/4x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/4", "internal_size": "3/8", "external_length_mm": 20.3, "thread_depth_mm": 9.1, "head_height_mm": 8.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 4.8, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/4x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/4", "internal_size": "1/4", "external_length_mm": 20.3, "thread_depth_mm": 8.1, "head_height_mm": 8.6, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 4.8, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/2x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "1-1/4", "external_length_mm": 21.1, "thread_depth_mm": 18.0, "head_height_mm": 7.9, "outside_head_flats_mm": 50.8, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": true, "table_page": 26},
+    "1-1/2x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "1", "external_length_mm": 21.1, "thread_depth_mm": 14.7, "head_height_mm": 7.9, "outside_head_flats_mm": 50.8, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/2x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "3/4", "external_length_mm": 21.1, "thread_depth_mm": 12.7, "head_height_mm": 9.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 41.4, "core_wall_mm": 5.1, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/2x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "1/2", "external_length_mm": 21.1, "thread_depth_mm": 10.9, "head_height_mm": 9.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 34.0, "core_wall_mm": 5.1, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/2x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "3/8", "external_length_mm": 21.1, "thread_depth_mm": 9.1, "head_height_mm": 9.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 5.1, "retain_thread_root_bore": false, "table_page": 26},
+    "1-1/2x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "1-1/2", "internal_size": "1/4", "external_length_mm": 21.1, "thread_depth_mm": 8.1, "head_height_mm": 9.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 5.1, "retain_thread_root_bore": false, "table_page": 26},
+    "2x1-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "1-1/2", "external_length_mm": 22.4, "thread_depth_mm": 17.8, "head_height_mm": 8.6, "outside_head_flats_mm": 63.0, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "2x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "1-1/4", "external_length_mm": 22.4, "thread_depth_mm": 17.0, "head_height_mm": 8.6, "outside_head_flats_mm": 63.0, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 26},
+    "2x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "1", "external_length_mm": 22.4, "thread_depth_mm": 14.7, "head_height_mm": 10.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 49.5, "core_wall_mm": 5.6, "retain_thread_root_bore": false, "table_page": 26},
+    "2x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "3/4", "external_length_mm": 22.4, "thread_depth_mm": 12.7, "head_height_mm": 10.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 41.4, "core_wall_mm": 5.6, "retain_thread_root_bore": false, "table_page": 26},
+    "2x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "1/2", "external_length_mm": 22.4, "thread_depth_mm": 10.9, "head_height_mm": 10.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 34.0, "core_wall_mm": 5.6, "retain_thread_root_bore": false, "table_page": 26},
+    "2x3/8": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "3/8", "external_length_mm": 22.4, "thread_depth_mm": 9.1, "head_height_mm": 10.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 5.6, "retain_thread_root_bore": false, "table_page": 27},
+    "2x1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2", "internal_size": "1/4", "external_length_mm": 22.4, "thread_depth_mm": 8.1, "head_height_mm": 10.4, "outside_head_flats_mm": null, "inside_head_flats_mm": 28.5, "core_wall_mm": 5.6, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "2", "external_length_mm": 27.2, "thread_depth_mm": 19.1, "head_height_mm": 9.4, "outside_head_flats_mm": 75.7, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x1-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "1-1/2", "external_length_mm": 27.2, "thread_depth_mm": 17.8, "head_height_mm": 11.2, "outside_head_flats_mm": 68.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "1-1/4", "external_length_mm": 27.2, "thread_depth_mm": 17.0, "head_height_mm": 11.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 60.7, "core_wall_mm": 6.1, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "1", "external_length_mm": 27.2, "thread_depth_mm": 14.7, "head_height_mm": 11.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 49.5, "core_wall_mm": 6.1, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "3/4", "external_length_mm": 27.2, "thread_depth_mm": 12.7, "head_height_mm": 11.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 41.4, "core_wall_mm": 6.1, "retain_thread_root_bore": false, "table_page": 27},
+    "2-1/2x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "2-1/2", "internal_size": "1/2", "external_length_mm": 27.2, "thread_depth_mm": 10.9, "head_height_mm": 11.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 34.0, "core_wall_mm": 6.1, "retain_thread_root_bore": false, "table_page": 27},
+    "3x2-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "2-1/2", "external_length_mm": 28.7, "thread_depth_mm": 23.4, "head_height_mm": 10.2, "outside_head_flats_mm": 98.0, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "3x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "2", "external_length_mm": 28.7, "thread_depth_mm": 19.1, "head_height_mm": 12.2, "outside_head_flats_mm": 83.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "3x1-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "1-1/2", "external_length_mm": 28.7, "thread_depth_mm": 17.8, "head_height_mm": 12.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 68.1, "core_wall_mm": 6.6, "retain_thread_root_bore": false, "table_page": 27},
+    "3x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "1-1/4", "external_length_mm": 28.7, "thread_depth_mm": 17.0, "head_height_mm": 12.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 60.7, "core_wall_mm": 6.6, "retain_thread_root_bore": false, "table_page": 27},
+    "3x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "1", "external_length_mm": 28.7, "thread_depth_mm": 14.7, "head_height_mm": 12.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 49.5, "core_wall_mm": 6.6, "retain_thread_root_bore": false, "table_page": 27},
+    "3x3/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "3/4", "external_length_mm": 28.7, "thread_depth_mm": 12.7, "head_height_mm": 12.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 41.4, "core_wall_mm": 6.6, "retain_thread_root_bore": false, "table_page": 27},
+    "3x1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3", "internal_size": "1/2", "external_length_mm": 28.7, "thread_depth_mm": 10.9, "head_height_mm": 12.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 34.0, "core_wall_mm": 6.6, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x3": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "3", "external_length_mm": 30.0, "thread_depth_mm": 24.9, "head_height_mm": 10.9, "outside_head_flats_mm": 117.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x2-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "2-1/2", "external_length_mm": 30.0, "thread_depth_mm": 23.4, "head_height_mm": 13.2, "outside_head_flats_mm": 98.0, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "2", "external_length_mm": 30.0, "thread_depth_mm": 19.1, "head_height_mm": 13.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 83.3, "core_wall_mm": 7.1, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x1-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "1-1/2", "external_length_mm": 30.0, "thread_depth_mm": 17.8, "head_height_mm": 13.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 68.1, "core_wall_mm": 7.1, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "1-1/4", "external_length_mm": 30.0, "thread_depth_mm": 17.0, "head_height_mm": 13.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 60.7, "core_wall_mm": 7.1, "retain_thread_root_bore": false, "table_page": 27},
+    "3-1/2x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "3-1/2", "internal_size": "1", "external_length_mm": 30.0, "thread_depth_mm": 14.7, "head_height_mm": 13.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 49.5, "core_wall_mm": 7.1, "retain_thread_root_bore": false, "table_page": 27},
+    "4x3-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "3-1/2", "external_length_mm": 31.0, "thread_depth_mm": 26.2, "head_height_mm": 12.7, "outside_head_flats_mm": 132.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "4x3": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "3", "external_length_mm": 31.0, "thread_depth_mm": 24.9, "head_height_mm": 12.7, "outside_head_flats_mm": 117.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "4x2-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "2-1/2", "external_length_mm": 31.0, "thread_depth_mm": 23.4, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 98.0, "core_wall_mm": 7.9, "retain_thread_root_bore": false, "table_page": 27},
+    "4x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "2", "external_length_mm": 31.0, "thread_depth_mm": 19.1, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 83.3, "core_wall_mm": 7.9, "retain_thread_root_bore": false, "table_page": 27},
+    "4x1-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "1-1/2", "external_length_mm": 31.0, "thread_depth_mm": 17.8, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 68.1, "core_wall_mm": 7.9, "retain_thread_root_bore": false, "table_page": 27},
+    "4x1-1/4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "1-1/4", "external_length_mm": 31.0, "thread_depth_mm": 17.0, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 60.7, "core_wall_mm": 7.9, "retain_thread_root_bore": false, "table_page": 27},
+    "4x1": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "4", "internal_size": "1", "external_length_mm": 31.0, "thread_depth_mm": 14.7, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 49.5, "core_wall_mm": 7.9, "retain_thread_root_bore": false, "table_page": 27},
+    "5x4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "5", "internal_size": "4", "external_length_mm": 33.3, "thread_depth_mm": 27.4, "head_height_mm": 12.7, "outside_head_flats_mm": 147.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "5x3-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "5", "internal_size": "3-1/2", "external_length_mm": 33.3, "thread_depth_mm": 26.2, "head_height_mm": 15.2, "outside_head_flats_mm": 132.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "5x3": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "5", "internal_size": "3", "external_length_mm": 33.3, "thread_depth_mm": 24.9, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 117.3, "core_wall_mm": 9.7, "retain_thread_root_bore": false, "table_page": 27},
+    "5x2-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "5", "internal_size": "2-1/2", "external_length_mm": 33.3, "thread_depth_mm": 23.4, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 98.0, "core_wall_mm": 9.7, "retain_thread_root_bore": false, "table_page": 27},
+    "5x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "5", "internal_size": "2", "external_length_mm": 33.3, "thread_depth_mm": 19.1, "head_height_mm": 15.2, "outside_head_flats_mm": null, "inside_head_flats_mm": 83.3, "core_wall_mm": 9.7, "retain_thread_root_bore": false, "table_page": 27},
+    "6x5": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "5", "external_length_mm": 35.6, "thread_depth_mm": 30.0, "head_height_mm": 16.0, "outside_head_flats_mm": 179.1, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 27},
+    "6x4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "4", "external_length_mm": 35.6, "thread_depth_mm": 27.4, "head_height_mm": 19.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 147.1, "core_wall_mm": 10.9, "retain_thread_root_bore": false, "table_page": 27},
+    "6x3-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "3-1/2", "external_length_mm": 35.6, "thread_depth_mm": 26.2, "head_height_mm": 19.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 132.1, "core_wall_mm": 10.9, "retain_thread_root_bore": false, "table_page": 27},
+    "6x3": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "3", "external_length_mm": 35.6, "thread_depth_mm": 24.9, "head_height_mm": 19.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 117.3, "core_wall_mm": 10.9, "retain_thread_root_bore": false, "table_page": 27},
+    "6x2-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "2-1/2", "external_length_mm": 35.6, "thread_depth_mm": 23.4, "head_height_mm": 19.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 98.0, "core_wall_mm": 10.9, "retain_thread_root_bore": false, "table_page": 27},
+    "6x2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "6", "internal_size": "2", "external_length_mm": 35.6, "thread_depth_mm": 19.1, "head_height_mm": 19.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 83.3, "core_wall_mm": 10.9, "retain_thread_root_bore": false, "table_page": 27},
+    "8x6": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "8", "internal_size": "6", "external_length_mm": 39.9, "thread_depth_mm": 32.5, "head_height_mm": 21.1, "outside_head_flats_mm": 210.3, "inside_head_flats_mm": null, "core_wall_mm": null, "retain_thread_root_bore": false, "table_page": 28},
+    "8x5": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "8", "internal_size": "5", "external_length_mm": 39.9, "thread_depth_mm": 30.0, "head_height_mm": 21.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 179.1, "core_wall_mm": 14.0, "retain_thread_root_bore": false, "table_page": 28},
+    "8x4": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "8", "internal_size": "4", "external_length_mm": 39.9, "thread_depth_mm": 27.4, "head_height_mm": 21.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 147.1, "core_wall_mm": 14.0, "retain_thread_root_bore": false, "table_page": 28},
+    "8x3-1/2": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "8", "internal_size": "3-1/2", "external_length_mm": 39.9, "thread_depth_mm": 26.2, "head_height_mm": 21.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 132.1, "core_wall_mm": 14.0, "retain_thread_root_bore": false, "table_page": 28},
+    "8x3": {"source": "ASME B16.14-2024 Table 7-4", "external_size": "8", "internal_size": "3", "external_length_mm": 39.9, "thread_depth_mm": 24.9, "head_height_mm": 21.1, "outside_head_flats_mm": null, "inside_head_flats_mm": 117.3, "core_wall_mm": 14.0, "retain_thread_root_bore": false, "table_page": 28}
+  }
+}
