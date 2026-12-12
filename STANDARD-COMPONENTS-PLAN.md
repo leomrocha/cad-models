@@ -1569,6 +1569,10 @@ Use the 33 NPS rows in Table 6.1-7, preserving the independent run and outlet ce
 
 Use the 21 straight-cross designations in Table 6.1-7 and Note 2, from NPS 1/2 through 24. Generate the four ports with the tabulated run and outlet center-to-end distances and the nominal weld preparation for the selected wall. Sculta IFC readback passed 67 cases. The shared geometry code reproduced all 104 straight tee scripts and receipts. Keep one NPS 4 cross with 6.02 mm wall. [ASME B16.9-2024 Table 6.1-7](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24)
 
+### Item 4.5 continuation. ASME B16.9 reducing outlet tees
+
+Extend the tee generator with the 213 run and outlet pairs in Table 6.1-8. Use the tabulated run and outlet diameters and independent center-to-end distances. Note 1 permits a caller-selected outlet length for run sizes NPS 14 and larger. Accept independent run and outlet wall thicknesses and apply their nominal ASME B16.25 weld preparations. Sculta IFC readback passed 431 checks across all pairs, mixed weld ends and custom outlet lengths. The exporter retries degenerate junction tessellations with an angular offset while preserving the nominal port dimensions. The extension reproduced all 171 straight tee and cross scripts and receipts. Use the straight tee as the catalogue representative for the tee generator. [ASME B16.9-2024 Table 6.1-8](https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=25), [Table note](https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=30)
+
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

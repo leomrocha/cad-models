@@ -58,6 +58,7 @@ LONG_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-3"
 SHORT_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-5"
 STRAIGHT_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Tee"
 STRAIGHT_CROSS_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Cross"
+REDUCING_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-8 Reducing Outlet Tee"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2404,10 +2405,11 @@ def double_ended_weld_profile(length, end_profile):
     return [(0, -length), *start, *end, (0, length)]
 
 
-def butt_weld_junction(dimensions, size, wall, outlet_length=None):
+def butt_weld_junction(dimensions, size, wall, outlet_length=None, outlet_wall=None):
     standard = dimensions["standard"]
     row, result = sourced_row(dimensions, standard, size)
     cross = standard == STRAIGHT_CROSS_STANDARD
+    reducing = standard == REDUCING_TEE_STANDARD
     run_length = positive_mm(row["run_center_to_end_mm"], "Run center-to-end")
     default_outlet = positive_mm(row["outlet_center_to_end_mm"], "Outlet center-to-end")
     if outlet_length is None:
@@ -2423,28 +2425,55 @@ def butt_weld_junction(dimensions, size, wall, outlet_length=None):
         raise ValueError("The nominal wall thickness must leave an open bore")
     end_profile, bevel_angles, root_face = weld_end_profile(inner, outer, wall)
     end_depth = end_profile[-1][0]
-    if min(run_length, outlet_length) - end_depth <= outer:
+    if reducing:
+        outlet_outer = positive_mm(row["outlet_outside_diameter_mm"], "Outlet outside diameter at bevel") / 2
+        outlet_wall = wall if outlet_wall is None else positive_mm(outlet_wall, "Outlet nominal wall thickness")
+        outlet_inner = outlet_outer - outlet_wall
+        if not 0 < outlet_inner < outlet_outer < outer:
+            raise ValueError("The reducing outlet must be narrower than the run and have an open bore")
+        outlet_profile, outlet_angles, outlet_root = weld_end_profile(outlet_inner, outlet_outer, outlet_wall)
+        result.update(
+            run_nps=row["run_nps"], outlet_nps=row["outlet_nps"],
+            outlet_outside_diameter_at_bevel_mm=2 * outlet_outer, outlet_bore_mm=2 * outlet_inner,
+            outlet_wall_thickness_mm=outlet_wall, outlet_weld_end_angles_deg=outlet_angles,
+            outlet_root_face_mm=outlet_root, outlet_weld_end_depth_mm=outlet_profile[-1][0],
+        )
+    else:
+        if outlet_wall is not None:
+            raise ValueError("An independent outlet wall requires the reducing tee dimension recipe")
+        outlet_outer, outlet_inner, outlet_profile = outer, inner, end_profile
+    if run_length - end_depth <= outlet_outer or outlet_length - outlet_profile[-1][0] <= outer:
         raise ValueError("The weld ends must clear the intersection of the run and outlet")
 
     run = double_ended_weld_profile(run_length, end_profile)
     if cross:
-        outlet = double_ended_weld_profile(outlet_length, end_profile)
+        outlet = double_ended_weld_profile(outlet_length, outlet_profile)
         outlet_bore_length, outlet_bore_start = 2 * outlet_length + 2, -outlet_length - 1
         datum = "Run along X and outlets along Y. Their axes intersect at the origin"
         representation = "Straight equal cross with intersecting cylindrical bores and nominal weld ends"
     else:
-        outlet = [(0, 0), (outer, 0),
-                  *((r, outlet_length - depth) for depth, r in reversed(end_profile)), (0, outlet_length)]
+        outlet = [(0, 0), (outlet_outer, 0),
+                  *((r, outlet_length - depth) for depth, r in reversed(outlet_profile)), (0, outlet_length)]
         outlet_bore_length, outlet_bore_start = outlet_length + 1, 0
         datum = "Run along X and outlet along +Y. Their axes intersect at the origin"
-        representation = "Straight equal tee with intersecting cylindrical bores and nominal weld ends"
-    script = (
-        'units("mm")\n'
-        f"component = revolve({run}, segs=96) | rot(0,90,0)"
-        f" | union(revolve({outlet}, segs=96) | rot(-90,0,0))"
-        f" | cut(cyl({inner}, {2 * run_length + 2}, segs=96, z0={-run_length - 1}) | rot(0,90,0)"
-        f" | union(cyl({inner}, {outlet_bore_length}, segs=96, z0={outlet_bore_start}) | rot(-90,0,0)))\n"
-    )
+        form = "Reducing outlet" if reducing else "Straight equal"
+        representation = f"{form} tee with intersecting cylindrical bores and nominal weld ends"
+    run_bore = f"cyl({inner}, {2 * run_length + 2}, segs=96, z0={-run_length - 1}) | rot(0,90,0)"
+
+    def junction_script(rotation):
+        outlet_bore = f"cyl({outlet_inner}, {outlet_bore_length}, segs=96, z0={outlet_bore_start}) | {rotation}"
+        # Separate cuts preserve the bore rims of cylinders with different diameters.
+        bores = f"cut({run_bore}) | cut({outlet_bore})" if reducing else f"cut({run_bore} | union({outlet_bore}))"
+        return (
+            'units("mm")\n'
+            f"component = revolve({run}, segs=96) | rot(0,90,0)"
+            f" | union(revolve({outlet}, segs=96) | {rotation}) | {bores}\n"
+        )
+
+    script = junction_script("rot(-90,0,0)")
+    if reducing:
+        # Changing the angular sampling leaves the nominal circular geometry intact.
+        script = (script, *(junction_script(f"rot(0,0,{phase}) | rot(-90,0,0)") for phase in (1.875, .9375)))
     result.update(
         nps=size, run_center_to_end_mm=run_length, outlet_center_to_end_mm=outlet_length,
         tabulated_outlet_center_to_end_mm=default_outlet,
@@ -6364,16 +6393,25 @@ def generate_ifc(script, exporter, output, *, obj_mesh=None, export_limit=EXPORT
             model_path = scratch_path / "profile.sculta"
             model_path.write_text('units("mm")\ncomponent = load("profile.obj")\n', encoding="ascii")
             script_path = str(model_path)
-        process = subprocess.run(
-            [exporter, "export", "--script", script_path, "--out", str(staged)],
-            text=True,
-            input=script,
-            env={**os.environ, "TMPDIR": scratch},
-            preexec_fn=lambda: cap_export_file_size(max_size),
-            check=False,
-        )
+        candidates = script if isinstance(script, tuple) else (script,)
+        for candidate in candidates:
+            if shutil.disk_usage(output.parent).free < minimum_free:
+                raise OSError("Free space is below the reserved IFC export allowance")
+            process = subprocess.run(
+                [exporter, "export", "--script", script_path, "--out", str(staged)],
+                text=True,
+                input=candidate,
+                stderr=subprocess.PIPE if len(candidates) > 1 else None,
+                env={**os.environ, "TMPDIR": scratch},
+                preexec_fn=lambda: cap_export_file_size(max_size),
+                check=False,
+            )
+            if process.returncode == 0 or "degenerate triangle" not in (process.stderr or ""):
+                break
+            staged.unlink(missing_ok=True)
         if process.returncode:
-            raise RuntimeError(f"Sculta IFC export failed with exit status {process.returncode}")
+            detail = f"\n{process.stderr.strip()}" if process.stderr else ""
+            raise RuntimeError(f"Sculta IFC export failed with exit status {process.returncode}{detail}")
         free_after_export = shutil.disk_usage(output.parent).free
         if free_after_export < MIN_FREE_BYTES:
             raise OSError("Free space fell below 20 GB during export")
@@ -6492,7 +6530,7 @@ def main():
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
-        "butt-weld-tee": (STRAIGHT_TEE_STANDARD,),
+        "butt-weld-tee": (STRAIGHT_TEE_STANDARD, REDUCING_TEE_STANDARD),
         "butt-weld-cross": (STRAIGHT_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
@@ -6595,7 +6633,8 @@ def main():
         if name in ("butt-weld-elbow", "butt-weld-return", "butt-weld-tee", "butt-weld-cross"):
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness at the weld ends")
         if name == "butt-weld-tee":
-            component.add_argument("--outlet-mm", type=float, help="Optional outlet center-to-end for NPS 26 and larger")
+            component.add_argument("--outlet-mm", type=float, help="Optional outlet center-to-end where the table allows it")
+            component.add_argument("--outlet-wall-mm", type=float, help="Optional reducing outlet wall thickness")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6806,7 +6845,8 @@ def main():
                 script = None
             elif args.command in ("butt-weld-tee", "butt-weld-cross"):
                 script, result = butt_weld_junction(dimensions, args.size, args.wall_mm,
-                                                    getattr(args, "outlet_mm", None))
+                                                    getattr(args, "outlet_mm", None),
+                                                    getattr(args, "outlet_wall_mm", None))
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
