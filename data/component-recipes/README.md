@@ -167,6 +167,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 4183:1995 classical and narrow V-belt pulleys](iso4183-1995-v-belt-pulleys.json) | `v-belt-pulley` | `--size SPA --datum-diameter-mm 125 --grooves 3 --bore-mm 24` |
 | [ISO 9982:2021 industrial V-ribbed pulleys](iso9982-2021-v-ribbed-pulleys.json) | `v-ribbed-pulley` | `--size PK --effective-diameter-mm 80 --grooves 6 --bore-mm 20` |
 | [ISO 9982:2021 industrial V-ribbed belts](iso9982-2021-v-ribbed-belts.json) | `v-ribbed-belt` | `--size PK --effective-length-mm 800 --ribs 6 --mounted-diameter-mm 80` or omit the mounted diameter for a circular loop |
+| [ISO 10243:2019 light die springs](iso10243-2019-light-die-springs.json) | `die-spring` | `--size '10 x 5' --length-mm 32` for the fit envelope or add `--coil 9.2 1.7 1.1 8` for an illustrative coil |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

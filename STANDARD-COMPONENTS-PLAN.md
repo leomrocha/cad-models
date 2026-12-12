@@ -1816,3 +1816,9 @@ Sculta IFC readback verified 36 flange, sheet and cut-length configurations, cov
 Use the 71/48/15 section drawing with 71 mm overall width, 48 mm body width, 15.5 mm height and 3 ± 1 mm flange hems. Default to the 0.50 mm thickness that yields the nominal 47 mm inside opening. Accept 0.50 to 0.60 mm sheet and cuts up to 3000 mm, derived from the package's 300 linear metres per 100 pieces. Use selected bend radii, hem clearance and centre bead geometry. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO hat section drawing](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=10)
 
 Sculta IFC readback verified 27 combinations of sheet thickness, hem length and cut length. Checks covered the exact section envelope, web bead, fold width and clearance, cut faces, volume and closed topology. Stage one 160 mm section.
+
+### Item 4.4 continuation. Generate ISO 10243 rectangular-wire die springs
+
+Use the 107 nominal light-rate combinations in Table 2, the guide and housing fits, and the length tolerance from Table 1. Generate a fit envelope at the free or installed height, accepting up to 40% compression for light springs. Accept caller-supplied rectangular wire dimensions, coil diameter and turn count to generate a right-hand, constant-pitch helix with open ends. Carry the standard rate and green class colour in the receipt. [ISO 10243:2019](https://www.iso.org/standard/75679.html), [Tables 1 and 2](https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=6)
+
+Sculta IFC readback verified 233 fit-envelope and coil exports. Stage one illustrative 32 mm spring for a 10 mm housing and 5 mm guide with the selected 9.2 mm coil diameter, 1.7 × 1.1 mm wire and eight turns. Keep further sizes and rate classes available as generator inputs.

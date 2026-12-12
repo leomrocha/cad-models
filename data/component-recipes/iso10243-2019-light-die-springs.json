@@ -1,0 +1,193 @@
+{
+  "standard": "ISO 10243:2019 light die springs, Table 2",
+  "standard_url": "https://www.iso.org/standard/75679.html",
+  "rate_class": "light",
+  "color": "green",
+  "display_rgb": [
+    0.19,
+    0.55,
+    0.3
+  ],
+  "maximum_operating_deflection_fraction": 0.4,
+  "sizes": {
+    "10 x 5": {
+      "hole_diameter_mm": 10,
+      "rod_diameter_mm": 5,
+      "rates_by_free_length_mm": {
+        "25": 11,
+        "32": 8.5,
+        "38": 6.8,
+        "44": 6,
+        "51": 5,
+        "64": 4.1,
+        "76": 3.6,
+        "305": 0.9
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=7"
+    },
+    "12.5 x 6.3": {
+      "hole_diameter_mm": 12.5,
+      "rod_diameter_mm": 6.3,
+      "rates_by_free_length_mm": {
+        "25": 21,
+        "32": 16.4,
+        "38": 13.6,
+        "44": 12.1,
+        "51": 10.3,
+        "64": 7.6,
+        "76": 6.3,
+        "89": 5.4,
+        "305": 1.6
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=7"
+    },
+    "16 x 8": {
+      "hole_diameter_mm": 16,
+      "rod_diameter_mm": 8,
+      "rates_by_free_length_mm": {
+        "25": 29,
+        "32": 22.9,
+        "38": 19.3,
+        "44": 17.1,
+        "51": 14,
+        "64": 10.7,
+        "76": 9,
+        "89": 7.3,
+        "102": 6.8,
+        "305": 2.3
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=7"
+    },
+    "20 x 10": {
+      "hole_diameter_mm": 20,
+      "rod_diameter_mm": 10,
+      "rates_by_free_length_mm": {
+        "25": 55.8,
+        "32": 45,
+        "38": 36,
+        "44": 30,
+        "51": 24.5,
+        "64": 19.2,
+        "76": 16,
+        "89": 14,
+        "102": 12,
+        "115": 10.9,
+        "127": 9.5,
+        "139": 8.4,
+        "152": 7.5,
+        "305": 4
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=8"
+    },
+    "25 x 12.5": {
+      "hole_diameter_mm": 25,
+      "rod_diameter_mm": 12.5,
+      "rates_by_free_length_mm": {
+        "25": 105,
+        "32": 80.3,
+        "38": 62,
+        "44": 52.9,
+        "51": 44,
+        "64": 35.2,
+        "76": 28,
+        "89": 24,
+        "102": 21.1,
+        "115": 18.7,
+        "127": 16.7,
+        "139": 15.3,
+        "152": 14,
+        "178": 12.5,
+        "203": 10.4,
+        "305": 7
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=8"
+    },
+    "32 x 16": {
+      "hole_diameter_mm": 32,
+      "rod_diameter_mm": 16,
+      "rates_by_free_length_mm": {
+        "38": 98,
+        "44": 79.5,
+        "51": 67,
+        "64": 53,
+        "76": 44,
+        "89": 37.2,
+        "102": 32,
+        "115": 29,
+        "127": 25,
+        "139": 23,
+        "152": 21.5,
+        "178": 18.2,
+        "203": 15.8,
+        "254": 12.5,
+        "305": 10.3
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=9"
+    },
+    "40 x 20": {
+      "hole_diameter_mm": 40,
+      "rod_diameter_mm": 20,
+      "rates_by_free_length_mm": {
+        "51": 92,
+        "64": 73,
+        "76": 63,
+        "89": 51,
+        "102": 45,
+        "115": 39.6,
+        "127": 36,
+        "139": 32,
+        "152": 28,
+        "178": 25.2,
+        "203": 21.8,
+        "254": 17,
+        "305": 14.8
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=9"
+    },
+    "50 x 25": {
+      "hole_diameter_mm": 50,
+      "rod_diameter_mm": 25,
+      "rates_by_free_length_mm": {
+        "64": 156,
+        "76": 125,
+        "89": 109,
+        "102": 94,
+        "115": 81,
+        "127": 71,
+        "139": 66.5,
+        "152": 60,
+        "178": 52,
+        "203": 44,
+        "254": 35,
+        "305": 28.5
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=10"
+    },
+    "63 x 38": {
+      "hole_diameter_mm": 63,
+      "rod_diameter_mm": 38,
+      "rates_by_free_length_mm": {
+        "76": 189,
+        "89": 158,
+        "102": 131,
+        "115": 116,
+        "127": 103,
+        "152": 84.3,
+        "178": 71.5,
+        "203": 61.7,
+        "254": 47,
+        "305": 38.2
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 2, nominal light spring rows.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=10"
+    }
+  }
+}

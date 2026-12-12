@@ -170,6 +170,7 @@ DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
 CD_CEILING_SERIES = "EN 13964:2014 MFO CD ceiling channels"
 UD_CEILING_SERIES = "EN 13964:2014 MFO UD ceiling channels"
 DRYWALL_HAT_SERIES = "EN 14195:2014 MFO drywall hat profiles"
+DIE_SPRING_LIGHT_STANDARD = "ISO 10243:2019 light die springs, Table 2"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -2926,6 +2927,83 @@ def welded_fabric(dimensions, size, length=None, width=None, longitudinal_overha
         representation="Welded fabric layout with separate smooth bars tangent at the nominal weld positions",
     )
     return "".join(script), result
+
+
+def rectangular_spring_mesh(outside, radial, axial, turns, height):
+    if turns > 10000 / 64:
+        raise ValueError("The rectangular-wire helix exceeds 10000 angular intervals")
+    meshing_intervals = math.ceil(64 * turns)
+    pitch = (height-axial) / turns
+    if pitch <= axial:
+        raise ValueError("The selected wire height and turn count cannot clear the adjacent turn")
+    stations = [i/64 for i in range(meshing_intervals) if turns-i/64 > 1e-8] + [turns]
+    inner, outer = outside/2-radial, outside/2
+    section = [(inner, 0), (outer, 0), (outer, axial), (inner, axial)]
+    vertices = []
+    for turn in stations:
+        theta = math.tau * turn
+        ca, sa = math.cos(theta), math.sin(theta)
+        vertices.extend(f"v {radius*ca:.12g} {radius*sa:.12g} {z+turn*pitch:.12g}\n" for radius, z in section)
+    faces = ["f 1 2 3 4\n"]
+    for i in range(len(stations)-1):
+        for j in range(4):
+            a, b = 4*i+j+1, 4*i+(j+1)%4+1
+            if j == 2:
+                # Align the top and bottom diagonals so the axial wire thickness stays constant.
+                faces.extend((f"f {a} {a+4} {b}\n", f"f {a+4} {b+4} {b}\n"))
+            else:
+                faces.extend((f"f {a} {a+4} {b+4}\n", f"f {a} {b+4} {b}\n"))
+    end = 4*(len(stations)-1)
+    faces.append(f"f {end+1} {end+4} {end+3} {end+2}\n")
+    return "".join(vertices + faces), pitch
+
+
+def die_spring(dimensions, size, length, installed_height=None, coil=None):
+    standard = dimensions["standard"]
+    row, result = sourced_row(dimensions, standard, size)
+    length = positive_mm(length, "Nominal free length")
+    length_key = f"{length:g}"
+    if length_key not in row["rates_by_free_length_mm"]:
+        raise ValueError(f"{size} permits free lengths of {', '.join(row['rates_by_free_length_mm'])} mm")
+    height = length if installed_height is None else positive_mm(installed_height, "Installed height")
+    deflection = length * dimensions["maximum_operating_deflection_fraction"]
+    if not length-deflection <= height <= length:
+        raise ValueError(f"{size} installed height must lie between {length-deflection:g} and {length:g} mm")
+    hole, rod = row["hole_diameter_mm"], row["rod_diameter_mm"]
+    if not 0 < rod < hole:
+        raise ValueError(f"{size} requires a positive guide rod smaller than the housing hole")
+    color = dimensions["color"]
+    finish = f" | color({', '.join(map(str, dimensions['display_rgb']))})"
+    mesh = None
+    if coil is None:
+        profile = [(rod/2, 0), (hole/2, 0), (hole/2, height), (rod/2, height), (rod/2, 0)]
+        shape = f"revolve({profile},segs=96)"
+        result.update(
+            representation="Annular die-spring housing and guide-rod fit envelope",
+            envelope_outside_diameter_mm=hole, envelope_inside_diameter_mm=rod,
+        )
+    else:
+        outside, radial, axial, turns = (positive_number(value, name) for value, name in
+                                        zip(coil, ("Coil outside diameter (mm)", "Radial wire width (mm)",
+                                                   "Axial wire height (mm)", "Turns"), strict=True))
+        if outside > hole or outside-2*radial < rod or turns < 1:
+            raise ValueError("The coil must clear the nominal guide rod and housing and have at least one turn")
+        mesh, pitch = rectangular_spring_mesh(outside, radial, axial, turns, height)
+        shape = 'load("profile.obj")'
+        result.update(
+            representation="Right-hand rectangular-wire helix with constant pitch and open ends",
+            coil_outside_diameter_mm=outside, coil_inside_diameter_mm=outside-2*radial, wire_radial_width_mm=radial,
+            wire_axial_height_mm=axial, turns=turns, axial_pitch_mm=pitch,
+            detail="Coil geometry uses caller-supplied dimensions. The tabulated rate describes the ISO designation.",
+        )
+    result.update(
+        hole_diameter_mm=hole, hole_tolerance_class="H15", rod_diameter_mm=rod, rod_tolerance_class="h15",
+        nominal_free_length_mm=length, free_length_tolerance_mm=1 if length <= 89 else length/100,
+        installed_height_mm=height, spring_rate_n_per_mm=row["rates_by_free_length_mm"][length_key],
+        spring_rate_tolerance_percent=10, maximum_operating_deflection_mm=deflection,
+        rate_class=dimensions["rate_class"], color=color, datum="Spring axis along Z, first end plane at Z = 0 mm",
+    )
+    return f'units("mm")\ncomponent = {shape}{finish}\n', mesh, result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -7551,6 +7629,7 @@ def main():
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
         "pillow-block": (PILLOW_BLOCK_SERIES,),
+        "die-spring": (DIE_SPRING_LIGHT_STANDARD,),
         "square-flanged-bearing": (SQUARE_FLANGED_BEARING_SERIES,),
         "oval-flanged-bearing": (OVAL_FLANGED_BEARING_SERIES,),
         "round-flanged-bearing": (ROUND_FLANGED_BEARING_SERIES,),
@@ -7791,6 +7870,11 @@ def main():
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--thickness-mm", type=float, help="Defaults to the maximum stock sheet thickness")
             component.add_argument("--flange-height-mm", type=float, help="Defaults to the midpoint of the documented range")
+        if name == "die-spring":
+            component.add_argument("--length-mm", type=float, required=True, help="Nominal ISO free length")
+            component.add_argument("--installed-height-mm", type=float, help="Defaults to the free length")
+            component.add_argument("--coil", type=float, nargs=4, metavar=("OD_MM", "WIRE_RADIAL_MM", "WIRE_AXIAL_MM", "TURNS"),
+                                   help="Generate a rectangular-wire helix using supplied coil dimensions")
         if name == "drywall-hat-profile":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--thickness-mm", type=float, help="Defaults to the 0.5 mm sheet that gives a 47 mm inside web")
@@ -7959,6 +8043,13 @@ def main():
                     thickness_range_mm=dimensions["thickness_range_mm"],
                     sizes={size: {name: row[name] for name in
                                   ("width_mm", "body_width_mm", "height_mm", "hem_nominal_mm", "hem_tolerance_mm", "stock_lengths_mm")}
+                           for size, row in dimensions["sizes"].items()},
+                )
+            if dimensions["standard"] == DIE_SPRING_LIGHT_STANDARD:
+                result.update(
+                    rate_class=dimensions["rate_class"], color=dimensions["color"],
+                    sizes={size: {name: row[name] for name in
+                                  ("hole_diameter_mm", "rod_diameter_mm", "rates_by_free_length_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -8147,6 +8238,8 @@ def main():
             elif args.command == "drywall-hat-profile":
                 script, result = drywall_hat_profile(dimensions, args.size, args.length_mm, args.thickness_mm,
                                                      args.hem_length_mm)
+            elif args.command == "die-spring":
+                script, obj_mesh, result = die_spring(dimensions, args.size, args.length_mm, args.installed_height_mm, args.coil)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
