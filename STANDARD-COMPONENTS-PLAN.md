@@ -1020,3 +1020,13 @@ The staged catalogue contains 164 proposals, comprising 160 additions and four i
 ### Item 4.3 continuation. Expand the headed clevis pin recipe
 
 Check the ISO 2341:1986 tables for Type A and Type B headed clevis pins. Extend the existing generator and connect the existing representatives to the verified recipe. [ISO 2341:1986](https://www.iso.org/standard/7178.html), [Dimension and length table](https://cdn.standards.iteh.ai/samples/7178/68cd81aa0ed540df857a46598d6b460a/ISO-2341-1986.pdf#page=5)
+
+The `clevis-pin` command now generates all 650 commercial ISO 2341 form, diameter and length pairs and accepts lengths above 200 mm in 20 mm increments. The two existing Ø8 × 40 mm drafts now use the tracked recipe and include the 45° head edge chamfer and 0.6 mm under-head radius. Type B accepts a hole diameter and an axis distance from the head bearing face, subject to the minimum end distance. The generator retains the previous geometry for legacy datasets. Independent IFC readback verified both updated drafts, the commercial length extremes, 220 mm lengths and alternate hole configurations for all 26 Type B diameters. All 650 standard pairs were checked through the script generator. [ISO 2341:1986](https://www.iso.org/standard/7178.html), [Dimension and length table](https://cdn.standards.iteh.ai/samples/7178/68cd81aa0ed540df857a46598d6b460a/ISO-2341-1986.pdf#page=5)
+
+### Item 5 continuation. ISO 2341 catalogue verification
+
+The staged catalogue contains 164 proposals. Both ISO 2341 draft records retain their identifiers and have updated IFCs and regeneration companions. All other 162 representative IFC hashes matched. The combined geometry audit covers 164 representatives and 3250 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 164 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Expand the split pin recipe
+
+Review the ISO 1234:1997 shank, eye and unequal leg dimensions and the commercial length chart. Extend the existing generation command and catalogue representative across the verified size range. [ISO 1234:1997](https://www.iso.org/standard/20000.html), [Dimensions](https://cdn.standards.iteh.ai/samples/20000/20c8379e049642bc9694ccddf451fad5/ISO-1234-1997.pdf#page=4), [Commercial length schedule](https://cdn.standards.iteh.ai/samples/20000/20c8379e049642bc9694ccddf451fad5/ISO-1234-1997.pdf#page=5)

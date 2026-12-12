@@ -647,9 +647,10 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
     return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
-def pin_component(dimensions, size, length, standard, *, point_form="A", hole_spacing=None, split_hole=None):
+def pin_component(dimensions, size, length, standard, *, point_form="A",
+                  hole_spacing=None, hole_axis=None, split_hole=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD)
+    extended_20 = (standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD, CLEVIS_PIN_STANDARD)
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     if not (extended_20 or extended_external):
@@ -662,7 +663,7 @@ def pin_component(dimensions, size, length, standard, *, point_form="A", hole_sp
     if standard == TAPER_PIN_STANDARD:
         return taper_pin(row, result, radius, length)
     if standard == CLEVIS_PIN_STANDARD:
-        return clevis_pin(row, result, radius, length)
+        return clevis_pin(row, result, radius, length, hole_axis, split_hole)
     if standard == HEADLESS_CLEVIS_PIN_STANDARD:
         return headless_clevis_pin(row, result, radius, length, hole_spacing, split_hole)
     if standard == SLOTTED_PIN_STANDARD:
@@ -818,7 +819,7 @@ def taper_pin(row, result, radius, length):
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
-def clevis_pin(row, result, radius, length):
+def clevis_pin(row, result, radius, length, hole_axis=None, split_hole=None):
     head = positive_mm(row["head_diameter_mm"], "Head diameter")
     height = positive_mm(row["head_height_mm"], "Head height")
     chamfer = positive_mm(row["chamfer_length_mm"], "End chamfer length")
@@ -828,17 +829,34 @@ def clevis_pin(row, result, radius, length):
     pin_type = row["pin_type"]
     if pin_type not in ("A", "B"):
         raise ValueError("Expected clevis pin type A or B")
-    profile = [(head / 2, -height), (head / 2, 0), (radius, 0),
-               (radius, length - chamfer), (tip_radius, length)]
+    if pin_type == "A" and (hole_axis is not None or split_hole is not None):
+        raise ValueError("Split-pin hole options require a type B pin")
+    profile = [(head / 2, -height), (head / 2, 0), (radius, 0)]
+    head_detail = row.get("head_edge_mm") is not None
+    if head_detail:
+        edge = positive_mm(row["head_edge_mm"], "Head edge chamfer")
+        fillet = positive_mm(row["under_head_radius_mm"], "Under-head radius")
+        if edge >= min(height, head / 2) or fillet >= min(head / 2 - radius, length - chamfer):
+            raise ValueError("The head chamfer and under-head radius must fit the headed pin")
+        profile = [(head / 2 - edge, -height), (head / 2, -height + edge), (head / 2, 0)]
+        for step in range(13):
+            angle = -math.pi / 2 - math.pi * step / 24
+            profile.append((radius + fillet * (1 + math.cos(angle)), fillet * (1 + math.sin(angle))))
+        result.update(
+            head_edge_mm=edge, under_head_radius_mm=fillet, fit=row["fit"], material=row["material"],
+        )
+    profile.extend([(radius, length - chamfer), (tip_radius, length)])
     shape = f"component = revolve({profile}, segs=64)"
     if pin_type == "B":
-        hole = positive_mm(row["split_hole_mm"], "Split-pin hole diameter")
-        offset = positive_mm(row["hole_end_distance_mm"], "Hole axis to shank end")
-        center = length - offset
-        if hole >= 2 * radius or center - hole / 2 <= 0 or offset <= hole / 2:
+        hole = positive_mm(row["split_hole_mm"] if split_hole is None else split_hole, "Split-pin hole diameter")
+        minimum = positive_mm(row["hole_end_distance_mm"], "Hole axis to shank end")
+        center = length - minimum if hole_axis is None else positive_mm(hole_axis, "Hole axis from head")
+        offset = minimum if hole_axis is None else length - center
+        if hole >= 2 * radius or center - hole / 2 <= 0 or offset <= hole / 2 or offset < minimum - 1e-9:
             raise ValueError("The split-pin hole must fit through the shank")
+        cutter_rotation = " | rot(0,0,2.8125)" if head_detail else ""
         shape += (f" | cut(cyl({hole / 2}, {4 * radius}, segs=64, z0={-2 * radius})"
-                  f" | rot(0,90,0) | move(0,0,{center}))")
+                  f"{cutter_rotation} | rot(0,90,0) | move(0,0,{center}))")
         result.update(split_hole_mm=hole, hole_end_distance_mm=offset, hole_axis_from_head_mm=center)
     result.update(length_mm=length, pin_type=pin_type, head_diameter_mm=head, head_height_mm=height,
                   chamfer_length_mm=chamfer, chamfer_angle_deg=30,
@@ -4653,9 +4671,12 @@ def main():
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
+        if name in ("headless-clevis-pin", "clevis-pin"):
+            component.add_argument("--split-hole-mm", type=float, help="Optional type B split-pin hole diameter")
         if name == "headless-clevis-pin":
             component.add_argument("--hole-spacing-mm", type=float, help="Optional type B split-pin hole spacing")
-            component.add_argument("--split-hole-mm", type=float, help="Optional type B split-pin hole diameter")
+        if name == "clevis-pin":
+            component.add_argument("--hole-axis-mm", type=float, help="Optional type B hole position from the head bearing face")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")
@@ -4802,6 +4823,9 @@ def main():
             elif args.command == "headless-clevis-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                hole_spacing=args.hole_spacing_mm, split_hole=args.split_hole_mm)
+            elif args.command == "clevis-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               hole_axis=args.hole_axis_mm, split_hole=args.split_hole_mm)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
