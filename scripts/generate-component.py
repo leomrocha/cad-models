@@ -3149,13 +3149,15 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
     row, result = sourced_row(dimensions, standard, size)
     if row["type"] == "C2":
         return single_sided_timber_plate(row, result)
+    if row["type"] == "C7":
+        return single_sided_timber_plate(row, result, nail_holes)
     if row["type"] in ("C3", "C4"):
         return oblong_timber_plate(row, result)
     if row["type"] == "C5":
         return square_timber_plate(row, result)
     plate_type = row["type"]
     if plate_type not in ("C1", "C6"):
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C6")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C7")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3213,7 +3215,8 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
     return f'units("mm")\ncomponent = {plate}{additions}{holes}\n', result
 
 
-def single_sided_timber_plate(row, result):
+def single_sided_timber_plate(row, result, nail_holes=True):
+    plate_type = row["type"]
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3221,24 +3224,21 @@ def single_sided_timber_plate(row, result):
     collar = positive_mm(row["collar_height_mm"], "Collar height above underside")
     root = positive_mm(row["cad_outer_root_diameter_mm"], "Selected outside root diameter") / 2
     base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
-    nail = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter") / 2
-    pitch = positive_mm(row["cad_nail_spacing_mm"], "Selected nail hole spacing") / 2
-    outer_teeth = row["outer_teeth"]
-    inner_teeth = row["inner_teeth"]
+    outer_teeth = 12 if plate_type == "C7" else row["outer_teeth"]
+    inner_teeth = 0 if plate_type == "C7" else row["inner_teeth"]
     if not (isinstance(outer_teeth, int) and outer_teeth >= 4
             and isinstance(inner_teeth, int) and inner_teeth >= 0):
         raise ValueError("Tooth counts must be nonnegative integers with at least four exterior teeth")
-    if not (stock < collar < height and bore + stock < pitch - nail < pitch + nail < root - stock
-            and root < outer and 0 < base_fraction < 1):
-        raise ValueError("The bore, collar, nail holes and tooth profiles must fit within the plate")
+    segments = 128
+    bore_corner = bore / math.cos(math.pi / segments)
+    if not (stock < collar < height and bore_corner + stock < root < outer and 0 < base_fraction < 1):
+        raise ValueError("The bore, collar and tooth profiles must fit within the plate")
 
     projection = height - stock
     outer_angles = (math.pi * index / outer_teeth for index in range(2 * outer_teeth))
     outside = [((outer if index % 2 == 0 else root) * math.cos(angle),
                 (outer if index % 2 == 0 else root) * math.sin(angle))
                for index, angle in enumerate(outer_angles)]
-    segments = 128
-    bore_corner = bore / math.cos(math.pi / segments)
     plate = (f"extrude2d({outside}, {-stock / 2}, {stock / 2})"
              f" | union(cyl({bore_corner + stock}, {collar - stock / 4}, segs={segments}, z0={-stock / 4}))"
              f" | cut(cyl({bore_corner}, {collar + 2 * stock}, segs={segments}, z0={-stock}))")
@@ -3260,16 +3260,28 @@ def single_sided_timber_plate(row, result):
             punches.append(f" | cut(extrude2d({punch}, {-stock}, {stock}) | rot(0,0,{angle}))")
             raised_teeth.append(timber_plate_tooth(bend_radius * math.cos(theta), bend_radius * math.sin(theta),
                                                   angle + 90, half_base, projection, stock, 1))
-    holes = "".join(f" | cut(cyl({nail}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
-                    for x in (-pitch, pitch))
-    result.update(type="C2", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+    holes = ""
+    nail_diameter = nail_spacing = None
+    if nail_holes:
+        nail_diameter = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter")
+        nail_spacing = positive_mm(row["cad_nail_spacing_mm"], "Selected nail hole spacing")
+        nail = nail_diameter / 2
+        pitch = nail_spacing / 2
+        if not bore_corner + stock < pitch - nail < pitch + nail < root - stock:
+            raise ValueError("Nail holes must fit between the collar and outer teeth")
+        holes = "".join(f" | cut(cyl({nail}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
+                        for x in (-pitch, pitch))
+    result.update(type=plate_type, outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
                   height_mm=height, thickness_mm=stock, collar_height_mm=collar,
                   outer_teeth=outer_teeth, inner_teeth=inner_teeth, inner_tooth_circle_mm=tooth_circle,
                   tooth_projection_mm=projection, cad_outer_root_diameter_mm=2 * root,
                   cad_tooth_base_fraction=base_fraction, cad_inner_tooth_base_mm=2 * half_base if inner_teeth else None,
-                  nail_holes=True, cad_nail_diameter_mm=2 * nail, cad_nail_spacing_mm=2 * pitch,
+                  nail_holes=nail_holes, cad_nail_diameter_mm=nail_diameter, cad_nail_spacing_mm=nail_spacing,
                   datum="Bolt axis X = Y = 0 mm, underside Z = 0 mm, nail holes on X",
-                  representation="Type C2 single-sided toothed timber plate with a raised bolt-hole collar")
+                  representation=f"Type {plate_type} single-sided toothed timber plate with a raised bolt-hole collar")
+    if plate_type == "C7":
+        result.update(datum="Bolt axis X = Y = 0 mm, underside Z = 0 mm, optional nail holes on X",
+                      material="Hot-dip galvanized cold-formed low-carbon steel")
     body = plate + "".join(punches) + perimeter_teeth + "".join(raised_teeth) + holes
     return f'units("mm")\ncomponent = {body} | move(0,0,{stock / 2})\n', result
 
