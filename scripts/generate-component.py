@@ -252,6 +252,7 @@ REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
 BLIND_RIVET_SERIES = "CherryMAX CA-1011"
+OPEN_BLIND_RIVET_STANDARD = "ISO 15977:2002"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
@@ -8983,6 +8984,46 @@ def blind_rivet(dimensions, size, grip_code, standard):
     return script, result
 
 
+def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None):
+    row, result = sourced_row(dimensions, OPEN_BLIND_RIVET_STANDARD, size)
+    check_length(row, size, length, "mm")
+    shank = row["diameter_mm"] / 2
+    head = row["maximum_head_diameter_mm"] / 2
+    height = row["maximum_head_height_mm"]
+    stem = row["maximum_mandrel_diameter_mm"] / 2
+    projection_minimum = row["minimum_mandrel_projection_mm"]
+    projection = projection_minimum if mandrel_projection is None else mandrel_projection
+    if not math.isfinite(projection) or projection < projection_minimum:
+        raise ValueError(f"{size} mm requires at least {projection_minimum:g} mm of mandrel projection")
+    bore = stem + 0.01
+    if not 0 < stem < bore < shank < head:
+        raise ValueError("The mandrel and clearance bore must fit inside the rivet body")
+    head_profile = [(bore + (head - bore) * math.sin(math.pi / 2 * step / 24),
+                     -height * math.cos(math.pi / 2 * step / 24))
+                    for step in range(24)]
+    body = head_profile + [(head, 0), (shank, 0), (shank, length), (bore, length), head_profile[0]]
+    blind_extension = row["maximum_blind_length_allowance_mm"]
+    blind_length = length + blind_extension
+    bulb_start = length + blind_extension / 4
+    bulb_radius = (shank + stem) / 2
+    tip = -height - projection
+    mandrel = [(0, tip), (stem, tip + stem), (stem, bulb_start)]
+    mandrel.extend((bulb_radius * math.cos(math.pi / 2 * step / 24),
+                    bulb_start + (blind_length - bulb_start) * math.sin(math.pi / 2 * step / 24))
+                   for step in range(24))
+    mandrel.append((0, blind_length))
+    script = (f'units("mm")\nSleeve = revolve({body}, segs=64)\n'
+              f'Mandrel = revolve({mandrel}, segs=64)\n')
+    result.update(length_mm=length, diameter_mm=2 * shank, head_diameter_mm=2 * head, head_height_mm=height,
+                  mandrel_diameter_mm=2 * stem, mandrel_projection_mm=projection, cad_bore_mm=2 * bore,
+                  blind_length_mm=blind_length, maximum_blind_length_mm=blind_length + 1,
+                  grip_range_mm=row["grip_ranges_mm"][f"{length:g}"], hole_range_mm=row["hole_range_mm"],
+                  sleeve_material="Aluminium alloy", mandrel_material="Steel",
+                  datum="Head bearing face Z = 0 mm, unset tail along +Z",
+                  representation="Unset open-end blind rivet with rounded sleeve head and separate break-pull mandrel")
+    return script, result
+
+
 def aircraft_bolt(dimensions, size, grip_code, standard):
     row, result = sourced_row(dimensions, standard, size)
     if str(grip_code) not in row["grip_sizes"]:
@@ -11410,6 +11451,7 @@ def main():
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
+        "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD,),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
@@ -11494,6 +11536,9 @@ def main():
         if name == "countersunk-screw":
             component.add_argument("--fully-threaded", action="store_true",
                                    help="Choose the fully threaded option of the 2026 recipe")
+        if name == "open-blind-rivet":
+            component.add_argument("--length-mm", type=float, required=True, help="Nominal under-head sleeve length")
+            component.add_argument("--mandrel-projection-mm", type=float, help="Mandrel projection above the head")
         if name in ("spherical-plain-bearing", "rod-end"):
             component.add_argument("--tilt-deg", type=float, default=0, help="Inner ring tilt about Y")
         if name == "shaft-collar":
@@ -12314,6 +12359,9 @@ def main():
                 )
             elif args.command == "solid-rivet":
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
+            elif args.command == "open-blind-rivet":
+                script, result = open_blind_rivet(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                                 mandrel_projection=args.mandrel_projection_mm)
             elif args.command == "blind-rivet":
                 script, result = blind_rivet(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-bolt":
