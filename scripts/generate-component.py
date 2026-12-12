@@ -2565,7 +2565,8 @@ def timber_section(dimensions, size, length, standard):
 
 def nail(dimensions, size, length, standard, head_diameter=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    check_length(row, size, length, "mm")
+    if standard == RING_NAIL_SERIES or not row.get("custom_length_mm"):
+        check_length(row, size, length, "mm")
     shank = result["diameter_mm"] / 2
     default_head = positive_mm(row["head_diameter_mm"], "Head diameter")
     if head_diameter is None:
@@ -2578,7 +2579,6 @@ def nail(dimensions, size, length, standard, head_diameter=None):
     if angle >= 180 or shank >= head:
         raise ValueError("The nail needs a pointed tip and a head wider than the shank")
     profile = [(head, -thickness), (head, 0)]
-    length_under_head = length
     if standard == RING_NAIL_SERIES:
         variant = row["variants"][f"{length:g}"]
         length_under_head = positive_mm(variant["length_under_head_mm"], "Length below head")
@@ -2608,13 +2608,16 @@ def nail(dimensions, size, length, standard, head_diameter=None):
                       ring_pitch_mm=pitch, ring_count=count, profiled_length_mm=ring_length,
                       representation="Annular ring-shank nail with tapered neck and conical CAD point")
     else:
-        point_start = length - shank / math.tan(math.radians(angle / 2))
+        # EN 10230-1 Figure 1 dimensions the length from the top of the head.
+        length_under_head = length - thickness
+        point_start = length_under_head - shank / math.tan(math.radians(angle / 2))
         if point_start <= 0:
             raise ValueError("The tip must fit into the nail length")
         profile.extend([(shank,0), (shank,point_start)])
         result.update(representation="Smooth round-head wire nail with conical CAD point")
     profile.append((0, length_under_head))
-    result.update(length_mm=length, length_under_head_mm=length_under_head, head_diameter_mm=2 * head,
+    result.update(length_mm=length, length_under_head_mm=length_under_head,
+                  overall_length_mm=length_under_head + thickness, head_diameter_mm=2 * head,
                   head_thickness_mm=thickness, point_angle_deg=angle,
                   datum="Underside of head Z = 0 mm, point along +Z")
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
@@ -5223,7 +5226,7 @@ def main():
                 "standard": dimensions["standard"],
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
-                                                   "length_sizes")
+                                                   "length_sizes", "custom_length_mm", "head_diameters_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },

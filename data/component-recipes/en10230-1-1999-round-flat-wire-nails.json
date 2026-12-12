@@ -1,0 +1,195 @@
+{
+  "standard": "EN 10230-1:1999",
+  "sizes": {
+    "1 flat": {
+      "diameter_mm": 1,
+      "head_diameter_mm": 2.8,
+      "head_thickness_mm": 0.265,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "1.2 flat": {
+      "diameter_mm": 1.2,
+      "head_diameter_mm": 3.3,
+      "head_thickness_mm": 0.318,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "1.4 flat": {
+      "diameter_mm": 1.4,
+      "head_diameter_mm": 3.9,
+      "head_thickness_mm": 0.371,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "1.6 flat": {
+      "diameter_mm": 1.6,
+      "head_diameter_mm": 4,
+      "head_thickness_mm": 0.424,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "1.8 flat": {
+      "diameter_mm": 1.8,
+      "head_diameter_mm": 4.5,
+      "head_thickness_mm": 0.476,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "2 flat": {
+      "diameter_mm": 2,
+      "head_diameter_mm": 5,
+      "head_thickness_mm": 0.529,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "2.2 flat": {
+      "diameter_mm": 2.2,
+      "head_diameter_mm": 5.5,
+      "head_thickness_mm": 0.582,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "2.4 flat": {
+      "diameter_mm": 2.4,
+      "head_diameter_mm": 5.9,
+      "head_thickness_mm": 0.635,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "2.7 flat": {
+      "diameter_mm": 2.7,
+      "head_diameter_mm": 6.1,
+      "head_thickness_mm": 0.715,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "3 flat": {
+      "diameter_mm": 3,
+      "head_diameter_mm": 6.8,
+      "head_thickness_mm": 0.794,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "3.4 flat": {
+      "diameter_mm": 3.4,
+      "head_diameter_mm": 7.7,
+      "head_thickness_mm": 0.9,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "3.8 flat": {
+      "diameter_mm": 3.8,
+      "head_diameter_mm": 7.6,
+      "head_thickness_mm": 1.006,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "4.2 flat": {
+      "diameter_mm": 4.2,
+      "head_diameter_mm": 8.4,
+      "head_thickness_mm": 1.112,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "4.6 flat": {
+      "diameter_mm": 4.6,
+      "head_diameter_mm": 9.2,
+      "head_thickness_mm": 1.218,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "5 flat": {
+      "diameter_mm": 5,
+      "head_diameter_mm": 10,
+      "head_thickness_mm": 1.324,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "5.5 flat": {
+      "diameter_mm": 5.5,
+      "head_diameter_mm": 11,
+      "head_thickness_mm": 1.456,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "6 flat": {
+      "diameter_mm": 6,
+      "head_diameter_mm": 12,
+      "head_thickness_mm": 1.588,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "7 flat": {
+      "diameter_mm": 7,
+      "head_diameter_mm": 14,
+      "head_thickness_mm": 1.853,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    },
+    "8 flat": {
+      "diameter_mm": 8,
+      "head_diameter_mm": 16,
+      "head_thickness_mm": 2.118,
+      "point_angle_deg": 40,
+      "custom_length_mm": true,
+      "source": "EN 10230-1:1999 Table 1 diameter pair and Figure 1 overall-length datum. Overall length is supplied by the caller. The flat head thickness and cone point angle are chosen CAD dimensions.",
+      "source_url": "https://www.dinmedia.de/en/standard/din-en-10230-1/26047032",
+      "length_datum_source_url": "https://cdn.standards.iteh.ai/samples/20193/96884efd624148e38f212bc0fc8e65ee/SIST-EN-10230-1-2000.pdf#page=7"
+    }
+  }
+}
