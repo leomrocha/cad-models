@@ -537,14 +537,19 @@ def headless_fastener(dimensions, size, length, standard):
 
 
 def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
-               hook_length=None, inside_bend_radius=None, grade=None, thread_class=None):
+               hook_length=None, inside_bend_radius=None, grade=None, thread_class=None, head_form=None):
     row, result = sourced_row(dimensions, ANCHOR_ROD_STANDARD, size)
-    diameter = positive_number(row["diameter_in"], "Rod diameter (in)") * MM_PER_INCH
+    diameter_in = positive_number(row["diameter_in"], "Rod diameter (in)")
+    diameter = diameter_in * MM_PER_INCH
     tpi = positive_number(row["threads_per_in"], "Threads per inch")
     total = length * MM_PER_INCH
     bottom = embedment_thread * MM_PER_INCH
     top = projection_thread * MM_PER_INCH
     head = row.get("head")
+    if head_form is not None:
+        head = dimensions.get("heads", {}).get(f"{diameter_in:g}", {}).get(head_form)
+        if head is None:
+            raise ValueError(f"{head_form} head dimensions are unavailable for {size}")
     hooked = hook_length is not None or inside_bend_radius is not None
     fully_threaded = not head and not hooked and projection_thread == length and embedment_thread == 0
     if not fully_threaded and projection_thread + embedment_thread >= length:
@@ -584,10 +589,14 @@ def anchor_rod(dimensions, size, length, projection_thread, embedment_thread, *,
         height = positive_number(head["height_in"], "Head height (in)") * MM_PER_INCH
         if flats <= diameter:
             raise ValueError("The hex head must be wider than the rod")
+        form = "Hex" if head_form == "hex" else "Heavy hex"
         profile[0] = (radius, -height / 2)
-        result.update(head_flats_mm=flats, head_height_mm=height, overall_length_mm=total + height,
+        result.update(head_form=head_form or "heavy-hex", head_flats_mm=flats, head_height_mm=height,
+                      overall_length_mm=total + height,
                       datum="Head bearing plane Z = 0 mm, projecting end along +Z",
-                      representation="Heavy hex headed anchor rod with a smooth pitch-diameter projection")
+                      representation=f"{form} headed anchor rod with a smooth pitch-diameter projection")
+        if "source_url" in head:
+            result["head_source_url"] = head["source_url"]
         return (f'units("mm")\ncomponent = cyl({flats / math.sqrt(3)}, {height}, segs=6, z0={-height})'
                 f' | union(revolve({profile}, segs=64))\n'), result
     if bottom:
@@ -5209,13 +5218,14 @@ def main():
                 length.add_argument("--length-in", type=float)
         if name == "anchor-rod":
             component.add_argument("--length-in", type=float, required=True,
-                                   help="Overall length for a straight rod or length to the inside of a hook")
+                                   help="Overall straight rod length, under-head length or inside hook shank length")
             component.add_argument("--projection-thread-in", type=float, required=True)
             component.add_argument("--embedment-thread-in", type=float)
             component.add_argument("--hook-length-in", type=float, help="Inside length of a 90-degree hook")
             component.add_argument("--inside-bend-radius-in", type=float)
             component.add_argument("--grade", type=int, choices=(36, 55, 105))
             component.add_argument("--thread-class", choices=("1A", "2A"))
+            component.add_argument("--head-form", choices=("hex", "heavy-hex"))
         if name in ("hv-assembly", "hr-assembly"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
@@ -5270,6 +5280,10 @@ def main():
                 result["material_forms"] = list(dimensions["material_forms"])
             if dimensions["standard"] == TAPER_PIN_STANDARD and "pin_types" in dimensions:
                 result["pin_types"] = list(dimensions["pin_types"])
+            if dimensions["standard"] == ANCHOR_ROD_STANDARD and "heads" in dimensions:
+                result["head_forms_by_diameter_in"] = {
+                    diameter: list(forms) for diameter, forms in dimensions["heads"].items()
+                }
             if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
                 result["sizes"] = {
                     f"{base}{suffix}": {"thread": row["thread"], "nominal_length_in": row["nominal_length_in"]}
@@ -5289,7 +5303,7 @@ def main():
                     positive_number(args.projection_thread_in, "Projected thread length (in)"),
                     embedded,
                     hook_length=args.hook_length_in, inside_bend_radius=args.inside_bend_radius_in,
-                    grade=args.grade, thread_class=args.thread_class,
+                    grade=args.grade, thread_class=args.thread_class, head_form=args.head_form,
                 )
             elif args.command in ("hv-assembly", "hr-assembly"):
                 script, result = structural_bolt_assembly(

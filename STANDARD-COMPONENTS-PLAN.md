@@ -433,7 +433,7 @@ The staged catalogue contains 99 proposals, comprising 95 additions and four cha
 
 ### Item 4.6 continuation. Heavy hex headed anchor rod
 
-Generated one ASTM F1554 Grade 36, 3/4–10 UNC heavy hex headed anchor rod. The 18 in representative has a 4 in projecting thread region. The 24 in check uses a 5 in thread region. IFC readback verified both under-head lengths, the bearing datum, body and pitch-diameter regions, and the 1.231 in width across flats and 0.469 in head height. The model uses a sharp-edged head and a smooth thread envelope. [ASTM F1554-20 section 10.7](https://store.astm.org/standards/f1554), [ASME B18.2.1-2010 Table 3](https://ssmalloys.com/wp-content/uploads/2024/10/ASME-B18.2.1.pdf#page=16)
+The shared ASTM F1554 rod generator accepts `--head-form hex` for 31 thread designations and `--head-form heavy-hex` for the 23 within the ASME heavy hex bolt table. IFC readback verified two under-head lengths for each of the 54 designation and head-form combinations, including the bearing plane and thread envelope. The existing Grade 36, 3/4–10 UNC heavy hex draft uses an 18 in under-head length, a 4 in projecting thread, a 1.231 in width across flats and a selected 0.469 in head height. The other heads use midpoints of the table limits. The CAD uses sharp head edges and smooth pitch-diameter threads. [ASTM F1554-20 Section 10.7](https://store.astm.org/f1554-20.html), [ASME B18.2.1-2012 Table 2](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b18.2.1-2012.pdf#page=18), [Table 3](https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b18.2.1-2012.pdf#page=19)
 
 ### Item 4.6 continuation. Installed SD1 shear stud
 
