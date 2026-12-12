@@ -185,6 +185,7 @@ RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
 LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
+LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -6474,25 +6475,7 @@ def wood_screw(dimensions, size, length, standard, thread_length=None):
     return script, result
 
 
-def lifting_eye_bolt(dimensions, size, shank_length=None, relief_length=None, relief_diameter=None):
-    size = size.strip().upper().replace("×","x").replace("X","x")
-    row, result = sourced_row(dimensions,LIFTING_EYE_BOLT_STANDARD,size)
-    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
-    nominal_length,length_tol = row["shank_length_mm"],row["shank_length_tolerance_mm"]
-    length = nominal_length if shank_length is None else positive_mm(shank_length,"Shank length")
-    if not nominal_length-length_tol <= length <= nominal_length+length_tol:
-        raise ValueError(f"{size} permits a shank length of {nominal_length-length_tol:g} to {nominal_length+length_tol:g} mm")
-    max_relief = row["relief_length_max_mm"]
-    relief_length = max_relief/2 if relief_length is None else positive_mm(relief_length,"Relief length")
-    if relief_length > max_relief:
-        raise ValueError(f"{size} permits a relief length of up to {max_relief:g} mm")
-    min_relief,max_relief_diameter = row["relief_diameter_mm"]
-    relief_diameter = max_relief_diameter if relief_diameter is None else positive_mm(relief_diameter,"Relief diameter")
-    if not min_relief <= relief_diameter <= max_relief_diameter:
-        raise ValueError(f"{size} permits a relief diameter of {min_relief:g} to {max_relief_diameter:g} mm")
-    outer,inner = row["eye_outer_diameter_mm"]/2,row["eye_inner_diameter_mm"]/2
-    centre = row["eye_top_height_mm"]-outer
-    collar,collar_height = row["collar_diameter_mm"]/2,row["collar_height_mm"]
+def lifting_eye_ring_mesh(row, outer, inner, centre):
     section_centre,section_radius = (outer+inner)/2,(outer-inner)/2
     top_width,neck_width = row["eye_width_mm"],row["neck_width_mm"]
 
@@ -6513,6 +6496,29 @@ def lifting_eye_bolt(dimensions, size, shank_length=None, relief_length=None, re
             k = (j+1)%sides
             a,b,c,d = start+j+1,next_start+j+1,next_start+k+1,start+k+1
             mesh.extend((f"f {a} {c} {b}\n",f"f {a} {d} {c}\n"))
+    return "".join(mesh)
+
+
+def lifting_eye_bolt(dimensions, size, shank_length=None, relief_length=None, relief_diameter=None):
+    size = size.strip().upper().replace("×","x").replace("X","x")
+    row, result = sourced_row(dimensions,LIFTING_EYE_BOLT_STANDARD,size)
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    nominal_length,length_tol = row["shank_length_mm"],row["shank_length_tolerance_mm"]
+    length = nominal_length if shank_length is None else positive_mm(shank_length,"Shank length")
+    if not nominal_length-length_tol <= length <= nominal_length+length_tol:
+        raise ValueError(f"{size} permits a shank length of {nominal_length-length_tol:g} to {nominal_length+length_tol:g} mm")
+    max_relief = row["relief_length_max_mm"]
+    relief_length = max_relief/2 if relief_length is None else positive_mm(relief_length,"Relief length")
+    if relief_length > max_relief:
+        raise ValueError(f"{size} permits a relief length of up to {max_relief:g} mm")
+    min_relief,max_relief_diameter = row["relief_diameter_mm"]
+    relief_diameter = max_relief_diameter if relief_diameter is None else positive_mm(relief_diameter,"Relief diameter")
+    if not min_relief <= relief_diameter <= max_relief_diameter:
+        raise ValueError(f"{size} permits a relief diameter of {min_relief:g} to {max_relief_diameter:g} mm")
+    outer,inner = row["eye_outer_diameter_mm"]/2,row["eye_inner_diameter_mm"]/2
+    centre = row["eye_top_height_mm"]-outer
+    collar,collar_height = row["collar_diameter_mm"]/2,row["collar_height_mm"]
+    neck_width = row["neck_width_mm"]
 
     shank = major/2
     relief = relief_diameter/2
@@ -6538,7 +6544,43 @@ def lifting_eye_bolt(dimensions, size, shank_length=None, relief_length=None, re
                   collar_fillet_radius_mm=shoulder,thread_envelope="Smooth nominal major diameter with lead chamfer",
                   datum="Collar bearing face at Z = 0 mm, shank below and eye bore along Y",
                   representation="Nominal DIN 580 lifting eye bolt with simplified forged transitions")
-    return scripts,"".join(mesh),result
+    return scripts,lifting_eye_ring_mesh(row,outer,inner,centre),result
+
+
+def lifting_eye_nut(dimensions, size, bore_mode="minor"):
+    size = size.strip().upper().replace("×","x").replace("X","x")
+    row, result = sourced_row(dimensions,LIFTING_EYE_NUT_STANDARD,size)
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    minor = major-5*math.sqrt(3)*pitch/8
+    if bore_mode not in ("minor","major"):
+        raise ValueError("Choose a basic minor-diameter bore or a major-diameter envelope")
+    bore = (minor if bore_mode == "minor" else major)/2
+    outer,inner = row["eye_outer_diameter_mm"]/2,row["eye_inner_diameter_mm"]/2
+    centre = row["eye_top_height_mm"]-outer
+    collar,collar_height = row["collar_diameter_mm"]/2,row["collar_height_mm"]
+    shoulder = min(collar_height/4,(collar-row["neck_width_mm"]/2)/2)
+    section = [(0,0),(collar,0),(collar,collar_height-shoulder)]
+    section.extend((collar-shoulder+shoulder*math.cos(math.pi*i/16),
+                    collar_height-shoulder+shoulder*math.sin(math.pi*i/16)) for i in range(1,9))
+    section.extend(((0,collar_height),(0,0)))
+
+    # Stop inside the open eye, before the ring crown.
+    lead = min(.35*pitch,(collar-bore)/4)
+    bore_profile = [(0,-pitch),(bore+lead,-pitch),(bore+lead,0),
+                    (bore,lead),(bore,centre),(0,centre),(0,-pitch)]
+    scripts = tuple(
+        'units("mm")\n'
+        f'_eye = load("profile.obj") | cut(box({4*outer},{4*outer},{2*outer},z0={collar_height*fraction-2*outer}))\n'
+        f'Eye_nut = revolve({section}, segs={samples}) | union(_eye) | cut(revolve({bore_profile}, segs={drill_samples}))\n'
+        for fraction,samples,drill_samples in ((.125,96,72),(.15,80,96),(.1,128,112),
+                                               (.2,72,80),(.09,112,64),(.17,64,128))
+    )
+    result.update(row,eye_centre_height_mm=centre,collar_fillet_radius_mm=shoulder,
+                  thread_minor_diameter_mm=minor,thread_bore_diameter_mm=2*bore,thread_bore_mode=bore_mode,
+                  mount_entry_diameter_mm=2*(bore+lead),mount_entry_chamfer_mm=lead,
+                  datum="Collar bearing face at Z = 0 mm, internal mounting bore along Z and eye bore along Y",
+                  representation="Nominal DIN 582 lifting eye nut with a smooth internal thread envelope and simplified forged transitions")
+    return scripts,lifting_eye_ring_mesh(row,outer,inner,centre),result
 
 
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
@@ -9304,6 +9346,7 @@ def main():
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "lifting-eye-bolt": (LIFTING_EYE_BOLT_STANDARD,),
+        "lifting-eye-nut": (LIFTING_EYE_NUT_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9399,6 +9442,9 @@ def main():
             component.add_argument("--shank-length-mm", type=float, help="Shank length within the tabulated tolerance")
             component.add_argument("--relief-length-mm", type=float, help="Under-collar relief length up to the tabulated maximum")
             component.add_argument("--relief-diameter-mm", type=float, help="Under-collar relief diameter within the tabulated limits")
+        if name == "lifting-eye-nut":
+            component.add_argument("--bore-mode", choices=("minor","major"), default="minor",
+                                   help="Smooth basic minor-diameter bore or major-diameter envelope")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10277,6 +10323,8 @@ def main():
             elif args.command == "lifting-eye-bolt":
                 script, obj_mesh, result = lifting_eye_bolt(dimensions,args.size,args.shank_length_mm,
                                                             args.relief_length_mm,args.relief_diameter_mm)
+            elif args.command == "lifting-eye-nut":
+                script, obj_mesh, result = lifting_eye_nut(dimensions,args.size,args.bore_mode)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
