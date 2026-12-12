@@ -196,6 +196,7 @@ WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 PARTIAL_ARC_STUD_STANDARD = "ISO 13918:2017 Type PD"
+FULL_ARC_STUD_STANDARD = "ISO 13918:2017 Type FD"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
@@ -7193,6 +7194,37 @@ def turnbuckle_weld_stud(dimensions, size, length=None, thread_length=None, runo
     return script,mesh,result
 
 
+def arc_stud_stock_tip(dimensions, radius, nominal_stock, tip_angle, stock_length):
+    nominal_angle = dimensions["nominal_tip_angle_deg"]
+    angle_tol = dimensions["tip_angle_tolerance_deg"]
+    angle = nominal_angle if tip_angle is None else positive_mm(tip_angle,"Tip angle")
+    if not nominal_angle-angle_tol <= angle <= nominal_angle+angle_tol:
+        raise ValueError(f"The tip angle must be between {nominal_angle-angle_tol:g}° and {nominal_angle+angle_tol:g}°")
+    if stock_length is not None and angle != nominal_angle:
+        raise ValueError("The tabulated stock-length tolerance applies at the nominal tip angle")
+    stock_length = nominal_stock if stock_length is None else positive_mm(stock_length,"Stock length")
+    limit = dimensions["stock_length_tolerance_mm"]
+    if not nominal_stock-limit <= stock_length <= nominal_stock+limit:
+        raise ValueError(f"The nominal-angle stock length must be between {nominal_stock-limit:g} and {nominal_stock+limit:g} mm")
+    nose = radius/math.tan(math.radians(angle/2))
+    nominal_nose = radius/math.tan(math.radians(nominal_angle/2))
+    return angle,nose,stock_length+(nose-nominal_nose)
+
+
+def arc_stud_weld_collar(row, radius, collar_diameter, collar_height, upper):
+    d3,h4 = row["collar_guidance_diameter_mm"],row["collar_guidance_height_mm"]
+    collar = (d3 if collar_diameter is None else positive_mm(collar_diameter,"Weld collar diameter"))/2
+    height = h4 if collar_height is None else positive_mm(collar_height,"Weld collar height")
+    if collar <= radius or height >= upper:
+        raise ValueError("The collar must extend beyond the shaft and leave room for the exposed stud")
+    shoulder = min((collar-radius)/3,height/3)
+    profile = [(0,0),(collar,0),(collar,height-shoulder)]
+    profile.extend((collar-shoulder+shoulder*math.cos(a),height-shoulder+shoulder*math.sin(a))
+                   for a in (math.pi*i/16 for i in range(1,9)))
+    profile.append((radius,height))
+    return profile,dict(collar_diameter_mm=2*collar,collar_height_mm=height,collar_dimensions_are_guidance=True)
+
+
 def partially_threaded_arc_stud(dimensions, size, installed_length, state="after", neck_diameter=None,
                                 tip_angle=None, stock_length=None, collar_diameter=None, collar_height=None, thread_length=None):
     size = size.strip().upper()
@@ -7215,7 +7247,6 @@ def partially_threaded_arc_stud(dimensions, size, installed_length, state="after
         raise ValueError(f"{size} permits a neck diameter from {shaft-deviation:g} to {shaft+deviation:g} mm")
     neck,thread_r = neck_diameter/2,major/2
     nominal_angle = dimensions["nominal_tip_angle_deg"]
-    angle_tol = dimensions["tip_angle_tolerance_deg"]
     nominal_nose = neck/math.tan(math.radians(nominal_angle/2))
     shortening = row["stock_length_addition_mm"]
     nominal_stock = installed_length+shortening
@@ -7233,37 +7264,19 @@ def partially_threaded_arc_stud(dimensions, size, installed_length, state="after
     if state == "before":
         if collar_diameter is not None or collar_height is not None:
             raise ValueError("The stock stud uses tip geometry. Select the installed state for a weld collar")
-        angle = nominal_angle if tip_angle is None else positive_mm(tip_angle,"Tip angle")
-        if not nominal_angle-angle_tol <= angle <= nominal_angle+angle_tol:
-            raise ValueError(f"The tip angle must be between {nominal_angle-angle_tol:g}° and {nominal_angle+angle_tol:g}°")
-        if stock_length is not None and angle != nominal_angle:
-            raise ValueError("The tabulated stock-length tolerance applies at the nominal tip angle")
-        stock_length = nominal_stock if stock_length is None else positive_mm(stock_length,"Stock length")
-        if not nominal_stock-limit <= stock_length <= nominal_stock+limit:
-            raise ValueError(f"{size} permits a nominal-angle stock length of {nominal_stock-limit:g} to {nominal_stock+limit:g} mm")
-        nose = neck/math.tan(math.radians(angle/2))
+        angle,nose,top = arc_stud_stock_tip(dimensions,neck,nominal_stock,tip_angle,stock_length)
         angle_shift = nose-nominal_nose
-        length_shift = stock_length-nominal_stock
-        top = stock_length+angle_shift
+        length_shift = 0 if stock_length is None else stock_length-nominal_stock
         start = thread_start+angle_shift+(length_shift if specified_b is not None else 0)
         profile = [(0,0),(neck,nose)]
         result.update(tip_angle_deg=angle,tip_height_mm=nose,stock_length_mm=top)
     elif state == "after":
         if tip_angle is not None or stock_length is not None:
             raise ValueError("Select the stock state to change the tip angle or stock length")
-        d3,h4 = row["collar_guidance_diameter_mm"],row["collar_guidance_height_mm"]
-        collar_r = (d3 if collar_diameter is None else positive_mm(collar_diameter,"Weld collar diameter"))/2
-        height = h4 if collar_height is None else positive_mm(collar_height,"Weld collar height")
         top = installed_length
         start = thread_start-shortening
-        if collar_r <= neck or height >= start-runout_length:
-            raise ValueError("The collar must extend beyond the neck and remain below the thread run-out")
-        shoulder = min((collar_r-neck)/3,height/3)
-        profile = [(0,0),(collar_r,0),(collar_r,height-shoulder)]
-        profile.extend((collar_r-shoulder+shoulder*math.cos(a),height-shoulder+shoulder*math.sin(a))
-                       for a in (math.pi*i/16 for i in range(1,9)))
-        profile.append((neck,height))
-        result.update(collar_diameter_mm=2*collar_r,collar_height_mm=height,collar_dimensions_are_guidance=True)
+        profile,collar = arc_stud_weld_collar(row,neck,collar_diameter,collar_height,start-runout_length)
+        result.update(collar)
     else:
         raise ValueError("Choose the before or after welding state")
 
@@ -7278,6 +7291,44 @@ def partially_threaded_arc_stud(dimensions, size, installed_length, state="after
                   length_table_source_url=selection["source_url"],amendment_url=dimensions["amendment_url"],
                   datum="Tip apex or installed plate contact at Z = 0 mm, with the thread along positive Z",
                   representation=f"Type PD partially threaded arc stud in the {state}-welding configuration")
+    return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
+
+
+def fully_threaded_arc_stud(dimensions, size, installed_length, state="after", tip_angle=None, stock_length=None,
+                            collar_diameter=None, collar_height=None, agreed_length=False):
+    size = size.strip().upper()
+    row, result = sourced_row(dimensions,FULL_ARC_STUD_STANDARD,size)
+    installed_length = positive_mm(installed_length,"Installed-length designation")
+    low,high = row["installed_length_range_mm"]
+    if not agreed_length and not low <= installed_length <= high:
+        raise ValueError(f"{size} permits an installed length of {low:g} to {high:g} mm. Use --agreed-length for a custom length")
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    radius = major/2
+    nominal_stock = installed_length+row["stock_length_addition_mm"]
+    if state == "before":
+        if collar_diameter is not None or collar_height is not None:
+            raise ValueError("The stock stud uses tip geometry. Select the installed state for a weld collar")
+        angle,nose,top = arc_stud_stock_tip(dimensions,radius,nominal_stock,tip_angle,stock_length)
+        profile = [(0,0),(radius,nose)]
+        result.update(tip_angle_deg=angle,tip_height_mm=nose,stock_length_mm=top)
+    elif state == "after":
+        if tip_angle is not None or stock_length is not None:
+            raise ValueError("Select the stock state to change the tip angle or stock length")
+        top = installed_length
+        profile,collar = arc_stud_weld_collar(row,radius,collar_diameter,collar_height,top)
+        result.update(collar)
+    else:
+        raise ValueError("Choose the before or after welding state")
+    thread_start = profile[-1][1]
+    if thread_start >= top:
+        raise ValueError("The tip or collar must leave a cylindrical thread envelope")
+    profile.extend(((radius,top),(0,top),(0,0)))
+    result.update(state=state,installed_length_mm=installed_length,stock_nominal_length_at_140_mm=nominal_stock,
+                  stock_length_tolerance_at_140_mm=dimensions["stock_length_tolerance_mm"],
+                  thread_major_diameter_mm=major,thread_pitch_mm=pitch,thread_start_z_mm=thread_start,
+                  agreed_length_selection=agreed_length,amendment_url=dimensions["amendment_url"],
+                  datum="Tip apex or installed plate contact at Z = 0 mm, with the thread along positive Z",
+                  representation=f"Type FD fully threaded arc stud in the {state}-welding configuration")
     return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
 
 
@@ -10055,6 +10106,7 @@ def main():
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "partially-threaded-arc-stud": (PARTIAL_ARC_STUD_STANDARD,),
+        "fully-threaded-arc-stud": (FULL_ARC_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
         "l-rebar": (L_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
@@ -10209,6 +10261,14 @@ def main():
             component.add_argument("--collar-diameter-mm", type=float)
             component.add_argument("--collar-height-mm", type=float)
             component.add_argument("--thread-length-mm", type=float, help="Specify the agreed thread length for a custom selection")
+        if name == "fully-threaded-arc-stud":
+            component.add_argument("--length-mm", type=float, required=True, help="Nominal installed length from Table 3")
+            component.add_argument("--state", choices=("before","after"), default="after")
+            component.add_argument("--tip-angle-deg", type=float)
+            component.add_argument("--stock-length-mm", type=float)
+            component.add_argument("--collar-diameter-mm", type=float)
+            component.add_argument("--collar-height-mm", type=float)
+            component.add_argument("--agreed-length", action="store_true", help="Use a custom installed length under Section 6.1")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11117,6 +11177,10 @@ def main():
                 script, result = partially_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.neck_diameter_mm,
                                                               args.tip_angle_deg,args.stock_length_mm,args.collar_diameter_mm,
                                                               args.collar_height_mm,args.thread_length_mm)
+            elif args.command == "fully-threaded-arc-stud":
+                script, result = fully_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.tip_angle_deg,
+                                                          args.stock_length_mm,args.collar_diameter_mm,args.collar_height_mm,
+                                                          args.agreed_length)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)

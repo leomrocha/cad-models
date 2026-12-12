@@ -1,0 +1,90 @@
+{
+  "standard": "ISO 13918:2017 Type FD",
+  "standard_url": "https://www.iso.org/standard/67251.html",
+  "amendment_url": "https://www.iso.org/standard/81942.html",
+  "amendment_source_url": "https://cdn.standards.iteh.ai/samples/81942/dd52641245d34a1c9a3812c571a2cdda/ISO-13918-2017-Amd-1-2021.pdf#page=5",
+  "collar_guidance_source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=13",
+  "nominal_tip_angle_deg": 140,
+  "tip_angle_tolerance_deg": 7,
+  "stock_length_tolerance_mm": 1,
+  "sizes": {
+    "M6": {
+      "thread_major_diameter_mm": 6,
+      "thread_pitch_mm": 1,
+      "collar_guidance_diameter_mm": 8.5,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.1,
+      "installed_length_range_mm": [
+        15,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M6",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    },
+    "M8": {
+      "thread_major_diameter_mm": 8,
+      "thread_pitch_mm": 1.25,
+      "collar_guidance_diameter_mm": 11,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.2,
+      "installed_length_range_mm": [
+        15,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M8",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    },
+    "M10": {
+      "thread_major_diameter_mm": 10,
+      "thread_pitch_mm": 1.5,
+      "collar_guidance_diameter_mm": 13,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.3,
+      "installed_length_range_mm": [
+        15,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M10",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    },
+    "M12": {
+      "thread_major_diameter_mm": 12,
+      "thread_pitch_mm": 1.75,
+      "collar_guidance_diameter_mm": 16,
+      "collar_guidance_height_mm": 5,
+      "stock_length_addition_mm": 2.8,
+      "installed_length_range_mm": [
+        25,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M12",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    },
+    "M16": {
+      "thread_major_diameter_mm": 16,
+      "thread_pitch_mm": 2,
+      "collar_guidance_diameter_mm": 21,
+      "collar_guidance_height_mm": 7,
+      "stock_length_addition_mm": 3.5,
+      "installed_length_range_mm": [
+        30,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M16",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    },
+    "M20": {
+      "thread_major_diameter_mm": 20,
+      "thread_pitch_mm": 2.5,
+      "collar_guidance_diameter_mm": 26,
+      "collar_guidance_height_mm": 7,
+      "stock_length_addition_mm": 3.8,
+      "installed_length_range_mm": [
+        40,
+        100
+      ],
+      "source": "ISO 13918:2017 Figure 1 and Table 3, row M20",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=14"
+    }
+  }
+}
