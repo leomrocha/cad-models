@@ -134,6 +134,7 @@ TOOTH_WASHER_STANDARDS = (INTERNAL_TOOTH_WASHER_DRAWING, EXTERNAL_TOOTH_WASHER_D
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 CORNER_NUTPLATE_DRAWING = "MS21055G"
+REDUCED_NUTPLATE_DRAWING = "MS21069G"
 FLOATING_NUTPLATE_DRAWING = "MS21075H"
 ONE_LUG_FLOATING_NUTPLATE_DRAWING = "MS21061G"
 MM_PER_INCH = 25.4
@@ -1081,8 +1082,8 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
-    if standard == CORNER_NUTPLATE_DRAWING:
-        return corner_nutplate(dimensions, size, standard)
+    if standard in (CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING):
+        return fixed_nutplate(dimensions, size, standard)
     if standard == NUTPLATE_DRAWING:
         return nutplate(dimensions, size, standard)
     if standard == AIRCRAFT_LOCKNUT_DRAWING:
@@ -2791,8 +2792,9 @@ def nutplate(dimensions, size, standard):
     return script + "\n", result
 
 
-def corner_nutplate(dimensions, size, standard):
+def fixed_nutplate(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
+    corner = standard == CORNER_NUTPLATE_DRAWING
     mm = {
         key: positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)") * MM_PER_INCH
         for key in ("span_max", "height", "base_thickness", "rivet_offset", "rivet_hole",
@@ -2801,9 +2803,10 @@ def corner_nutplate(dimensions, size, standard):
     offset, hole, lug, boss = (mm[key] for key in ("rivet_offset", "rivet_hole", "lug_radius", "boss_radius"))
     height, base, bore = (mm[key] for key in ("height", "base_thickness", "cad_bore"))
     boss_wall = boss - 0.001 * MM_PER_INCH
-    if not (hole / 2 < lug < boss < offset - hole / 2 and bore / 2 < boss_wall and base < height
-            and boss + offset + lug <= mm["span_max"]):
-        raise ValueError("The boss and rivet lugs must fit the corner plate envelope")
+    span = boss + offset + lug if corner else 2 * (offset + lug)
+    if not (hole / 2 < lug < boss < offset - hole / 2 and bore / 2 < boss_wall
+            and base < height and span <= mm["span_max"]):
+        raise ValueError("The boss and rivet lugs must fit the fixed nutplate envelope")
 
     tangent = math.acos((boss - lug) / offset)
     def arc(radius, x, y, start, end):
@@ -2813,13 +2816,29 @@ def corner_nutplate(dimensions, size, standard):
             points.append((x + radius * math.cos(angle), y + radius * math.sin(angle)))
         return points
 
-    junction = boss / (math.sin(tangent) + math.cos(tangent))
-    outline = (
-        arc(lug, offset, 0, -tangent, tangent)
-        + [(junction, junction)]
-        + arc(lug, 0, offset, math.pi / 2 - tangent, math.pi / 2 + tangent)
-        + arc(boss, 0, 0, math.pi / 2 + tangent, math.tau - tangent)
-    )
+    if corner:
+        junction = boss / (math.sin(tangent) + math.cos(tangent))
+        outline = (
+            arc(lug, offset, 0, -tangent, tangent)
+            + [(junction, junction)]
+            + arc(lug, 0, offset, math.pi / 2 - tangent, math.pi / 2 + tangent)
+            + arc(boss, 0, 0, math.pi / 2 + tangent, math.tau - tangent)
+        )
+        rivets = ((offset, 0), (0, offset))
+        pitch = math.sqrt(2) * offset
+        layout = "rivet holes on +X and +Y"
+        form = "corner"
+    else:
+        outline = (
+            arc(lug, offset, 0, -tangent, tangent)
+            + arc(boss, 0, 0, tangent, math.pi - tangent)
+            + arc(lug, -offset, 0, math.pi - tangent, math.pi + tangent)
+            + arc(boss, 0, 0, math.pi + tangent, math.tau - tangent)
+        )
+        rivets = ((offset, 0), (-offset, 0))
+        pitch = 2 * offset
+        layout = "rivet hole line along X"
+        form = "reduced-spacing two-lug"
     script = (
         'units("mm")\n'
         f"component = extrude2d({outline}, 0, {base})"
@@ -2836,7 +2855,7 @@ def corner_nutplate(dimensions, size, standard):
         profile = [(0, -1), (entry / 2 + slope, -1), (hole / 2, depth),
                    (hole / 2, base + 1), (0, base + 1), (0, -1)]
         rivet_tool = f"revolve({profile}, segs=64)"
-    for x, y in ((offset, 0), (0, offset)):
+    for x, y in rivets:
         script += f" | cut({rivet_tool} | move({x},{y},0))"
     relief, relief_depth = None, None
     thread_tool = f"cyl({bore / 2}, {height + 2}, segs=64, z0=-1)"
@@ -2848,16 +2867,27 @@ def corner_nutplate(dimensions, size, standard):
         profile = [(0, -1), (relief / 2, -1), (relief / 2, relief_depth),
                    (bore / 2, relief_depth), (bore / 2, height + 1), (0, height + 1), (0, -1)]
         thread_tool = f"revolve({profile}, segs=64)"
+    thread_entry = None
+    if row.get("thread_entry_in") is not None:
+        thread_entry = positive_number(row["thread_entry_in"], "Thread entry diameter (in)") * MM_PER_INCH
+        entry_depth = (thread_entry - bore) / 2
+        if not bore < thread_entry < boss_wall * 2 or not 0 < entry_depth < height:
+            raise ValueError("The thread entry countersink must fit the nut boss")
+        profile = [(0, -1), (thread_entry / 2 + 1, -1), (bore / 2, entry_depth),
+                   (bore / 2, height + 1), (0, height + 1), (0, -1)]
+        thread_tool = f"revolve({profile}, segs=64)"
     script += f" | cut({thread_tool})"
     result.update(
         {f"{key}_mm": value for key, value in mm.items()},
-        span_mm=boss + offset + lug, rivet_pitch_mm=math.sqrt(2) * offset,
+        span_mm=span, rivet_pitch_mm=pitch,
         rivet_entry_diameter_mm=entry, countersink_depth_mm=depth, counterbore_mm=relief,
         counterbore_depth_mm=relief_depth, thread_class=row["thread_class"],
         material=row["material"], dry_film_lubricant=row["dry_film_lubricant"],
-        datum="Mounting face Z = 0 mm, thread axis at origin, rivet holes on +X and +Y",
-        representation="Fixed corner aircraft nutplate with a smooth fit bore and two mounting holes",
+        datum=f"Mounting face Z = 0 mm, thread axis at origin, {layout}",
+        representation=f"Fixed {form} aircraft nutplate with a smooth fit bore and two mounting holes",
     )
+    if thread_entry is not None:
+        result["thread_entry_diameter_mm"] = thread_entry
     return script + "\n", result
 
 
@@ -4236,7 +4266,7 @@ def main():
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
-        "nutplate": (NUTPLATE_DRAWING, CORNER_NUTPLATE_DRAWING),
+        "nutplate": (NUTPLATE_DRAWING, CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING),
         "floating-nutplate": (FLOATING_NUTPLATE_DRAWING, ONE_LUG_FLOATING_NUTPLATE_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),

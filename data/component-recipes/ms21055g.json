@@ -26,7 +26,8 @@
       "cad_bore_in": 0.0995,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.166
     },
     "MS21055L04": {
       "span_max_in": 0.637,
@@ -53,7 +54,8 @@
       "cad_bore_in": 0.0995,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.166
     },
     "MS21055-04K": {
       "span_max_in": 0.637,
@@ -80,7 +82,8 @@
       "cad_bore_in": 0.0995,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.166
     },
     "MS21055L04K": {
       "span_max_in": 0.637,
@@ -107,7 +110,8 @@
       "cad_bore_in": 0.0995,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.166
     },
     "MS21055-06": {
       "span_max_in": 0.637,
@@ -134,7 +138,8 @@
       "cad_bore_in": 0.12238,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.206
     },
     "MS21055L06": {
       "span_max_in": 0.637,
@@ -161,7 +166,8 @@
       "cad_bore_in": 0.12238,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.206
     },
     "MS21055-06K": {
       "span_max_in": 0.637,
@@ -188,7 +194,8 @@
       "cad_bore_in": 0.12238,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.206
     },
     "MS21055L06K": {
       "span_max_in": 0.637,
@@ -215,7 +222,8 @@
       "cad_bore_in": 0.12238,
       "source": "MS21055 revision G Table I and requirements 8 to 10. C is the offset along each arm. The CAD uses mid-tolerance B radius and K diameter, nominal mounting centers, F at or above minimum, maximum V and H, and a smooth bore with CAD-selected plate and boss contours. K designations use the 100-degree countersunk option.",
       "source_url": "https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/",
-      "lug_radius_min_in": 0.1
+      "lug_radius_min_in": 0.1,
+      "thread_entry_in": 0.206
     },
     "MS21055-08": {
       "span_max_in": 0.637,

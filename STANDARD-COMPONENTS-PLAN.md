@@ -902,3 +902,13 @@ The staged catalogue contains 153 proposals, comprising 149 additions and four i
 ### Item 4.7 continuation. MS21069 reduced rivet spacing
 
 The next component is the MS21069 two-lug low-height fixed nutplate. Review revision G for rivet pitch, the K mounting option, counterbore rules and the extent of the size table. [MS21069 drawing archive](https://www.abbottaerospace.com/downloads/ms21069-nut-self-locking-plate-two-lug-reduced-rivet-spacing-low-height-steel-125-ksi-ftu-450-f/)
+
+The `nutplate` command now supports 30 MS21069 revision G designations across nine thread sizes. The MS21069L3K representative has 0.500 in rivet pitch with two 100° mounting countersinks. The size 04 K form uses a 0.192 in entry diameter within the specified tolerance. The model uses a smooth thread bore and CAD-selected plate and boss contours. Independent IFC readback verified all 30 designations for closed solids, mounting-hole positions and profiles, head envelope and thread relief. The shared fixed-nutplate generator also adds the required mounting-side thread-entry countersink to the eight MS21055 designations in sizes 04 and 06. All 32 MS21055 designations passed requalification. [MS21069 revision G drawing](https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21069G_15028/), [MS21055 revision G drawing](https://everyspec.com/MS-Specs/MS2/MS21000-MS21999/MS21055G_15021/), [Checked MS21069 recipe](data/component-recipes/ms21069g.json)
+
+### Item 5 continuation. MS21069 catalogue verification
+
+The staged catalogue contains 154 proposals, comprising 150 additions and four improvements to existing records. The combined geometry audit covers 154 representatives and 1229 additional variants. All 153 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 154 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. MS51830 key-locked threaded insert
+
+Review the active MS51830 revision G drawing for miniature and lightweight insert bodies, key quantities, thread combinations and dimensional limits. Prepare one representative and a generator for the verified designations. [DLA MS51830 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=43404)
