@@ -1,0 +1,322 @@
+{
+  "standard": "ISO 22883:2004 castor top plates",
+  "standard_url": "https://www.iso.org/standard/36542.html",
+  "clearance_standard_url": "https://www.iso.org/standard/4183.html",
+  "clearance_source_url": "https://cdn.standards.iteh.ai/samples/8249/1499a931691544b1935937354a5b8a41/SIST-EN-20273-1996.pdf#page=8",
+  "clearance_medium_mm": {
+    "6": 6.6,
+    "8": 9,
+    "10": 11,
+    "12": 13.5,
+    "14": 15.5,
+    "16": 17.5
+  },
+  "sizes": {
+    "T41": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        75,
+        75
+      ],
+      "bolt_pitch_mm": [
+        55,
+        55
+      ],
+      "fixing_bolt_diameters_mm": [
+        6
+      ],
+      "slotted_minimum_span_mm": 5,
+      "compatible_wheel_diameters_mm": [
+        50,
+        63,
+        75,
+        80,
+        100
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "T42": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        115,
+        115
+      ],
+      "bolt_pitch_mm": [
+        80,
+        80
+      ],
+      "fixing_bolt_diameters_mm": [
+        8
+      ],
+      "slotted_minimum_span_mm": 11,
+      "compatible_wheel_diameters_mm": [
+        50,
+        63,
+        75,
+        80,
+        100,
+        125
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "T43": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        145,
+        145
+      ],
+      "bolt_pitch_mm": [
+        105,
+        105
+      ],
+      "fixing_bolt_diameters_mm": [
+        8
+      ],
+      "slotted_minimum_span_mm": 11,
+      "compatible_wheel_diameters_mm": [
+        63,
+        75,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "T44": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        145,
+        145
+      ],
+      "bolt_pitch_mm": [
+        105,
+        105
+      ],
+      "fixing_bolt_diameters_mm": [
+        10
+      ],
+      "slotted_minimum_span_mm": 9,
+      "compatible_wheel_diameters_mm": [
+        63,
+        75,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "T45": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        175,
+        175
+      ],
+      "bolt_pitch_mm": [
+        140,
+        140
+      ],
+      "fixing_bolt_diameters_mm": [
+        10
+      ],
+      "slotted_minimum_span_mm": 17,
+      "compatible_wheel_diameters_mm": [
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "T46": {
+      "shape": "triangular",
+      "outer_dimensions_mm": [
+        175,
+        175
+      ],
+      "bolt_pitch_mm": [
+        140,
+        140
+      ],
+      "fixing_bolt_diameters_mm": [
+        12
+      ],
+      "slotted_minimum_span_mm": 14,
+      "compatible_wheel_diameters_mm": [
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "source": "ISO 22883:2004 Figure 1 and Table 1",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=7"
+    },
+    "R41": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        75,
+        60
+      ],
+      "bolt_pitch_mm": [
+        55,
+        40
+      ],
+      "fixing_bolt_diameters_mm": [
+        6
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        50,
+        63
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    },
+    "R42": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        115,
+        85
+      ],
+      "bolt_pitch_mm": [
+        80,
+        60
+      ],
+      "fixing_bolt_diameters_mm": [
+        8
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        50,
+        63,
+        75,
+        80,
+        100,
+        125,
+        150,
+        160
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    },
+    "R43": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        145,
+        110
+      ],
+      "bolt_pitch_mm": [
+        105,
+        80
+      ],
+      "fixing_bolt_diameters_mm": [
+        10,
+        12
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        75,
+        80,
+        100,
+        125,
+        150,
+        160,
+        200,
+        250
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    },
+    "R44": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        175,
+        140
+      ],
+      "bolt_pitch_mm": [
+        140,
+        105
+      ],
+      "fixing_bolt_diameters_mm": [
+        10,
+        12
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        125,
+        150,
+        160,
+        200,
+        250,
+        300
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    },
+    "R45": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        200,
+        160
+      ],
+      "bolt_pitch_mm": [
+        160,
+        120
+      ],
+      "fixing_bolt_diameters_mm": [
+        12,
+        14
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        200,
+        250,
+        300,
+        350,
+        400
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    },
+    "R46": {
+      "shape": "rectangular",
+      "outer_dimensions_mm": [
+        255,
+        205
+      ],
+      "bolt_pitch_mm": [
+        210,
+        160
+      ],
+      "fixing_bolt_diameters_mm": [
+        14,
+        16
+      ],
+      "slotted_minimum_span_mm": null,
+      "compatible_wheel_diameters_mm": [
+        200,
+        250,
+        300,
+        350,
+        400,
+        500
+      ],
+      "source": "ISO 22883:2004 Figure 2 and Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=8"
+    }
+  }
+}

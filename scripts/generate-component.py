@@ -55,6 +55,7 @@ IMPERIAL_TIMING_BELT_STANDARD = "ISO 19347:2015 imperial-pitch trapezoidal synch
 IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pulleys"
 SPUR_GEAR_STANDARD = "ISO 53:1998 and ISO 54:1996 external spur gears"
 STRAIGHT_GEAR_RACK_STANDARD = "ISO 53:1998 and ISO 54:1996 straight gear racks"
+CASTOR_PLATE_STANDARD = "ISO 22883:2004 castor top plates"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
@@ -2841,6 +2842,94 @@ def straight_gear_rack(dimensions, size, module, width, backing, length=None, te
         representation="Straight gear rack cut with nominal sharp tips, tangent root fillets and a rectangular backing",
     )
     return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}) | rot(90, 0, 0)\n', result
+
+
+def capsule_outline(start, end, radius):
+    if start == end:
+        angles = (math.tau*i/48 for i in range(48))
+        return [(start[0]+radius*math.cos(a),start[1]+radius*math.sin(a)) for a in angles]
+    direction = math.atan2(end[1]-start[1],end[0]-start[0])
+    return [(cx+radius*math.cos(a),cy+radius*math.sin(a))
+            for (cx,cy), offset in ((start,math.pi/2),(end,-math.pi/2))
+            for a in (direction+offset+math.pi*i/24 for i in range(25))]
+
+
+def segment_clearance(a, b, c, d):
+    def point_distance(p, start, end):
+        x,y = end[0]-start[0],end[1]-start[1]
+        if x == y == 0:
+            return math.dist(p,start)
+        t = ((p[0]-start[0])*x+(p[1]-start[1])*y)/(x*x+y*y)
+        t = min(1,max(0,t))
+        return math.dist(p,(start[0]+t*x,start[1]+t*y))
+
+    ux,uy = b[0]-a[0],b[1]-a[1]
+    vx,vy = d[0]-c[0],d[1]-c[1]
+    determinant = ux*vy-uy*vx
+    if determinant:
+        dx,dy = c[0]-a[0],c[1]-a[1]
+        t = (dx*vy-dy*vx)/determinant
+        s = (dx*uy-dy*ux)/determinant
+        if 0 <= t <= 1 and 0 <= s <= 1:
+            return 0
+    return min(point_distance(a,c,d),point_distance(b,c,d),point_distance(c,a,b),point_distance(d,a,b))
+
+
+def castor_plate_outline(dimensions, row, size, bolt, slot_span, corner_radius):
+    bolts = row["fixing_bolt_diameters_mm"]
+    bolt = bolts[0] if bolt is None else bolt
+    if bolt not in bolts:
+        raise ValueError(f"{size} permits fixing bolt diameters of {', '.join(map(str,bolts))} mm")
+    clearance = dimensions["clearance_medium_mm"][f"{bolt:g}"]
+    radius = clearance/2
+    if not math.isfinite(slot_span) or slot_span < 0:
+        raise ValueError("Slot span must be non-negative")
+    if not math.isfinite(corner_radius) or corner_radius < 0:
+        raise ValueError("Corner radius must be non-negative")
+    min_span = row["slotted_minimum_span_mm"]
+    if slot_span and min_span is not None and slot_span < min_span:
+        raise ValueError(f"{size} requires at least {min_span:g} mm between slot end centres")
+    x,y = (value/2 for value in row["outer_dimensions_mm"])
+    sx,sy = (value/2 for value in row["bolt_pitch_mm"])
+    if row["shape"] == "triangular":
+        clip = 2*(x-sx)
+        boundary = [(-x,-y),(x,-y),(x,clip-x),(clip-y,y),(-x,y)]
+        axes = [((-sx,-sy),(-sx,-sy)),((sx,-sy),(sx-slot_span,-sy)),((-sx,sy),(-sx,sy-slot_span))]
+    else:
+        boundary = [(-x,-y),(x,-y),(x,y),(-x,y)]
+        centres = [(-sx,-sy),(sx,-sy),(sx,sy),(-sx,sy)]
+        spacing = math.hypot(sx,sy)
+        if slot_span >= spacing:
+            raise ValueError("A rectangular plate slot must stop short of the plate centre")
+        axes = [((a,b),(a-a*slot_span/spacing,b-b*slot_span/spacing)) for a,b in centres]
+    if any(segment_clearance(a,b,c,d) <= clearance for i,(a,b) in enumerate(axes) for c,d in axes[i+1:]):
+        raise ValueError("The mounting holes or slots must leave material between them")
+    if corner_radius:
+        boundary = filleted_outline(boundary,[corner_radius]*len(boundary),steps=8)
+    holes = [capsule_outline(a,b,radius) for a,b in axes]
+    for (ax,ay),(bx,by) in zip(boundary,boundary[1:]+boundary[:1]):
+        if any((bx-ax)*(py-ay)-(by-ay)*(px-ax) <= 0 for hole in holes for px,py in hole):
+            raise ValueError("The mounting holes must clear the top plate boundary")
+    return boundary,holes,axes,bolt,clearance
+
+
+def castor_top_plate(dimensions, size, thickness, bolt=None, wheel=None, slot_span=0, corner_radius=0):
+    row, result = sourced_row(dimensions, CASTOR_PLATE_STANDARD, size)
+    thickness = positive_mm(thickness,"Top plate thickness")
+    wheels = row["compatible_wheel_diameters_mm"]
+    if wheel is not None and wheel not in wheels:
+        raise ValueError(f"{size} permits wheel diameters of {', '.join(map(str,wheels))} mm")
+    outline,holes,axes,bolt,clearance = castor_plate_outline(dimensions,row,size,bolt,slot_span,corner_radius)
+    result.update(
+        plate_class=size, plate_shape=row["shape"], nominal_outer_dimensions_mm=row["outer_dimensions_mm"],
+        bolt_pitch_mm=row["bolt_pitch_mm"], bolt_diameter_mm=bolt, hole_width_mm=clearance, hole_count=len(axes),
+        fixing_hole_axes_mm=axes, slot_centre_span_mm=slot_span, plate_thickness_mm=thickness,
+        corner_radius_mm=corner_radius, wheel_diameter_mm=wheel, compatible_wheel_diameters_mm=wheels,
+        hole_clearance_standard_url=dimensions["clearance_standard_url"],
+        datum="Plate envelope centred in XY and bearing face at Z = 0 mm",
+        representation="Castor top plate with nominal medium-clearance mounting holes or slots",
+    )
+    return f'units("mm")\ncomponent = extrude2d({outline}, {-thickness}, 0, holes={holes})\n', result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -8913,6 +9002,7 @@ def main():
         "imperial-timing-pulley": (IMPERIAL_TIMING_PULLEY_STANDARD,),
         "spur-gear": (SPUR_GEAR_STANDARD,),
         "straight-gear-rack": (STRAIGHT_GEAR_RACK_STANDARD,),
+        "castor-top-plate": (CASTOR_PLATE_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -9063,6 +9153,12 @@ def main():
             cut.add_argument("--teeth", type=int, help="Whole pitch count used to set the cut length")
             component.add_argument("--tooth-phase", type=float, default=0, help="Tooth phase at the first cut, expressed in pitches")
             component.add_argument("--tooth-thinning-mm", type=float, default=0, help="Tooth thickness reduction at the reference line")
+        if name == "castor-top-plate":
+            component.add_argument("--thickness-mm", type=float, required=True)
+            component.add_argument("--bolt-mm", type=float, help="Nominal fixing bolt diameter")
+            component.add_argument("--wheel-mm", type=float, help="Compatible wheel diameter for the selected plate")
+            component.add_argument("--slot-span-mm", type=float, default=0, help="Distance between slot end centres")
+            component.add_argument("--corner-radius-mm", type=float, default=0)
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9427,6 +9523,12 @@ def main():
                                                           "dedendum_coefficient",radius_field)}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == CASTOR_PLATE_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("outer_dimensions_mm","bolt_pitch_mm","fixing_bolt_diameters_mm",
+                                                          "slotted_minimum_span_mm","compatible_wheel_diameters_mm")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -9599,6 +9701,9 @@ def main():
                 script, result = straight_gear_rack(dimensions, args.size, args.module_mm,args.face_width_mm,
                                                      args.backing_mm,args.length_mm,args.teeth,args.tooth_phase,
                                                      args.tooth_thinning_mm)
+            elif args.command == "castor-top-plate":
+                script, result = castor_top_plate(dimensions, args.size, args.thickness_mm,args.bolt_mm,args.wheel_mm,
+                                                  args.slot_span_mm,args.corner_radius_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
