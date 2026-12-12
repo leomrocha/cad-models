@@ -187,6 +187,7 @@ COACH_SCREW_STANDARD = "DIN 571:2016-12"
 LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
 LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
 FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
+SHACKLE_STANDARD = "ISO 2415:2022"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -6649,6 +6650,100 @@ def forged_eye_bolt(dimensions, size, opening=None, eye_section=None, collar_dia
     return scripts,result
 
 
+def shackle_arm_mesh(stations, radius):
+    sides = 48
+    ring = [(radius*math.cos(a),radius*math.sin(a))
+            for a in (math.tau*i/sides for i in range(sides))]
+    vertices = [f"v {x+nx*u:.15g} {v:.15g} {z+nz*u:.15g}\n"
+                for x,z,nx,nz in stations for u,v in ring]
+    faces = ["f "+" ".join(str(i) for i in range(sides,0,-1))+"\n"]
+    for start in range(0,(len(stations)-1)*sides,sides):
+        for i in range(sides):
+            a,b = start+i+1,start+(i+1)%sides+1
+            faces.extend((f"f {a} {b} {b+sides}\n",f"f {a} {b+sides} {a+sides}\n"))
+    start = (len(stations)-1)*sides
+    faces.append("f "+" ".join(str(start+i) for i in range(1,sides+1))+"\n")
+    return "".join(vertices+faces)
+
+
+def dee_shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=None, eye_diameter=None,
+                 inside_length=None, clearance_bore=None):
+    row, result = sourced_row(dimensions,SHACKLE_STANDARD,size)
+    actual = []
+    for field,value,label in (
+        ("body_diameter_mm",body_diameter,"Body diameter"),("pin_diameter_mm",pin_diameter,"Pin diameter"),
+        ("eye_gap_mm",eye_gap,"Eye gap"),("eye_outer_diameter_mm",eye_diameter,"Eye diameter"),
+    ):
+        minimum,typical,maximum = row[field]
+        value = typical if value is None else positive_mm(value,label)
+        if not minimum <= value <= maximum:
+            raise ValueError(f"{size} permits {label.lower()} from {minimum:g} to {maximum:g} mm")
+        actual.append(value)
+
+    d,pin,gap,eye = actual
+    minimum_length = row["inside_length_min_mm"]
+    length = row["inside_length_typical_mm"] if inside_length is None else positive_mm(inside_length,"Inside length")
+    if length < minimum_length:
+        raise ValueError(f"{size} requires an inside length of at least {minimum_length:g} mm")
+    bore_max = max(1.1*pin,pin+1.5)
+    bore = pin+min(.025*pin,.5) if clearance_bore is None else positive_mm(clearance_bore,"Clearance bore")
+    if not pin <= bore <= bore_max:
+        raise ValueError(f"The clearance bore must be between {pin:g} and {bore_max:g} mm")
+
+    body_r,eye_r,pin_r = d/2,eye/2,pin/2
+    leg_x = (gap+d)/2
+    eye_thickness = 1.08*d
+    pin_end = gap/2+eye_thickness
+    stem_start = bore/2+.1*(eye_r-bore/2)
+    crown_z = length+pin_r-gap/2
+    if math.hypot(stem_start,body_r) >= eye_r or crown_z <= stem_start:
+        raise ValueError("The chosen dimensions must leave an intact eye and enough straight leg above it")
+
+    # Cylinders start at their lower axial position in the local Z direction.
+    left_eye = gap/2
+    collar_height = .16*pin
+    collar_r = .68*pin
+    pin_tip = pin_end+.13*pin
+    collar_start = -pin_end-collar_height
+    handle_centre = collar_start-.58*pin
+    angles = [math.tau*i/64 for i in range(64)]
+    handle_outline = convex_hull_2d(
+        [(handle_centre+.41*pin*math.cos(a),.41*pin*math.sin(a)) for a in angles]
+        + [(collar_start+.10*pin,-.36*pin),(collar_start+.10*pin,.36*pin)]
+    )
+    handle_hole = [[(handle_centre+.17*pin*math.cos(a),.17*pin*math.sin(a)) for a in angles]]
+    handle_half = .18*pin
+    angles = (math.pi*i/64 for i in range(64,-1,-1))
+    crown = [(leg_x*math.cos(a),crown_z+leg_x*math.sin(a),math.cos(a),math.sin(a)) for a in angles]
+    stations = [(-leg_x,stem_start,-1,0),*crown,(leg_x,stem_start,1,0)]
+    scripts = []
+    for eye_steps,cut_steps in ((96,80),(80,96),(112,72),(64,88),(128,64),(72,112)):
+        rotate = " | rot(0,90,0)"
+        axis_bores = [
+            f"cyl({bore/2},{eye_thickness+2},segs={cut_steps},z0={-pin_end-1}){rotate}",
+            f"cyl({pin_r},{eye_thickness+2},segs={cut_steps},z0={left_eye-1}){rotate}",
+        ]
+        script = [
+            'units("mm")',
+            '_arm = load("profile.obj")',
+            f'_left = cyl({eye_r},{eye_thickness},segs={eye_steps},z0={-pin_end}){rotate}',
+            f'_right = cyl({eye_r},{eye_thickness},segs={eye_steps},z0={left_eye}){rotate}',
+            f'Shackle_body = _arm | union(_left) | union(_right) | cut({axis_bores[0]}) | cut({axis_bores[1]})',
+            f'_shoulder = cyl({collar_r},{collar_height+.05*pin},segs={eye_steps},z0={collar_start}){rotate}',
+            f'_handle = extrude2d({handle_outline},{-handle_half},{handle_half},holes={handle_hole}) | rot(90,0,0)',
+            f'Screw_pin = cyl({pin_r},{pin_end+pin_tip},segs={cut_steps},z0={-pin_end}){rotate} | union(_shoulder) | union(_handle)',
+        ]
+        scripts.append('\n'.join(script)+'\n')
+    result.update(body_diameter_mm=d,pin_diameter_mm=pin,eye_gap_mm=gap,eye_outer_diameter_mm=eye,
+                  grade_designations_t=row["grade_designations_t"],inside_length_mm=length,eye_thickness_mm=eye_thickness,
+                  clearance_bore_mm=bore,clearance_bore_max_mm=bore_max,thread_bore_envelope_mm=pin,
+                  pin_grip_width_mm=2*pin_end,pin_projection_mm=pin_tip-pin_end,inside_crown_radius_mm=gap/2,
+                  pin_type="W",handle_hole_diameter_mm=.34*pin,
+                  datum="Pin on X, with its axis at Y = Z = 0 mm and crown in positive Z",
+                  representation="ISO 2415 dee shackle with a coaxially bored body and a separate Type W pin envelope")
+    return tuple(scripts),shackle_arm_mesh(stations,body_r),result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9414,6 +9509,7 @@ def main():
         "lifting-eye-bolt": (LIFTING_EYE_BOLT_STANDARD,),
         "lifting-eye-nut": (LIFTING_EYE_NUT_STANDARD,),
         "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
+        "dee-shackle": (SHACKLE_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9518,6 +9614,13 @@ def main():
             component.add_argument("--collar-diameter-mm", type=float, help="Collar diameter, at least the tabulated minimum")
             component.add_argument("--collar-thickness-mm", type=float, help="Thickness of the cylindrical base below the crown")
             component.add_argument("--runout-radius-mm", type=float, help="Collar recess and run-out radius")
+        if name == "dee-shackle":
+            component.add_argument("--body-diameter-mm", type=float)
+            component.add_argument("--pin-diameter-mm", type=float)
+            component.add_argument("--eye-gap-mm", type=float)
+            component.add_argument("--eye-diameter-mm", type=float)
+            component.add_argument("--inside-length-mm", type=float)
+            component.add_argument("--clearance-bore-mm", type=float)
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10401,6 +10504,9 @@ def main():
             elif args.command == "forged-eye-bolt":
                 script, result = forged_eye_bolt(dimensions,args.size,args.eye_opening_mm,args.eye_section_mm,
                                                 args.collar_diameter_mm,args.collar_thickness_mm,args.runout_radius_mm)
+            elif args.command == "dee-shackle":
+                script, obj_mesh, result = dee_shackle(dimensions,args.size,args.body_diameter_mm,args.pin_diameter_mm,
+                                             args.eye_gap_mm,args.eye_diameter_mm,args.inside_length_mm,args.clearance_bore_mm)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
