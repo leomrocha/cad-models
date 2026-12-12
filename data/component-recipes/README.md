@@ -16,6 +16,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 4027:2003](iso4027-2003.json) | `cone-point-set-screw` | `--size M4 --length-mm 5` or `--size M6 --length-mm 12` |
 | [ISO 4028:2003](iso4028-2003.json) | `dog-point-set-screw` | `--size M6 --length-mm 12 --dog-length-mm 3.2` or `--size M6 --length-mm 8` |
 | [ISO 4029:2003](iso4029-2003.json) | `cup-point-set-screw` | `--size M6 --length-mm 12` |
+| [ISO 10642:2026](iso10642-2026.json) | `countersunk-screw` | `--size M12 --length-mm 70` or `--size M12 --length-mm 70 --fully-threaded` |
 | [MS20470H](ms20470h.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS20426L](ms20426l.json) | `solid-rivet` | `--size AD4 --length-code 6` |
 | [MS16555C](ms16555c.json) | `precision-dowel` | `--size MS16555-29` |

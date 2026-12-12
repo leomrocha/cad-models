@@ -1,0 +1,376 @@
+{
+  "standard": "ISO 10642:2026",
+  "standard_url": "https://www.iso.org/standard/90795.html",
+  "dimensions_cross_reference": "https://www.globalfastener.com/standards/detail.php?sid=MjYzNDU%3D",
+  "commercial_length_basis": "https://www.normsplash.com/FreeDownload/134855393/DIN-EN-ISO-10642-2020-en.PDF",
+  "notes": [
+    "Head and socket dimensions cross-checked against the 2026 dimensional cross-reference.",
+    "The published 2026 revision list identifies geometry-figure and footnote corrections and gives no change to the standardized lengths. The implemented stepped limits and partial-thread classes come from the 2019 edition Tables 1 and 2.",
+    "The model uses the maximum actual and theoretical head diameters, a 90 degree countersink, minimum socket dimensions and the minimum neck fillet.",
+    "The visual thread uses a smooth pitch-diameter envelope and a simplified tip chamfer. The optional fully threaded form of a listed partial-thread length is subject to supplier agreement."
+  ],
+  "sizes": {
+    "M2": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 2,
+      "pitch_mm": 0.4,
+      "head_diameter_mm": 4.09,
+      "theoretical_head_diameter_mm": 4.7,
+      "minimum_neck_radius_mm": 0.1,
+      "socket_flats_mm": 1.32,
+      "socket_depth_mm": 0.75,
+      "reference_thread_length_mm": null,
+      "lengths_mm": [
+        5,
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "partial_thread_lengths_mm": []
+    },
+    "M2.5": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 2.5,
+      "pitch_mm": 0.45,
+      "head_diameter_mm": 5.08,
+      "theoretical_head_diameter_mm": 5.88,
+      "minimum_neck_radius_mm": 0.1,
+      "socket_flats_mm": 1.52,
+      "socket_depth_mm": 1,
+      "reference_thread_length_mm": null,
+      "lengths_mm": [
+        6,
+        8,
+        10,
+        12,
+        16,
+        20,
+        25
+      ],
+      "partial_thread_lengths_mm": []
+    },
+    "M3": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 3,
+      "pitch_mm": 0.5,
+      "head_diameter_mm": 5.81,
+      "theoretical_head_diameter_mm": 6.72,
+      "minimum_neck_radius_mm": 0.1,
+      "socket_flats_mm": 2.02,
+      "socket_depth_mm": 1.1,
+      "reference_thread_length_mm": 18,
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        16,
+        20,
+        25,
+        30
+      ],
+      "partial_thread_lengths_mm": [
+        30
+      ]
+    },
+    "M4": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 4,
+      "pitch_mm": 0.7,
+      "head_diameter_mm": 7.96,
+      "theoretical_head_diameter_mm": 8.96,
+      "minimum_neck_radius_mm": 0.2,
+      "socket_flats_mm": 2.52,
+      "socket_depth_mm": 1.4,
+      "reference_thread_length_mm": 20,
+      "lengths_mm": [
+        10,
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40
+      ],
+      "partial_thread_lengths_mm": [
+        30,
+        35,
+        40
+      ]
+    },
+    "M5": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 5,
+      "pitch_mm": 0.8,
+      "head_diameter_mm": 10.07,
+      "theoretical_head_diameter_mm": 11.2,
+      "minimum_neck_radius_mm": 0.2,
+      "socket_flats_mm": 3.02,
+      "socket_depth_mm": 1.75,
+      "reference_thread_length_mm": 22,
+      "lengths_mm": [
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50
+      ],
+      "partial_thread_lengths_mm": [
+        35,
+        40,
+        45,
+        50
+      ]
+    },
+    "M6": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 1; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 6,
+      "pitch_mm": 1,
+      "head_diameter_mm": 12.16,
+      "theoretical_head_diameter_mm": 13.44,
+      "minimum_neck_radius_mm": 0.25,
+      "socket_flats_mm": 4.02,
+      "socket_depth_mm": 2.2,
+      "reference_thread_length_mm": 24,
+      "lengths_mm": [
+        12,
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "partial_thread_lengths_mm": [
+        40,
+        45,
+        50,
+        55,
+        60
+      ]
+    },
+    "M8": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 8,
+      "pitch_mm": 1.25,
+      "head_diameter_mm": 16.43,
+      "theoretical_head_diameter_mm": 17.92,
+      "minimum_neck_radius_mm": 0.4,
+      "socket_flats_mm": 5.02,
+      "socket_depth_mm": 2.9,
+      "reference_thread_length_mm": 28,
+      "lengths_mm": [
+        16,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80
+      ],
+      "partial_thread_lengths_mm": [
+        50,
+        55,
+        60,
+        65,
+        70,
+        80
+      ]
+    },
+    "M10": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 10,
+      "pitch_mm": 1.5,
+      "head_diameter_mm": 20.69,
+      "theoretical_head_diameter_mm": 22.4,
+      "minimum_neck_radius_mm": 0.4,
+      "socket_flats_mm": 6.02,
+      "socket_depth_mm": 3.5,
+      "reference_thread_length_mm": 32,
+      "lengths_mm": [
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ],
+      "partial_thread_lengths_mm": [
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    "M12": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 12,
+      "pitch_mm": 1.75,
+      "head_diameter_mm": 24.81,
+      "theoretical_head_diameter_mm": 26.88,
+      "minimum_neck_radius_mm": 0.6,
+      "socket_flats_mm": 8.025,
+      "socket_depth_mm": 4.3,
+      "reference_thread_length_mm": 36,
+      "lengths_mm": [
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ],
+      "partial_thread_lengths_mm": [
+        65,
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    "M14": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 14,
+      "pitch_mm": 2,
+      "head_diameter_mm": 28.31,
+      "theoretical_head_diameter_mm": 30.8,
+      "minimum_neck_radius_mm": 0.6,
+      "socket_flats_mm": 10.025,
+      "socket_depth_mm": 4.5,
+      "reference_thread_length_mm": 42,
+      "lengths_mm": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ],
+      "partial_thread_lengths_mm": [
+        70,
+        80,
+        90,
+        100
+      ]
+    },
+    "M16": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 16,
+      "pitch_mm": 2,
+      "head_diameter_mm": 30.61,
+      "theoretical_head_diameter_mm": 33.6,
+      "minimum_neck_radius_mm": 0.6,
+      "socket_flats_mm": 10.025,
+      "socket_depth_mm": 4.8,
+      "reference_thread_length_mm": 48,
+      "lengths_mm": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ],
+      "partial_thread_lengths_mm": [
+        80,
+        90,
+        100
+      ]
+    },
+    "M20": {
+      "grade": "A",
+      "source": "ISO 10642:2026 Table 2; 2019 standardized length grid",
+      "source_url": "https://www.iso.org/standard/90795.html",
+      "diameter_mm": 20,
+      "pitch_mm": 2.5,
+      "head_diameter_mm": 36.75,
+      "theoretical_head_diameter_mm": 40.32,
+      "minimum_neck_radius_mm": 0.8,
+      "socket_flats_mm": 12.032,
+      "socket_depth_mm": 5.6,
+      "reference_thread_length_mm": 60,
+      "lengths_mm": [
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        80,
+        90,
+        100
+      ],
+      "partial_thread_lengths_mm": [
+        100
+      ]
+    }
+  }
+}

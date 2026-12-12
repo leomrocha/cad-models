@@ -19,6 +19,7 @@ EXPORT_LIMIT_BYTES = 32 * 1024 * 1024
 SCREW_STANDARD = "ISO 4017:2022"
 SOCKET_SCREW_STANDARD = "ISO 4762:2004"
 COUNTERSUNK_STANDARD = "ISO 10642:2019"
+CURRENT_COUNTERSUNK_STANDARD = "ISO 10642:2026"
 BUTTON_STANDARD = "ISO 7380-1:2022"
 PAN_STANDARD = "ISO 7045:2011"
 SLOTTED_PAN_STANDARD = "ISO 1580:2011"
@@ -511,6 +512,57 @@ def hexalobular_pan_head(row, height):
             "representation": "Rounded pan head, tangent-arc hexalobular recess and smooth nominal shaft",
         },
     )
+
+
+def current_countersunk_screw(dimensions, size, length, *, fully_threaded=False):
+    row, result = dimension_row(dimensions, CURRENT_COUNTERSUNK_STANDARD, size)
+    check_length(row, size, length, "mm")
+    radius = result["diameter_mm"] / 2
+    pitch = row["pitch_mm"]
+    rim = row["head_diameter_mm"] / 2
+    theoretical_rim = row["theoretical_head_diameter_mm"] / 2
+    cone_height = theoretical_rim - radius
+    rim_height = theoretical_rim - rim
+    fillet = row["minimum_neck_radius_mm"]
+    fillet_end = cone_height + fillet * (math.sqrt(2) - 1)
+    center_radius = radius + fillet
+    profile = [(rim, 0), (rim, rim_height)]
+    for segment in range(13):
+        angle = math.pi + math.pi / 4 * (1 - segment / 12)
+        profile.append((center_radius + fillet * math.cos(angle), fillet_end + fillet * math.sin(angle)))
+    partially_threaded = not fully_threaded and length in row["partial_thread_lengths_mm"]
+    if partially_threaded:
+        thread_start = length - row["reference_thread_length_mm"]
+        runout_start = thread_start - 5 * pitch
+    else:
+        runout_start = fillet_end
+        thread_start = fillet_end + pitch
+    pitch_radius = radius - 3 * math.sqrt(3) * pitch / 16
+    if runout_start > fillet_end:
+        profile.append((radius, runout_start))
+    tip_chamfer = pitch / 4
+    profile.extend(((pitch_radius, thread_start), (pitch_radius, length - tip_chamfer),
+                    (pitch_radius - tip_chamfer, length)))
+    socket_flats = row["socket_flats_mm"]
+    socket_depth = row["socket_depth_mm"]
+    socket_radius = socket_flats / math.sqrt(3)
+    if not (0 < rim_height < cone_height and
+            0 < socket_depth < cone_height and socket_radius < min(rim, theoretical_rim - socket_depth) and
+            fillet_end <= runout_start < thread_start < length - tip_chamfer):
+        raise ValueError("The head, socket and thread envelope must fit within the screw")
+    margin = socket_depth / 4
+    script = (f'units("mm")\nfastener = revolve({profile}, segs=64)'
+              f' | cut(cyl({socket_radius:.16g}, {socket_depth + margin}, segs=6, z0={-margin}))\n')
+    result.update(length_mm=length, pitch_mm=pitch, pitch_diameter_mm=2 * pitch_radius,
+                  head_diameter_mm=2 * rim, theoretical_head_diameter_mm=2 * theoretical_rim,
+                  head_height_mm=cone_height, rim_height_mm=rim_height, neck_fillet_radius_mm=fillet,
+                  countersink_angle_deg=90, socket_depth_mm=socket_depth, socket_flats_mm=socket_flats,
+                  partially_threaded=partially_threaded, plain_shank_end_mm=runout_start,
+                  thread_start_mm=thread_start, maximum_head_thread_approach_mm=3 * pitch,
+                  thread_length_mm=length - thread_start,
+                  representation="90-degree head with flat rim, neck fillet, hex recess and smooth pitch-diameter thread envelope",
+                  datum="Physical head top Z = 0 mm, tip along +Z")
+    return script, result
 
 
 def headed_fastener(dimensions, size, length, standard):
@@ -11245,7 +11297,7 @@ def main():
     standards = {
         "hex-screw": (SCREW_STANDARD,), "hex-bolt": (BOLT_STANDARD, INCH_BOLT_STANDARD),
         "socket-cap-screw": (SOCKET_SCREW_STANDARD,),
-        "countersunk-screw": (COUNTERSUNK_STANDARD,), "button-screw": (BUTTON_STANDARD,),
+        "countersunk-screw": (COUNTERSUNK_STANDARD, CURRENT_COUNTERSUNK_STANDARD), "button-screw": (BUTTON_STANDARD,),
         "cross-pan-screw": (PAN_STANDARD,),
         "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
@@ -11439,6 +11491,9 @@ def main():
         component.add_argument("--size", required=True, help="Designation in the dimension file")
         if name == "dog-point-set-screw":
             component.add_argument("--dog-length-mm", type=float, help="Point projection within the tabulated range")
+        if name == "countersunk-screw":
+            component.add_argument("--fully-threaded", action="store_true",
+                                   help="Choose the fully threaded option of the 2026 recipe")
         if name in ("spherical-plain-bearing", "rod-end"):
             component.add_argument("--tilt-deg", type=float, default=0, help="Inner ring tilt about Y")
         if name == "shaft-collar":
@@ -11937,6 +11992,7 @@ def main():
                 "standard": dimensions["standard"],
                 "sizes": {
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
+                                                   "partial_thread_lengths_mm",
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
@@ -12614,6 +12670,11 @@ def main():
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
+            elif args.command == "countersunk-screw" and standard == CURRENT_COUNTERSUNK_STANDARD:
+                script, result = current_countersunk_screw(
+                    dimensions, args.size, positive_mm(args.length_mm, "Length"), fully_threaded=args.fully_threaded)
+            elif args.command == "countersunk-screw" and args.fully_threaded:
+                raise ValueError("--fully-threaded requires the ISO 10642:2026 recipe")
             elif args.command == "dog-point-set-screw":
                 script, result = headless_fastener(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                    standard, dog_length=args.dog_length_mm)
