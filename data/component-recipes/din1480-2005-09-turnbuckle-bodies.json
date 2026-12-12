@@ -1,0 +1,356 @@
+{
+  "standard": "DIN 1480:2005-09",
+  "standard_url": "https://www.dinmedia.de/en/standard/din-1480/77536766",
+  "drawing_source_url": "https://www.wegertseder.com/Download/techdat/DIN-1480-Spannschloesser-geschmiedet-offen-ohne-Zubehoer.pdf#page=1",
+  "comparison_source_url": "https://www.fasten.it/en/norms/norm/din_1480",
+  "sizes": {
+    "M6": {
+      "thread_major_diameter_mm": 6,
+      "thread_pitch_mm": 1,
+      "end_diameter_mm": [
+        11.5,
+        12,
+        12.9
+      ],
+      "frame_width_mm": [
+        18.5,
+        19,
+        19.9
+      ],
+      "window_width_mm": [
+        8.1,
+        9,
+        9.5
+      ],
+      "length_mm": [
+        109.5,
+        110,
+        111.1
+      ],
+      "thread_depth_min_mm": 12,
+      "end_cylinder_length_max_mm": 6,
+      "rail_depth_min_mm": 6,
+      "source": "DIN 1480:2005-09 dimension table, row M6",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M8": {
+      "thread_major_diameter_mm": 8,
+      "thread_pitch_mm": 1.25,
+      "end_diameter_mm": [
+        14.5,
+        15,
+        15.9
+      ],
+      "frame_width_mm": [
+        22.5,
+        23,
+        23.9
+      ],
+      "window_width_mm": [
+        10.1,
+        11,
+        11.5
+      ],
+      "length_mm": [
+        109.5,
+        110,
+        111.1
+      ],
+      "thread_depth_min_mm": 15,
+      "end_cylinder_length_max_mm": 8,
+      "rail_depth_min_mm": 8,
+      "source": "DIN 1480:2005-09 dimension table, row M8",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M10": {
+      "thread_major_diameter_mm": 10,
+      "thread_pitch_mm": 1.5,
+      "end_diameter_mm": [
+        17.5,
+        18,
+        18.9
+      ],
+      "frame_width_mm": [
+        29.5,
+        30,
+        30.9
+      ],
+      "window_width_mm": [
+        13.1,
+        14,
+        14.5
+      ],
+      "length_mm": [
+        124.4,
+        125,
+        126.2
+      ],
+      "thread_depth_min_mm": 18,
+      "end_cylinder_length_max_mm": 9,
+      "rail_depth_min_mm": 9,
+      "source": "DIN 1480:2005-09 dimension table, row M10",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M12": {
+      "thread_major_diameter_mm": 12,
+      "thread_pitch_mm": 1.75,
+      "end_diameter_mm": [
+        20.5,
+        21,
+        21.9
+      ],
+      "frame_width_mm": [
+        33.5,
+        34,
+        35.1
+      ],
+      "window_width_mm": [
+        15.1,
+        16,
+        16.5
+      ],
+      "length_mm": [
+        124.4,
+        125,
+        126.2
+      ],
+      "thread_depth_min_mm": 21,
+      "end_cylinder_length_max_mm": 11,
+      "rail_depth_min_mm": 11,
+      "source": "DIN 1480:2005-09 dimension table, row M12",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M16": {
+      "thread_major_diameter_mm": 16,
+      "thread_pitch_mm": 2,
+      "end_diameter_mm": [
+        26.5,
+        27,
+        27.9
+      ],
+      "frame_width_mm": [
+        41.5,
+        42,
+        43.1
+      ],
+      "window_width_mm": [
+        19.1,
+        20,
+        20.5
+      ],
+      "length_mm": [
+        169.3,
+        170,
+        171.3
+      ],
+      "thread_depth_min_mm": 27,
+      "end_cylinder_length_max_mm": 14,
+      "rail_depth_min_mm": 14,
+      "source": "DIN 1480:2005-09 dimension table, row M16",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M20": {
+      "thread_major_diameter_mm": 20,
+      "thread_pitch_mm": 2.5,
+      "end_diameter_mm": [
+        33.5,
+        34,
+        35.1
+      ],
+      "frame_width_mm": [
+        51.5,
+        52,
+        53.1
+      ],
+      "window_width_mm": [
+        23.1,
+        24,
+        24.5
+      ],
+      "length_mm": [
+        199.3,
+        200,
+        201.3
+      ],
+      "thread_depth_min_mm": 34,
+      "end_cylinder_length_max_mm": 17,
+      "rail_depth_min_mm": 17,
+      "source": "DIN 1480:2005-09 dimension table, row M20",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M24": {
+      "thread_major_diameter_mm": 24,
+      "thread_pitch_mm": 3,
+      "end_diameter_mm": [
+        38.5,
+        39,
+        40.1
+      ],
+      "frame_width_mm": [
+        59.5,
+        60,
+        61.1
+      ],
+      "window_width_mm": [
+        27.1,
+        28,
+        28.5
+      ],
+      "length_mm": [
+        254.3,
+        255,
+        256.3
+      ],
+      "thread_depth_min_mm": 39,
+      "end_cylinder_length_max_mm": 20,
+      "rail_depth_min_mm": 20,
+      "source": "DIN 1480:2005-09 dimension table, row M24",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M30": {
+      "thread_major_diameter_mm": 30,
+      "thread_pitch_mm": 3.5,
+      "end_diameter_mm": [
+        44.4,
+        45,
+        46.2
+      ],
+      "frame_width_mm": [
+        73.4,
+        74,
+        75.2
+      ],
+      "window_width_mm": [
+        32.8,
+        34,
+        34.6
+      ],
+      "length_mm": [
+        254.3,
+        255,
+        256.3
+      ],
+      "thread_depth_min_mm": 45,
+      "end_cylinder_length_max_mm": 23,
+      "rail_depth_min_mm": 23,
+      "source": "DIN 1480:2005-09 dimension table, row M30",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M36": {
+      "thread_major_diameter_mm": 36,
+      "thread_pitch_mm": 4,
+      "end_diameter_mm": [
+        54.4,
+        55,
+        56.2
+      ],
+      "frame_width_mm": [
+        85.4,
+        86,
+        87.2
+      ],
+      "window_width_mm": [
+        38.8,
+        40,
+        40.6
+      ],
+      "length_mm": [
+        294.2,
+        295,
+        296.7
+      ],
+      "thread_depth_min_mm": 55,
+      "end_cylinder_length_max_mm": 28,
+      "rail_depth_min_mm": 28,
+      "source": "DIN 1480:2005-09 dimension table, row M36",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M42": {
+      "thread_major_diameter_mm": 42,
+      "thread_pitch_mm": 4.5,
+      "end_diameter_mm": [
+        62.3,
+        63,
+        64.3
+      ],
+      "frame_width_mm": [
+        103.3,
+        104,
+        105.3
+      ],
+      "window_width_mm": [
+        48.7,
+        50,
+        50.7
+      ],
+      "length_mm": [
+        328.9,
+        330,
+        332.1
+      ],
+      "thread_depth_min_mm": 63,
+      "end_cylinder_length_max_mm": 32,
+      "rail_depth_min_mm": 32,
+      "source": "DIN 1480:2005-09 dimension table, row M42",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M48": {
+      "thread_major_diameter_mm": 48,
+      "thread_pitch_mm": 5,
+      "end_diameter_mm": [
+        79.3,
+        80,
+        81.5
+      ],
+      "frame_width_mm": [
+        134.3,
+        135,
+        136.7
+      ],
+      "window_width_mm": [
+        63.5,
+        65,
+        65.7
+      ],
+      "length_mm": [
+        353.9,
+        355,
+        357.1
+      ],
+      "thread_depth_min_mm": 78,
+      "end_cylinder_length_max_mm": 39,
+      "rail_depth_min_mm": 40,
+      "source": "DIN 1480:2005-09 dimension table, row M48",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    },
+    "M56": {
+      "thread_major_diameter_mm": 56,
+      "thread_pitch_mm": 5.5,
+      "end_diameter_mm": [
+        79.3,
+        80,
+        81.5
+      ],
+      "frame_width_mm": [
+        134.3,
+        135,
+        136.7
+      ],
+      "window_width_mm": [
+        63.5,
+        65,
+        65.7
+      ],
+      "length_mm": [
+        353.9,
+        355,
+        357.1
+      ],
+      "thread_depth_min_mm": 78,
+      "end_cylinder_length_max_mm": 39,
+      "rail_depth_min_mm": 40,
+      "source": "DIN 1480:2005-09 dimension table, row M56",
+      "source_url": "https://www.globalfastener.com/standards/detail.php?sid=NTE4Mg%3D%3D"
+    }
+  }
+}

@@ -188,6 +188,7 @@ LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
 LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
 FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 SHACKLE_STANDARD = "ISO 2415:2022"
+OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -6853,6 +6854,90 @@ def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=Non
     return tuple(scripts),shackle_arm_mesh(stations,body_r),result
 
 
+def open_turnbuckle_body(dimensions, size, length=None, end_diameter=None, frame_width=None, window_width=None,
+                         rail_depth=None, thread_depth=None, end_length=None, bore_mode="minor"):
+    size = size.strip().upper()
+    row, result = sourced_row(dimensions,OPEN_TURNBUCKLE_STANDARD,size)
+    actual = []
+    for field,value,label in (
+        ("length_mm",length,"Body length"),("end_diameter_mm",end_diameter,"End diameter"),
+        ("frame_width_mm",frame_width,"Frame width"),("window_width_mm",window_width,"Window width"),
+    ):
+        minimum,nominal,maximum = row[field]
+        value = nominal if value is None else positive_mm(value,label)
+        if not minimum <= value <= maximum:
+            raise ValueError(f"{size} permits {label.lower()} from {minimum:g} to {maximum:g} mm")
+        actual.append(value)
+
+    length,end_diameter,frame_width,window_width = actual
+    minimum_rail = row["rail_depth_min_mm"]
+    minimum_thread = row["thread_depth_min_mm"]
+    maximum_end = row["end_cylinder_length_max_mm"]
+    rail_depth = minimum_rail if rail_depth is None else positive_mm(rail_depth,"Rail section depth")
+    engagement = minimum_thread if thread_depth is None else positive_mm(thread_depth,"Thread engagement depth")
+    end_length = maximum_end if end_length is None else positive_mm(end_length,"End cylinder length")
+    if rail_depth < minimum_rail or engagement < minimum_thread or end_length > maximum_end:
+        raise ValueError(f"{size} requires at least {minimum_rail:g} mm of rail depth and {minimum_thread:g} mm of thread depth, "
+                         f"and at most {maximum_end:g} mm of cylindrical end length")
+
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    minor = major-5*math.sqrt(3)*pitch/8
+    if bore_mode not in ("minor","major"):
+        raise ValueError("Choose a basic minor-diameter bore or a major-diameter envelope")
+    bore = (minor if bore_mode == "minor" else major)/2
+    half,end_r = length/2,end_diameter/2
+    end_wall = end_r-bore
+    central_y = (frame_width+window_width)/4
+    central_ry = (frame_width-window_width)/4
+    central_rx = rail_depth/2
+    end_y,end_rx,end_ry = (end_r+bore)/2,min(central_rx,end_wall/4),min(central_ry,end_wall/4)
+    blend = min(engagement-end_length,(half-engagement)/2)
+    if blend <= 0 or central_ry <= 0 or min(end_r,window_width/2)<=bore:
+        raise ValueError("Leave a positive open window, end wall thickness and room for both rail transitions")
+    blend_start = half-engagement-blend
+    blend_end = half-engagement+.6*blend
+    if blend_start <= 0:
+        raise ValueError("The thread engagements must leave a straight window between them")
+
+    section = []
+    for i in range(13):
+        t = i/12
+        z = blend_start+t*(blend_end-blend_start)
+        ease = t*t*(3-2*t)
+        section.append((z,central_y+ease*(end_y-central_y),
+                        central_rx+ease*(end_rx-central_rx),central_ry+ease*(end_ry-central_ry)))
+    stations = [(-z,y,rx,ry) for z,y,rx,ry in reversed(section)]+section
+
+    shoulder = min(.38*end_wall,(frame_width/2-end_r)/3)
+    grip_start = half-engagement
+    end_profile = [(0,grip_start),(end_r,grip_start),(end_r+shoulder,grip_start+.35*(engagement-end_length)),
+                   (end_r,half-end_length),(end_r,half),(0,half),(0,grip_start)]
+    lead = min(.35*pitch,end_wall/3)
+    drill = [(0,-half-pitch),(bore+lead,-half-pitch),(bore+lead,-half),(bore,-half+lead),
+             (bore,half-lead),(bore+lead,half),(bore+lead,half+pitch),(0,half+pitch),(0,-half-pitch)]
+    scripts = []
+    for rail_steps,end_steps,bore_steps in ((48,96,80),(40,80,96),(56,112,72),(32,64,88),(52,72,112),(44,128,64)):
+        ring = [(math.cos(a),math.sin(a)) for a in (math.tau*i/rail_steps for i in range(rail_steps))]
+        contours = [(z,[(rx*c,y+ry*v) for c,v in ring]) for z,y,rx,ry in stations]
+        rail = f"loft({contours},segs={rail_steps},align=false)"
+        head = f"revolve({end_profile},segs={end_steps})"
+        scripts.append(
+            'units("mm")\n'
+            f'_rail = {rail}\n'
+            f'_head = {head}\n'
+            'Turnbuckle_body = _rail | union(_rail | rot(0,0,180)) | union(_head) | union(_head | rot(0,180,0))'
+            f' | cut(revolve({drill},segs={bore_steps}))\n'
+        )
+    result.update(length_mm=length,end_diameter_mm=end_diameter,frame_width_mm=frame_width,
+                  window_width_mm=window_width,rail_depth_mm=rail_depth,thread_engagement_mm=engagement,
+                  end_cylinder_length_mm=end_length,thread_major_diameter_mm=major,thread_pitch_mm=pitch,
+                  thread_minor_diameter_mm=minor,thread_bore_diameter_mm=2*bore,bore_mode=bore_mode,
+                  entry_chamfer_mm=lead,negative_z_thread_hand="left",positive_z_thread_hand="right",
+                  datum="Thread axis on Z with the frame centred at Z = 0 mm",
+                  representation="DIN 1480 open turnbuckle body with smooth coaxial thread envelopes")
+    return tuple(scripts),result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9620,6 +9705,7 @@ def main():
         "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
         "dee-shackle": (SHACKLE_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
+        "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9734,6 +9820,15 @@ def main():
             component.add_argument("--pin-type", choices=("V","W","X","Y"), default="W")
         if name == "bow-shackle":
             component.add_argument("--bow-radius-mm", type=float, help="Inner crown radius, at least the tabulated minimum")
+        if name == "open-turnbuckle-body":
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--end-diameter-mm", type=float)
+            component.add_argument("--frame-width-mm", type=float)
+            component.add_argument("--window-width-mm", type=float)
+            component.add_argument("--rail-depth-mm", type=float)
+            component.add_argument("--thread-depth-mm", type=float)
+            component.add_argument("--end-length-mm", type=float)
+            component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10622,6 +10717,10 @@ def main():
                                                   args.eye_gap_mm,args.eye_diameter_mm,args.inside_length_mm,
                                                   args.clearance_bore_mm,body_form=args.command.split("-")[0],
                                                   bow_radius=getattr(args,"bow_radius_mm",None),pin_type=args.pin_type)
+            elif args.command == "open-turnbuckle-body":
+                script, result = open_turnbuckle_body(dimensions,args.size,args.length_mm,args.end_diameter_mm,
+                                                       args.frame_width_mm,args.window_width_mm,args.rail_depth_mm,
+                                                       args.thread_depth_mm,args.end_length_mm,args.bore_mode)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
