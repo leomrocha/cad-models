@@ -85,6 +85,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 1514-1 full-face flat gaskets](en1514-1-ff-flat-gaskets.json) | `flat-gasket` | `--size 'DN100 PN16' --thickness-mm 2` or `--size 'DN80 PN6' --thickness-mm 1.5` |
 | [EN 1514-1:1997 tongue-and-groove flat gaskets](en1514-1-1997-tg-flat-gaskets.json) | `flat-gasket` | `--size 'DN100 PN16' --thickness-mm 2` |
 | [EN 1514-1:1997 spigot-and-recess flat gaskets](en1514-1-1997-sr-flat-gaskets.json) | `flat-gasket` | `--size 'DN100 PN16' --thickness-mm 2` |
+| [ASME B16.9-2024 long-radius butt-weld elbows](asme-b16.9-2024-long-radius-elbows.json) | `butt-weld-elbow` | `--size 4 --angle-deg 90 --wall-mm 6.02` or `--size 1-1/2 --angle-deg 45 --wall-mm 3.68` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

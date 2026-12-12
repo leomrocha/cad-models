@@ -51,6 +51,7 @@ FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
 TONGUE_GROOVE_GASKET_SERIES = "EN 1514-1:1997 Garlock Form TG"
 SPIGOT_RECESS_GASKET_SERIES = "EN 1514-1:1997 Type SR"
+LONG_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-1"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2268,6 +2269,82 @@ def flat_gasket(dimensions, size, thickness, material=None):
                 representation=f"Annular flat gasket for {joint} flanges at the selected free thickness",
             )
     return f'units("mm")\ncomponent = {shape}\n', result
+
+
+def elbow_mesh(center_to_end, bend_radius, angle, inner, outer, end_profile):
+    # Each station carries an outer ring and the corresponding constant-bore ring.
+    stations = [(-center_to_end + depth, 0, 0, radius) for depth, radius in end_profile[:-1]]
+    segments = round(64 * angle / (math.pi / 2))
+    for i in range(segments + 1):
+        direction = angle * i / segments
+        x = -bend_radius * math.tan(angle / 2) + bend_radius * math.sin(direction)
+        y = bend_radius * (1 - math.cos(direction))
+        stations.append((x, y, direction, outer))
+    stations.extend(((center_to_end - depth) * math.cos(angle), (center_to_end - depth) * math.sin(angle),
+                     angle, radius) for depth, radius in reversed(end_profile[:-1]))
+
+    sides = 96
+    ring = [(math.cos(math.tau * j / sides), math.sin(math.tau * j / sides)) for j in range(sides)]
+    vertices = []
+    for x, y, direction, radius in stations:
+        nx, ny = math.sin(direction), -math.cos(direction)
+        for r in (radius, inner):
+            vertices.extend(f"v {x + r * c * nx:.12g} {y + r * c * ny:.12g} {r * s:.12g}\n" for c, s in ring)
+
+    faces = []
+    stride = 2 * sides
+    last = (len(stations) - 1) * stride
+    for j in range(sides):
+        k = (j + 1) % sides
+        faces.append(f"f {j+1} {k+1} {sides+k+1} {sides+j+1}\n")
+        for start in range(0, last, stride):
+            outer_j, outer_k = start + j + 1, start + k + 1
+            faces.append(f"f {outer_j} {outer_j+stride} {outer_k+stride} {outer_k}\n")
+            inner_j, inner_k = outer_j + sides, outer_k + sides
+            faces.append(f"f {inner_j} {inner_k} {inner_k+stride} {inner_j+stride}\n")
+        faces.append(f"f {last+j+1} {last+sides+j+1} {last+sides+k+1} {last+k+1}\n")
+    return "".join(vertices + faces)
+
+
+def butt_weld_elbow(dimensions, size, angle, wall):
+    row, result = sourced_row(dimensions, LONG_RADIUS_ELBOW_STANDARD, size)
+    if angle not in (45, 90):
+        raise ValueError("Choose a 45 or 90 degree elbow")
+    center_to_end = positive_mm(row["center_to_end_mm"][str(angle)], "Center-to-end")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
+    wall = positive_mm(wall, "Nominal wall thickness")
+    inner = outer - wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+
+    root_face = 1.6 if wall > 3 else wall
+    end_profile = [(0, inner + root_face)]
+    bevel_angles = []
+    if wall > 3:
+        transition = 19 if wall > 22 else wall
+        depth = (transition - root_face) * math.tan(math.radians(37.5))
+        end_profile.append((depth, inner + transition))
+        bevel_angles.append(37.5)
+        if wall > 22:
+            depth += (wall - transition) * math.tan(math.radians(10))
+            end_profile.append((depth, outer))
+            bevel_angles.append(10)
+
+    direction = math.radians(angle)
+    end_depth = end_profile[-1][0]
+    bend_radius = (center_to_end - end_depth) / math.tan(direction / 2)
+    if bend_radius <= outer:
+        raise ValueError("The weld ends and pipe diameter must fit the tabulated center-to-end distance")
+    mesh = elbow_mesh(center_to_end, bend_radius, direction, inner, outer, end_profile)
+    result.update(
+        nps=size, angle_deg=angle, center_to_end_mm=center_to_end, outside_diameter_at_bevel_mm=2 * outer,
+        bore_mm=2 * inner, wall_thickness_mm=wall, bend_centerline_radius_mm=bend_radius,
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        weld_end_angles_deg=bevel_angles, root_face_mm=root_face, weld_end_depth_mm=end_depth,
+        datum="Pipe tangents intersect at the origin. Inlet axis along +X and bend in the XY plane toward +Y",
+        representation="Round constant-bore elbow with nominal weld ends for a joint without backing rings",
+    )
+    return mesh, result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6302,6 +6379,7 @@ def main():
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
+        "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6398,6 +6476,9 @@ def main():
         if name == "flat-gasket":
             component.add_argument("--thickness-mm", type=float, required=True)
             component.add_argument("--material", help="Optional KLINGERSIL material code")
+        if name == "butt-weld-elbow":
+            component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
+            component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness at both weld ends")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6465,7 +6546,8 @@ def main():
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
-                                                   "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm")
+                                                   "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm",
+                                                   "center_to_end_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6597,6 +6679,9 @@ def main():
                                              args.bolt_holes, standard=standard)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
+            elif args.command == "butt-weld-elbow":
+                obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
+                script = None
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
