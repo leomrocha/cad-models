@@ -29,6 +29,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS51830G](ms51830g.json) | `key-locked-insert` | `--size MS51830CA106L` |
 | [MS51831H](ms51831h.json) | `key-locked-insert` | `--size MS51831CA209L` |
 | [MS51832E](ms51832e.json) | `key-locked-insert` | `--size MS51832CA102L` |
+| [MS21208B](ms21208b.json) | `helical-insert` | `--size MS21208C4-15` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
