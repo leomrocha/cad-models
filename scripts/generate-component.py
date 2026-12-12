@@ -188,6 +188,7 @@ LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
 LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
 FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 SHACKLE_STANDARD = "ISO 2415:2022"
+WIRE_ROPE_THIMBLE_STANDARD = "EN 13411-1:2002+A1:2008"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7522,6 +7523,115 @@ def internally_threaded_arc_stud(dimensions, size, installed_length, state="afte
     return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
 
 
+def thimble_tail_point(t, radius, drop, tangent_slope):
+    if t >= 1:
+        x = -(t-1)*tangent_slope
+        dx = -tangent_slope
+    else:
+        x = radius*(1-3*t*t+2*t*t*t)+tangent_slope*t*t*(1-t)
+        dx = radius*(-6*t+6*t*t)+tangent_slope*(2*t-3*t*t)
+    tangent = math.hypot(drop,dx)
+    return x,-drop*t,drop/tangent,dx/tangent
+
+
+def thimble_shell_mesh(radius, drop, slope, gap, section):
+    def tail_point(t,u,v):
+        x,z,nx,nz = thimble_tail_point(t,radius,drop,slope)
+        return x+u*nx,v,z+u*nz
+
+    end_parameters = []
+    for u,v in section:
+        lo,hi = 0,1+(u+gap/2)/slope
+        for _ in range(50):
+            mid = (lo+hi)/2
+            if tail_point(mid,u,v)[0] > gap/2:
+                lo = mid
+            else:
+                hi = mid
+        end_parameters.append((lo+hi)/2)
+    tail = [
+        [tail_point(t*i/48,u,v) for t,(u,v) in zip(end_parameters,section,strict=True)]
+        for i in range(48,0,-1)
+    ]
+    # Set the two planar seam faces exactly after solving the tail intersections.
+    tail[0] = [(gap/2,y,z) for _,y,z in tail[0]]
+    arc = [[((radius+u)*math.cos(a),v,(radius+u)*math.sin(a)) for u,v in section]
+           for a in (math.pi*i/64 for i in range(65))]
+    opposite = [[(-x,y,z) for x,y,z in ring] for ring in reversed(tail)]
+    stations = tail+arc+opposite
+    bottom = min(z for rings in stations for _,_,z in rings)
+    width = len(section)
+    obj = [f"v {x:.15g} {y:.15g} {z:.15g}\n"
+           for ring in stations for x,y,z in ring]
+    obj.append("f "+" ".join(str(i) for i in range(width,0,-1))+"\n")
+    for start in range(0,(len(stations)-1)*width,width):
+        for i in range(width):
+            a,b = start+i+1,start+(i+1)%width+1
+            obj.extend((f"f {a} {b} {b+width}\n",f"f {a} {b+width} {a+width}\n"))
+    start = (len(stations)-1)*width
+    obj.append("f "+" ".join(str(start+i) for i in range(1,width+1))+"\n")
+    return "".join(obj),bottom
+
+
+def formed_wire_rope_thimble(dimensions, size, eye_width=None, eye_length=None, angle=42, groove_width=None,
+                             groove_depth=None, wall=None, gap=None, end="pointed", trim=None):
+    if dimensions["standard"] != WIRE_ROPE_THIMBLE_STANDARD:
+        raise ValueError(f"Expected dimension data for {WIRE_ROPE_THIMBLE_STANDARD}")
+    rope = positive_mm(float(size),"Nominal rope diameter")
+    low,high = dimensions["rope_diameter_range_mm"]
+    if not low <= rope <= high:
+        raise ValueError(f"The nominal rope diameter must be between {low:g} and {high:g} mm")
+    width = 3*rope if eye_width is None else positive_mm(eye_width,"Eye width")
+    length = 1.75*width if eye_length is None else positive_mm(eye_length,"Eye length")
+    minimum,maximum = dimensions["eye_width_to_rope_diameter_range"]
+    if not minimum*rope <= width <= maximum*rope:
+        raise ValueError(f"The eye width must be between {minimum:g} and {maximum:g} times the rope diameter")
+    minimum,maximum = dimensions["eye_length_to_width_range"]
+    if not minimum*width <= length <= maximum*width:
+        raise ValueError(f"The eye length must be between {minimum:g} and {maximum:g} times the eye width")
+    angle = positive_number(angle,"Included eye angle in degrees")
+    if angle > dimensions["included_angle_max_deg"]:
+        raise ValueError("The included eye angle must not exceed the Figure 1 limit")
+    min_groove_width = dimensions["groove_width_to_rope_diameter_minimum"]*rope
+    min_groove_depth = dimensions["groove_depth_to_rope_diameter_minimum"]*rope
+    groove_width = min_groove_width if groove_width is None else positive_mm(groove_width,"Groove width")
+    groove_depth = min_groove_depth if groove_depth is None else positive_mm(groove_depth,"Groove depth")
+    if groove_width < min_groove_width or groove_depth < min_groove_depth:
+        raise ValueError("The groove width and depth must reach the Figure 1 minima")
+    wall = .18*rope if wall is None else positive_mm(wall,"Wall thickness")
+    gap = .06*rope if gap is None else positive_mm(gap,"Joint gap")
+
+    radius = width/2
+    drop = length-radius
+    slope = drop*math.tan(math.radians(angle/2))
+    peak = wall+groove_depth
+    if gap >= width or slope <= 0 or peak*max(0,6*radius-4*slope,2*slope-6*radius) >= drop**2:
+        raise ValueError("The joint gap and groove section must fit the selected tapered eye")
+    section_angles = [math.pi*i/32-math.pi/2 for i in range(33)]
+    outer = [(peak*(1-math.cos(a)),(groove_width/2+wall)*math.sin(a)) for a in section_angles]
+    inner = [(wall+groove_depth*(1-math.cos(a)),groove_width/2*math.sin(a)) for a in reversed(section_angles)]
+    mesh,bottom = thimble_shell_mesh(radius,drop,slope,gap,outer+inner)
+    script = 'units("mm")\nThimble = load("profile.obj")'
+    if end == "truncated":
+        trim = .66*rope if trim is None else positive_mm(trim,"Truncation below the virtual apex")
+        cut_z = -drop-trim
+        if cut_z <= bottom:
+            raise ValueError("The truncation plane must intersect the pointed end")
+        extent = 2*(width+2*peak+groove_width)
+        script += f' | cut(box({extent},{extent},{cut_z-bottom+rope},z0={bottom-rope}))'
+        bottom = cut_z
+    elif end != "pointed" or trim is not None:
+        raise ValueError("Use the truncation dimension with the truncated end")
+    result = dict(standard=WIRE_ROPE_THIMBLE_STANDARD,size=f"{rope:g}",source="EN 13411-1 Figure 1",
+                  source_url=dimensions["figure_url"],rope_diameter_mm=rope,eye_width_mm=width,eye_length_mm=length,
+                  included_eye_angle_deg=angle,groove_width_mm=groove_width,groove_depth_mm=groove_depth,
+                  wall_thickness_mm=wall,joint_gap_mm=gap,end_form=end,truncation_below_virtual_apex_mm=trim,
+                  virtual_apex_z_mm=-drop,overall_height_mm=radius+peak-bottom,
+                  datum="Eye width on X, groove width on Y, and inner crown equator at Z = 0 mm",
+                  representation=f"Formed open-joint wire-rope thimble with a {end} end and a U-shaped groove")
+    return script+'\n',mesh,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -10288,6 +10398,7 @@ def main():
         "lifting-eye-nut": (LIFTING_EYE_NUT_STANDARD,),
         "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
         "dee-shackle": (SHACKLE_STANDARD,),
+        "wire-rope-thimble": (WIRE_ROPE_THIMBLE_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10471,6 +10582,16 @@ def main():
             component.add_argument("--diameter-mm", type=float, help="Actual diameter within the shaft tolerance")
         if name == "internally-threaded-arc-stud":
             component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
+        if name == "wire-rope-thimble":
+            component.add_argument("--eye-width-mm", type=float)
+            component.add_argument("--eye-length-mm", type=float)
+            component.add_argument("--included-angle-deg", type=float, default=42)
+            component.add_argument("--groove-width-mm", type=float)
+            component.add_argument("--groove-depth-mm", type=float)
+            component.add_argument("--wall-thickness-mm", type=float)
+            component.add_argument("--joint-gap-mm", type=float)
+            component.add_argument("--end", choices=("pointed","truncated"), default="pointed")
+            component.add_argument("--truncation-mm", type=float, help="Truncation plane below the virtual inner apex")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10809,6 +10930,8 @@ def main():
                     for size, row in dimensions["sizes"].items()
                 },
             }
+            if dimensions["standard"] == WIRE_ROPE_THIMBLE_STANDARD:
+                result["rope_diameter_range_mm"] = dimensions["rope_diameter_range_mm"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
                 result["sizes"] = {
@@ -11396,6 +11519,11 @@ def main():
                 script, result = internally_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.diameter_mm,
                                                                args.tip_angle_deg,args.stock_length_mm,args.collar_diameter_mm,
                                                                args.collar_height_mm,args.agreed_length,args.bore_mode)
+            elif args.command == "wire-rope-thimble":
+                script, obj_mesh, result = formed_wire_rope_thimble(
+                    dimensions,args.size,args.eye_width_mm,args.eye_length_mm,args.included_angle_deg,args.groove_width_mm,
+                    args.groove_depth_mm,args.wall_thickness_mm,args.joint_gap_mm,args.end,args.truncation_mm,
+                )
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
