@@ -1,0 +1,174 @@
+{
+  "standard": "ISO 10243:2019 extra-strong die springs, Table 5",
+  "standard_url": "https://www.iso.org/standard/75679.html",
+  "rate_class": "extra-strong",
+  "color": "yellow",
+  "display_rgb": [
+    0.91,
+    0.73,
+    0.11
+  ],
+  "maximum_operating_deflection_fraction": 0.25,
+  "sizes": {
+    "10 x 5": {
+      "hole_diameter_mm": 10,
+      "rod_diameter_mm": 5,
+      "rates_by_free_length_mm": {
+        "25": 36.8,
+        "32": 27.9,
+        "38": 23.7,
+        "44": 19.2,
+        "51": 16.5,
+        "64": 13.2,
+        "76": 10.9,
+        "305": 2.6
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "12.5 x 6.3": {
+      "hole_diameter_mm": 12.5,
+      "rod_diameter_mm": 6.3,
+      "rates_by_free_length_mm": {
+        "25": 58.5,
+        "32": 43.9,
+        "38": 36,
+        "44": 30.3,
+        "51": 26.2,
+        "64": 21.2,
+        "76": 17.1,
+        "89": 14.5,
+        "305": 4.3
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "16 x 8": {
+      "hole_diameter_mm": 16,
+      "rod_diameter_mm": 8,
+      "rates_by_free_length_mm": {
+        "25": 118,
+        "32": 89,
+        "38": 72.1,
+        "44": 60.9,
+        "51": 52.3,
+        "64": 41.2,
+        "76": 34.1,
+        "89": 29.5,
+        "102": 25.6,
+        "305": 8.4
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "20 x 10": {
+      "hole_diameter_mm": 20,
+      "rod_diameter_mm": 10,
+      "rates_by_free_length_mm": {
+        "25": 293,
+        "32": 224,
+        "38": 177,
+        "44": 149,
+        "51": 128,
+        "64": 99,
+        "76": 81.7,
+        "89": 69.5,
+        "102": 60.6,
+        "115": 53,
+        "127": 47.5,
+        "139": 43,
+        "152": 39,
+        "305": 20
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "25 x 12.5": {
+      "hole_diameter_mm": 25,
+      "rod_diameter_mm": 12.5,
+      "rates_by_free_length_mm": {
+        "32": 374,
+        "38": 300,
+        "44": 244,
+        "51": 208,
+        "64": 161,
+        "76": 131,
+        "89": 111,
+        "102": 96.3,
+        "115": 85.7,
+        "127": 76.3,
+        "139": 66,
+        "152": 63.5,
+        "178": 53.9,
+        "203": 47,
+        "305": 30.9
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "32 x 16": {
+      "hole_diameter_mm": 32,
+      "rod_diameter_mm": 16,
+      "rates_by_free_length_mm": {
+        "38": 480,
+        "44": 390,
+        "51": 336,
+        "64": 269,
+        "76": 219,
+        "89": 180,
+        "102": 155,
+        "115": 140,
+        "127": 124,
+        "139": 112,
+        "152": 102,
+        "178": 88.2,
+        "203": 76,
+        "254": 60.8,
+        "305": 49
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "40 x 20": {
+      "hole_diameter_mm": 40,
+      "rod_diameter_mm": 20,
+      "rates_by_free_length_mm": {
+        "51": 628,
+        "64": 487,
+        "76": 379,
+        "89": 321,
+        "102": 281,
+        "115": 245,
+        "127": 221,
+        "139": 185,
+        "152": 168,
+        "178": 150,
+        "203": 132,
+        "254": 107,
+        "305": 87.8
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    },
+    "50 x 25": {
+      "hole_diameter_mm": 50,
+      "rod_diameter_mm": 25,
+      "rates_by_free_length_mm": {
+        "64": 709,
+        "76": 572,
+        "89": 475,
+        "102": 405,
+        "115": 352,
+        "127": 316,
+        "139": 289,
+        "152": 255,
+        "178": 215,
+        "203": 187,
+        "254": 153,
+        "305": 127
+      },
+      "source": "ISO 10243:2019 Figure 1, Table 1 and Table 5, nominal extra-strong spring rows.",
+      "source_url": "https://www.globalfastener.com/standards/detail_21805.html"
+    }
+  }
+}

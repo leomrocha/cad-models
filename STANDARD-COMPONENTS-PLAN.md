@@ -1822,3 +1822,9 @@ Sculta IFC readback verified 27 combinations of sheet thickness, hem length and 
 Use the 107 nominal light-rate combinations in Table 2, the guide and housing fits, and the length tolerance from Table 1. Generate a fit envelope at the free or installed height, accepting up to 40% compression for light springs. Accept caller-supplied rectangular wire dimensions, coil diameter and turn count to generate a right-hand, constant-pitch helix with open ends. Carry the standard rate and green class colour in the receipt. [ISO 10243:2019](https://www.iso.org/standard/75679.html), [Tables 1 and 2](https://cdn.standards.iteh.ai/samples/75679/939e0c3f102e462aa1e44a93ce011428/ISO-10243-2019.pdf#page=6)
 
 Sculta IFC readback verified 233 fit-envelope and coil exports. Stage one illustrative 32 mm spring for a 10 mm housing and 5 mm guide with the selected 9.2 mm coil diameter, 1.7 × 1.1 mm wire and eight turns. Keep further sizes and rate classes available as generator inputs.
+
+### Item 4.4 continuation. Extend ISO 10243 die springs to all rate classes
+
+Use the 109 medium, 97 strong and 96 extra-strong designations in Tables 3 through 5. Carry the blue, red and yellow class colours and the respective 37.5%, 30% and 25% maximum deflections in the generator. Use the same fit envelope and caller-supplied coil geometry as for the light class. [ISO 10243:2019](https://www.iso.org/standard/75679.html), [Tables 3 through 5](https://previewnorm.com/iso/ISO%2010243-2019%20PDF.pdf#page=11)
+
+Sculta IFC readback verified 654 exports across the three rate classes, exercising every nominal combination at free height and maximum operating deflection, with free and compressed coil cases for each housing and guide pair. Retain the single existing die-spring catalogue draft.

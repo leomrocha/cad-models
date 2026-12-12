@@ -170,7 +170,12 @@ DOOR_JAMB_SERIES = "EN 10162:2003 MFO UA cold-formed door jambs"
 CD_CEILING_SERIES = "EN 13964:2014 MFO CD ceiling channels"
 UD_CEILING_SERIES = "EN 13964:2014 MFO UD ceiling channels"
 DRYWALL_HAT_SERIES = "EN 14195:2014 MFO drywall hat profiles"
-DIE_SPRING_LIGHT_STANDARD = "ISO 10243:2019 light die springs, Table 2"
+DIE_SPRING_STANDARDS = (
+    "ISO 10243:2019 light die springs, Table 2",
+    "ISO 10243:2019 medium die springs, Table 3",
+    "ISO 10243:2019 strong die springs, Table 4",
+    "ISO 10243:2019 extra-strong die springs, Table 5",
+)
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
 SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
 OVAL_FLANGED_BEARING_SERIES = "SKF 13728 EN FYTB and FYTJ metric cast oval-flanged units"
@@ -2967,8 +2972,11 @@ def die_spring(dimensions, size, length, installed_height=None, coil=None):
         raise ValueError(f"{size} permits free lengths of {', '.join(row['rates_by_free_length_mm'])} mm")
     height = length if installed_height is None else positive_mm(installed_height, "Installed height")
     deflection = length * dimensions["maximum_operating_deflection_fraction"]
-    if not length-deflection <= height <= length:
-        raise ValueError(f"{size} installed height must lie between {length-deflection:g} and {length:g} mm")
+    minimum_height = length - deflection
+    if height < minimum_height and math.isclose(height, minimum_height, rel_tol=0, abs_tol=1e-12):
+        height = minimum_height
+    if not minimum_height <= height <= length:
+        raise ValueError(f"{size} installed height must lie between {minimum_height:g} and {length:g} mm")
     hole, rod = row["hole_diameter_mm"], row["rod_diameter_mm"]
     if not 0 < rod < hole:
         raise ValueError(f"{size} requires a positive guide rod smaller than the housing hole")
@@ -7629,7 +7637,7 @@ def main():
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
         "pillow-block": (PILLOW_BLOCK_SERIES,),
-        "die-spring": (DIE_SPRING_LIGHT_STANDARD,),
+        "die-spring": DIE_SPRING_STANDARDS,
         "square-flanged-bearing": (SQUARE_FLANGED_BEARING_SERIES,),
         "oval-flanged-bearing": (OVAL_FLANGED_BEARING_SERIES,),
         "round-flanged-bearing": (ROUND_FLANGED_BEARING_SERIES,),
@@ -8045,7 +8053,7 @@ def main():
                                   ("width_mm", "body_width_mm", "height_mm", "hem_nominal_mm", "hem_tolerance_mm", "stock_lengths_mm")}
                            for size, row in dimensions["sizes"].items()},
                 )
-            if dimensions["standard"] == DIE_SPRING_LIGHT_STANDARD:
+            if dimensions["standard"] in DIE_SPRING_STANDARDS:
                 result.update(
                     rate_class=dimensions["rate_class"], color=dimensions["color"],
                     sizes={size: {name: row[name] for name in
