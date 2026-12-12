@@ -116,6 +116,7 @@ STEEL_BEAM_STANDARD = "EN 10365:2017"
 OPEN_STEEL_STANDARDS = (STEEL_ANGLE_STANDARD, STEEL_TEE_STANDARD, STEEL_BEAM_STANDARD)
 ALIPLAST_SERIES = "Aliplast standard profiles 2021"
 T_SLOT_SERIES = "Alufab TS20-20M fit"
+ALUFAB_METRIC_T_SLOT_SERIES = "Alufab metric T-slot fit"
 SOLID_TIMBER_STANDARD = "EN 336:2013"
 SAWN_SOFTWOOD_STANDARD = "EN 1313-1:2010"
 GLULAM_STANDARD = "EN 14080:2013"
@@ -2130,8 +2131,8 @@ def rounded_rectangle(width, height, radius):
     return outline
 
 
-def ellipse_outline(width, depth):
-    angles = (2 * math.pi * step / 128 for step in range(128))
+def ellipse_outline(width, depth, segments=128):
+    angles = (2 * math.pi * step / segments for step in range(segments))
     return [(width / 2 * math.cos(angle), depth / 2 * math.sin(angle)) for angle in angles]
 
 
@@ -2419,6 +2420,11 @@ def aluminium_open_section(dimensions, size, length, standard):
 
 def aluminium_t_slot(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
+    if "max_stock_length_mm" in row:
+        maximum = positive_mm(row["max_stock_length_mm"], "Maximum stock length")
+        if length > maximum:
+            raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
+        result["max_stock_length_mm"] = maximum
     side = positive_mm(row["side_mm"], "Section side")
     mouth = positive_mm(row["mouth_mm"], "Slot opening")
     pocket = positive_mm(row["pocket_mm"], "Slot pocket width")
@@ -2435,21 +2441,19 @@ def aluminium_t_slot(dimensions, size, length, standard):
     if floor_width >= min(pocket, 2 * (half - floor)):
         raise ValueError("The slot floors must clear adjacent slots")
     a, b, c = mouth / 2, pocket / 2, floor_width / 2
-    z_pad = min(1, length)
-    notch = [(-a,half + 1), (-a,half - lip), (-b,half - lip), (-b,half - shoulder),
-             (-c,half - floor), (c,half - floor), (b,half - shoulder),
-             (b,half - lip), (a,half - lip), (a,half + 1)]
-    tool = f"extrude2d({notch}, {-z_pad}, {length + z_pad})"
-    script = f'units("mm")\ncomponent = box({side}, {side}, {length}, z0=0)'
-    for angle in (0, 90, 180, 270):
-        script += f" | cut({tool} | rot(0,0,{angle}))"
-    script += f" | cut(cyl({bore / 2}, {length + 2 * z_pad}, segs=96, z0={-z_pad}))"
+    top = [(-half, half), (-a, half), (-a, half - lip), (-b, half - lip),
+           (-b, half - shoulder), (-c, half - floor), (c, half - floor),
+           (b, half - shoulder), (b, half - lip), (a, half - lip), (a, half)]
+    outline = top + [(y, -x) for x, y in top] + [(-x, -y) for x, y in top] + [(-y, x) for x, y in top]
+    holes = [ellipse_outline(bore, bore, segments=96)]
     result.update(length_mm=length, side_mm=side, mouth_mm=mouth, pocket_mm=pocket, bore_mm=bore,
                   lip_mm=lip, pocket_shoulder_depth_mm=shoulder, pocket_floor_depth_mm=floor,
                   pocket_floor_width_mm=floor_width, slot_count=4,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation="Four-slot aluminium mounting profile with selected lip and web geometry")
-    return script + "\n", result
+    if "catalogue_estimated_area_mm2" in row:
+        result["catalogue_estimated_area_mm2"] = row["catalogue_estimated_area_mm2"]
+    return f'units("mm")\ncomponent = extrude2d({outline}, 0, {length}, holes={holes})\n', result
 
 
 def timber_section(dimensions, size, length, standard):
@@ -4996,7 +5000,7 @@ def main():
         "steel-open-section": OPEN_STEEL_STANDARDS,
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),
-        "aluminium-t-slot": (T_SLOT_SERIES,),
+        "aluminium-t-slot": (T_SLOT_SERIES, ALUFAB_METRIC_T_SLOT_SERIES),
         "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
