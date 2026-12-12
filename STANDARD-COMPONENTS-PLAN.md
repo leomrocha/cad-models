@@ -1442,3 +1442,9 @@ The `timber-section` command now generates 144 discrete GL24h, GL28h and GL30h d
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.4 continuation. Expand single-row deep-groove ball bearing envelopes
+
+Use SKF's original tables for the 60, 62, 63 and 64 series and their listed small three-digit designations. Generate the ISO 15 mounting envelope from the three principal dimensions. Key the recipes by the basic designation and retain the full catalogue designation as evidence where a suffix is present. Retain the 6204 draft entry. Verify both end planes, the bore and the outside diameter. [ISO 15:2017](https://www.iso.org/standard/69977.html), [SKF bearing dimension tables](https://www.skf.com/binaries/pub12/Images/0901d196807026e8-100-700_SKF_bearings_and_mounted_products_2018_tcm_12-314117.pdf#page=42)
+
+Sculta produced closed IFC mounting envelopes for all 145 listed basic designations. Independent readback verified the three mounting dimensions, annular end faces and bore on both ends. The 6204 draft retains its existing IFC and preview, and its command now reads the tracked recipe. Receipts include SKF's full tabulated designation. [SKF single-row deep-groove tables](https://www.skf.com/binaries/pub12/Images/0901d196807026e8-100-700_SKF_bearings_and_mounted_products_2018_tcm_12-314117.pdf#page=42)
