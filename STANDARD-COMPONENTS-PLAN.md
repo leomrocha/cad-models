@@ -1565,6 +1565,10 @@ Use the 21 long-radius and 19 short-radius NPS rows in Tables 6.1-3 and 6.1-5. T
 
 Use the 33 NPS rows in Table 6.1-7, preserving the independent run and outlet center-to-end dimensions. NPS 26 and larger accept an outlet length override under Note 1. Generate a constant nominal bore with an intersecting cylindrical junction, and apply the square, single or compound weld preparation for the specified wall at all three ports. Sculta IFC readback passed 104 cases including two outlet overrides, the thin-wall thresholds and the NPS 4 representative with 6.02 mm wall. [ASME B16.9-2024 Table 6.1-7](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24)
 
+### Item 4.5 continuation. ASME B16.9 straight butt-weld crosses
+
+Use the 21 straight-cross designations in Table 6.1-7 and Note 2, from NPS 1/2 through 24. Generate the four ports with the tabulated run and outlet center-to-end distances and the nominal weld preparation for the selected wall. Sculta IFC readback passed 67 cases. The shared geometry code reproduced all 104 straight tee scripts and receipts. Keep one NPS 4 cross with 6.02 mm wall. [ASME B16.9-2024 Table 6.1-7](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24)
+
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
