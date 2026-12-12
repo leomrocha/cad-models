@@ -200,6 +200,7 @@ FULL_ARC_STUD_STANDARD = "ISO 13918:2017 Type FD"
 VIRTUAL_FULL_ARC_STUD_STANDARD = "ISO 13918:2017 Type MD"
 REDUCED_ARC_STUD_STANDARD = "ISO 13918:2017 Type RD"
 PLAIN_ARC_STUD_STANDARD = "ISO 13918:2017 Type UD"
+INTERNAL_ARC_STUD_STANDARD = "ISO 13918:2017 Type ID"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
@@ -7462,6 +7463,65 @@ def unthreaded_arc_stud(dimensions, size, installed_length, state="after", diame
     return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
 
 
+def internally_threaded_arc_stud(dimensions, size, installed_length, state="after", diameter=None, tip_angle=None,
+                                 stock_length=None, collar_diameter=None, collar_height=None, agreed_length=False,
+                                 bore_mode="minor"):
+    size = size.strip().upper().replace("×","x").replace("X","x")
+    row, result = sourced_row(dimensions,INTERNAL_ARC_STUD_STANDARD,size)
+    installed_length = positive_mm(installed_length,"Installed length")
+    minimum = row["installed_length_min_mm"]
+    if not agreed_length and installed_length < minimum:
+        raise ValueError(f"{size} requires an installed length of at least {minimum:g} mm. Use --agreed-length for a custom length")
+    nominal = row["shaft_diameter_mm"]
+    tolerance = row["shaft_diameter_tolerance_mm"]
+    diameter = nominal if diameter is None else positive_mm(diameter,"Shaft diameter")
+    if not nominal-tolerance <= diameter <= nominal+tolerance:
+        raise ValueError(f"{size} permits a shaft diameter from {nominal-tolerance:g} to {nominal+tolerance:g} mm")
+    radius = diameter/2
+    nominal_stock = installed_length+row["stock_length_addition_mm"]
+
+    if state == "before":
+        if collar_diameter is not None or collar_height is not None:
+            raise ValueError("The stock stud uses tip geometry. Select the installed state for a weld collar")
+        angle,nose,top = arc_stud_stock_tip(dimensions,radius,nominal_stock,tip_angle,stock_length)
+        profile = [(0,0),(radius,nose)]
+        result.update(tip_angle_deg=angle,tip_height_mm=nose,stock_length_mm=top)
+    elif state == "after":
+        if tip_angle is not None or stock_length is not None:
+            raise ValueError("Select the stock state to change the tip angle or stock length")
+        top = installed_length
+        profile,collar = arc_stud_weld_collar(row,radius,collar_diameter,collar_height,top)
+        result.update(collar)
+    else:
+        raise ValueError("Choose the before or after welding state")
+
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    if bore_mode not in ("minor","major"):
+        raise ValueError("Choose a basic minor-diameter bore or a major-diameter envelope")
+    minor = major-5*math.sqrt(3)*pitch/8
+    bore = (minor if bore_mode == "minor" else major)/2
+    entry = major/2
+    depth = row["thread_depth_plus_two_pitches_mm"]
+    drill_angle = 118
+    drill_end = top-depth-bore/math.tan(math.radians(drill_angle/2))
+    chamfer = entry-bore
+    if drill_end <= profile[-1][1] or entry >= radius:
+        raise ValueError("The blind hole must leave enough material above the weld tip or collar")
+    profile.extend(((radius,top),(entry,top)))
+    if chamfer:
+        profile.append((bore,top-chamfer))
+    profile.extend(((bore,top-depth),(0,drill_end),(0,0)))
+    result.update(state=state,installed_length_mm=installed_length,stock_nominal_length_at_140_mm=nominal_stock,
+                  stock_length_tolerance_at_140_mm=dimensions["stock_length_tolerance_mm"],shaft_diameter_mm=diameter,
+                  thread_major_diameter_mm=major,thread_pitch_mm=pitch,thread_depth_mm=depth-2*pitch,
+                  thread_depth_plus_two_pitches_mm=depth,blind_bore_diameter_mm=2*bore,bore_mode=bore_mode,
+                  drill_tip_angle_deg=drill_angle,drill_end_z_mm=drill_end,thread_entry_chamfer_mm=chamfer,
+                  agreed_length_selection=agreed_length,amendment_url=dimensions["amendment_url"],
+                  datum="Tip apex or installed plate contact at Z = 0 mm, with the blind bore at positive Z",
+                  representation=f"Type ID arc stud with a smooth blind thread envelope in the {state}-welding configuration")
+    return f'units("mm")\nArc_stud = revolve({profile},segs=96)\n',result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -10240,6 +10300,7 @@ def main():
         "virtually-threaded-arc-stud": (VIRTUAL_FULL_ARC_STUD_STANDARD,),
         "reduced-shaft-arc-stud": (REDUCED_ARC_STUD_STANDARD,),
         "unthreaded-arc-stud": (PLAIN_ARC_STUD_STANDARD,),
+        "internally-threaded-arc-stud": (INTERNAL_ARC_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
         "l-rebar": (L_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
@@ -10394,7 +10455,7 @@ def main():
             component.add_argument("--collar-diameter-mm", type=float)
             component.add_argument("--collar-height-mm", type=float)
             component.add_argument("--thread-length-mm", type=float, help="Specify the agreed thread length for a custom selection")
-        if name in ("fully-threaded-arc-stud","virtually-threaded-arc-stud","reduced-shaft-arc-stud","unthreaded-arc-stud"):
+        if name in ("fully-threaded-arc-stud","virtually-threaded-arc-stud","reduced-shaft-arc-stud","unthreaded-arc-stud","internally-threaded-arc-stud"):
             component.add_argument("--length-mm", type=float, required=True, help="Nominal installed length from the dimension table")
             component.add_argument("--state", choices=("before","after"), default="after")
             component.add_argument("--tip-angle-deg", type=float)
@@ -10406,8 +10467,10 @@ def main():
             component.add_argument("--neck-diameter-mm", type=float)
         if name == "reduced-shaft-arc-stud":
             component.add_argument("--shallow-ferrule", action="store_true", help="Use a Table 6 shallow-ferrule shaft length")
-        if name == "unthreaded-arc-stud":
+        if name in ("unthreaded-arc-stud","internally-threaded-arc-stud"):
             component.add_argument("--diameter-mm", type=float, help="Actual diameter within the shaft tolerance")
+        if name == "internally-threaded-arc-stud":
+            component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11329,6 +11392,10 @@ def main():
                 script, result = unthreaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.diameter_mm,
                                                       args.tip_angle_deg,args.stock_length_mm,args.collar_diameter_mm,
                                                       args.collar_height_mm,args.agreed_length)
+            elif args.command == "internally-threaded-arc-stud":
+                script, result = internally_threaded_arc_stud(dimensions,args.size,args.length_mm,args.state,args.diameter_mm,
+                                                               args.tip_angle_deg,args.stock_length_mm,args.collar_diameter_mm,
+                                                               args.collar_height_mm,args.agreed_length,args.bore_mode)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)

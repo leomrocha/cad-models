@@ -2086,3 +2086,9 @@ Sculta IFC readback verified 110 Type RD studs across seven sizes, including bot
 Use Figure 5 and Table 7 for the six shaft diameters and installed lengths of at least 20 mm. Apply the shaft diameter tolerance, 140° stock tip and guidance collar. Verify both states and continuous lengths. Stage one Ø12 × 60 mm installed stud. [ISO 13918:2017](https://www.iso.org/standard/67251.html), [Amendment 1:2021](https://www.iso.org/standard/81942.html), [Figure 5](https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=18), [Table 7](https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19)
 
 Sculta IFC readback verified 79 Type UD studs across all six diameters. It checked the before- and after-welding states, diameter limits, stock tips, guidance collars and longer shafts. The Ø12 mm draft uses a 60 mm installed height and the Ø16 × 5 mm guidance collar.
+
+### Item 4.6 continuation. Generate ISO 13918 Type ID internally threaded arc weld studs
+
+Use Figure 7 and Table 9 for the seven shaft and thread combinations, including both shaft diameters for M8 and M10. Generate the stock conical tip and installed collar with the same blind axial threaded hole. Check the shaft limits, tabulated minimum lengths, thread depth and remaining material below the blind bore. Stage one Ø12 mm body with M8 thread. [ISO 13918:2017](https://www.iso.org/standard/67251.html), [Amendment 1:2021](https://www.iso.org/standard/81942.html), [Figure 7 and Table 9](https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=20)
+
+Sculta IFC readback verified 92 Type ID studs across all seven shaft and thread combinations, including both states, diameter limits, minor and major bore envelopes and longer bodies. The checks measured the blind-hole floor and the material left above the welding tip or collar. The Ø12 mm draft has an M8 thread, a 25 mm installed height and the Ø16 × 5 mm guidance collar.
