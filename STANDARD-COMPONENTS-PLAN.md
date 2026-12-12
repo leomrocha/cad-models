@@ -1316,3 +1316,13 @@ The `steel-tube` command now generates all 35 elliptical hollow sections in EN 1
 ### Item 5 continuation. EN 10219-2 elliptical hollow section catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9469 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand extruded aluminium round tubes
+
+Use the die codes and nominal dimensions in Aliplast's published standard-profile catalogue, section 1.3. Apply the same Sculta bore extrusion as the circular steel tube recipes. Retain the M1.90242 draft entry and compare the generated areas with the published masses. [Aliplast round tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=6)
+
+The `aluminium-tube` command now generates all 75 round-tube dies in Aliplast's 2021 section 1.3, from 16 to 182 mm outside diameter. The M1.90242 representative was regenerated with the direct bore extrusion and retains its draft entry. IFC readback at 100 and 6500 mm verified outside diameter, bore, end areas, length and closed topology for all listed dies. The nominal perimeters and calculated aluminium masses per metre were within 0.6% of the rounded catalogue values. [Aliplast round tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=6)
+
+### Item 5 continuation. Aliplast round tube catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9619 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

@@ -2101,12 +2101,8 @@ def stock_tube(dimensions, size, length, standard):
         if bore <= 0:
             raise ValueError("The tube wall must leave an open bore")
         area = math.pi / 4 * (diameter ** 2 - bore ** 2)
-        if steel:
-            outer_section = ellipse_outline(diameter, diameter)
-            inner_section = ellipse_outline(bore, bore)
-        else:
-            outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
-            inner = f"cyl({bore / 2}, {length + 2 * extend}, segs=128, z0={-extend})"
+        outer_section = ellipse_outline(diameter, diameter)
+        inner_section = ellipse_outline(bore, bore)
         result.update(diameter_mm=diameter, bore_mm=bore)
     elif form in ("SHS", "RHS"):
         width = positive_mm(row["width_mm"], "Tube section width")
@@ -2165,7 +2161,7 @@ def stock_tube(dimensions, size, length, standard):
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{material} {form} nominal section with open bore and square cut ends")
-    if steel:
+    if steel or form == "CHS":
         script = f"extrude2d({outer_section}, 0, {length}, holes={[inner_section]})"
     else:
         script = f"{outer} | cut({inner})"
