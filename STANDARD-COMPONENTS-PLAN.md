@@ -1336,3 +1336,13 @@ The `aluminium-tube` command now generates all 31 square-tube dies in Aliplast's
 ### Item 5 continuation. Aliplast square tube catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9681 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand extruded aluminium rectangular tubes
+
+Use the die sizes, wall thicknesses and Ra and Rb radii in section 1.5 of the Aliplast 2021 catalogue. Verify the cross-section, bore, perimeter and area using independent IFC readback and the printed schedule. Retain the M1.90006 representative entry. [Aliplast rectangular tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=8)
+
+The `aluminium-tube` command now generates all 50 rectangular-tube dies in Aliplast's 2021 section 1.5, from 15 × 10 through 200 × 100 mm. The regenerated M1.90006 representative retains its draft entry. IFC readback at 100 and 6500 mm verified both outside sides, wall, each corner radius, end areas, length and closed topology around the open bore. The nominal perimeter agreed within 0.6% with all 50 published values. M1.90381 has a calculated mass of 2.333 kg/m from the nominal section at 2700 kg/m³. The catalogue gives 2.419 kg/m. The other 49 masses agreed within 0.6%. [Aliplast rectangular tube drawing and schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=8)
+
+### Item 5 continuation. Aliplast rectangular tube catalogue verification
+
+The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9781 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
