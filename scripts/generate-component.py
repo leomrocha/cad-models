@@ -1789,6 +1789,134 @@ def roller_chain(dimensions, size, links, start_link):
     return "".join(script), result
 
 
+def sprocket_tooth_outline(pitch, roller, teeth, tip, pitch_radius):
+    root = pitch_radius - roller / 2
+    seating_radius = 0.505 * roller
+    flank_radius = 0.12 * roller * (teeth + 2)
+    seat_centre_y = root + seating_radius
+    half_seating_angle = math.radians(140 - 90 / teeth) / 2
+    normal_x, normal_y = math.sin(half_seating_angle), -math.cos(half_seating_angle)
+    flank_x = (seating_radius + flank_radius) * normal_x
+    flank_y = seat_centre_y + (seating_radius + flank_radius) * normal_y
+    tangent_angle = math.atan2(-normal_y, -normal_x)
+    centre_radius = math.hypot(flank_x, flank_y)
+    centre_angle = math.atan2(flank_y, flank_x)
+    cosine = (tip ** 2 - centre_radius ** 2 - flank_radius ** 2) / (2 * centre_radius * flank_radius)
+    if not -1 <= cosine <= 1:
+        raise ValueError("The tip diameter must intersect the tooth flank")
+    offset = math.acos(cosine)
+    travel = min((tangent_angle - centre_angle - offset) % math.tau,
+                 (tangent_angle - centre_angle + offset) % math.tau)
+    arc_steps = 6
+    right_side = [(seating_radius * math.sin(angle), seat_centre_y - seating_radius * math.cos(angle))
+                  for angle in (half_seating_angle * i / arc_steps for i in range(arc_steps + 1))]
+    right_side.extend((flank_x + flank_radius * math.cos(angle), flank_y + flank_radius * math.sin(angle))
+                      for angle in (tangent_angle - travel * i / arc_steps for i in range(1, arc_steps + 1)))
+    tip_half_gap = math.atan2(*right_side[-1])
+    sector = math.tau / teeth
+    if not 0 < tip_half_gap < sector / 2 or not 0 < travel < math.pi / 2:
+        raise ValueError("The tooth flanks must leave material at the tip")
+    tooth_sector = [*((-x, y) for x, y in reversed(right_side[1:])), *right_side]
+    tooth_sector.extend((tip * math.sin(angle), tip * math.cos(angle))
+                        for angle in (tip_half_gap + (sector - 2 * tip_half_gap) * i / 5 for i in range(1, 5)))
+    outline = []
+    for i in range(teeth):
+        sine, cosine = math.sin(i * sector), math.cos(i * sector)
+        outline.extend((x * cosine + y * sine, y * cosine - x * sine) for x, y in tooth_sector)
+    return outline
+
+
+def sprocket_mesh(outline, bore, strands, transverse, width, shroud, relief_start, side_radius):
+    profile_steps = 6
+    columns = []
+    vertices = []
+    centres = {}
+    for x, y in outline:
+        outer = math.hypot(x, y)
+        direction_x, direction_y = x / outer, y / outer
+        indices = []
+        local = {}
+
+        def append_vertex(radius, z):
+            # Share the axial cap vertices and collapse rings where relief has zero depth.
+            cache = centres if radius == 0 else local
+            key = (radius, z)
+            if key not in cache:
+                vertices.append(f"v {radius * direction_x:.12g} {radius * direction_y:.12g} {z:.12g}\n")
+                cache[key] = len(vertices)
+            indices.append(cache[key])
+
+        for strand in range(strands):
+            centre = (strand - (strands - 1) / 2) * transverse
+            for side, inner in ((-1, bore if strand == 0 else shroud),
+                                (1, bore if strand == strands - 1 else shroud)):
+                knee = min(outer, max(inner, relief_start))
+                radii = [inner, *(knee + (outer - knee) * i / profile_steps for i in range(profile_steps + 1))]
+                if side == 1:
+                    radii.reverse()
+                for radius in radii:
+                    delta = max(0, radius - relief_start)
+                    relief = side_radius - math.sqrt(side_radius ** 2 - delta ** 2)
+                    append_vertex(radius, centre + side * (width / 2 - relief))
+        columns.append(indices)
+    faces = []
+    for left, right in zip(columns, columns[1:] + columns[:1]):
+        for j in range(len(left)):
+            k = (j + 1) % len(left)
+            face = list(dict.fromkeys((left[j], left[k], right[k], right[j])))
+            if len(face) >= 3:
+                faces.append("f " + " ".join(map(str, face)) + "\n")
+    return "".join(vertices) + "".join(faces)
+
+
+def roller_chain_sprocket(dimensions, size, teeth, bore, tip_diameter=None):
+    row, result = sourced_row(dimensions, ROLLER_CHAIN_SERIES, size)
+    if type(teeth) is not int or not 9 <= teeth <= 150:
+        raise ValueError("ISO 606 specifies sprockets with 9 to 150 teeth")
+    if type(bore) not in (int, float) or not math.isfinite(bore) or bore < 0:
+        raise ValueError("The finished bore must be non-negative")
+    pitch = positive_mm(row["pitch_mm"], "Longitudinal pitch")
+    roller = positive_mm(row["roller_diameter_mm"], "Roller diameter")
+    inner_width = positive_mm(row["inner_width_mm"], "Width between inner plates")
+    plate_height = positive_mm(row["plate_height_mm"], "Inner plate height")
+    strands = row["strands"]
+    transverse = positive_mm(row["transverse_pitch_mm"], "Transverse pitch") if strands > 1 else 0
+    half_sector = math.pi / teeth
+    pitch_radius = pitch / (2 * math.sin(half_sector))
+    root = pitch_radius - roller / 2
+    tip_min = pitch_radius + ((1 - 1.6 / teeth) * pitch - roller) / 2
+    tip_max = pitch_radius + (1.25 * pitch - roller) / 2
+    tip = (tip_min + tip_max) / 2 if tip_diameter is None else positive_mm(tip_diameter, "Tip diameter") / 2
+    if not tip_min <= tip <= tip_max:
+        raise ValueError(f"Tip diameter for this sprocket must be {2 * tip_min:.6g} to {2 * tip_max:.6g} mm")
+    tooth_width = ((0.93 if pitch <= 12.7 else 0.95) - (0.02 if strands > 1 else 0)) * inner_width
+    wheel_width = (strands - 1) * transverse + tooth_width
+    side_relief = 0.13 * pitch
+    relief_start = tip - math.sqrt(side_relief * (2 * pitch - side_relief))
+    if side_relief >= tooth_width / 2:
+        raise ValueError("The selected tooth relief must leave an axial tip land")
+    shroud = None
+    bore_limit = root
+    if strands > 1:
+        shroud = (pitch / math.tan(half_sector) - 1.04 * plate_height - 0.76) / 2
+        shroud = min(shroud, relief_start - 0.01 * pitch)
+        bore_limit = shroud
+    if not bore / 2 < bore_limit:
+        raise ValueError(f"The bore must be smaller than {2 * bore_limit:.6g} mm to leave a continuous rim")
+    outline = sprocket_tooth_outline(pitch, roller, teeth, tip, pitch_radius)
+    mesh = sprocket_mesh(outline, bore / 2, strands, transverse, tooth_width, shroud, relief_start, pitch)
+    result.update(teeth=teeth, strands=strands, pitch_mm=pitch, roller_diameter_mm=roller,
+                  bore_mm=bore, bore_tolerance="H8" if bore else None, pitch_diameter_mm=2 * pitch_radius,
+                  root_diameter_mm=2 * root, tip_diameter_mm=2 * tip, tip_diameter_limits_mm=[2 * tip_min, 2 * tip_max],
+                  tooth_width_mm=tooth_width, overall_width_mm=wheel_width, transverse_pitch_mm=row["transverse_pitch_mm"],
+                  shroud_diameter_mm=2 * shroud if shroud is not None else None,
+                  seating_radius_mm=0.505 * roller, seating_angle_deg=140 - 90 / teeth,
+                  tooth_flank_radius_mm=0.12 * roller * (teeth + 2), side_relief_mm=side_relief,
+                  tooth_side_radius_mm=pitch, datum="Sprocket axis along Z, centered at Z = 0 mm",
+                  representation="Type A roller-chain sprocket with ISO 606 minimum tooth gap and nominal tooth-side relief")
+    return mesh, result
+
+
 def bearing_ball(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     radius = result["diameter_mm"] / 2
@@ -5568,34 +5696,44 @@ def insert_lock_nut(row, result, height, hex_radius, flats, bore):
     return script, result
 
 
-def cap_export_file_size():
+def cap_export_file_size(max_size):
     _, hard_limit = resource.getrlimit(resource.RLIMIT_FSIZE)
-    limit = EXPORT_LIMIT_BYTES if hard_limit == resource.RLIM_INFINITY else min(
-        hard_limit, EXPORT_LIMIT_BYTES
+    limit = max_size if hard_limit == resource.RLIM_INFINITY else min(
+        hard_limit, max_size
     )
     resource.setrlimit(resource.RLIMIT_FSIZE, (limit, hard_limit))
 
 
-def generate_ifc(script, exporter, output):
+def generate_ifc(script, exporter, output, *, obj_mesh=None):
     if output.suffix.lower() != ".ifc":
         raise ValueError("Output path must end in .ifc")
     if output.exists():
         raise FileExistsError(f"Output already exists: {output}")
     free = shutil.disk_usage(output.parent).free
-    if free < MIN_FREE_BYTES + 2 * EXPORT_LIMIT_BYTES:
+    mesh_bytes = len(obj_mesh) if obj_mesh is not None else 0
+    # IFC uses longer indexed polygon and coordinate records than the source OBJ.
+    max_size = max(EXPORT_LIMIT_BYTES, 16 * mesh_bytes)
+    minimum_free = MIN_FREE_BYTES + 2 * max_size + mesh_bytes
+    if free < minimum_free:
         raise OSError(
             f"{output.parent} has {free:,} free bytes. "
-            f"Export needs {MIN_FREE_BYTES + 2 * EXPORT_LIMIT_BYTES:,} bytes before writing."
+            f"Export needs {minimum_free:,} bytes before writing."
         )
     with tempfile.TemporaryDirectory(prefix=".component-", dir=output.parent) as scratch:
         scratch_path = Path(scratch)
         staged = scratch_path / "component.ifc"
+        script_path = "-"
+        if obj_mesh is not None:
+            (scratch_path / "profile.obj").write_text(obj_mesh, encoding="ascii")
+            model_path = scratch_path / "profile.sculta"
+            model_path.write_text('units("mm")\ncomponent = load("profile.obj")\n', encoding="ascii")
+            script_path = str(model_path)
         process = subprocess.run(
-            [exporter, "export", "--script", "-", "--out", str(staged)],
+            [exporter, "export", "--script", script_path, "--out", str(staged)],
             text=True,
             input=script,
             env={**os.environ, "TMPDIR": scratch},
-            preexec_fn=cap_export_file_size,
+            preexec_fn=lambda: cap_export_file_size(max_size),
             check=False,
         )
         if process.returncode:
@@ -5707,6 +5845,7 @@ def main():
         "o-ring": (O_RING_STANDARD,),
         "radial-shaft-seal": (RADIAL_SHAFT_SEAL_SERIES,),
         "roller-chain": (ROLLER_CHAIN_SERIES,),
+        "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5780,6 +5919,10 @@ def main():
         if name == "roller-chain":
             component.add_argument("--links", type=int, required=True, help="Number of complete pitches in the straight segment")
             component.add_argument("--start-link", choices=("inner", "outer"), default="outer")
+        if name == "roller-chain-sprocket":
+            component.add_argument("--teeth", type=int, required=True)
+            component.add_argument("--bore-mm", type=float, required=True, help="Finished bore diameter; use zero for an unbored blank")
+            component.add_argument("--tip-diameter-mm", type=float, help="Optional tip diameter within the ISO 606 limits")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5883,6 +6026,7 @@ def main():
                 }
         else:
             standard = dimensions["standard"]
+            obj_mesh = None
             if standard not in standards[args.command]:
                 raise ValueError(f"{args.command} requires {' or '.join(standards[args.command])}")
             if args.command == "anchor-rod":
@@ -5948,6 +6092,10 @@ def main():
                 script, result = radial_shaft_seal(dimensions, args.size, args.design, args.compound)
             elif args.command == "roller-chain":
                 script, result = roller_chain(dimensions, args.size, args.links, args.start_link)
+            elif args.command == "roller-chain-sprocket":
+                obj_mesh, result = roller_chain_sprocket(dimensions, args.size, args.teeth,
+                                                        args.bore_mm, args.tip_diameter_mm)
+                script = None
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
@@ -6059,7 +6207,7 @@ def main():
                 script, result = bored_component(dimensions, args.size, standard,
                                                  washer_form=getattr(args, "washer_form", None))
             output = args.out.absolute()
-            result["free_space"] = generate_ifc(script, args.sculta_ifc, output)
+            result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh)
             result["output"] = str(output)
         print(json.dumps(result, indent=2))
     except (KeyError, OSError, RuntimeError, TypeError, ValueError) as error:

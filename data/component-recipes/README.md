@@ -125,6 +125,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 3601-1:2012 aerospace O-rings](iso3601-1-2012-aerospace-o-rings.json) | `o-ring` | `--size B0250` |
 | [SKF HMS5 and HMSA10 radial shaft seals](skf-hms5-hmsa10-radial-shaft-seals.json) | `radial-shaft-seal` | `--size 40x62x8 --design HMSA10 --compound RG` or `--size 50x80x10 --design HMS5 --compound V` |
 | [ISO 606:2015 SKF B-series roller chains](iso606-2015-skf-b-series-roller-chains.json) | `roller-chain` | `--size 08B-1 --links 3 --start-link outer` or `--size 16B-2 --links 5` |
+| [ISO 606:2015 B-series sprockets](iso606-2015-skf-b-series-roller-chains.json) | `roller-chain-sprocket` | `--size 08B-1 --teeth 19 --bore-mm 20`, or `--size 16B-2 --teeth 24 --bore-mm 0` for a blank |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
