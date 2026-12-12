@@ -1538,6 +1538,8 @@ def bearing_ball(dimensions, size, standard):
     radius = result["diameter_mm"] / 2
     result.update(ball_grade=row.get("ball_grade"), datum="Ball centre X = Y = Z = 0 mm",
                   representation="Nominal steel bearing ball with tessellated spherical surface")
+    if "inch_size_reference" in row:
+        result["inch_size_reference"] = row["inch_size_reference"]
     return f'units("mm")\ncomponent = sphere({radius}, segs=96, rings=48)\n', result
 
 
