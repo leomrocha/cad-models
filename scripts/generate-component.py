@@ -2932,6 +2932,8 @@ def timber_ring_connector(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     if row.get("type") in ("A2", "A3"):
         return split_timber_ring(row, result)
+    if row.get("type") == "A4":
+        return cast_timber_ring(row, result)
     diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
     nominal_height = positive_mm(row["height_mm"], "Nominal connector height")
     nominal_thickness = positive_mm(row["thickness_mm"], "Nominal wall thickness")
@@ -2942,20 +2944,7 @@ def timber_ring_connector(dimensions, size, standard):
     if max(abs(height - nominal_height), abs(thickness - nominal_thickness),
            abs(radius - nominal_radius)) > 0.5:
         raise ValueError("Selected Type A1 dimensions must be within 0.5 mm of the nominal dimensions")
-    if not height < 2 * radius or not 2 * thickness < diameter:
-        raise ValueError("The rounded section must fit within the connector dimensions")
-
-    outer = diameter / 2
-    half_height = height / 2
-    stations = [half_height * index / 16 for index in range(-16, 17)]
-    setbacks = [z ** 2 / (radius + math.sqrt(radius ** 2 - z ** 2)) for z in stations]
-    land_width = thickness - 2 * setbacks[-1]
-    if land_width <= 0:
-        raise ValueError("The Type A1 section arcs must leave material at the end faces")
-    profile = [(outer - setback, z + half_height) for z, setback in zip(stations, setbacks)]
-    profile += [(outer - thickness + setback, z + half_height)
-                for z, setback in reversed(list(zip(stations, setbacks)))]
-    profile.append(profile[0])
+    profile, land_width = rounded_timber_ring_profile(diameter, height, thickness, radius)
     result.update(type="A1", outside_diameter_mm=diameter, nominal_height_mm=nominal_height,
                   nominal_thickness_mm=nominal_thickness, nominal_section_radius_mm=nominal_radius,
                   height_mm=height, thickness_mm=thickness, section_radius_mm=radius,
@@ -2963,6 +2952,62 @@ def timber_ring_connector(dimensions, size, standard):
                   datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, largest diameter at mid-height",
                   representation="Closed Type A1 timber ring connector with a rounded section and flat end lands")
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
+
+
+def rounded_timber_ring_profile(diameter, height, thickness, radius):
+    if not height < 2 * radius or not 2 * thickness < diameter:
+        raise ValueError("The rounded section must fit within the connector dimensions")
+    outer = diameter / 2
+    half_height = height / 2
+    stations = [half_height * index / 16 for index in range(-16, 17)]
+    setbacks = [z ** 2 / (radius + math.sqrt(radius ** 2 - z ** 2)) for z in stations]
+    land_width = thickness - 2 * setbacks[-1]
+    if land_width <= 0:
+        raise ValueError("The section arcs must leave material at the end faces")
+    profile = [(outer - setback, z + half_height) for z, setback in zip(stations, setbacks)]
+    profile += [(outer - thickness + setback, z + half_height)
+                for z, setback in reversed(list(zip(stations, setbacks)))]
+    profile.append(profile[0])
+    return profile, land_width
+
+
+def cast_timber_ring(row, result):
+    diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    height = positive_mm(row["height_mm"], "Connector height")
+    thickness = positive_mm(row["thickness_mm"], "Wall thickness")
+    radius = positive_mm(row["section_radius_mm"], "Section radius")
+    width = row["cut_width_mm"]
+    profile, land_width = rounded_timber_ring_profile(diameter, height, thickness, radius)
+    angle = row["cut_angle_deg"]
+    script = f'units("mm")\ncomponent = revolve({profile}, segs=128)'
+    if width:
+        width = positive_mm(width, "Tangential cut width")
+        angle = positive_number(angle, "V cut angle")
+        script += timber_v_cut(diameter, height, thickness, width, angle)
+    elif angle is not None:
+        raise ValueError("The closed Type A4 ring has no cut angle")
+    result.update(type="A4", outside_diameter_mm=diameter, height_mm=height, thickness_mm=thickness,
+                  section_radius_mm=radius, end_land_width_mm=land_width,
+                  cut_width_mm=width, cut_width_reference="Tangential projection" if width else None,
+                  cut_angle_deg=angle, material="EN-GJL-150 or EN-GJL-200",
+                  datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, interlock on +X when present",
+                  representation="Type A4 timber ring with two rounded sides and a V interlock where specified")
+    return script + "\n", result
+
+
+def timber_v_cut(diameter, height, thickness, width, angle):
+    if not 44 <= angle <= 46:
+        raise ValueError("The cut must run at 45 degrees within one degree")
+    half_height = height / 2
+    slope = 1 / math.tan(math.radians(angle))
+    spread = half_height * slope
+    if (spread + width) / 2 >= diameter / 2 - thickness:
+        raise ValueError("The V cut must fit within the ring span")
+    apex = (spread - width) / 2
+    end = apex - (half_height + 1) * slope
+    seam = [(end, -1), (apex, half_height), (end, height + 1),
+            (end + width, height + 1), (apex + width, half_height), (end + width, -1)]
+    return f" | cut(extrude2d({seam}, 0, {diameter}) | rot(90,0,0) | rot(0,0,90))"
 
 
 def split_timber_ring(row, result):
