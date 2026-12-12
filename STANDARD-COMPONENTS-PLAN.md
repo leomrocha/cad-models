@@ -962,3 +962,11 @@ The `helical-insert` command now generates the first 105 qualified MS21209E desi
 ### Item 5 continuation. MS21209 catalogue verification
 
 The staged catalogue contains 159 proposals, comprising 155 additions and four improvements to existing records. The combined geometry audit covers 159 representatives and 2148 additional variants. All 158 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 159 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.7 continuation. Complete MS21209 size table
+
+The MS21209E recipe now covers 205 size and length pairs across 22 coarse and 19 fine thread sizes. The three finish selections yield 615 listed designations. Independent IFC readback passed for the 170 added geometries. All finish selections generated identical geometry for each size and length, with distinct finish metadata. Four long sizes use selected free diameters below the tolerance midpoint to account for sweep miters. The grip zone follows the drawing's primary flat-count configuration. The same catalogue representative retains its verified IFC hash. The combined audit now covers 159 representatives and 2318 additional variants. [DLA MS21209 revision E](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949)
+
+### Item 4.3 continuation. Hardened parallel dowel pin with extraction thread
+
+Implement both insertion-end forms in ISO 8735:1997 and the commercial length schedule. Verify the cylindrical envelope, crown or flat end, blind extraction hole and its entry profile. The English and French previews differ on the Ø10 insertion lead and thread depth. Use English dimensional values and check those two values against the FIBRO engineering table. [ISO 8735:1997](https://www.iso.org/standard/21794.html), [FIBRO dimensional drawing](https://static.shop.fibro.com/assets/EN/document/doc_2361_1_english.pdf)
