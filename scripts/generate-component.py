@@ -4547,6 +4547,71 @@ def malleable_threaded_coupling(dimensions, size, reduced_size=None, length=None
     return 'units("mm")\nCoupling = load("profile.obj")\n',mesh,result
 
 
+def malleable_threaded_cap(dimensions, size, top="rounded", interior="recessed", height=None, bore_mode="pitch"):
+    result = malleable_threaded_dimensions(dimensions,size,bore_mode,None,None)
+    minimum = result["minimum_height_mm"]
+    height = minimum if height is None else positive_mm(height,"Cap height")
+    if height < minimum:
+        raise ValueError(f"Cap height must be at least {minimum:g} mm")
+    wall = result["body_wall_mm"]
+    flat = top=="flat"
+    if flat and result["flat_top_wall_mm"] is None:
+        raise ValueError("This size has no flat-top wall in Table 8.1-1")
+    top_wall = result["flat_top_wall_mm"] if flat else wall
+    recessed = interior=="recessed"
+    depth = result["thread_minimum_mm" if recessed else "minimum_useful_thread_mm"]
+    pitch = result["npt_pitch_mm"]
+    if height-depth-top_wall <= .5*pitch:
+        raise ValueError("The cap height must provide a blind end above the thread")
+    body = result["body_bore_mm"]/2
+    outer = body+wall
+    band = result["band_outside_diameter_mm"]/2
+    band_width = result["band_width_mm"]
+    face = result["npt_bore_at_face_mm"]/2
+    thread_root = face-depth/(2*dimensions["npt_diameter_taper"])
+    angles = [math.pi*i/48 for i in range(25)]
+    if flat:
+        rise = min(.8*wall,(height-depth)/4,outer/6)
+        outside = [((outer-rise)+rise*math.cos(a),height-rise+rise*math.sin(a)) for a in angles]
+        outside.append((0,height))
+    else:
+        rise = min(max(1.7*wall,.19*outer),.52*(height-depth))
+        outside = [(outer*math.cos(a),height-rise+rise*math.sin(a)) for a in angles[:-1]]+[(0,height)]
+    if recessed:
+        apex = height-top_wall
+        lead = depth+.25*pitch
+        start = min(apex,(max(lead,height-rise-wall*.5)+apex)/2)
+        crown = ([(body,start),(0,apex)] if flat else
+                 [(body*math.cos(a),start+(apex-start)*math.sin(a)) for a in angles[:-1]]+[(0,apex)])
+        if flat:
+            crown.insert(1,(body,apex))
+        inside = [(face,0),(thread_root,depth),(body,lead),*crown]
+    else:
+        apex = depth
+        inside = [(face,0),(thread_root,depth),(0,depth)]
+    runout = min(.2*band_width,(height-rise-band_width)/2)
+    profile = [(band,0),(band,band_width),(outer,band_width+runout),*outside,*reversed(inside),(band,0)]
+    script = f'Cap = revolve({profile},segs=96)'
+    rib = result["rib_thickness_mm"]
+    if rib:
+        tip = math.sqrt(band**2-(rib/2)**2)
+        root = outer-wall/5
+        crest = height-rise
+        rib_outline = [
+            (root,.8*band_width),(tip,.8*band_width),(tip,band_width+runout),
+            (outer+min(.25*wall,(tip-outer)/2),.7*crest+.3*band_width),
+            (outer-.05*wall,crest),(root,crest),
+        ]
+        tool = f"extrude2d({rib_outline},{-rib/2},{rib/2}) | rot(90,0,0)"
+        for angle in (0,90,180,270):
+            script += f" | union({tool} | rot(0,0,{angle}))"
+    result.update(top_form=top,interior_form=interior,height_mm=height,blind_depth_mm=apex,
+                  finished_top_wall_mm=height-apex,thread_depth_mm=depth,npt_bore_at_thread_end_mm=2*thread_root,
+                  rib_count=4 if rib else 0,datum="Open face at Z = 0 mm with blind cavity along Z",
+                  representation=f"Cast Class 150 {top} cap with a {interior} bore and a smooth tapered NPT envelope")
+    return f'units("mm")\n{script}\n',result
+
+
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
                      center_to_bottom=None, bend_radius=None):
     row, result = sourced_row(dimensions, SOCKET_WELD_ELBOW_STANDARD, size)
@@ -11073,6 +11138,7 @@ def main():
         "malleable-threaded-elbow": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-junction": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-coupling": (MALLEABLE_THREADED_ELBOW_STANDARD,),
+        "malleable-threaded-cap": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11448,6 +11514,11 @@ def main():
         if name == "malleable-threaded-coupling":
             component.add_argument("--reduced-size", help="Second and smaller NPS for a concentric reduction")
             component.add_argument("--length-mm", type=float)
+            component.add_argument("--bore-mode", choices=("minor","pitch","major"), default="pitch")
+        if name == "malleable-threaded-cap":
+            component.add_argument("--top", choices=("rounded","flat"), default="rounded")
+            component.add_argument("--interior", choices=("recessed","plain"), default="recessed")
+            component.add_argument("--height-mm", type=float)
             component.add_argument("--bore-mode", choices=("minor","pitch","major"), default="pitch")
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
@@ -12022,6 +12093,10 @@ def main():
             elif args.command == "malleable-threaded-coupling":
                 script, obj_mesh, result = malleable_threaded_coupling(
                     dimensions,args.size,args.reduced_size,args.length_mm,args.bore_mode,
+                )
+            elif args.command == "malleable-threaded-cap":
+                script, result = malleable_threaded_cap(
+                    dimensions,args.size,args.top,args.interior,args.height_mm,args.bore_mode,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(
