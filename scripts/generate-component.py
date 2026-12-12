@@ -2151,13 +2151,26 @@ def stock_tube(dimensions, size, length, standard):
                       section_definition=f"{standard} Annex A.4 nested ellipses with the major axis along X")
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
+    holes = [inner_section]
+    if "centre_web_mm" in row:
+        if form != "RHS":
+            raise ValueError("A centre web requires a rectangular tube")
+        centre_web = positive_mm(row["centre_web_mm"], "Centre web thickness")
+        cell_width = (inner_width - centre_web) / 2
+        if cell_width <= 2 * inner_radius:
+            raise ValueError("The centre web must leave two open cells with room for their radii")
+        cell = rounded_rectangle(cell_width, inner_depth, inner_radius)
+        offset = (cell_width + centre_web) / 2
+        holes = [[(x + side * offset, y) for x, y in cell] for side in (-1, 1)]
+        area += centre_web * inner_depth + (4 - math.pi) * inner_radius ** 2
+        result.update(centre_web_mm=centre_web, bore_count=2, centre_web_source_url=row["centre_web_source_url"])
     material = "Hot-finished steel" if steel else "Extruded aluminium"
     if cold_formed:
         material = "Cold-formed welded steel"
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{material} {form} nominal section with open bore and square cut ends")
-    script = f"extrude2d({outer_section}, 0, {length}, holes={[inner_section]})"
+    script = f"extrude2d({outer_section}, 0, {length}, holes={holes})"
     return f'units("mm")\ncomponent = {script}\n', result
 
 

@@ -1356,3 +1356,9 @@ The `aluminium-open-section` command now generates 19 equal-leg and 35 unequal-l
 ### Item 5 continuation. Aliplast angle catalogue verification
 
 The staged catalogue contains 174 proposals. All 174 representative IFC hashes matched. The combined geometry audit covers 174 representatives and 9889 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 174 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 source correction. Aliplast M1.90381 two-cell tube
+
+The 2025 die drawing identifies the centre web in M1.90381 and explains the mass difference from the earlier single-bore geometry. Add two through cells. Use the tabulated 2 mm nominal wall for the centre web and apply the 2021 Ra radius to both cell profiles. Record these two CAD assumptions because the centre web and its local radii have no separate dimensions in the drawings. [2021 rectangular tube schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=8), [2025 two-cell drawing](https://aliplastextrusion.pl/wp-content/uploads/2025/06/Katalog-profili-standardowych-Extrusion.pdf#page=23)
+
+IFC readback at 100, 160 and 6500 mm verified both through cells, the 2 mm centre web, both ends and the 200 × 20 mm outside dimensions. The revised nominal mass is 2.420 kg/m, within 0.05% of the published 2.419 kg/m. The other 1302 checked tube scripts and geometry metadata matched the preceding implementation. The M1.90006 representative and its IFC hash stay the same. The staged catalogue build, sync, Jekyll site generation, both search engines, routes and raw links passed for all 174 drafts. The geometry audit covers 9892 additional IFC variants. [2025 two-cell drawing](https://aliplastextrusion.pl/wp-content/uploads/2025/06/Katalog-profili-standardowych-Extrusion.pdf#page=23)
