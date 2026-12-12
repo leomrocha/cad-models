@@ -1480,7 +1480,9 @@ def woodruff_key(dimensions, size, standard):
     )
 
 
-def bored_component(dimensions, size, standard):
+def bored_component(dimensions, size, standard, *, washer_form=None):
+    if washer_form is not None and standard != HARDENED_WASHER_STANDARD:
+        raise ValueError("--washer-form requires an ASTM F436/F436M washer recipe")
     if standard in HELICAL_INSERT_DRAWINGS:
         return helical_insert(dimensions, size, standard)
     if standard in KEY_LOCKED_INSERT_DRAWINGS:
@@ -1521,6 +1523,10 @@ def bored_component(dimensions, size, standard):
         return retaining_ring(dimensions, size, standard)
     row, result = dimension_row(dimensions, standard, size, metric_thread=standard != CLEVIS_WASHER_STANDARD)
     height = positive_mm(row["thickness_mm"], "Thickness")
+    if washer_form == "extra-thick":
+        if "extra_thick_mm" not in row:
+            raise ValueError(f"{size} has no extra-thick washer in this recipe")
+        height = positive_mm(row["extra_thick_mm"], "Extra-thick washer thickness")
     if standard == TAB_WASHER_STANDARD:
         return tab_washer(row, result, height)
     if standard in (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
@@ -1533,7 +1539,10 @@ def bored_component(dimensions, size, standard):
         result.update(across_flats_mm=width, pitch_mm=pitch,
                       representation="Straight hex body and smooth basic minor-diameter bore")
     else:
-        width = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+        outside = row["outside_diameter_mm"]
+        if washer_form == "clipped":
+            outside = row.get("clipped_outside_diameter_mm", outside)
+        width = positive_mm(outside, "Outside diameter")
         bore = positive_mm(row["bore_mm"], "Clearance bore")
         radius, segments = width / 2, 64
         series = {
@@ -1557,6 +1566,15 @@ def bored_component(dimensions, size, standard):
     if standard == LOCK_NUT_STANDARD:
         return insert_lock_nut(row, result, height, radius, width, bore)
     body = f"cyl({radius:.16g}, {height}, segs={segments}, z0=0)"
+    if washer_form == "clipped":
+        edge = positive_mm(row.get("clip_distance_mm"), "Clipped edge distance")
+        if not bore / 2 < edge < radius:
+            raise ValueError("The clip must leave material between the bore and the flat outside edge")
+        body += (f" | cut(box({2 * radius}, {2 * width}, {height + 2}, z0=-1)"
+                 f" | move({edge + radius},0,0))")
+        result.update(clipped_edge_distance_mm=edge, representation="Hardened clipped circular washer envelope")
+    if washer_form is not None:
+        result["washer_form"] = washer_form
     if standard == FLANGE_NUT_STANDARD:
         flange_radius = positive_mm(row["flange_diameter_mm"], "Flange diameter") / 2
         flange_thickness = positive_mm(row["flange_edge_thickness_mm"], "Flange edge thickness")
@@ -5270,6 +5288,9 @@ def main():
         if name == "disc-spring":
             component.add_argument("--deflection-mm", type=float, default=0.0,
                                    help="Reduce the free height by this geometric displacement")
+        if name == "plain-washer":
+            component.add_argument("--washer-form", choices=("circular", "clipped", "extra-thick"),
+                                   help="Choose the form in an ASTM F436/F436M washer recipe")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5515,7 +5536,8 @@ def main():
                     build = headless_fastener
                 script, result = build(dimensions, args.size, length, standard)
             else:
-                script, result = bored_component(dimensions, args.size, standard)
+                script, result = bored_component(dimensions, args.size, standard,
+                                                 washer_form=getattr(args, "washer_form", None))
             output = args.out.absolute()
             result["free_space"] = generate_ifc(script, args.sculta_ifc, output)
             result["output"] = str(output)

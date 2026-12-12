@@ -166,7 +166,7 @@ Generated one M8 flat blank from the historical [DIN 93:1974-07](https://www.din
 
 ### Item 4.2 continuation. Extra-thick hardened washer
 
-Generated one nominal 1/2-inch extra-thick circular washer from [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html). Independently checked the closed mesh and the converted 27.0002 mm outside diameter, 13.4874 mm bore and 7.9375 mm thickness. The CAD represents dimensions. The ASTM material and hardness requirements remain source specifications.
+The released F436/F436M-24 circular washer recipe covers 24 inch designations from 1/4 to 4 in and 17 metric designations from M12 to M100. Select circular or clipped forms at any size and extra-thick circular at 20 inch sizes from 1/2 to 4 in. IFC readback passed for all 102 combinations. The single 1/2 in extra-thick draft retains its Ø27.0002 mm outside diameter, Ø13.4874 mm bore and 7.9375 mm thickness. The larger 2 1/4 in and M100 clipped forms use permitted larger blank diameters so the flats can meet the minimum edge distance. The geometry uses selected dimensions and smooth faces. [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html), [Inch and metric circular washer dimensional reference](https://www.pmaewgroup.com/pages/specifications/astm/astm-f436-f436m.html)
 
 ### Item 4.2 continuation. Type Z cross-recess pan-head screw
 
