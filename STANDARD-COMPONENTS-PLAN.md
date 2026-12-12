@@ -1850,3 +1850,9 @@ Sculta IFC readback verified all 164 sections for dimensions, corner geometry, v
 ### Item 4.5 continuation. Generate ASME B16.20 Type RX ring-joint gaskets
 
 Use the 41 metric designations in Table RJ-5-3. Form the asymmetric section from the outside bevel height, radial width, nominal flat width, overall height and 23° bevels. Apply the tabulated corner radius. Drill one axial passage at the centre of the face flat on the nine designations with a tabulated hole. Check the asymmetric section, the passage position and diameter, and closed topology. Stage a single RX-88 gasket to show the passage. [Type RX drawing and dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=22)
+
+Sculta IFC readback verified all 41 sizes for both bevels, section extrema, corner geometry, volume and closed topology, including all nine drilled gaskets. The RX-88 draft has a Ø139.29 mm outside diameter, 31.75 mm height and one Ø3 mm axial passage.
+
+### Item 4.5 continuation. Generate ASME B16.20 Type BX ring-joint gaskets
+
+Use the 24 metric designations in Table RJ-5-5. Form the 23° section using the pitch-independent outside diameter of the ring and outside diameter of the nominal flat. Generate the single axial passage through the flat midpoint and support corner radii from 8% to 12% of the gasket height. Check both radius endpoints and the default 10% geometry. Stage one BX-156 gasket. [Type BX drawing and dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=25)

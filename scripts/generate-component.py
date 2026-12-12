@@ -48,6 +48,7 @@ V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
+TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
@@ -2263,7 +2264,7 @@ def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, st
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
-def flange_drill_mesh(hole, circle, count, lower, upper):
+def axial_drill_pattern_mesh(hole, circle, count, lower, upper):
     sides = 48
     contour = [(hole*math.cos(math.tau*j/sides), hole*math.sin(math.tau*j/sides)) for j in range(sides)]
     vertices = []
@@ -2351,7 +2352,7 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
         # Imported polygonal cutters avoid stale analytic-surface IDs after the cut.
         first = math.pi/count
         outline = face_outline + [(face, 0), (outside, 0), (outside, tf)] + profile + face_outline[:1]
-        mesh = flange_drill_mesh(hole, circle, count, -height-1, tf+1)
+        mesh = axial_drill_pattern_mesh(hole, circle, count, -height-1, tf+1)
         scripts.append(f'units("mm")\ncomponent = revolve({outline}, segs=128) | cut(load("profile.obj"))\n')
     else:
         shape, first = circular_bolted_plate(bore, outside, circle, hole, count, tf)
@@ -2432,6 +2433,50 @@ def ring_joint_gasket(dimensions, size, section="octagonal"):
         **details,
     )
     return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', result
+
+
+def rx_ring_joint_gasket(dimensions, size, section="octagonal"):
+    row, result = sourced_row(dimensions, TYPE_RX_GASKET_STANDARD, size)
+    if section != "octagonal":
+        raise ValueError(f"{size} uses the asymmetric octagonal Type RX section")
+    outer = row["outside_diameter_mm"]/2
+    width = row["radial_width_mm"]
+    inner = outer-width
+    height = row["height_mm"]
+    half_height = height/2
+    flat = row["flat_width_mm"]
+    bevel = dimensions["bevel_half_angle_deg"]
+    slope = math.tan(math.radians(bevel))
+    outer_rise = row["outer_bevel_height_mm"]
+    outer_flat = outer-outer_rise*slope
+    inner_flat = outer_flat-flat
+    inner_rise = (inner_flat-inner)/slope
+    if not 0 < inner < inner_flat < outer_flat < outer or not 0 < max(inner_rise,outer_rise) < half_height:
+        raise ValueError(f"{size} bevels must leave a straight side between the ends")
+    inner_side, outer_side = half_height-inner_rise, half_height-outer_rise
+    radius = row["corner_radius_mm"]
+    profile = [(inner_flat,-half_height), (outer_flat,-half_height), (outer,-outer_side), (outer,outer_side),
+               (outer_flat,half_height), (inner_flat,half_height), (inner,inner_side), (inner,-inner_side)]
+    profile = filleted_outline(profile, (radius,radius,0,0,radius,radius,0,0))
+    shape = f"revolve({profile + profile[:1]}, segs=128)"
+    passage = row["pressure_passage_diameter_mm"]
+    passage_radius = None
+    mesh = None
+    if passage is not None:
+        passage_radius = (outer_flat+inner_flat)/2
+        if passage/2 >= flat/2-radius*math.tan(math.radians((90-bevel)/2)):
+            raise ValueError(f"{size} passage must fit between the rounded edges of the face flat")
+        mesh = axial_drill_pattern_mesh(passage/2, passage_radius, 1, -half_height-1, half_height+1)
+        shape += ' | cut(load("profile.obj"))'
+    result.update(
+        section=section, outside_diameter_mm=2*outer, inside_diameter_mm=2*inner, radial_width_mm=width,
+        height_mm=height, nominal_flat_width_mm=flat, outer_bevel_height_mm=outer_rise,
+        inner_bevel_height_mm=inner_rise, bevel_half_angle_deg=bevel, corner_radius_mm=radius,
+        pressure_passage_diameter_mm=passage, passage_centre_radius_mm=passage_radius,
+        datum="Ring axis along Z, section centred on Z = 0 mm, axial passage on negative X where specified",
+        representation="Type RX metal ring-joint gasket with an asymmetric octagonal section",
+    )
+    return f'units("mm")\ncomponent = {shape}\n', mesh, result
 
 
 def flat_gasket(dimensions, size, thickness, material=None):
@@ -7885,7 +7930,7 @@ def main():
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
-        "ring-joint-gasket": (TYPE_R_GASKET_STANDARD,),
+        "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD),
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
@@ -8256,6 +8301,12 @@ def main():
                            ("pitch_diameter_mm", "octagonal_height_mm", "oval_height_mm", "b16_5_welding_neck_designations")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == TYPE_RX_GASKET_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in
+                           ("outside_diameter_mm", "height_mm", "pressure_passage_diameter_mm")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
                 result["sizes"] = {
                     size: {name: row[name] for name in
@@ -8388,7 +8439,10 @@ def main():
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "ring-joint-gasket":
-                script, result = ring_joint_gasket(dimensions, args.size, args.section)
+                if standard == TYPE_RX_GASKET_STANDARD:
+                    script, obj_mesh, result = rx_ring_joint_gasket(dimensions, args.size, args.section)
+                else:
+                    script, result = ring_joint_gasket(dimensions, args.size, args.section)
             elif args.command == "butt-weld-elbow":
                 obj_mesh, result = butt_weld_elbow(dimensions, args.size, args.angle_deg, args.wall_mm)
                 script = None
