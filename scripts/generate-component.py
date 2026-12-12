@@ -1631,11 +1631,15 @@ def o_ring(dimensions, size, standard):
     section_tolerance = positive_mm(row["cross_section_tolerance_mm"], "Cross-section diameter tolerance")
     if inside <= inside_tolerance or section <= section_tolerance:
         raise ValueError("The dimensional tolerances must leave a positive bore and cross-section diameter")
-    result.update(diameter_class=dimensions["diameter_class"], inside_diameter_mm=inside,
+    result.update(inside_diameter_mm=inside,
                   outside_diameter_mm=inside + 2 * section, cross_section_diameter_mm=section,
                   inside_tolerance_mm=inside_tolerance, cross_section_tolerance_mm=section_tolerance,
                   datum="Ring axis along Z, section centres at Z = 0 mm",
                   representation="Nominal free-state O-ring with circular cross-section")
+    if "diameter_class" in dimensions:
+        result["diameter_class"] = dimensions["diameter_class"]
+    if "application" in dimensions:
+        result["application"] = dimensions["application"]
     return f'units("mm")\ncomponent = torus({(inside + section) / 2},{section / 2},segs=96,rings=48)\n', result
 
 

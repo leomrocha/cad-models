@@ -216,6 +216,8 @@ Generate the 349 ISO 3601-1:2012 industrial Class B designations listed in Trell
 
 The industrial Class A recipe adds 349 tolerance selections using Trelleborg Table 37. Every Class A IFC passed readback and matches the nominal Class B geometry for its size code. The recipe preserves tabulated exceptions such as 102A, which uses a ±0.13 mm inside tolerance compared with ±0.12 mm on 102B. The catalogue retains the single 125B representative. [Trelleborg Class A dimensional table](https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=90)
 
+The aerospace recipe covers all 359 codes in ISO 3601-1:2012 Tables 7–11, with cross-section diameters of 1.80, 2.65, 3.55, 5.30 and 7.00 mm. Use the complete size code, such as B0250 for a Ø25 mm bore and Ø2.65 mm section. Every IFC passed the closed topology and diameter checks. The recipe preserves ISO code availability and uses Parker Table 9-5 to corroborate inside diameter tolerances shown in shared table cells. The free-state O-ring family keeps its single 125B catalogue draft. [ISO 3601-1:2012](https://www.iso.org/standard/58043.html), [Parker ORD 5700 Table 9-5](https://www.parker.com/content/dam/Parker-com/Literature/O-Ring-Division-Literature/ORD-5700.pdf?BtThxW=gAjJMV#page=243)
+
 ### Item 4.4. Steel bearing ball
 
 Generated one nominal Ø6.350 mm [ISO 3290-1:2014](https://www.iso.org/standard/60132.html) representative. IFC readback verified a centered closed mesh, 6.350 mm bounds in all three axes and the nominal vertex radius. Ball gauge and precision grade are distinct source attributes. The representative carries the nominal size only.
