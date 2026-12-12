@@ -1,0 +1,365 @@
+{
+  "standard": "EN 10061:2003",
+  "sizes": {
+    "13": {
+      "across_flats_mm": 13,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.4,
+        0.4
+      ],
+      "reference_section_area_mm2": 146.0,
+      "reference_mass_kg_per_m": 1.15,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "14": {
+      "across_flats_mm": 14,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.4,
+        0.4
+      ],
+      "reference_section_area_mm2": 170.0,
+      "reference_mass_kg_per_m": 1.33,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "15": {
+      "across_flats_mm": 15,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.4,
+        0.4
+      ],
+      "reference_section_area_mm2": 195.0,
+      "reference_mass_kg_per_m": 1.53,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "16": {
+      "across_flats_mm": 16,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 222.0,
+      "reference_mass_kg_per_m": 1.74,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "17": {
+      "across_flats_mm": 17,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 250.0,
+      "reference_mass_kg_per_m": 1.96,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "18": {
+      "across_flats_mm": 18,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 281.0,
+      "reference_mass_kg_per_m": 2.2,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "19": {
+      "across_flats_mm": 19,
+      "max_corner_radius_mm": 1.5,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 313.0,
+      "reference_mass_kg_per_m": 2.46,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "20.5": {
+      "across_flats_mm": 20.5,
+      "max_corner_radius_mm": 2,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 364.0,
+      "reference_mass_kg_per_m": 2.86,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "22.5": {
+      "across_flats_mm": 22.5,
+      "max_corner_radius_mm": 2,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 438.0,
+      "reference_mass_kg_per_m": 3.44,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "23.5": {
+      "across_flats_mm": 23.5,
+      "max_corner_radius_mm": 2,
+      "size_deviation_mm": [
+        -0.5,
+        0.5
+      ],
+      "reference_section_area_mm2": 478.0,
+      "reference_mass_kg_per_m": 3.75,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "25.5": {
+      "across_flats_mm": 25.5,
+      "max_corner_radius_mm": 2,
+      "size_deviation_mm": [
+        -0.6,
+        0.6
+      ],
+      "reference_section_area_mm2": 563.0,
+      "reference_mass_kg_per_m": 4.42,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "28.5": {
+      "across_flats_mm": 28.5,
+      "max_corner_radius_mm": 2,
+      "size_deviation_mm": [
+        -0.6,
+        0.6
+      ],
+      "reference_section_area_mm2": 703.0,
+      "reference_mass_kg_per_m": 5.52,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "31.5": {
+      "across_flats_mm": 31.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.6,
+        0.6
+      ],
+      "reference_section_area_mm2": 859.0,
+      "reference_mass_kg_per_m": 6.75,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "33.5": {
+      "across_flats_mm": 33.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.6,
+        0.6
+      ],
+      "reference_section_area_mm2": 972.0,
+      "reference_mass_kg_per_m": 7.63,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "35.5": {
+      "across_flats_mm": 35.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.8,
+        0.8
+      ],
+      "reference_section_area_mm2": 1090.0,
+      "reference_mass_kg_per_m": 8.56,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "37.5": {
+      "across_flats_mm": 37.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.8,
+        0.8
+      ],
+      "reference_section_area_mm2": 1220.0,
+      "reference_mass_kg_per_m": 9.56,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "39.5": {
+      "across_flats_mm": 39.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.8,
+        0.8
+      ],
+      "reference_section_area_mm2": 1350.0,
+      "reference_mass_kg_per_m": 10.6,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "42.5": {
+      "across_flats_mm": 42.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.8,
+        0.8
+      ],
+      "reference_section_area_mm2": 1560.0,
+      "reference_mass_kg_per_m": 12.3,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "47.5": {
+      "across_flats_mm": 47.5,
+      "max_corner_radius_mm": 2.5,
+      "size_deviation_mm": [
+        -0.8,
+        0.8
+      ],
+      "reference_section_area_mm2": 1950.0,
+      "reference_mass_kg_per_m": 15.3,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "52": {
+      "across_flats_mm": 52,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 2340.0,
+      "reference_mass_kg_per_m": 18.4,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "57": {
+      "across_flats_mm": 57,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 2810.0,
+      "reference_mass_kg_per_m": 22.1,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "62": {
+      "across_flats_mm": 62,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 3330.0,
+      "reference_mass_kg_per_m": 26.1,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "67": {
+      "across_flats_mm": 67,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 3890.0,
+      "reference_mass_kg_per_m": 30.5,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "72": {
+      "across_flats_mm": 72,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 4490.0,
+      "reference_mass_kg_per_m": 35.2,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "78": {
+      "across_flats_mm": 78,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1,
+        1
+      ],
+      "reference_section_area_mm2": 5270.0,
+      "reference_mass_kg_per_m": 41.4,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "83": {
+      "across_flats_mm": 83,
+      "max_corner_radius_mm": 3,
+      "size_deviation_mm": [
+        -1.3,
+        1.3
+      ],
+      "reference_section_area_mm2": 5970.0,
+      "reference_mass_kg_per_m": 46.8,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "88": {
+      "across_flats_mm": 88,
+      "max_corner_radius_mm": 3.5,
+      "size_deviation_mm": [
+        -1.3,
+        1.3
+      ],
+      "reference_section_area_mm2": 6710.0,
+      "reference_mass_kg_per_m": 52.6,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "93": {
+      "across_flats_mm": 93,
+      "max_corner_radius_mm": 3.5,
+      "size_deviation_mm": [
+        -1.3,
+        1.3
+      ],
+      "reference_section_area_mm2": 7490.0,
+      "reference_mass_kg_per_m": 58.8,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "98": {
+      "across_flats_mm": 98,
+      "max_corner_radius_mm": 3.5,
+      "size_deviation_mm": [
+        -1.3,
+        1.3
+      ],
+      "reference_section_area_mm2": 8320.0,
+      "reference_mass_kg_per_m": 65.3,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    },
+    "103": {
+      "across_flats_mm": 103,
+      "max_corner_radius_mm": 3.5,
+      "size_deviation_mm": [
+        -1.5,
+        1.5
+      ],
+      "reference_section_area_mm2": 9190.0,
+      "reference_mass_kg_per_m": 72.1,
+      "source": "EN 10061:2003 Tables 1 and 2. Nominal width across flats and optional longitudinal corner radius within the listed limit.",
+      "source_url": "https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais"
+    }
+  }
+}

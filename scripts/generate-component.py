@@ -2012,8 +2012,18 @@ def steel_bar(dimensions, size, length, standard, *, corner_radius=None):
             row = {**rule["row"], "diameter_mm": diameter}
             dimensions = {**dimensions, "sizes": {size: row}}
     row, result = sourced_row(dimensions, standard, size)
-    if corner_radius is not None and (standard != SQUARE_BAR_STANDARD or "max_corner_radius_mm" not in row):
-        raise ValueError("A corner radius requires an EN 10059 recipe with a verified radius limit")
+    rounded_bar = standard in (SQUARE_BAR_STANDARD, HEX_BAR_STANDARD) and "max_corner_radius_mm" in row
+    if corner_radius is not None and not rounded_bar:
+        raise ValueError("A corner radius requires a square or hexagonal bar recipe with a verified radius limit")
+    radius = positive_mm(corner_radius, "Corner radius") if corner_radius else 0
+    if rounded_bar:
+        limit = positive_mm(row["max_corner_radius_mm"], "Maximum corner radius")
+        if radius > limit:
+            raise ValueError(f"{size} permits a corner radius from 0 to {limit:g} mm")
+        result.update(corner_radius_mm=radius, max_corner_radius_mm=limit,
+                      size_deviation_mm=row["size_deviation_mm"],
+                      reference_section_area_mm2=row["reference_section_area_mm2"],
+                      reference_mass_kg_per_m=row["reference_mass_kg_per_m"])
     if standard == ROUND_BAR_STANDARD:
         diameter = positive_mm(row["diameter_mm"], "Bar diameter")
         shape = f"cyl({diameter / 2}, {length}, segs=96, z0=0)"
@@ -2024,7 +2034,13 @@ def steel_bar(dimensions, size, length, standard, *, corner_radius=None):
         section = "Round"
     elif standard == HEX_BAR_STANDARD:
         flats = positive_mm(row["across_flats_mm"], "Bar width across flats")
-        shape = f"cyl({flats / math.sqrt(3)}, {length}, segs=6, z0=0)"
+        corner = flats / math.sqrt(3)
+        shape = f"cyl({corner}, {length}, segs=6, z0=0)"
+        if radius:
+            vertices = [(corner * math.cos(angle), corner * math.sin(angle))
+                        for angle in (step * math.pi / 3 for step in range(6))]
+            profile = filleted_outline(vertices, [radius] * 6)
+            shape = f"extrude2d({profile}, 0, {length})"
         result.update(across_flats_mm=flats, nominal_area_mm2=math.sqrt(3) * flats ** 2 / 2)
         section = "Hexagonal"
     else:
@@ -2035,18 +2051,11 @@ def steel_bar(dimensions, size, length, standard, *, corner_radius=None):
             raise ValueError("Flat bar thickness cannot exceed the width")
         shape = f"box({width}, {depth}, {length}, z0=0)"
         result.update(width_mm=width, thickness_mm=depth, nominal_area_mm2=width * depth)
-        if is_square and "max_corner_radius_mm" in row:
-            limit = positive_mm(row["max_corner_radius_mm"], "Maximum corner radius")
-            radius = positive_mm(corner_radius, "Corner radius") if corner_radius else 0
-            if radius > limit or 2 * radius >= width:
-                raise ValueError(f"{size} permits a corner radius from 0 to {limit:g} mm")
-            if radius:
-                profile = rounded_rectangle(width, depth, radius)
-                shape = f"extrude2d({profile}, 0, {length})"
-            result.update(corner_radius_mm=radius, max_corner_radius_mm=limit,
-                          size_deviation_mm=row["size_deviation_mm"],
-                          reference_section_area_mm2=row["reference_section_area_mm2"],
-                          reference_mass_kg_per_m=row["reference_mass_kg_per_m"])
+        if radius:
+            if 2 * radius >= width:
+                raise ValueError("Both corners must fit within the bar width")
+            profile = rounded_rectangle(width, depth, radius)
+            shape = f"extrude2d({profile}, 0, {length})"
         section = "Square" if is_square else "Flat"
     result.update(length_mm=length, datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{section} hot-rolled steel bar with nominal section and square cut ends")
@@ -4896,7 +4905,8 @@ def main():
         if name == "taper-pin":
             component.add_argument("--pin-type", choices=("A", "B"), help="A for ground or B for turned")
         if name == "steel-bar":
-            component.add_argument("--corner-radius-mm", type=float, help="Optional longitudinal corner radius for EN 10059")
+            component.add_argument("--corner-radius-mm", type=float,
+                                   help="Optional longitudinal corner radius for square and hexagonal bars")
         if name in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
             component.add_argument("--point-form", choices=("A", "B"), default="A",
                                    help="A for chamfer point or B for pilot point")

@@ -1216,3 +1216,13 @@ The `steel-bar` command now generates all 33 EN 10059:2003 square bar sizes from
 ### Item 5 continuation. EN 10059 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6625 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand hexagonal steel bars
+
+Use EN 10061:2003 table dimensions, side deviations and corner radius limits. Add rounded-corner generation for the 30 preferred across-flats dimensions and update the existing AF19 draft. Verify opposite faces, nominal length, rounded perimeter and section area. [BS EN 10061:2003](https://knowledge.bsigroup.com/products/hot-rolled-hexagon-steel-bars-for-general-purposes-dimensions-and-tolerances-on-shape-and-dimensions), [Preferred dimensions and mass](https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais), [Corner radii and width deviations](https://bssa.org.uk/bssa_articles/tolerances-to-bs-en-10061-for-hot-rolled-hexagon-stainless-steel-bars/)
+
+The `steel-bar` command now generates all 30 preferred EN 10061:2003 hexagonal section sizes from 13 to 103 mm across flats. It accepts a cut length and an optional `--corner-radius-mm` up to the size-specific limit. The existing AF19 × 160 mm draft keeps its IFC and preview bytes. Independent IFC readback verified all sizes at 100 and 6500 mm with sharp corners and with two permitted radii. It checked the opposite faces, radii, nominal area, end area and theoretical mass. An excess radius was rejected before export. [Preferred dimensions and mass](https://www.scribd.com/document/510559991/EN-10061-2003-Extracto-Tolerancias-Hexagonais), [Corner radii and width deviations](https://bssa.org.uk/bssa_articles/tolerances-to-bs-en-10061-for-hot-rolled-hexagon-stainless-steel-bars/)
+
+### Item 5 continuation. EN 10061 catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 6745 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
