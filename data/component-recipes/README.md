@@ -95,6 +95,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.9-2024 concentric and eccentric butt-weld reducers](asme-b16.9-2024-reducers.json) | `butt-weld-reducer` | `--size '6 x 4' --wall-mm 7.11 --small-wall-mm 6.02 --alignment eccentric` |
 | [ASME B16.9-2024 ellipsoidal butt-weld caps](asme-b16.9-2024-caps.json) | `butt-weld-cap` | `--size 4 --wall-mm 6.02` or `--size 48 --wall-mm 35 --length-mm 385` |
 | [ASME B16.11-2021 socket-weld couplings](asme-b16.11-2021-socket-weld-couplings.json) | `socket-weld-coupling` | `--size '1 Class 3000'` or `--size '1/2 Class 9000' --form half` |
+| [ASME B16.11-2021 socket-weld caps](asme-b16.11-2021-socket-weld-caps.json) | `socket-weld-cap` | `--size '1 Class 3000'` or `--size '1/2 Class 9000' --end-wall-mm 13` |
 | [KLH cross-laminated timber panels, ETA-06/0138](klh-eta-06-0138-clt-panels.json) | `clt-panel` | `--size '200 7ss TL' --length-mm 2400 --width-mm 1200 --layered` |
 | [EN 14374 Metsä Kerto LVL Q-panels](metsa-en14374-kerto-lvl-q-panels.json) | `lvl-panel` | `--size 39 --length-mm 2000 --width-mm 900 --layered` or `--size '21 II-I-II' --length-mm 2400 --width-mm 1200` |
 | [BS 4483:2025 welded reinforcement fabrics](bs4483-2025-welded-fabrics.json) | `welded-reinforcement-fabric` | `--size B785` or `--size B785 --length-mm 4600 --width-mm 2200 --longitudinal-overhangs-mm 112 88` |

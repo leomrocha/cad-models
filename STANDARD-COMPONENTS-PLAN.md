@@ -1756,3 +1756,9 @@ Sculta IFC readback verified all ten assemblies with two closed solids each. Che
 Use the SI dimensions in Table 6.1-2 for full and half couplings across 27 NPS and class pairs. Use the specified limits for the socket and body bores, socket depth and wall, and the laying length E or F. Verify the body wall against Table 6.1-1. Default to bore tolerance midpoints, the minimum socket depth and average wall, and the nominal laying length. Use square end flats and coaxial bores. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [coupling dimensions and sketches](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21)
 
 Sculta IFC readback verified 162 nominal and dimensional-boundary cases. Checks covered the end and shoulder planes, bores, wall, laying length, volume and closed topology. Stage one NPS 1 Class 3000 full coupling.
+
+### Item 4.5 continuation. Generate ASME B16.11 socket-weld caps
+
+Use the SI cap rows in Table 6.1-2, within the class and NPS ranges in Table 1.1.1-1. Retain the socket bore tolerance, minimum insertion depth, and minimum socket and end wall thicknesses. Generate one coaxial blind socket with flat bottom and outside end faces. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [cap drawing and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21)
+
+Sculta IFC readback verified 81 cases across all 27 supported NPS and class pairs. Checks covered the bore and wall dimensions, blind bottom, minimum end wall, length, volume and closed topology. Stage one NPS 1 Class 3000 cap.

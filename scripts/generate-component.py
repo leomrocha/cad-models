@@ -62,6 +62,7 @@ REDUCING_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-8 Reducing Outlet Tee"
 BUTT_WELD_REDUCER_STANDARD = "ASME B16.9-2024 Table 6.1-11"
 BUTT_WELD_CAP_STANDARD = "ASME B16.9-2024 Table 6.1-10"
 SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
+SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2612,19 +2613,11 @@ def butt_weld_cap(dimensions, size, wall, length=None):
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
-def socket_weld_coupling(dimensions, size, form, socket_bore=None, body_bore=None, socket_depth=None,
-                         socket_wall=None, laying_length=None):
-    row, result = sourced_row(dimensions, SOCKET_WELD_COUPLING_STANDARD, size)
-    if form not in ("full", "half"):
-        raise ValueError(f"Unknown coupling form: {form}")
+def socket_weld_end(row, size, socket_bore, socket_depth, socket_wall):
     socket_min, socket_max = row["socket_bore_range_mm"]
-    body_min, body_max = row["body_bore_range_mm"]
     socket_bore = (socket_min + socket_max) / 2 if socket_bore is None else positive_mm(socket_bore, "Socket bore")
-    body_bore = (body_min + body_max) / 2 if body_bore is None else positive_mm(body_bore, "Body bore")
     if not socket_min <= socket_bore <= socket_max:
         raise ValueError(f"{size} permits socket bores from {socket_min:g} to {socket_max:g} mm")
-    if not body_min <= body_bore <= body_max:
-        raise ValueError(f"{size} permits body bores from {body_min:g} to {body_max:g} mm")
     min_depth = row["socket_depth_min_mm"]
     min_wall = row["socket_wall_average_min_mm"]
     socket_depth = min_depth if socket_depth is None else positive_mm(socket_depth, "Socket depth")
@@ -2632,15 +2625,33 @@ def socket_weld_coupling(dimensions, size, form, socket_bore=None, body_bore=Non
     if socket_depth < min_depth or socket_wall < min_wall:
         raise ValueError(f"{size} requires a socket depth of at least {min_depth:g} mm "
                          f"and an average socket wall of at least {min_wall:g} mm")
+    return dict(nps=row["nps"], pressure_class=row["pressure_class"],
+                outside_diameter_mm=socket_bore + 2 * socket_wall, socket_bore_mm=socket_bore,
+                socket_depth_mm=socket_depth, socket_wall_mm=socket_wall, socket_bore_range_mm=row["socket_bore_range_mm"],
+                socket_depth_min_mm=min_depth, socket_wall_average_min_mm=min_wall,
+                socket_wall_local_min_mm=row["socket_wall_local_min_mm"])
+
+
+def socket_weld_coupling(dimensions, size, form, socket_bore=None, body_bore=None, socket_depth=None,
+                         socket_wall=None, laying_length=None):
+    row, result = sourced_row(dimensions, SOCKET_WELD_COUPLING_STANDARD, size)
+    if form not in ("full", "half"):
+        raise ValueError(f"Unknown coupling form: {form}")
+    end = socket_weld_end(row, size, socket_bore, socket_depth, socket_wall)
+    body_min, body_max = row["body_bore_range_mm"]
+    body_bore = (body_min + body_max) / 2 if body_bore is None else positive_mm(body_bore, "Body bore")
+    if not body_min <= body_bore <= body_max:
+        raise ValueError(f"{size} permits body bores from {body_min:g} to {body_max:g} mm")
     nominal, tolerance = row["laying_lengths_mm"][form]
     laying_length = nominal if laying_length is None else positive_mm(laying_length, "Laying length")
     if not nominal - tolerance <= laying_length <= nominal + tolerance:
         raise ValueError(f"{size} {form} coupling laying length is {nominal:g} ± {tolerance:g} mm")
-    socket_r, body_r = socket_bore / 2, body_bore / 2
-    outside = socket_r + socket_wall
+    socket_r, body_r = end["socket_bore_mm"] / 2, body_bore / 2
+    outside = end["outside_diameter_mm"] / 2
     if body_r >= socket_r or outside - body_r < row["body_wall_min_mm"]:
         raise ValueError(f"{size} needs a positive socket shoulder and the tabulated minimum body wall")
 
+    socket_depth = end["socket_depth_mm"]
     shoulder = socket_depth + laying_length
     length = shoulder + socket_depth if form == "full" else shoulder
     inner = [(body_r, shoulder), (body_r, socket_depth), (socket_r, socket_depth), (socket_r, 0)]
@@ -2648,17 +2659,32 @@ def socket_weld_coupling(dimensions, size, form, socket_bore=None, body_bore=Non
         inner = [(socket_r, length), (socket_r, shoulder), *inner]
     profile = [(outside, 0), (outside, length), *inner, (outside, 0)]
     result.update(
-        nps=row["nps"], pressure_class=row["pressure_class"], form=form, length_mm=length,
-        outside_diameter_mm=2 * outside, socket_bore_mm=socket_bore, body_bore_mm=body_bore,
-        socket_depth_mm=socket_depth, socket_wall_mm=socket_wall, body_wall_mm=outside - body_r,
-        socket_bore_range_mm=row["socket_bore_range_mm"], body_bore_range_mm=row["body_bore_range_mm"],
-        socket_depth_min_mm=min_depth, socket_wall_average_min_mm=min_wall,
-        socket_wall_local_min_mm=row["socket_wall_local_min_mm"], body_wall_min_mm=row["body_wall_min_mm"],
+        **end, form=form, length_mm=length, body_bore_mm=body_bore, body_wall_mm=outside - body_r,
+        body_bore_range_mm=row["body_bore_range_mm"], body_wall_min_mm=row["body_wall_min_mm"],
         body_wall_source_url=dimensions["body_wall_source_url"],
         laying_length_mm=laying_length, laying_length_tolerance_mm=tolerance,
         socket_bottom_positions_mm=[socket_depth, shoulder] if form == "full" else [socket_depth],
         datum="First socket entrance Z = 0 mm, concentric bore on Z",
         representation=f"Nominal socket-weld {form} coupling with concentric bores and square end flats",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
+
+
+def socket_weld_cap(dimensions, size, socket_bore=None, socket_depth=None, socket_wall=None, end_wall=None):
+    row, result = sourced_row(dimensions, SOCKET_WELD_CAP_STANDARD, size)
+    end = socket_weld_end(row, size, socket_bore, socket_depth, socket_wall)
+    minimum = row["end_wall_min_mm"]
+    end_wall = minimum if end_wall is None else positive_mm(end_wall, "End wall")
+    if end_wall < minimum:
+        raise ValueError(f"{size} requires an end wall of at least {minimum:g} mm")
+    depth = end["socket_depth_mm"]
+    length = depth + end_wall
+    outside, inside = end["outside_diameter_mm"] / 2, end["socket_bore_mm"] / 2
+    profile = [(outside, 0), (outside, length), (0, length), (0, depth), (inside, depth), (inside, 0), (outside, 0)]
+    result.update(
+        **end, length_mm=length, end_wall_mm=end_wall, end_wall_min_mm=minimum, socket_bottom_mm=depth,
+        datum="Socket entrance Z = 0 mm, concentric blind bore on Z",
+        representation="Nominal socket-weld cap with flat blind socket and outside end faces",
     )
     return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
@@ -7168,6 +7194,7 @@ def main():
         "butt-weld-reducer": (BUTT_WELD_REDUCER_STANDARD,),
         "butt-weld-cap": (BUTT_WELD_CAP_STANDARD,),
         "socket-weld-coupling": (SOCKET_WELD_COUPLING_STANDARD,),
+        "socket-weld-cap": (SOCKET_WELD_CAP_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -7278,13 +7305,16 @@ def main():
         if name == "butt-weld-cap":
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
             component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
-        if name == "socket-weld-coupling":
-            component.add_argument("--form", choices=("full", "half"), default="full")
+        if name in ("socket-weld-coupling", "socket-weld-cap"):
             component.add_argument("--socket-bore-mm", type=float, help="Defaults to the socket bore tolerance midpoint")
-            component.add_argument("--body-bore-mm", type=float, help="Defaults to the fitting bore tolerance midpoint")
             component.add_argument("--socket-depth-mm", type=float, help="Defaults to the minimum depth")
             component.add_argument("--socket-wall-mm", type=float, help="Defaults to the minimum average socket wall")
+        if name == "socket-weld-coupling":
+            component.add_argument("--form", choices=("full", "half"), default="full")
+            component.add_argument("--body-bore-mm", type=float, help="Defaults to the fitting bore tolerance midpoint")
             component.add_argument("--laying-length-mm", type=float, help="Laying length E or F within the table tolerance")
+        if name == "socket-weld-cap":
+            component.add_argument("--end-wall-mm", type=float, help="Defaults to the minimum end wall")
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -7437,6 +7467,12 @@ def main():
                             "socket_wall_average_min_mm", "laying_lengths_mm")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SOCKET_WELD_CAP_STANDARD:
+                result["sizes"] = {
+                    size: {name: row[name] for name in
+                           ("socket_bore_range_mm", "socket_depth_min_mm", "socket_wall_average_min_mm", "end_wall_min_mm")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == FLAT_GASKET_SERIES:
                 result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
@@ -7564,6 +7600,10 @@ def main():
                 script, result = socket_weld_coupling(
                     dimensions, args.size, args.form, args.socket_bore_mm, args.body_bore_mm,
                     args.socket_depth_mm, args.socket_wall_mm, args.laying_length_mm,
+                )
+            elif args.command == "socket-weld-cap":
+                script, result = socket_weld_cap(
+                    dimensions, args.size, args.socket_bore_mm, args.socket_depth_mm, args.socket_wall_mm, args.end_wall_mm,
                 )
             elif args.command == "clt-panel":
                 script, result = clt_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
