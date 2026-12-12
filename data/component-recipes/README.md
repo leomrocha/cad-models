@@ -87,6 +87,8 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [SKF PTFE composite plain and flanged wrapped bushes, ISO 3547-1 mounting envelopes](iso3547-1-2018-skf-ptfe-wrapped-bushes.json) | `wrapped-bush` | `--size 'PCM 202315 E'` or `--size 'PCMF 202315 E'` |
 | [Schaeffler LR NPPU crowned yoke track rollers](schaeffler-lr-nppu-crowned-track-rollers.json) | `track-roller` | `--size LR203NPPU` |
 | [THK 515-1E closed LM linear ball bushes](thk-515-1e-lm-closed-linear-bushes.json) | `linear-bush` | `--size LM20UU` or `--size LM3` |
+| [SKF LBCF A open linear ball bushes with nominal CAD retaining grooves](skf-lbcf-a-open-linear-bushes.json) | `linear-bush` | `--size 'LBCF 20 A'` |
+| [Ewellix LBCF open linear ball bushes with DIN-style mounting grooves](ewellix-lbcf-open-linear-bushes.json) | `linear-bush` | `--size 'LBCF 20 D'` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

@@ -92,6 +92,7 @@ WRAPPED_BUSH_STANDARD = "ISO 3547-1:2018"
 TRACK_ROLLER_SERIES = "Schaeffler LR NPPU"
 LINEAR_BUSH_SERIES = "THK LM UU"
 OPEN_LINEAR_BUSH_SERIES = "SKF LBCF A"
+EWELLIX_OPEN_LINEAR_BUSH_SERIES = "Ewellix LBCF"
 FLANGED_LINEAR_BUSH_SERIES = "SAMICK LMF UU"
 SPHERICAL_PLAIN_SERIES = "SKF GE ES"
 FEMALE_ROD_END_SERIES = "SKF SI ES"
@@ -1439,7 +1440,7 @@ def bored_component(dimensions, size, standard):
         return tooth_washer(dimensions, size, standard)
     if standard == TRACK_ROLLER_SERIES:
         return track_roller(dimensions, size, standard)
-    if standard in (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES):
+    if standard in (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES):
         return linear_bush(dimensions, size, standard)
     if standard == FLANGED_LINEAR_BUSH_SERIES:
         return flanged_linear_bush(dimensions, size, standard)
@@ -1639,11 +1640,13 @@ def linear_bush(dimensions, size, standard):
         return script, result
     groove_diameter = positive_mm(row["groove_diameter_mm"], "Groove diameter")
     groove_width = positive_mm(row["groove_width_mm"], "Groove width")
+    open_bush = standard in (OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES)
     if standard == OPEN_LINEAR_BUSH_SERIES:
         groove_inner_span = positive_mm(row["groove_inside_span_mm"], "Inner span of grooves")
         span = groove_inner_span + 2 * groove_width
     else:
         span = positive_mm(row["groove_outside_span_mm"], "Outside span of grooves")
+        groove_inner_span = span - 2 * groove_width
     if not bore < groove_diameter < outside or not 2 * groove_width < span < width:
         raise ValueError("Both grooves must fit within the sleeve and clear the bore")
     end = (width - span) / 2
@@ -1662,7 +1665,7 @@ def linear_bush(dimensions, size, standard):
                   groove_diameter_mm=groove_diameter, groove_width_mm=groove_width,
                   groove_outside_span_mm=span, datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation="Closed linear ball bush mounting envelope with two retaining grooves")
-    if standard == OPEN_LINEAR_BUSH_SERIES:
+    if open_bush:
         slot = positive_mm(row["slot_width_mm"], "Minimum opening width at the nominal bore")
         angle = positive_number(row["opening_angle_deg"], "Opening angle (degrees)")
         if slot >= bore or angle >= 180:
@@ -1682,6 +1685,8 @@ def linear_bush(dimensions, size, standard):
                       catalogue_ball_rows=row["catalogue_ball_rows"],
                       datum="Mounting end face Z = 0 mm, opening along +X",
                       representation="Open linear ball bearing mounting envelope with two retaining grooves")
+        if standard == EWELLIX_OPEN_LINEAR_BUSH_SERIES and "groove_diameter_source_url" in row:
+            result["groove_diameter_source_url"] = row["groove_diameter_source_url"]
     return script, result
 
 
@@ -4943,7 +4948,8 @@ def main():
         "bearing-envelope": BEARING_STANDARDS,
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
-        "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, FLANGED_LINEAR_BUSH_SERIES),
+        "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES,
+                        FLANGED_LINEAR_BUSH_SERIES),
         "spherical-plain-bearing": (SPHERICAL_PLAIN_SERIES,),
         "rod-end": (FEMALE_ROD_END_SERIES, MALE_ROD_END_SERIES),
         "shaft-collar": (SHAFT_COLLAR_SERIES,),
