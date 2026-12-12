@@ -1,0 +1,565 @@
+{
+  "standard": "ISO 19347:2015 imperial-pitch trapezoidal synchronous belts",
+  "standard_url": "https://www.iso.org/standard/64662.html",
+  "width_source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=12",
+  "double_height_source_url": "https://standards.theiteh.com/catalog/standards/iso/2318302b-5ae1-43ab-879f-738b38635520/iso-19347-2015",
+  "pitch_datum_source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+  "length_source_urls": [
+    "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=9",
+    "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=10",
+    "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=11"
+  ],
+  "widths_length_boundaries_mm": [
+    838.2,
+    1676.4
+  ],
+  "sizes": {
+    "MXL": {
+      "pitch_mm": 2.032,
+      "tooth_angle_deg": 40,
+      "root_reference_width_mm": 1.14,
+      "tooth_height_mm": 0.51,
+      "root_radius_mm": 0.13,
+      "tip_radius_mm": 0.13,
+      "single_height_mm": 1.14,
+      "double_height_mm": 1.53,
+      "pitch_line_differential_mm": 0.254,
+      "widths": {
+        "3.2": {
+          "code": "012",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "4.8": {
+          "code": "019",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "6.4": {
+          "code": "025",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "45": 0.41,
+        "50": 0.41,
+        "55": 0.41,
+        "60": 0.41,
+        "70": 0.41,
+        "75": 0.41,
+        "80": 0.41,
+        "90": 0.41,
+        "100": 0.41,
+        "110": 0.41,
+        "125": 0.41,
+        "140": 0.46,
+        "155": 0.46,
+        "175": 0.46,
+        "200": 0.51,
+        "225": 0.51,
+        "250": 0.51
+      }
+    },
+    "XXL": {
+      "pitch_mm": 3.175,
+      "tooth_angle_deg": 50,
+      "root_reference_width_mm": 1.73,
+      "tooth_height_mm": 0.76,
+      "root_radius_mm": 0.2,
+      "tip_radius_mm": 0.3,
+      "single_height_mm": 1.52,
+      "double_height_mm": 2.03,
+      "pitch_line_differential_mm": 0.254,
+      "widths": {
+        "3.2": {
+          "code": "012",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "4.8": {
+          "code": "019",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "6.4": {
+          "code": "025",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "40": 0.41,
+        "48": 0.41,
+        "56": 0.41,
+        "64": 0.41,
+        "72": 0.41,
+        "80": 0.41,
+        "88": 0.46,
+        "96": 0.46,
+        "104": 0.46,
+        "112": 0.46,
+        "120": 0.46,
+        "128": 0.51,
+        "144": 0.51,
+        "160": 0.51,
+        "176": 0.61
+      }
+    },
+    "XL": {
+      "pitch_mm": 5.08,
+      "tooth_angle_deg": 50,
+      "root_reference_width_mm": 2.57,
+      "tooth_height_mm": 1.27,
+      "root_radius_mm": 0.38,
+      "tip_radius_mm": 0.38,
+      "single_height_mm": 2.3,
+      "double_height_mm": 3.05,
+      "pitch_line_differential_mm": 0.254,
+      "widths": {
+        "6.4": {
+          "code": "025",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "7.9": {
+          "code": "031",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        },
+        "9.5": {
+          "code": "037",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.5
+            ],
+            null,
+            null
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "30": 0.41,
+        "35": 0.41,
+        "40": 0.41,
+        "45": 0.41,
+        "50": 0.41,
+        "55": 0.46,
+        "60": 0.46,
+        "65": 0.46,
+        "70": 0.46,
+        "75": 0.46,
+        "80": 0.51,
+        "85": 0.51,
+        "90": 0.51,
+        "95": 0.51,
+        "100": 0.51,
+        "105": 0.61,
+        "110": 0.61,
+        "115": 0.61,
+        "120": 0.61,
+        "125": 0.61,
+        "130": 0.61
+      }
+    },
+    "L": {
+      "pitch_mm": 9.525,
+      "tooth_angle_deg": 40,
+      "root_reference_width_mm": 4.65,
+      "tooth_height_mm": 1.91,
+      "root_radius_mm": 0.51,
+      "tip_radius_mm": 0.51,
+      "single_height_mm": 3.6,
+      "double_height_mm": 4.58,
+      "pitch_line_differential_mm": 0.381,
+      "widths": {
+        "12.7": {
+          "code": "050",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ],
+            null
+          ]
+        },
+        "19.1": {
+          "code": "075",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ],
+            null
+          ]
+        },
+        "25.4": {
+          "code": "100",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ],
+            null
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "33": 0.46,
+        "40": 0.46,
+        "50": 0.51,
+        "60": 0.61,
+        "64": 0.61,
+        "68": 0.61,
+        "72": 0.61,
+        "76": 0.61,
+        "80": 0.61,
+        "86": 0.66,
+        "92": 0.66,
+        "98": 0.66,
+        "104": 0.66,
+        "112": 0.76,
+        "120": 0.76,
+        "128": 0.76,
+        "136": 0.81,
+        "144": 0.81,
+        "160": 0.81
+      }
+    },
+    "H": {
+      "pitch_mm": 12.7,
+      "tooth_angle_deg": 40,
+      "root_reference_width_mm": 6.12,
+      "tooth_height_mm": 2.29,
+      "root_radius_mm": 1.02,
+      "tip_radius_mm": 1.02,
+      "single_height_mm": 4.3,
+      "double_height_mm": 5.95,
+      "pitch_line_differential_mm": 0.686,
+      "widths": {
+        "19.1": {
+          "code": "075",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ]
+          ]
+        },
+        "25.4": {
+          "code": "100",
+          "tolerance_mm": [
+            [
+              -0.8,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ],
+            [
+              -1.3,
+              0.8
+            ]
+          ]
+        },
+        "38.1": {
+          "code": "150",
+          "tolerance_mm": [
+            [
+              -1.3,
+              0.8
+            ],
+            [
+              -1.3,
+              1.3
+            ],
+            [
+              -1.5,
+              1.3
+            ]
+          ]
+        },
+        "50.8": {
+          "code": "200",
+          "tolerance_mm": [
+            [
+              -1.3,
+              0.8
+            ],
+            [
+              -1.3,
+              1.3
+            ],
+            [
+              -1.5,
+              1.3
+            ]
+          ]
+        },
+        "76.2": {
+          "code": "300",
+          "tolerance_mm": [
+            [
+              -1.5,
+              1.3
+            ],
+            [
+              -1.5,
+              1.5
+            ],
+            [
+              -2,
+              1.5
+            ]
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "48": 0.61,
+        "54": 0.61,
+        "60": 0.61,
+        "66": 0.66,
+        "72": 0.66,
+        "78": 0.66,
+        "84": 0.76,
+        "90": 0.76,
+        "96": 0.76,
+        "102": 0.81,
+        "108": 0.81,
+        "114": 0.81,
+        "120": 0.81,
+        "126": 0.86,
+        "132": 0.86,
+        "140": 0.86,
+        "150": 0.91,
+        "160": 0.91,
+        "170": 0.97,
+        "180": 0.97,
+        "200": 1.02,
+        "220": 1.07,
+        "280": 1.22,
+        "340": 1.37
+      }
+    },
+    "XH": {
+      "pitch_mm": 22.225,
+      "tooth_angle_deg": 40,
+      "root_reference_width_mm": 12.57,
+      "tooth_height_mm": 6.35,
+      "root_radius_mm": 1.57,
+      "tip_radius_mm": 1.19,
+      "single_height_mm": 11.2,
+      "double_height_mm": 15.49,
+      "pitch_line_differential_mm": 1.397,
+      "widths": {
+        "50.8": {
+          "code": "200",
+          "tolerance_mm": [
+            null,
+            [
+              -4.8,
+              4.8
+            ],
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        },
+        "76.2": {
+          "code": "300",
+          "tolerance_mm": [
+            null,
+            [
+              -4.8,
+              4.8
+            ],
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        },
+        "101.6": {
+          "code": "400",
+          "tolerance_mm": [
+            null,
+            [
+              -4.8,
+              4.8
+            ],
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "58": 0.81,
+        "64": 0.81,
+        "72": 0.86,
+        "80": 0.86,
+        "88": 0.91,
+        "96": 0.97,
+        "112": 1.02,
+        "128": 1.12,
+        "144": 1.17,
+        "160": 1.22,
+        "176": 1.32,
+        "200": 1.42
+      }
+    },
+    "XXH": {
+      "pitch_mm": 31.75,
+      "tooth_angle_deg": 40,
+      "root_reference_width_mm": 19.05,
+      "tooth_height_mm": 9.53,
+      "root_radius_mm": 2.29,
+      "tip_radius_mm": 1.52,
+      "single_height_mm": 15.7,
+      "double_height_mm": 22.1,
+      "pitch_line_differential_mm": 1.524,
+      "widths": {
+        "50.8": {
+          "code": "200",
+          "tolerance_mm": [
+            null,
+            null,
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        },
+        "76.2": {
+          "code": "300",
+          "tolerance_mm": [
+            null,
+            null,
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        },
+        "101.6": {
+          "code": "400",
+          "tolerance_mm": [
+            null,
+            null,
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        },
+        "127": {
+          "code": "500",
+          "tolerance_mm": [
+            null,
+            null,
+            [
+              -4.8,
+              4.8
+            ]
+          ]
+        }
+      },
+      "source": "ISO 19347:2015 Tables 1 through 6, with the pulley seating datum from ISO 5294:2012 Table 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/64662/2679d49687824e3ba99ccc3e37f9e355/ISO-19347-2015.pdf#page=8",
+      "listed_length_tolerances_mm": {
+        "56": 0.86,
+        "64": 0.91,
+        "72": 0.97,
+        "80": 1.02,
+        "96": 1.12,
+        "112": 1.22,
+        "128": 1.32,
+        "144": 1.42
+      }
+    }
+  }
+}
