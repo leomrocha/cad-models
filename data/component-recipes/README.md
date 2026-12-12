@@ -78,6 +78,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 1313-1:2010 sawn softwood sizes](en1313-1-2010-sawn-softwood.json) | `timber-section` | `--size 'sawn 50x150' --length-mm 2400` |
 | [Svenskt Trä planed timber sizes with EN 336:2013 metadata](en336-2013-planed-timber.json) | `timber-section` | `--size 'planed 45x145' --length-mm 2400` |
 | [Schneider EN 14080:2013 rectangular glulam](en14080-2013-schneider-glulam.json) | `timber-section` | `--size 'GL24h 120x240' --length-mm 2400` |
+| [Metsä Kerto S-beam EN 14374:2004 LVL](en14374-2004-metsa-kerto-lvl-s-beams.json) | `timber-section` | `--size 45x300 --length-mm 2400` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

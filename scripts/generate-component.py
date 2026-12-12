@@ -124,6 +124,7 @@ ALUFAB_METRIC_T_SLOT_SERIES = "Alufab metric T-slot fit"
 SOLID_TIMBER_STANDARD = "EN 336:2013"
 SAWN_SOFTWOOD_STANDARD = "EN 1313-1:2010"
 GLULAM_STANDARD = "EN 14080:2013"
+LVL_STANDARD = "EN 14374:2004 Metsä Kerto LVL S-beam"
 WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
@@ -2905,7 +2906,28 @@ def timber_section(dimensions, size, length, standard):
     width = positive_mm(row["width_mm"], "Section width")
     depth = positive_mm(row["depth_mm"], "Section depth")
     area = width * depth
-    if standard == GLULAM_STANDARD:
+    if standard == LVL_STANDARD:
+        max_length = positive_mm(dimensions["maximum_length_mm"], "Maximum supplied length")
+        if length > max_length:
+            raise ValueError(f"{size} permits a cut length up to {max_length:g} mm")
+        nominal_veneer = positive_mm(dimensions["nominal_veneer_mm"], "Nominal veneer thickness")
+        veneer_count = round(width / nominal_veneer)
+        if veneer_count < 7 or not math.isclose(veneer_count * nominal_veneer, width, abs_tol=.01):
+            raise ValueError("The thickness must fit at least seven full nominal veneers")
+        height_tolerance = 2 if depth < 400 else depth * .005
+        thickness_tolerance = 1 if width <= 27 else 2 if width <= 57 else 3
+        shape = f"box({width}, {depth}, {length}, z0=0)"
+        result.update(
+            product=dimensions["product"], strength_class=dimensions["strength_class"], size_series=row["size_series"],
+            nominal_veneer_mm=nominal_veneer, nominal_veneer_count=veneer_count, grain_axis="Z",
+            reference_moisture_percent=10, reference_moisture_tolerance_percent=2,
+            thickness_deviation_mm=[-thickness_tolerance, thickness_tolerance],
+            en14374_thickness_deviation_mm=[round(-.4 - .03 * width, 3), round(.8 + .03 * width, 3)],
+            face_width_deviation_mm=[-height_tolerance, height_tolerance], length_deviation_mm=[-5, 5],
+            short_length_by_request=length < dimensions["normal_minimum_length_mm"],
+            representation="Unsanded parallel-veneer LVL beam envelope with square cut ends",
+        )
+    elif standard == GLULAM_STANDARD:
         lamella = positive_mm(row["lamella_mm"], "Nominal lamella thickness")
         diagonal = positive_mm(row["chamfer_diagonal_mm"], "Diagonal chamfer face width")
         edge = diagonal / math.sqrt(2)
@@ -5886,7 +5908,7 @@ def main():
         "aluminium-tube": (ALIPLAST_SERIES,),
         "aluminium-open-section": (ALIPLAST_SERIES,),
         "aluminium-t-slot": (T_SLOT_SERIES, ALUFAB_METRIC_T_SLOT_SERIES),
-        "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD),
+        "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD, LVL_STANDARD),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -6083,6 +6105,11 @@ def main():
                 result.update(fits=list(dimensions["fits"]), materials=list(dimensions["materials"]))
             if dimensions["standard"] in (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING) and "materials" in dimensions:
                 result["material_codes"] = dimensions["materials"]
+            if dimensions["standard"] == LVL_STANDARD:
+                result.update(
+                    normal_minimum_length_mm=dimensions["normal_minimum_length_mm"],
+                    maximum_length_mm=dimensions["maximum_length_mm"],
+                )
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
                 result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions:

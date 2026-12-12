@@ -1,0 +1,724 @@
+{
+  "standard": "EN 14374:2004 Metsä Kerto LVL S-beam",
+  "standard_url": "https://www.dinmedia.de/en/standard/din-en-14374/70543196",
+  "product": "Metsä Wood Kerto LVL S-beam",
+  "strength_class": "LVL 48 P",
+  "nominal_veneer_mm": 3,
+  "normal_minimum_length_mm": 2000,
+  "maximum_length_mm": 25000,
+  "certificate_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4",
+  "product_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes",
+  "datasheet_url": "https://www.metsagroup.com/contentassets/e39dfa793cc343918376a4166feda0c4/kerto-lvl-s-beam-product-datasheet-en.pdf#page=2",
+  "declaration_url": "https://www.metsagroup.com/globalassets/metsa-wood/dop-documents/dop_kerto-s_2023_07_10_en.pdf",
+  "sizes": {
+    "27x200": {
+      "width_mm": 27, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "27x225": {
+      "width_mm": 27, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "33x200": {
+      "width_mm": 33, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "33x225": {
+      "width_mm": 33, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "33x260": {
+      "width_mm": 33, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "39x200": {
+      "width_mm": 39, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "39x225": {
+      "width_mm": 39, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "39x260": {
+      "width_mm": 39, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "39x300": {
+      "width_mm": 39, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x200": {
+      "width_mm": 45, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x220": {
+      "width_mm": 45, "depth_mm": 220,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "45x225": {
+      "width_mm": 45, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x240": {
+      "width_mm": 45, "depth_mm": 240,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "45x260": {
+      "width_mm": 45, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x300": {
+      "width_mm": 45, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x360": {
+      "width_mm": 45, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "45x400": {
+      "width_mm": 45, "depth_mm": 400,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "45x450": {
+      "width_mm": 45, "depth_mm": 450,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "45x600": {
+      "width_mm": 45, "depth_mm": 600,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "51x200": {
+      "width_mm": 51, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x220": {
+      "width_mm": 51, "depth_mm": 220,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "51x225": {
+      "width_mm": 51, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x240": {
+      "width_mm": 51, "depth_mm": 240,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "51x260": {
+      "width_mm": 51, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x300": {
+      "width_mm": 51, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x360": {
+      "width_mm": 51, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x400": {
+      "width_mm": 51, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "51x450": {
+      "width_mm": 51, "depth_mm": 450,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "51x600": {
+      "width_mm": 51, "depth_mm": 600,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "57x200": {
+      "width_mm": 57, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x220": {
+      "width_mm": 57, "depth_mm": 220,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "57x225": {
+      "width_mm": 57, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x240": {
+      "width_mm": 57, "depth_mm": 240,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "57x260": {
+      "width_mm": 57, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x300": {
+      "width_mm": 57, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x360": {
+      "width_mm": 57, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x400": {
+      "width_mm": 57, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x450": {
+      "width_mm": 57, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "57x600": {
+      "width_mm": 57, "depth_mm": 600,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "63x200": {
+      "width_mm": 63, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x220": {
+      "width_mm": 63, "depth_mm": 220,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "63x225": {
+      "width_mm": 63, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x240": {
+      "width_mm": 63, "depth_mm": 240,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "63x260": {
+      "width_mm": 63, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x300": {
+      "width_mm": 63, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x360": {
+      "width_mm": 63, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x400": {
+      "width_mm": 63, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x450": {
+      "width_mm": 63, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section",
+        "Metsä Wood common-size table"
+      ],
+      "source": "Eurofins certificate Table 2 standard section; Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x500": {
+      "width_mm": 63, "depth_mm": 500,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "63x600": {
+      "width_mm": 63, "depth_mm": 600,
+      "size_series": [
+        "Metsä Wood common-size table"
+      ],
+      "source": "Metsä Wood common-size table.",
+      "source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/s-beam/#common-sizes"
+    },
+    "69x200": {
+      "width_mm": 69, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x225": {
+      "width_mm": 69, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x260": {
+      "width_mm": 69, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x300": {
+      "width_mm": 69, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x360": {
+      "width_mm": 69, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x400": {
+      "width_mm": 69, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x450": {
+      "width_mm": 69, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x500": {
+      "width_mm": 69, "depth_mm": 500,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "69x600": {
+      "width_mm": 69, "depth_mm": 600,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x200": {
+      "width_mm": 75, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x225": {
+      "width_mm": 75, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x260": {
+      "width_mm": 75, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x300": {
+      "width_mm": 75, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x360": {
+      "width_mm": 75, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x400": {
+      "width_mm": 75, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x450": {
+      "width_mm": 75, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x500": {
+      "width_mm": 75, "depth_mm": 500,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "75x600": {
+      "width_mm": 75, "depth_mm": 600,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x200": {
+      "width_mm": 81, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x225": {
+      "width_mm": 81, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x260": {
+      "width_mm": 81, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x300": {
+      "width_mm": 81, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x360": {
+      "width_mm": 81, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x400": {
+      "width_mm": 81, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x450": {
+      "width_mm": 81, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x500": {
+      "width_mm": 81, "depth_mm": 500,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "81x600": {
+      "width_mm": 81, "depth_mm": 600,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x200": {
+      "width_mm": 90, "depth_mm": 200,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x225": {
+      "width_mm": 90, "depth_mm": 225,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x260": {
+      "width_mm": 90, "depth_mm": 260,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x300": {
+      "width_mm": 90, "depth_mm": 300,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x360": {
+      "width_mm": 90, "depth_mm": 360,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x400": {
+      "width_mm": 90, "depth_mm": 400,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x450": {
+      "width_mm": 90, "depth_mm": 450,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x500": {
+      "width_mm": 90, "depth_mm": 500,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    },
+    "90x600": {
+      "width_mm": 90, "depth_mm": 600,
+      "size_series": [
+        "Eurofins certificate Table 2 standard section"
+      ],
+      "source": "Eurofins certificate Table 2 standard section.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4"
+    }
+  }
+}
