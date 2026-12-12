@@ -186,6 +186,7 @@ STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
 COACH_SCREW_STANDARD = "DIN 571:2016-12"
 LIFTING_EYE_BOLT_STANDARD = "DIN 580:2024-05"
 LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
+FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -6583,6 +6584,71 @@ def lifting_eye_nut(dimensions, size, bore_mode="minor"):
     return scripts,lifting_eye_ring_mesh(row,outer,inner,centre),result
 
 
+def forged_eye_bolt(dimensions, size, opening=None, eye_section=None, collar_diameter=None,
+                    collar_thickness=None, runout_radius=None):
+    size = size.strip().upper().replace("×","x").replace("X","x")
+    row, result = sourced_row(dimensions,FORGED_EYE_BOLT_STANDARD,size)
+    min_opening,max_section = row["eye_opening_min_mm"],row["eye_section_max_mm"]
+    min_collar,min_radius = row["collar_diameter_min_mm"],row["runout_radius_min_mm"]
+    opening = min_opening if opening is None else positive_mm(opening,"Eye opening")
+    eye_section = max_section if eye_section is None else positive_mm(eye_section,"Eye cross-section diameter")
+    collar_diameter = min_collar if collar_diameter is None else positive_mm(collar_diameter,"Collar diameter")
+    if opening < min_opening or eye_section > max_section or collar_diameter < min_collar:
+        raise ValueError(f"{size} permits an eye opening of at least {min_opening:g} mm, an eye section up to "
+                         f"{max_section:g} mm and a collar diameter of at least {min_collar:g} mm")
+
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    minor = major-1.226869*pitch
+    shank = (minor-.3)/2
+    thread_r = major/2
+    runout_drop = thread_r-shank
+    radius = max(min_radius,runout_drop) if runout_radius is None else positive_mm(runout_radius,"Run-out radius")
+    thickness = .18*collar_diameter if collar_thickness is None else positive_mm(collar_thickness,"Collar thickness")
+    collar = collar_diameter/2
+    runout,length = row["first_thread_distance_mm"],row["shank_length_mm"]
+    if radius < min_radius or radius < runout_drop or radius >= min(collar-shank,thickness):
+        raise ValueError("The radius must reach the thread envelope and leave a collar bearing face")
+    arc = math.acos(1-runout_drop/radius)
+    runout_top = -runout+radius*math.sin(arc)
+    if runout_top >= 0:
+        raise ValueError("The run-out arc must fit between the first thread and the collar bearing face")
+
+    tip = min(.55*pitch,thread_r/4)
+    profile = [(0,-length),(thread_r-tip,-length),(thread_r,-length+tip)]
+    profile.extend((shank+radius*(1-math.cos(a)),runout_top-radius*math.sin(a))
+                   for a in (arc*i/12 for i in range(12,-1,-1)))
+    profile.extend((shank+radius*(1-math.cos(a)),radius*(1-math.sin(a)))
+                   for a in (math.pi*i/24 for i in range(13)))
+    profile.extend(((collar,0),(collar,thickness)))
+    # The collar crown uses a hemispherical profile. Position the eye just
+    # above its apex so the shoulder preserves the full circular opening.
+    profile.extend((collar*math.cos(a),thickness+collar*math.sin(a))
+                   for a in (math.pi*i/48 for i in range(1,24)))
+    shoulder_top = thickness+collar
+    profile.extend(((0,shoulder_top),(0,-length)))
+    section_r = eye_section/2
+    major_eye_r = opening/2+section_r
+    eye_centre = shoulder_top+opening/2+.04*eye_section
+    eye_bottom = eye_centre-major_eye_r-section_r
+    if eye_bottom <= radius:
+        raise ValueError("The eye section must clear the collar recess. Increase the collar thickness")
+    scripts = tuple(
+        'units("mm")\n'
+        f'_eye = torus({major_eye_r},{section_r},segs={around},rings={across}) | rot(90,0,0) | move(0,0,{eye_centre})\n'
+        f'Eye_bolt = revolve({profile}, segs={collar_steps}) | union(_eye)\n'
+        for around,across,collar_steps in ((96,32,96),(80,24,112),(112,32,80),(128,40,128),(96,40,72),(72,20,104))
+    )
+    result.update(row,eye_opening_mm=opening,eye_section_mm=eye_section,eye_outer_diameter_mm=opening+2*eye_section,
+                  eye_centre_height_mm=eye_centre,eye_top_height_mm=eye_centre+major_eye_r+section_r,
+                  collar_diameter_mm=collar_diameter,collar_thickness_mm=thickness,
+                  under_collar_radius_mm=radius,collar_recess_diameter_mm=2*(shank+radius),
+                  basic_external_root_diameter_mm=minor,reduced_shank_diameter_mm=2*shank,
+                  runout_top_mm=runout_top,thread_envelope="Smooth nominal major diameter with circular run-out and lead chamfer",
+                  datum="Collar bearing face at Z = 0 mm, shank below and eye bore along Y",
+                  representation="ISO 3266 dimensional eye bolt with a recessed collar and nominal thread envelope")
+    return scripts,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9347,6 +9413,7 @@ def main():
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
         "lifting-eye-bolt": (LIFTING_EYE_BOLT_STANDARD,),
         "lifting-eye-nut": (LIFTING_EYE_NUT_STANDARD,),
+        "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9445,6 +9512,12 @@ def main():
         if name == "lifting-eye-nut":
             component.add_argument("--bore-mode", choices=("minor","major"), default="minor",
                                    help="Smooth basic minor-diameter bore or major-diameter envelope")
+        if name == "forged-eye-bolt":
+            component.add_argument("--eye-opening-mm", type=float, help="Clear eye diameter, at least the tabulated minimum")
+            component.add_argument("--eye-section-mm", type=float, help="Round eye section diameter, at most the tabulated maximum")
+            component.add_argument("--collar-diameter-mm", type=float, help="Collar diameter, at least the tabulated minimum")
+            component.add_argument("--collar-thickness-mm", type=float, help="Thickness of the cylindrical base below the crown")
+            component.add_argument("--runout-radius-mm", type=float, help="Collar recess and run-out radius")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10325,6 +10398,9 @@ def main():
                                                             args.relief_length_mm,args.relief_diameter_mm)
             elif args.command == "lifting-eye-nut":
                 script, obj_mesh, result = lifting_eye_nut(dimensions,args.size,args.bore_mode)
+            elif args.command == "forged-eye-bolt":
+                script, result = forged_eye_bolt(dimensions,args.size,args.eye_opening_mm,args.eye_section_mm,
+                                                args.collar_diameter_mm,args.collar_thickness_mm,args.runout_radius_mm)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
