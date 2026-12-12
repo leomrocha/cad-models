@@ -406,6 +406,8 @@ The ISO 15979:2002 steel-on-steel rounded-head recipe adds 48 combinations. It u
 
 The ISO 15980:2002 steel-on-steel countersunk recipe adds 43 combinations with the 120° head and the top-face length datum. Its grip table ends at the 25 mm listed length and gives separate limits for several short and mid-length sizes. [ISO 15980:2002](https://www.iso.org/standard/29622.html) · [Figure 1 and Table 1](https://cdn.standards.iteh.ai/samples/29622/17c7595d4a42412a8b3a833b6a5a0c8d/ISO-15980-2002.pdf#page=6)
 
+The ISO 15973:2000 closed-end recipe covers 20 reported size and length pairs. The sleeve has an integral blind cap and encloses the mandrel bulb. The head and sleeve envelope and mandrel shank use tabulated values. Cap wall, mandrel pocket and bulb profile are CAD assumptions because Figure 1 gives the external envelope. The 4 × 12.5 mm representative shows this closed construction. [ISO 15973:2000](https://www.iso.org/standard/29615.html) · [Table 1](https://cdn.standards.iteh.ai/samples/29615/71c88084a02f403aaad5c3fbc79fb246/ISO-15973-2000.pdf#page=6)
+
 Generated CR3213-4-02 and CR3212-4-02 unset sleeve envelopes. Both independent IFC readbacks verified closed annular meshes, the 0.224 in sleeve dimension, Ø0.126 in shank and the Ø0.250 in universal or Ø0.225 in flush head. The receipt records the grip band and mounting hole range. Sleeve opening is selected CAD geometry. Stem, lock collar and set geometry require their own source drawings. [Cherry Aerospace CA-1011, pages 9 and 10](https://www.cherryaerospace.com/docs/catalogs/CA-1011.pdf#page=9)
 
 ### Item 4.7 continuation. Airframe and close-tolerance hex bolts

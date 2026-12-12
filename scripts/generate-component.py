@@ -256,6 +256,7 @@ OPEN_BLIND_RIVET_STANDARD = "ISO 15977:2002"
 COUNTERSUNK_BLIND_RIVET_STANDARD = "ISO 15978:2002"
 STEEL_OPEN_BLIND_RIVET_STANDARD = "ISO 15979:2002"
 STEEL_COUNTERSUNK_BLIND_RIVET_STANDARD = "ISO 15980:2002"
+CLOSED_BLIND_RIVET_STANDARD = "ISO 15973:2000"
 AIRFRAME_BOLT_SERIES = "NASM3THRU20 AN3 undrilled"
 CLOSE_BOLT_DRAWING = "NAS6203THRU6220 Rev 10"
 AIRCRAFT_SCREW_DRAWING = "MS27039F"
@@ -8987,8 +8988,8 @@ def blind_rivet(dimensions, size, grip_code, standard):
     return script, result
 
 
-def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
-                    standard=OPEN_BLIND_RIVET_STANDARD):
+def metric_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
+                      standard=OPEN_BLIND_RIVET_STANDARD):
     row, result = sourced_row(dimensions, standard, size)
     check_length(row, size, length, "mm")
     shank = row["diameter_mm"] / 2
@@ -9021,26 +9022,43 @@ def open_blind_rivet(dimensions, size, length, *, mandrel_projection=None,
         head_profile.extend(((head, 0), (shank, 0)))
         datum = "Head bearing face Z = 0 mm, unset tail along +Z"
         head_description = "rounded sleeve head"
-    body = head_profile + [(shank, length), (bore, length), head_profile[0]]
-    blind_extension = row["maximum_blind_length_allowance_mm"]
-    blind_length = length + blind_extension
-    bulb_start = length + blind_extension / 4
-    bulb_radius = (shank + stem) / 2
+    closed_end = dimensions.get("closed_end", False)
+    if closed_end:
+        cap_thickness = shank * 0.24
+        cap_inside = length - cap_thickness
+        pocket_start = cap_inside - stem
+        pocket_radius = (shank + bore) / 2
+        body_end = [(shank, length), (0, length), (0, cap_inside), (pocket_radius, cap_inside),
+                    (pocket_radius, pocket_start), (bore, pocket_start)]
+        bulb_start = pocket_start + cap_thickness / 4
+        bulb_end = cap_inside - cap_thickness / 4
+        bulb_radius = pocket_radius - 0.01
+        blind_length = length
+        result.update(cad_cap_thickness_mm=cap_thickness, cad_mandrel_bulb_end_mm=bulb_end)
+    else:
+        body_end = [(shank, length), (bore, length)]
+        blind_extension = row["maximum_blind_length_allowance_mm"]
+        blind_length = length + blind_extension
+        bulb_start = length + blind_extension / 4
+        bulb_end = blind_length
+        bulb_radius = (shank + stem) / 2
+    body = head_profile + body_end + [head_profile[0]]
     tip = top - projection
     mandrel = [(0, tip), (stem, tip + stem), (stem, bulb_start)]
     mandrel.extend((bulb_radius * math.cos(math.pi / 2 * step / 24),
-                    bulb_start + (blind_length - bulb_start) * math.sin(math.pi / 2 * step / 24))
+                    bulb_start + (bulb_end - bulb_start) * math.sin(math.pi / 2 * step / 24))
                    for step in range(24))
-    mandrel.append((0, blind_length))
+    mandrel.append((0, bulb_end))
     script = (f'units("mm")\nSleeve = revolve({body}, segs=64)\n'
               f'Mandrel = revolve({mandrel}, segs=64)\n')
+    end = "closed" if closed_end else "open"
     result.update(length_mm=length, diameter_mm=2 * shank, head_diameter_mm=2 * head, head_height_mm=height,
                   mandrel_diameter_mm=2 * stem, mandrel_projection_mm=projection, cad_bore_mm=2 * bore,
                   blind_length_mm=blind_length, maximum_blind_length_mm=blind_length + 1,
                   grip_range_mm=row["grip_ranges_mm"][f"{length:g}"], hole_range_mm=row["hole_range_mm"],
                   sleeve_material=dimensions.get("sleeve_material", "Aluminium alloy"), mandrel_material="Steel",
                   datum=datum,
-                  representation=f"Unset open-end blind rivet with {head_description} and separate break-pull mandrel")
+                  representation=f"Unset {end}-end blind rivet with {head_description} and separate break-pull mandrel")
     return script, result
 
 
@@ -11473,6 +11491,7 @@ def main():
         "blind-rivet": (BLIND_RIVET_SERIES,),
         "open-blind-rivet": (OPEN_BLIND_RIVET_STANDARD, COUNTERSUNK_BLIND_RIVET_STANDARD,
                              STEEL_OPEN_BLIND_RIVET_STANDARD, STEEL_COUNTERSUNK_BLIND_RIVET_STANDARD),
+        "closed-blind-rivet": (CLOSED_BLIND_RIVET_STANDARD,),
         "aircraft-bolt": (AIRFRAME_BOLT_SERIES, CLOSE_BOLT_DRAWING),
         "aircraft-screw": (AIRCRAFT_SCREW_DRAWING, FLUSH_AIRCRAFT_SCREW_DRAWING),
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
@@ -11557,7 +11576,7 @@ def main():
         if name == "countersunk-screw":
             component.add_argument("--fully-threaded", action="store_true",
                                    help="Choose the fully threaded option of the 2026 recipe")
-        if name == "open-blind-rivet":
+        if name in ("open-blind-rivet", "closed-blind-rivet"):
             component.add_argument("--length-mm", type=float, required=True, help="Nominal under-head sleeve length")
             component.add_argument("--mandrel-projection-mm", type=float, help="Mandrel projection above the head")
         if name in ("spherical-plain-bearing", "rod-end"):
@@ -12380,9 +12399,9 @@ def main():
                 )
             elif args.command == "solid-rivet":
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
-            elif args.command == "open-blind-rivet":
-                script, result = open_blind_rivet(dimensions, args.size, positive_mm(args.length_mm, "Length"),
-                                                 mandrel_projection=args.mandrel_projection_mm, standard=standard)
+            elif args.command in ("open-blind-rivet", "closed-blind-rivet"):
+                script, result = metric_blind_rivet(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                                   mandrel_projection=args.mandrel_projection_mm, standard=standard)
             elif args.command == "blind-rivet":
                 script, result = blind_rivet(dimensions, args.size, args.grip_code, standard)
             elif args.command == "aircraft-bolt":
