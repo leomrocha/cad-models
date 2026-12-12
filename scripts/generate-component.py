@@ -97,6 +97,7 @@ SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
 MALLEABLE_THREADED_ELBOW_STANDARD = "ASME B16.3-2021 Class 150"
 SQUARE_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-1"
 LUG_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-2"
+COUNTERSUNK_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-3"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4694,6 +4695,38 @@ def lug_pipe_plug(dimensions, size, form="square-lugs", envelope="major", length
                   datum="Small end at Z = 0 mm and tool slots parallel to X and Y",
                   representation=f"Cored {form} pipe plug with a smooth tapered {envelope} NPT envelope")
     return f'units("mm")\nPlug = {body}\n',result
+
+
+def countersunk_pipe_plug(dimensions, size, drive=None, envelope="major", length=None, socket_depth=None):
+    row,result = sourced_row(dimensions,COUNTERSUNK_PIPE_PLUG_STANDARD,size.strip().replace(" ","-"))
+    minimum = row["minimum_thread_length_mm"]
+    length = minimum if length is None else positive_mm(length,"Thread length")
+    if length < minimum:
+        raise ValueError(f"NPS {size} requires at least {minimum:g} mm of thread")
+    if drive is None:
+        drive = "square" if row["square_socket_in"] is not None else "hex"
+    socket_in = row[f"{drive}_socket_in"]
+    if socket_in is None:
+        raise ValueError(f"NPS {size} has no listed {drive} socket")
+    flats = 25.4*socket_in
+    floor = row["floor_wall_mm"]
+    max_depth = length-floor
+    socket_depth = max_depth if socket_depth is None else positive_mm(socket_depth,"Drive socket depth")
+    if socket_depth > max_depth+1e-10:
+        raise ValueError(f"Drive socket depth must leave a {floor:g} mm floor")
+    floor = length-socket_depth
+    start,end,root,pitch = external_npt_envelope(dimensions,row,length,envelope)
+    corners = flats/(math.sqrt(2) if drive=="square" else math.sqrt(3))
+    if corners >= root+floor/(2*dimensions["npt_diameter_taper"]):
+        raise ValueError("The drive socket must fit within the thread root")
+    socket = (f"box({flats},{flats},{socket_depth+1},z0={floor})" if drive=="square"
+              else f"cyl({corners},{socket_depth+1},segs=6,z0={floor})")
+    result.update(row,source_url=dimensions["table_url"],npt_source_url=dimensions["npt_source_url"],drive=drive,
+                  thread_envelope=envelope,length_mm=length,socket_flats_mm=flats,socket_depth_mm=socket_depth,
+                  socket_floor_mm=floor,pitch_mm=pitch,thread_tip_diameter_mm=2*start,thread_shoulder_diameter_mm=2*end,
+                  datum="Small end at Z = 0 mm with the countersunk socket at the large end",
+                  representation=f"Countersunk pipe plug with a blind {drive} socket and a smooth tapered {envelope} NPT envelope")
+    return f'units("mm")\nPlug = revolve({[(start,0),(end,length)]},segs=96) | cut({socket})\n',result
 
 
 def socket_weld_elbow(dimensions, size, angle, socket_bore=None, body_bore=None, socket_depth=None, socket_wall=None,
@@ -11225,6 +11258,7 @@ def main():
         "malleable-threaded-cap": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "square-pipe-plug": (SQUARE_PIPE_PLUG_STANDARD,),
         "lug-pipe-plug": (LUG_PIPE_PLUG_STANDARD,),
+        "countersunk-pipe-plug": (COUNTERSUNK_PIPE_PLUG_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11617,6 +11651,11 @@ def main():
             component.add_argument("--length-mm", type=float)
             component.add_argument("--lug-height-mm", type=float)
             component.add_argument("--lug-gap-mm", type=float)
+        if name == "countersunk-pipe-plug":
+            component.add_argument("--drive", choices=("square","hex"))
+            component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="major")
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--socket-depth-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11741,7 +11780,8 @@ def main():
                                           STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
-            if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD,LUG_PIPE_PLUG_STANDARD):
+            if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD,
+                                          LUG_PIPE_PLUG_STANDARD,COUNTERSUNK_PIPE_PLUG_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -12202,6 +12242,10 @@ def main():
             elif args.command == "lug-pipe-plug":
                 script, result = lug_pipe_plug(
                     dimensions,args.size,args.form,args.thread_envelope,args.length_mm,args.lug_height_mm,args.lug_gap_mm,
+                )
+            elif args.command == "countersunk-pipe-plug":
+                script, result = countersunk_pipe_plug(
+                    dimensions,args.size,args.drive,args.thread_envelope,args.length_mm,args.socket_depth_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(

@@ -2178,3 +2178,9 @@ Sculta IFC readback verified 85 plugs across 12 solid sizes, nine cored sizes an
 Use Table 7-2 for NPS 4, 5, 6 and 8. Generate the square lug and circular quadrant patterns with the tabulated lug height and clear gaps, threaded length and nominal core wall. Verify all four lug faces, the cross-slot width and the blind core. Provide both patterns through the generator and retain the square-head pipe plug as the indexed representative for this group of fittings. [ASME B16.14-2024](https://www.asme.org/codes-standards/find-codes-standards/b16-14-ferrous-pipe-plugs-bushings-locknuts-pipe-threads), [Table 7-2 and drawings](https://www.bmicanada.com/products/bmi_crn_malleable_jinan-bmi.pdf#page=24)
 
 Sculta IFC readback verified 32 plugs across both head patterns, four sizes, three thread envelopes and expanded thread, lug and gap dimensions. All 84 prior square-head plug scripts and receipts reproduced exactly after sharing the external NPT taper.
+
+### Item 4.5 continuation. Generate ASME B16.14 countersunk pipe plugs
+
+Use Table 7-3 for the listed square and hex socket sizes, minimum threaded length and blind floor thickness. Apply the shared external NPT taper and generate a flush plug with a blind wrench socket. Verify each supported size and drive combination, the drive depth, and the remaining floor. Provide both socket forms through the generator and retain the existing square-head catalogue representative. [ASME B16.14-2024](https://www.asme.org/codes-standards/find-codes-standards/b16-14-ferrous-pipe-plugs-bushings-locknuts-pipe-threads), [Table 7-3 and drawings](https://www.bmicanada.com/products/bmi_crn_malleable_jinan-bmi.pdf#page=25)
+
+Sculta IFC readback verified 64 plugs across all 16 listed size and drive combinations, the three external NPT envelope modes and alternate thread lengths and socket depths. The checks measured the tapered envelope, wrench flats and blind socket floor.

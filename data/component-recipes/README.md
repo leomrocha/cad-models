@@ -224,6 +224,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.3 Class 150 cast threaded caps](asme-b16.3-2021-class-150-cast-threaded-caps.json) | `malleable-threaded-cap` | `--size 1 --top rounded --interior recessed`. Choose a rounded or listed flat top, a recessed or plain blind interior and a smooth NPT envelope. |
 | [ASME B16.14 square-head pipe plugs](asme-b16.14-2024-square-head-pipe-plugs.json) | `square-pipe-plug` | `--size 1 --form solid`. Select a solid or supported cored plug. Override the square height and thread length above the tabulated minima and choose a smooth NPT envelope. |
 | [ASME B16.14 bar-head and slotted-head pipe plugs](asme-b16.14-2024-bar-and-slotted-head-pipe-plugs.json) | `lug-pipe-plug` | `--size 4 --form slotted`. Choose square lugs or circular quadrant lugs, with optional lug height, gap and thread length. |
+| [ASME B16.14 countersunk pipe plugs](asme-b16.14-2024-countersunk-pipe-plugs.json) | `countersunk-pipe-plug` | `--size 1 --drive hex`. Select a listed square or hex socket. Override the length and socket depth while preserving the blind floor. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
