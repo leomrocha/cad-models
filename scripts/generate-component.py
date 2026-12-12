@@ -2930,7 +2930,7 @@ def wire_snap_ring(dimensions, size, standard, state):
 
 def timber_ring_connector(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
-    if row.get("type") == "A2":
+    if row.get("type") in ("A2", "A3"):
         return split_timber_ring(row, result)
     diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
     nominal_height = positive_mm(row["height_mm"], "Nominal connector height")
@@ -2974,21 +2974,32 @@ def split_timber_ring(row, result):
     tongue = positive_mm(row["tongue_depth_mm"], "Tongue depth")
     slot = positive_mm(row["slot_depth_mm"], "Slot depth")
     gap = positive_mm(row["cad_side_clearance_mm"], "Selected side clearance")
-    edge = positive_mm(row["cad_edge_radius_mm"], "Selected strip edge radius")
     outer = diameter / 2
     if not tongue < slot < height or gap >= length or length / 2 + gap >= outer - thickness:
         raise ValueError("The tongue and slot must fit within the split ring")
-    if not 2 * edge < min(thickness, height) or thickness >= outer:
-        raise ValueError("The strip edge radius must fit within the ring section")
-
-    inner = outer - thickness
-    profile = []
-    corners = ((outer - edge, edge, -90), (outer - edge, height - edge, 0),
-               (inner + edge, height - edge, 90), (inner + edge, edge, 180))
-    for r, z, start in corners:
-        for index in range(9):
-            angle = math.radians(start + 90 * index / 8)
-            profile.append((r + edge * math.cos(angle), z + edge * math.sin(angle)))
+    ring_type = row["type"]
+    if ring_type == "A3":
+        edge = positive_mm(row["milled_edge_radius_mm"], "Milled edge radius")
+        straight = positive_mm(row["straight_height_mm"], "Straight central band height")
+        profile = bevelled_timber_ring_profile(outer, height, thickness, straight, edge)
+        edge_dimensions = {"milled_edge_radius_mm": edge, "straight_height_mm": straight}
+        material = "Fe430A steel strip"
+        sides = "double-bevelled sides"
+    else:
+        edge = positive_mm(row["cad_edge_radius_mm"], "Selected strip edge radius")
+        if not 2 * edge < min(thickness, height):
+            raise ValueError("The strip edge radius must fit within the ring section")
+        inner = outer - thickness
+        profile = []
+        corners = ((outer - edge, edge, -90), (outer - edge, height - edge, 0),
+                   (inner + edge, height - edge, 90), (inner + edge, edge, 180))
+        for r, z, start in corners:
+            for index in range(9):
+                angle = math.radians(start + 90 * index / 8)
+                profile.append((r + edge * math.cos(angle), z + edge * math.sin(angle)))
+        edge_dimensions = {"cad_edge_radius_mm": edge}
+        material = "Fe430 steel strip"
+        sides = "parallel sides"
     profile.append(profile[0])
 
     left, right = -length / 2, length / 2
@@ -3001,13 +3012,32 @@ def split_timber_ring(row, result):
     script = ('units("mm")\n'
               f"component = revolve({profile}, segs=128)"
               f" | cut(extrude2d({seam}, 0, {diameter}) | rot(90,0,0) | rot(0,0,90))\n")
-    result.update(type="A2", nominal_diameter_mm=nominal, outside_diameter_mm=diameter,
+    result.update(type=ring_type, nominal_diameter_mm=nominal, outside_diameter_mm=diameter,
                   height_mm=height, thickness_mm=thickness, tongue_length_mm=length,
                   tongue_depth_mm=tongue, slot_depth_mm=slot, cad_side_clearance_mm=gap,
-                  cad_edge_radius_mm=edge, material="Fe430 steel strip",
+                  **edge_dimensions, material=material,
                   datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, interlock on +X",
-                  representation="Type A2 split timber ring with parallel sides, a tongue and a slot")
+                  representation=f"Type {ring_type} split timber ring with {sides}, a tongue and a slot")
     return script, result
+
+
+def bevelled_timber_ring_profile(outer, height, thickness, straight, edge):
+    shoulder = (height + straight) / 2
+    cap_z = height - edge
+    half_wall = thickness / 2
+    if not edge < half_wall or not shoulder < cap_z:
+        raise ValueError("The milled ends must fit between the bevels and the straight band")
+    # Find the tangent to the circular end from the outside shoulder.
+    dz = shoulder - cap_z
+    tangent = math.atan2(dz, half_wall) + math.acos(edge / math.hypot(half_wall, dz))
+    middle = outer - half_wall
+    cap_angles = [tangent + (math.pi - 2 * tangent) * index / 16 for index in range(17)]
+    cap = [(middle + edge * math.cos(angle), cap_z + edge * math.sin(angle)) for angle in cap_angles]
+    lower_shoulder = height - shoulder
+    inner = outer - thickness
+    return ([(outer, lower_shoulder), (outer, shoulder)] + cap
+            + [(inner, shoulder), (inner, lower_shoulder)]
+            + [(r, height - z) for r, z in reversed(cap)])
 
 
 def retaining_ring(dimensions, size, standard):
