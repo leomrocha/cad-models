@@ -1116,3 +1116,13 @@ The `coiled-spring-pin` command now generates all 165 ISO 8751:2007 commercial d
 ### Item 5 continuation. ISO 8751 catalogue verification
 
 The staged catalogue contains 169 proposals, comprising 165 additions and four improvements to existing records. All other 168 representative IFC hashes matched. The combined geometry audit covers 169 representatives and 5051 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 169 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Expand standard-duty coiled spring pins
+
+Add the full ISO 8750:2007 diameter and length series to the shared coiled-pin command. Compare the existing Ø6 × 30 mm representative's free diameter and strip section with the chart and verify regeneration against the existing IFC. [ISO 8750:2007](https://www.iso.org/standard/40660.html), [English drawing](https://cdn.standards.iteh.ai/samples/25505/f39f4be5bfcb4ae79323853380e41975/SIST-EN-ISO-8750-2009.pdf#page=9), [Commercial length and section chart](https://cdn.standards.iteh.ai/samples/40660/d2b396e4730e4dcba331f1c4bfb14ed5/ISO-8750-2007.pdf#page=6)
+
+The `coiled-spring-pin` command now generates all 292 ISO 8750:2007 commercial diameter and length pairs from Ø0.8 to Ø20 mm, plus 20 mm steps above 200 mm. It supports the St, A and C material designations. The existing Ø6 × 30 mm draft keeps the same mesh, including its selected Ø6.40 mm free diameter within the listed 6.25–6.50 mm range. Other diameters use the lower free diameter limit. The models use a selected spiral and radial separation, with trimmed lead-ins as a swaged shape approximation. Independent IFC readback verified all 292 commercial geometries and one 220 mm model per diameter, including a mid-length section check for coil clearance. The material options passed the script generator, and the previous local recipe retained its script and receipt. [Dimensional series](https://cdn.standards.iteh.ai/samples/40660/d2b396e4730e4dcba331f1c4bfb14ed5/ISO-8750-2007.pdf#page=6)
+
+### Item 5 continuation. ISO 8750 catalogue verification
+
+The staged catalogue contains 169 proposals. All 169 representative IFC hashes matched. The combined geometry audit covers 169 representatives and 5359 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 169 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
