@@ -6666,8 +6666,21 @@ def shackle_arm_mesh(stations, radius):
     return "".join(vertices+faces)
 
 
-def dee_shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=None, eye_diameter=None,
-                 inside_length=None, clearance_bore=None):
+def bow_shackle_stem(leg_x, crown_x, stem_start, crown_z):
+    span = crown_z-stem_start
+    widening = crown_x-leg_x
+    stations = []
+    for i in range(25):
+        t = i/24
+        x = leg_x+widening*t*t*(3-2*t)
+        dx = 6*widening*t*(1-t)
+        tangent = math.hypot(dx,span)
+        stations.append((-x,stem_start+span*t,-span/tangent,-dx/tangent))
+    return stations
+
+
+def shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap=None, eye_diameter=None,
+            inside_length=None, clearance_bore=None, *, body_form="dee", bow_radius=None):
     row, result = sourced_row(dimensions,SHACKLE_STANDARD,size)
     actual = []
     for field,value,label in (
@@ -6695,7 +6708,19 @@ def dee_shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap
     eye_thickness = 1.08*d
     pin_end = gap/2+eye_thickness
     stem_start = bore/2+.1*(eye_r-bore/2)
-    crown_z = length+pin_r-gap/2
+    if body_form == "dee":
+        if bow_radius is not None:
+            raise ValueError("The dee crown radius is half the eye gap")
+        crown_radius = gap/2
+    elif body_form == "bow":
+        minimum_radius = row["bow_inner_diameter_min_mm"]/2
+        crown_radius = minimum_radius if bow_radius is None else positive_mm(bow_radius,"Bow radius")
+        if crown_radius < minimum_radius or crown_radius <= gap/2:
+            raise ValueError(f"{size} requires an inner bow radius of at least {minimum_radius:g} mm and wider than half the eye gap")
+    else:
+        raise ValueError("Choose a dee or bow body")
+
+    crown_z = length+pin_r-crown_radius
     if math.hypot(stem_start,body_r) >= eye_r or crown_z <= stem_start:
         raise ValueError("The chosen dimensions must leave an intact eye and enough straight leg above it")
 
@@ -6713,9 +6738,18 @@ def dee_shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap
     )
     handle_hole = [[(handle_centre+.17*pin*math.cos(a),.17*pin*math.sin(a)) for a in angles]]
     handle_half = .18*pin
+    centreline_radius = crown_radius+body_r
     angles = (math.pi*i/64 for i in range(64,-1,-1))
-    crown = [(leg_x*math.cos(a),crown_z+leg_x*math.sin(a),math.cos(a),math.sin(a)) for a in angles]
-    stations = [(-leg_x,stem_start,-1,0),*crown,(leg_x,stem_start,1,0)]
+    crown = [(centreline_radius*math.cos(a),crown_z+centreline_radius*math.sin(a),math.cos(a),math.sin(a))
+             for a in angles]
+    if body_form == "bow":
+        if (crown_z-stem_start)**2 <= 6*(crown_radius-gap/2)*body_r:
+            raise ValueError("Increase the inside length to leave room for the round body through the bow transition")
+        left = bow_shackle_stem(leg_x,centreline_radius,stem_start,crown_z)[:-1]
+        right = [(-x,z,-nx,nz) for x,z,nx,nz in reversed(left)]
+        stations = [*left,*crown,*right]
+    else:
+        stations = [(-leg_x,stem_start,-1,0),*crown,(leg_x,stem_start,1,0)]
     scripts = []
     for eye_steps,cut_steps in ((96,80),(80,96),(112,72),(64,88),(128,64),(72,112)):
         rotate = " | rot(0,90,0)"
@@ -6737,10 +6771,10 @@ def dee_shackle(dimensions, size, body_diameter=None, pin_diameter=None, eye_gap
     result.update(body_diameter_mm=d,pin_diameter_mm=pin,eye_gap_mm=gap,eye_outer_diameter_mm=eye,
                   grade_designations_t=row["grade_designations_t"],inside_length_mm=length,eye_thickness_mm=eye_thickness,
                   clearance_bore_mm=bore,clearance_bore_max_mm=bore_max,thread_bore_envelope_mm=pin,
-                  pin_grip_width_mm=2*pin_end,pin_projection_mm=pin_tip-pin_end,inside_crown_radius_mm=gap/2,
+                  pin_grip_width_mm=2*pin_end,pin_projection_mm=pin_tip-pin_end,inside_crown_radius_mm=crown_radius,body_form=body_form,
                   pin_type="W",handle_hole_diameter_mm=.34*pin,
                   datum="Pin on X, with its axis at Y = Z = 0 mm and crown in positive Z",
-                  representation="ISO 2415 dee shackle with a coaxially bored body and a separate Type W pin envelope")
+                  representation=f"ISO 2415 {body_form} shackle with a coaxially bored body and a separate Type W pin envelope")
     return tuple(scripts),shackle_arm_mesh(stations,body_r),result
 
 
@@ -9510,6 +9544,7 @@ def main():
         "lifting-eye-nut": (LIFTING_EYE_NUT_STANDARD,),
         "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
         "dee-shackle": (SHACKLE_STANDARD,),
+        "bow-shackle": (SHACKLE_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9614,13 +9649,15 @@ def main():
             component.add_argument("--collar-diameter-mm", type=float, help="Collar diameter, at least the tabulated minimum")
             component.add_argument("--collar-thickness-mm", type=float, help="Thickness of the cylindrical base below the crown")
             component.add_argument("--runout-radius-mm", type=float, help="Collar recess and run-out radius")
-        if name == "dee-shackle":
+        if name in ("dee-shackle","bow-shackle"):
             component.add_argument("--body-diameter-mm", type=float)
             component.add_argument("--pin-diameter-mm", type=float)
             component.add_argument("--eye-gap-mm", type=float)
             component.add_argument("--eye-diameter-mm", type=float)
             component.add_argument("--inside-length-mm", type=float)
             component.add_argument("--clearance-bore-mm", type=float)
+        if name == "bow-shackle":
+            component.add_argument("--bow-radius-mm", type=float, help="Inner crown radius, at least the tabulated minimum")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10504,9 +10541,11 @@ def main():
             elif args.command == "forged-eye-bolt":
                 script, result = forged_eye_bolt(dimensions,args.size,args.eye_opening_mm,args.eye_section_mm,
                                                 args.collar_diameter_mm,args.collar_thickness_mm,args.runout_radius_mm)
-            elif args.command == "dee-shackle":
-                script, obj_mesh, result = dee_shackle(dimensions,args.size,args.body_diameter_mm,args.pin_diameter_mm,
-                                             args.eye_gap_mm,args.eye_diameter_mm,args.inside_length_mm,args.clearance_bore_mm)
+            elif args.command in ("dee-shackle","bow-shackle"):
+                script, obj_mesh, result = shackle(dimensions,args.size,args.body_diameter_mm,args.pin_diameter_mm,
+                                                  args.eye_gap_mm,args.eye_diameter_mm,args.inside_length_mm,
+                                                  args.clearance_bore_mm,body_form=args.command.split("-")[0],
+                                                  bow_radius=getattr(args,"bow_radius_mm",None))
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
