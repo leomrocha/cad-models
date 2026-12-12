@@ -52,7 +52,8 @@ SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 LIGHT_SLOTTED_PIN_STANDARD = "ISO 13337:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
 HEAVY_COILED_PIN_STANDARD = "ISO 8748:2007"
-COILED_PIN_STANDARDS = (COILED_PIN_STANDARD, HEAVY_COILED_PIN_STANDARD)
+LIGHT_COILED_PIN_STANDARD = "ISO 8751:2007"
+COILED_PIN_STANDARDS = (COILED_PIN_STANDARD, HEAVY_COILED_PIN_STANDARD, LIGHT_COILED_PIN_STANDARD)
 PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
 HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
@@ -660,14 +661,16 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
     taper_series = standard == TAPER_PIN_STANDARD and "pin_types" in dimensions
     slotted_series = standard in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions
     coiled_series = standard in COILED_PIN_STANDARDS and "materials" in dimensions
-    extended_20 = ((taper_series or slotted_series or coiled_series
+    extended_20 = ((taper_series or slotted_series
                     or standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD,
                                     CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD))
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     hardened_series = standard == DOWEL_PIN_STANDARD and "material_forms" in dimensions
     extended_dowel = hardened_series and length > 100 and length % 20 == 0
-    if not (extended_20 or extended_external or extended_dowel):
+    coiled_limit = 120 if standard == LIGHT_COILED_PIN_STANDARD else 200
+    extended_coiled = coiled_series and length > coiled_limit and length % 20 == 0
+    if not (extended_20 or extended_external or extended_dowel or extended_coiled):
         check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
     if standard in TAPPED_PIN_STANDARDS:

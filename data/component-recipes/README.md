@@ -45,9 +45,10 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 13337:2009](iso13337-2009.json) | `light-slotted-spring-pin` | `--size 6 --length-mm 30 --material St --chamfer-ends 2` |
 | [ISO 8752:2009](iso8752-2009.json) | `slotted-spring-pin` | `--size 6 --length-mm 30 --material St --chamfer-ends 2` |
 | [ISO 8748:2007](iso8748-2007.json) | `coiled-spring-pin` | `--size 8 --length-mm 40 --material St` |
+| [ISO 8751:2007](iso8751-2007.json) | `coiled-spring-pin` | `--size 5 --length-mm 26 --material St` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
-The length lists show the commercial ranges. ISO 8734 accepts lengths above 100 mm in 20 mm increments. ISO 2338, ISO 2339, ISO 2340, ISO 2341, ISO 8733, ISO 8735, ISO 8736, ISO 8748, ISO 8752 and ISO 13337 also accept lengths above 200 mm in 20 mm increments. ISO 8737 accepts lengths above 400 mm in 40 mm increments.
+The length lists show the commercial ranges. ISO 8734 accepts lengths above 100 mm and ISO 8751 above 120 mm in 20 mm increments. ISO 2338, ISO 2339, ISO 2340, ISO 2341, ISO 8733, ISO 8735, ISO 8736, ISO 8748, ISO 8752 and ISO 13337 also accept lengths above 200 mm in 20 mm increments. ISO 8737 accepts lengths above 400 mm in 40 mm increments.
 
 The recipes identify their drawing revisions. The plan links the superseding standards and describes the simplified geometry of each model. [Implementation and verification plan](../../STANDARD-COMPONENTS-PLAN.md)
