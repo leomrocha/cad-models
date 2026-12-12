@@ -2960,8 +2960,10 @@ def timber_shear_plate(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
     if row["type"] == "B1":
         return cast_timber_shear_plate(row, result)
+    if row["type"] == "B3":
+        return slotted_timber_shear_plate(row, result)
     if row["type"] != "B2":
-        raise ValueError("This shear plate generator supports EN 912 Types B1 and B2")
+        raise ValueError("This shear plate generator supports EN 912 Types B1, B2 and B3")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Plate height")
@@ -3046,6 +3048,65 @@ def cast_timber_shear_plate(row, result):
                   datum="Bolt axis X = Y = 0 mm, flange tip Z = 0 mm, screw holes on X",
                   representation="Type B1 cast aluminium timber shear plate with opposite hub and tapered flange")
     return f'units("mm")\ncomponent = revolve({profile}, segs=128){cuts}\n', result
+
+
+def slotted_timber_shear_plate(row, result):
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Overall height")
+    web = positive_mm(row["web_thickness_mm"], "Web thickness")
+    flange = positive_mm(row["flange_thickness_mm"], "Flange thickness")
+    hub = positive_mm(row["cad_hub_diameter_mm"], "Selected hub diameter") / 2
+    hub_height = positive_mm(row["cad_hub_height_mm"], "Selected overall hub height")
+    clearance = positive_mm(row["cad_aperture_rim_land_mm"], "Selected web land at flange")
+    pocket_radius = positive_mm(row["cad_aperture_diameter_mm"], "Selected aperture diameter") / 2
+    pocket_x = positive_mm(row["cad_aperture_center_x_mm"], "Selected aperture center X")
+    pocket_y = positive_mm(row["cad_aperture_center_y_mm"], "Selected aperture center Y")
+    slot_half_width = positive_mm(row["cad_slot_width_mm"], "Selected slot width") / 2
+    slot_shoulder = positive_mm(row["cad_slot_shoulder_radius_mm"], "Selected slot shoulder radius")
+    nail = positive_mm(row["cad_slot_end_diameter_mm"], "Selected nail slot end diameter") / 2
+    nail_center = positive_mm(row["cad_slot_end_center_mm"], "Selected nail slot end center")
+    cut_limit = outer - flange - clearance
+    pocket_center = math.hypot(pocket_x, pocket_y)
+    if not (bore < hub < min(pocket_center - pocket_radius, nail_center - nail)
+            and web < hub_height < height and pocket_radius < pocket_x
+            and pocket_y - pocket_radius > slot_half_width > 2 * nail
+            and pocket_center - pocket_radius < cut_limit < pocket_center + pocket_radius
+            and nail_center < slot_shoulder < cut_limit):
+        raise ValueError("Hub, flange and web cutouts must fit without overlapping")
+    if math.hypot(slot_shoulder, slot_half_width) >= cut_limit:
+        raise ValueError("The slot shoulder must fit inside the rim")
+
+    intersection_x = (cut_limit ** 2 + pocket_center ** 2 - pocket_radius ** 2) / (2 * pocket_center)
+    rim_angle = math.acos(intersection_x / cut_limit)
+    pocket_angle = math.acos((intersection_x - pocket_center) / pocket_radius)
+    lens = [(cut_limit * math.cos(angle), cut_limit * math.sin(angle))
+            for angle in (-rim_angle + 2 * rim_angle * step / 16 for step in range(17))]
+    lens += [(pocket_center + pocket_radius * math.cos(angle), pocket_radius * math.sin(angle))
+             for angle in (pocket_angle + (math.tau - 2 * pocket_angle) * step / 32
+                           for step in range(1, 32))]
+    slot_angle = math.asin(slot_half_width / cut_limit)
+    slot = [(cut_limit * math.cos(angle), cut_limit * math.sin(angle))
+            for angle in (-slot_angle + 2 * slot_angle * step / 16 for step in range(17))]
+    slot += [(slot_shoulder, slot_half_width - nail), (slot_shoulder, nail)]
+    slot += [(nail_center + nail * math.cos(angle), nail * math.sin(angle))
+             for angle in (math.pi / 2 + math.pi * step / 16 for step in range(17))]
+    slot += [(slot_shoulder, -nail), (slot_shoulder, -slot_half_width + nail)]
+
+    profile = [(bore, 0), (outer, 0), (outer, height), (outer - flange, height),
+               (outer - flange, web), (hub, web), (hub, hub_height), (bore, hub_height), (bore, 0)]
+    cuts = [(lens, math.degrees(math.atan2(y, x)))
+            for x in (-pocket_x, pocket_x) for y in (-pocket_y, pocket_y)]
+    cuts.extend(((slot, 0), (slot, 180)))
+    tools = "".join(f" | cut(extrude2d({polygon}, -1, {web + 1}) | rot(0,0,{angle}))"
+                    for polygon, angle in cuts)
+    result.update({key: value for key, value in row.items() if key.startswith("cad_")})
+    result.update(type="B3", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+                  height_mm=height, web_thickness_mm=web, flange_thickness_mm=flange,
+                  material="Malleable cast iron to EN 1562",
+                  datum="Bolt axis X = Y = 0 mm, flat underside Z = 0 mm, nail slots on X",
+                  representation="Type B3 cast timber shear plate with a same-face hub and flange, four apertures and two nail slots")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128){tools}\n', result
 
 
 def rounded_timber_ring_profile(diameter, height, thickness, radius):
