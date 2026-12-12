@@ -79,6 +79,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Svenskt Trä planed timber sizes with EN 336:2013 metadata](en336-2013-planed-timber.json) | `timber-section` | `--size 'planed 45x145' --length-mm 2400` |
 | [Schneider EN 14080:2013 rectangular glulam](en14080-2013-schneider-glulam.json) | `timber-section` | `--size 'GL24h 120x240' --length-mm 2400` |
 | [Metsä Kerto S-beam EN 14374:2004 LVL](en14374-2004-metsa-kerto-lvl-s-beams.json) | `timber-section` | `--size 45x300 --length-mm 2400` |
+| [EN 1092-1:2018 Type 01 steel plate flanges](en1092-1-2018-type01-plate-flanges.json) | `plate-flange` | `--size 'DN100 PN16' --facing B1` or `--size 'DN1200 PN10' --bore-mm 1224` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

@@ -45,6 +45,7 @@ RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
 V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
+PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2121,6 +2122,72 @@ def v_ribbed_belt(dimensions, size, length, ribs, mounted_diameter=None):
     if centre_distance is not None:
         return None, belt_capsule_mesh(profile, centre_distance), result
     return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', None, result
+
+
+def plate_flange(dimensions, size, facing=None, bore=None, hole_count=None):
+    row, result = sourced_row(dimensions, PLATE_FLANGE_STANDARD, size)
+    if facing is None:
+        facing = "A" if float(row["pn"]) <= 40 else "B1"
+    if facing not in ("A", "B1", "B2"):
+        raise ValueError("Choose facing A, B1 or B2")
+    dn = row["dn"]
+    bore_tolerance = .5 if dn <= 100 else 1 if dn <= 400 else 1.5 if dn <= 600 else 3
+    table_bore = row["bore_mm"]
+    if table_bore is None and bore is None:
+        raise ValueError(f"{size} requires a purchaser-specified --bore-mm")
+    bore = positive_mm(table_bore if bore is None else bore, "Bore diameter")
+    if table_bore is not None and not table_bore <= bore <= table_bore + bore_tolerance:
+        raise ValueError(f"{size} requires a bore between {table_bore:g} and {table_bore + bore_tolerance:g} mm")
+    if bore <= row["mating_pipe_od_mm"]:
+        raise ValueError("The bore must clear the mating pipe outside diameter")
+    hole_count = row["bolt_holes"] if hole_count is None else hole_count
+    if hole_count not in (row["bolt_holes"], *row["alternate_bolt_holes"]):
+        raise ValueError(f"{size} does not have a {hole_count}-hole pattern")
+    outside = positive_mm(row["outer_diameter_mm"], "Outside diameter") / 2
+    bolt_circle = positive_mm(row["bolt_circle_mm"], "Bolt circle diameter") / 2
+    hole = positive_mm(row["bolt_hole_mm"], "Bolt hole diameter") / 2
+    total_thickness = positive_mm(row["thickness_mm"], "Thickness")
+    height = 0 if facing == "A" else positive_mm(row["raised_face_height_mm"], "Raised face height")
+    face = None if facing == "A" else positive_mm(row["raised_face_diameter_mm"], "Raised face diameter") / 2
+    thickness = total_thickness - height
+    if not bore / 2 < bolt_circle - hole < bolt_circle + hole < outside or thickness <= 0:
+        raise ValueError("The bore and bolt holes must fit within the plate ring")
+    if face is not None and not bore / 2 < face < bolt_circle - hole:
+        raise ValueError("The raised face must clear the bore and the bolt holes")
+
+    def contour(radius, segments, cx=0, cy=0):
+        return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle))
+                for angle in (math.tau * i / segments for i in range(segments))]
+
+    first_hole = math.pi / hole_count
+    centres = [(bolt_circle * math.cos(angle), bolt_circle * math.sin(angle))
+               for angle in (first_hole + math.tau * i / hole_count for i in range(hole_count))]
+    holes = [contour(bore / 2, 128), *(contour(hole, 48, x, y) for x, y in centres[:31])]
+    shape = f"extrude2d({contour(outside, 128)}, 0, {thickness}, holes={holes})"
+    if extra_centres := centres[31:]:
+        # Sculta limits an extruded outline to 32 holes, including the bore.
+        tools = [f"cyl({hole}, {thickness + 2}, segs=48, z0=-1) | move({x},{y},0)" for x, y in extra_centres]
+        cutter = tools[0] + "".join(f" | union({tool})" for tool in tools[1:])
+        shape += f" | cut({cutter})"
+    chamfer = 0
+    if face is not None:
+        chamfer = min(height / 2, (bolt_circle - hole - face) / 2)
+        raised = [(bore / 2, thickness - .25), (face + chamfer, thickness - .25),
+                  (face + chamfer, thickness), (face, thickness + chamfer),
+                  (face, total_thickness), (bore / 2, total_thickness), (bore / 2, thickness - .25)]
+        shape += f" | union(revolve({raised}, segs=128))"
+    result.update(
+        flange_type="01", dn=dn, pn=row["pn"], dimensions_pn=row["dimensions_pn"], facing=facing,
+        outside_diameter_mm=2 * outside, thickness_mm=total_thickness, plate_land_thickness_mm=thickness,
+        bore_mm=bore, bore_tolerance_mm=[0, bore_tolerance], purchaser_specified_bore=table_bore is None,
+        mating_pipe_od_mm=row["mating_pipe_od_mm"], bolt_circle_mm=2 * bolt_circle, bolt_hole_mm=2 * hole,
+        bolt_holes=hole_count, bolt=row["bolt"], first_hole_angle_deg=math.degrees(first_hole),
+        raised_face_diameter_mm=None if face is None else 2 * face, raised_face_height_mm=height,
+        raised_face_chamfer_mm=chamfer, facing_surface_ra_um=[.8, 3.2] if facing == "B2" else [3.2, 12.5],
+        datum="Flange axis along Z, back face at Z = 0 mm",
+        representation="Type 01 steel plate flange with cylindrical bolt holes and nominal jointing face",
+    )
+    return f'units("mm")\ncomponent = {shape}\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6151,6 +6218,7 @@ def main():
         "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
         "v-ribbed-pulley": (V_RIBBED_PULLEY_STANDARD,),
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
+        "plate-flange": (PLATE_FLANGE_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6239,6 +6307,10 @@ def main():
             component.add_argument("--ribs", type=int, required=True)
             component.add_argument("--mounted-diameter-mm", type=float,
                                    help="Optional effective diameter of the two equal pulleys")
+        if name == "plate-flange":
+            component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
+            component.add_argument("--bore-mm", type=float, help="Required where the table leaves the bore to purchaser")
+            component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6306,7 +6378,7 @@ def main():
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
-                                                   "maximum_length_mm")
+                                                   "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6431,6 +6503,8 @@ def main():
             elif args.command == "v-ribbed-belt":
                 script, obj_mesh, result = v_ribbed_belt(dimensions, args.size, args.effective_length_mm,
                                                        args.ribs, args.mounted_diameter_mm)
+            elif args.command == "plate-flange":
+                script, result = plate_flange(dimensions, args.size, args.facing, args.bore_mm, args.bolt_holes)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
