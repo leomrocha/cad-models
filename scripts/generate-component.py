@@ -160,6 +160,8 @@ IEC_TOP_HAT_RAIL_SERIES = "IEC 60715:2017 Annex A top-hat steel mounting rails"
 C_SECTION_RAIL_SERIES = "IEC 60715:2017 C-section steel mounting rails"
 G_SECTION_RAIL_SERIES = "IEC 60715:2017 G-section steel mounting rails"
 PILLOW_BLOCK_SERIES = "SKF 13728 EN SY and SYJ metric cast pillow-block units"
+SQUARE_FLANGED_BEARING_SERIES = "SKF 13728 EN FY and FYJ metric cast square-flanged units"
+MOUNTED_INSERT_SEAT_CLEARANCE_MM = 0.05
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -1534,6 +1536,8 @@ def bored_component(dimensions, size, standard, *, washer_form=None):
         return bearing_envelope(dimensions, size, standard)
     if standard == PILLOW_BLOCK_SERIES:
         return pillow_block(dimensions, size)
+    if standard == SQUARE_FLANGED_BEARING_SERIES:
+        return square_flanged_bearing(dimensions, size)
     if standard == WRAPPED_BUSH_STANDARD:
         return wrapped_bush(dimensions, size, standard)
     if standard == COUNTERSUNK_WASHER_DRAWING:
@@ -2684,6 +2688,25 @@ def bearing_envelope(dimensions, size, standard):
     return script, result
 
 
+def mounted_insert_shapes(bearing, bore, seat_start, seat_end):
+    inner_r, outer_r = bearing["inner_ring_diameter_mm"] / 2, bearing["outer_ring_diameter_mm"] / 2
+    half_outer = bearing["outer_ring_width_mm"] / 2
+    insert_width = bearing["inner_ring_width_mm"]
+    locking_offset = bearing["locking_face_offset_mm"]
+    rear_extent = insert_width - locking_offset
+    axial = [i * half_outer / 12 for i in range(-12, 13)]
+    crown = [(math.sqrt(outer_r**2 - y**2), y) for y in axial]
+    seat = [(r + MOUNTED_INSERT_SEAT_CLEARANCE_MM, y) for r, y in crown]
+    seat = [(seat[0][0], seat_start), *seat, (seat[-1][0], seat_end)]
+    insert = [(inner_r, -rear_extent), (inner_r, -half_outer), *crown,
+              (inner_r, half_outer), (inner_r, locking_offset)]
+    return (
+        f"revolve({seat},segs=96)",
+        f"(revolve({insert},segs=96)"
+        f" | cut(cyl({bore / 2},{4 * insert_width},segs=96,z0={-2 * insert_width})))",
+    )
+
+
 def pillow_block(dimensions, size):
     row, result = sourced_row(dimensions, PILLOW_BLOCK_SERIES, size)
     bearing = dimensions["insert_bearings"][row["insert_bearing"]]
@@ -2695,7 +2718,7 @@ def pillow_block(dimensions, size):
     half_outer = bearing["outer_ring_width_mm"] / 2
     insert_width = bearing["inner_ring_width_mm"]
     rear_extent = insert_width - locking_offset
-    seat_gap = 0.05
+    seat_gap = MOUNTED_INSERT_SEAT_CLEARANCE_MM
     crown_radius = height - shaft_height
     foot_radius = base_height / 4
     if not (0 < bore / 2 < inner_r < outer_r < min(crown_radius - seat_gap, shaft_height - seat_gap)
@@ -2716,20 +2739,14 @@ def pillow_block(dimensions, size):
     slot = rounded_rectangle(slot_length, slot_width, slot_width / 2)
     holes = [[(sign * spacing / 2 + x, y) for x, y in slot] for sign in (-1, 1)]
 
-    axial = [i * half_outer / 12 for i in range(-12, 13)]
-    crown = [(math.sqrt(outer_r**2 - y**2), y) for y in axial]
-    seat = [(r + seat_gap, y) for r, y in crown]
-    seat = [(seat[0][0], -base_width), *seat, (seat[-1][0], base_width)]
-    insert = [(inner_r, -rear_extent), (inner_r, -half_outer), *crown,
-              (inner_r, half_outer), (inner_r, locking_offset)]
+    seat, insert = mounted_insert_shapes(bearing, bore, -base_width, base_width)
     axis = f" | rot(-90,0,0) | move(0,0,{shaft_height})"
     script = (
         'units("mm")\n'
         f"housing = extrude2d({base},0,{base_height},holes={holes})"
         f" | union(extrude2d({upright},{-housing_width / 2},{housing_width / 2}) | rot(90,0,0))"
-        f" | cut(revolve({seat},segs=96){axis})\n"
-        f"bearing_insert = (revolve({insert},segs=96)"
-        f" | cut(cyl({bore / 2},{4 * insert_width},segs=96,z0={-2 * insert_width}))){axis}\n"
+        f" | cut({seat}{axis})\n"
+        f"bearing_insert = {insert}{axis}\n"
     )
     result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
     result.update({k: v for k, v in bearing.items() if k != "source_url"})
@@ -2737,6 +2754,54 @@ def pillow_block(dimensions, size):
         insert_source_url=bearing["source_url"], seat_radial_clearance_mm=seat_gap,
         datum="Base mounting plane Z = 0 mm, slot centres along X, bearing axis along +Y toward the locking face",
         representation="Cast housing and sealed bearing insert fit envelopes with oblong mounting holes",
+        detail="Selected casting silhouette and 0.05 mm radial seat clearance. The insert combines the ring envelopes.",
+    )
+    return script, result
+
+
+def square_flanged_bearing(dimensions, size):
+    row, result = sourced_row(dimensions, SQUARE_FLANGED_BEARING_SERIES, size)
+    bearing = dimensions["insert_bearings"][row["insert_bearing"]]
+    side, spacing, hole_diameter = (row[k] for k in ("flange_side_mm", "bolt_centres_mm", "bolt_hole_diameter_mm"))
+    housing_depth, plate_depth = (row[k] for k in ("housing_depth_mm", "flange_thickness_mm"))
+    recess_radius, recess_depth = row["mounting_recess_diameter_mm"] / 2, dimensions["mounting_recess_depth_mm"]
+    bore, locking_face = row["bore_mm"], row["locking_face_from_mount_mm"]
+    seat_axis = locking_face - bearing["locking_face_offset_mm"]
+    half_outer = bearing["outer_ring_width_mm"] / 2
+    outer_r = bearing["outer_ring_diameter_mm"] / 2
+    inner_r = bearing["inner_ring_diameter_mm"] / 2
+    hole_radius, half_spacing = hole_diameter / 2, spacing / 2
+    corner = (side - spacing) / 2
+    seat_gap = MOUNTED_INSERT_SEAT_CLEARANCE_MM
+    bolt_inner_r = math.sqrt(2) * half_spacing - hole_radius
+    if not (0 < hole_radius < corner and 0 < recess_depth < plate_depth < housing_depth < locking_face
+            and 0 < bore / 2 < inner_r < outer_r
+            and recess_depth + half_outer < seat_axis < housing_depth - half_outer
+            and outer_r + seat_gap < recess_radius < bolt_inner_r):
+        raise ValueError(f"{size} has incompatible housing, bolt or insert dimensions")
+
+    hub_base_r = min(side / 2 - .25, bolt_inner_r - .5, recess_radius + plate_depth / 5)
+    hub_front_r = min(hub_base_r, outer_r + plate_depth * .4)
+    housing_front = [(hub_base_r, plate_depth * .75), (hub_base_r, plate_depth), (hub_front_r, housing_depth)]
+    flange = rounded_rectangle(side, side, corner)
+    seat, insert = mounted_insert_shapes(bearing, bore, -housing_depth, housing_depth)
+    cut_centers = [(x, y, 0) for x in (-half_spacing, half_spacing) for y in (-half_spacing, half_spacing)]
+    axis = f" | move(0,0,{seat_axis})"
+    script = (
+        'units("mm")\n'
+        f"housing = extrude2d({flange},0,{plate_depth})"
+        f" | union(revolve({housing_front},segs=96))"
+        f" | cut(cyl({hole_radius},{plate_depth+2},segs=64,z0=-1),at={cut_centers})"
+        f" | cut(cyl({recess_radius},{recess_depth+1},segs=96,z0=-1))"
+        f" | cut({seat}{axis})\n"
+        f"bearing_insert = {insert}{axis}\n"
+    )
+    result.update({k: v for k, v in row.items() if k not in ("source", "source_url")})
+    result.update({k: v for k, v in bearing.items() if k != "source_url"})
+    result.update(
+        insert_source_url=bearing["source_url"], seat_radial_clearance_mm=seat_gap, seat_axis_from_mount_mm=seat_axis,
+        mounting_recess_depth_mm=recess_depth, datum="Mounting face Z = 0 mm, shaft on Z, locking face toward +Z",
+        representation="Cast square flange and sealed bearing insert fit envelopes with four mounting holes",
         detail="Selected casting silhouette and 0.05 mm radial seat clearance. The insert combines the ring envelopes.",
     )
     return script, result
@@ -6901,6 +6966,7 @@ def main():
         "tapered-roller": (TAPERED_ROLLER_SERIES,),
         "bearing-envelope": BEARING_STANDARDS,
         "pillow-block": (PILLOW_BLOCK_SERIES,),
+        "square-flanged-bearing": (SQUARE_FLANGED_BEARING_SERIES,),
         "wrapped-bush": (WRAPPED_BUSH_STANDARD,),
         "track-roller": (TRACK_ROLLER_SERIES,),
         "linear-bush": (LINEAR_BUSH_SERIES, OPEN_LINEAR_BUSH_SERIES, EWELLIX_OPEN_LINEAR_BUSH_SERIES,
