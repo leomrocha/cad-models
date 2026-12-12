@@ -453,7 +453,7 @@ Generated one ASTM F436 nominal 3/4 in square beveled washer with 1.75 in sides,
 
 ### Item 4.6 continuation. Shape 21 U-bar reinforcement
 
-Generated one BS 8666 Shape 21 U-bar with a nominal Ø12 mm B500B section, outside dimensions A = 300 mm, B = 240 mm and C = 250 mm, and 24 mm inside bend radii. The local recipe supports four bar diameters and checks general-bend end projections and straight spacing between bends. The output receipt records the schedule length separately from the analytic centreline length of the modeled nominal section. IFC readback at H12 and H20 verified the outside dimensions, both 90° bends, end sections and closed topology. [BS 8666:2020](https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759), [Collins shape diagrams](https://rebar.co.uk/bs-8666-2020/), [Collins bend dimension tables](https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8)
+Generated one BS 8666 Shape 21 U-bar with a nominal Ø12 mm B500B section, outside dimensions A = 300 mm, B = 240 mm and C = 250 mm, and 24 mm inside bend radii. The recipe covers ten diameters between 6 and 50 mm. The three outside dimensions are parameters, and `--inside-radius-mm` can set a larger radius subject to the leg and spacing limits. IFC readback checked all ten sizes at the minimum dimensions, with longer legs, and with an enlarged bend radius, for 30 exports. The receipt gives both the schedule length and the geometric centreline length. [BS 8666:2020](https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759), [Collins shape diagrams](https://rebar.co.uk/bs-8666-2020/), [Collins bend dimension tables](https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8)
 
 ### Item 5 continuation. Structural hardware verification
 

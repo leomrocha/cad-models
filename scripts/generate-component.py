@@ -656,10 +656,13 @@ def shear_stud(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=64)\n', result
 
 
-def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
+def u_rebar(dimensions, size, leg_a, width, leg_c, standard, inside_radius=None):
     row, result = sourced_row(dimensions, standard, size)
     diameter = positive_mm(row["diameter_mm"], "Nominal bar diameter")
-    inside = positive_mm(row["inside_radius_mm"], "Scheduling bend radius")
+    minimum_radius = positive_mm(row["inside_radius_mm"], "Minimum scheduling bend radius")
+    inside = minimum_radius if inside_radius is None else positive_mm(inside_radius, "Inside bend radius")
+    if inside < minimum_radius:
+        raise ValueError(f"The inside bend radius must be at least {minimum_radius:g} mm")
     end_projection = positive_mm(row["end_projection_mm"], "Minimum end projection")
     minimum_width = positive_mm(row["bend_spacing_mm"], "Minimum width between bends")
     radius = diameter / 2
@@ -5257,6 +5260,7 @@ def main():
             component.add_argument("--leg-a-mm", type=float, required=True)
             component.add_argument("--width-b-mm", type=float, required=True)
             component.add_argument("--leg-c-mm", type=float, required=True)
+            component.add_argument("--inside-radius-mm", type=float, help="Defaults to the minimum scheduling radius")
         if name == "solid-rivet":
             component.add_argument("--length-code", type=int, required=True, help="Length dash number, 1/16 in units")
         if name == "aircraft-screw":
@@ -5339,7 +5343,7 @@ def main():
             elif args.command == "u-rebar":
                 script, result = u_rebar(dimensions, args.size, positive_mm(args.leg_a_mm, "Leg A"),
                                          positive_mm(args.width_b_mm, "Width B"), positive_mm(args.leg_c_mm, "Leg C"),
-                                         standard)
+                                         standard, inside_radius=args.inside_radius_mm)
             elif args.command == "solid-rivet":
                 script, result = solid_rivet(dimensions, args.size, args.length_code, standard)
             elif args.command == "blind-rivet":

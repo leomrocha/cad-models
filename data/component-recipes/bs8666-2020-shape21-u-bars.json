@@ -1,0 +1,115 @@
+{
+  "standard": "BS 8666:2020 shape 21",
+  "sizes": {
+    "H6 B500B": {
+      "diameter_mm": 6,
+      "inside_radius_mm": 12,
+      "mandrel_diameter_mm": 24,
+      "end_projection_mm": 110,
+      "bend_spacing_mm": 75,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H8 B500B": {
+      "diameter_mm": 8,
+      "inside_radius_mm": 16,
+      "mandrel_diameter_mm": 32,
+      "end_projection_mm": 115,
+      "bend_spacing_mm": 80,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H10 B500B": {
+      "diameter_mm": 10,
+      "inside_radius_mm": 20,
+      "mandrel_diameter_mm": 40,
+      "end_projection_mm": 120,
+      "bend_spacing_mm": 100,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H12 B500B": {
+      "diameter_mm": 12,
+      "inside_radius_mm": 24,
+      "mandrel_diameter_mm": 48,
+      "end_projection_mm": 125,
+      "bend_spacing_mm": 120,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H16 B500B": {
+      "diameter_mm": 16,
+      "inside_radius_mm": 32,
+      "mandrel_diameter_mm": 64,
+      "end_projection_mm": 140,
+      "bend_spacing_mm": 160,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H20 B500B": {
+      "diameter_mm": 20,
+      "inside_radius_mm": 70,
+      "mandrel_diameter_mm": 140,
+      "end_projection_mm": 190,
+      "bend_spacing_mm": 260,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H25 B500B": {
+      "diameter_mm": 25,
+      "inside_radius_mm": 87,
+      "mandrel_diameter_mm": 175,
+      "end_projection_mm": 235,
+      "bend_spacing_mm": 325,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H32 B500B": {
+      "diameter_mm": 32,
+      "inside_radius_mm": 112,
+      "mandrel_diameter_mm": 224,
+      "end_projection_mm": 305,
+      "bend_spacing_mm": 416,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H40 B500B": {
+      "diameter_mm": 40,
+      "inside_radius_mm": 140,
+      "mandrel_diameter_mm": 280,
+      "end_projection_mm": 380,
+      "bend_spacing_mm": 520,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    },
+    "H50 B500B": {
+      "diameter_mm": 50,
+      "inside_radius_mm": 175,
+      "mandrel_diameter_mm": 350,
+      "end_projection_mm": 475,
+      "bend_spacing_mm": 650,
+      "grade": "B500B",
+      "source": "BS 8666:2020 Tables 2, 4 and 5, Shape 21 for general bends with a nominal BS 4449 B500B section. The generator records the schedule and geometric centerline lengths separately.",
+      "source_url": "https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030045759",
+      "bend_table_url": "https://rebar.co.uk/downloads/Collinsbrochure2024.pdf#page=8"
+    }
+  }
+}
