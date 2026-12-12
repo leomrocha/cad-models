@@ -1,0 +1,1370 @@
+{
+  "standard": "MS21209E",
+  "sizes": {
+    "MS21209C0410": {
+      "thread": "4-40 UNC",
+      "threads_per_in": 40,
+      "nominal_thread_diameter_in": 0.112,
+      "nominal_length_in": 0.112,
+      "length_factor": 1.0,
+      "free_coils": 2.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 1.375,
+      "wire_radial_limits_in": [
+        0.0241,
+        0.0271
+      ],
+      "wire_axial_limits_in": [
+        0.0189,
+        0.0219
+      ],
+      "wire_radial_in": 0.0256,
+      "wire_axial_in": 0.0204,
+      "free_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "first_coil_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "tang_extent_limits_in": [
+        0.07,
+        0.105
+      ],
+      "free_diameter_in": 0.1515,
+      "first_coil_diameter_in": 0.1515,
+      "tang_extent_in": 0.0875,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C0415": {
+      "thread": "4-40 UNC",
+      "threads_per_in": 40,
+      "nominal_thread_diameter_in": 0.112,
+      "nominal_length_in": 0.168,
+      "length_factor": 1.5,
+      "free_coils": 4.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 2.375,
+      "wire_radial_limits_in": [
+        0.0241,
+        0.0271
+      ],
+      "wire_axial_limits_in": [
+        0.0189,
+        0.0219
+      ],
+      "wire_radial_in": 0.0256,
+      "wire_axial_in": 0.0204,
+      "free_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "first_coil_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "tang_extent_limits_in": [
+        0.07,
+        0.105
+      ],
+      "free_diameter_in": 0.1515,
+      "first_coil_diameter_in": 0.1515,
+      "tang_extent_in": 0.0875,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C0420": {
+      "thread": "4-40 UNC",
+      "threads_per_in": 40,
+      "nominal_thread_diameter_in": 0.112,
+      "nominal_length_in": 0.224,
+      "length_factor": 2.0,
+      "free_coils": 6.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 3.375,
+      "wire_radial_limits_in": [
+        0.0241,
+        0.0271
+      ],
+      "wire_axial_limits_in": [
+        0.0189,
+        0.0219
+      ],
+      "wire_radial_in": 0.0256,
+      "wire_axial_in": 0.0204,
+      "free_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "first_coil_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "tang_extent_limits_in": [
+        0.07,
+        0.105
+      ],
+      "free_diameter_in": 0.1515,
+      "first_coil_diameter_in": 0.1515,
+      "tang_extent_in": 0.0875,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C0425": {
+      "thread": "4-40 UNC",
+      "threads_per_in": 40,
+      "nominal_thread_diameter_in": 0.112,
+      "nominal_length_in": 0.28,
+      "length_factor": 2.5,
+      "free_coils": 8.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 5.5,
+      "wire_radial_limits_in": [
+        0.0241,
+        0.0271
+      ],
+      "wire_axial_limits_in": [
+        0.0189,
+        0.0219
+      ],
+      "wire_radial_in": 0.0256,
+      "wire_axial_in": 0.0204,
+      "free_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "first_coil_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "tang_extent_limits_in": [
+        0.07,
+        0.105
+      ],
+      "free_diameter_in": 0.1515,
+      "first_coil_diameter_in": 0.1515,
+      "tang_extent_in": 0.0875,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C0430": {
+      "thread": "4-40 UNC",
+      "threads_per_in": 40,
+      "nominal_thread_diameter_in": 0.112,
+      "nominal_length_in": 0.336,
+      "length_factor": 3.0,
+      "free_coils": 10.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 7.5,
+      "wire_radial_limits_in": [
+        0.0241,
+        0.0271
+      ],
+      "wire_axial_limits_in": [
+        0.0189,
+        0.0219
+      ],
+      "wire_radial_in": 0.0256,
+      "wire_axial_in": 0.0204,
+      "free_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "first_coil_diameter_limits_in": [
+        0.144,
+        0.159
+      ],
+      "tang_extent_limits_in": [
+        0.07,
+        0.105
+      ],
+      "free_diameter_in": 0.1515,
+      "first_coil_diameter_in": 0.1515,
+      "tang_extent_in": 0.0875,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C1-10": {
+      "thread": "10-24 UNC",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.19,
+      "length_factor": 1.0,
+      "free_coils": 2.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 1.4375,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "first_coil_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "tang_extent_limits_in": [
+        0.138,
+        0.183
+      ],
+      "free_diameter_in": 0.2515,
+      "first_coil_diameter_in": 0.2515,
+      "tang_extent_in": 0.1605,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C1-15": {
+      "thread": "10-24 UNC",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.28500000000000003,
+      "length_factor": 1.5,
+      "free_coils": 5,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 2.5,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "first_coil_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "tang_extent_limits_in": [
+        0.138,
+        0.183
+      ],
+      "free_diameter_in": 0.2515,
+      "first_coil_diameter_in": 0.2515,
+      "tang_extent_in": 0.1605,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C1-20": {
+      "thread": "10-24 UNC",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.38,
+      "length_factor": 2.0,
+      "free_coils": 7.125,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 3.5625,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "first_coil_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "tang_extent_limits_in": [
+        0.138,
+        0.183
+      ],
+      "free_diameter_in": 0.2515,
+      "first_coil_diameter_in": 0.2515,
+      "tang_extent_in": 0.1605,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C1-25": {
+      "thread": "10-24 UNC",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.475,
+      "length_factor": 2.5,
+      "free_coils": 9.25,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 5.6875,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "first_coil_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "tang_extent_limits_in": [
+        0.138,
+        0.183
+      ],
+      "free_diameter_in": 0.2515,
+      "first_coil_diameter_in": 0.2515,
+      "tang_extent_in": 0.1605,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C1-30": {
+      "thread": "10-24 UNC",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.5700000000000001,
+      "length_factor": 3.0,
+      "free_coils": 11.375,
+      "coil_count_start_deg": 90,
+      "grip_sides": 4,
+      "grip_coils": 1,
+      "grip_center_coils": 7.8125,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "first_coil_diameter_limits_in": [
+        0.244,
+        0.259
+      ],
+      "tang_extent_limits_in": [
+        0.138,
+        0.183
+      ],
+      "free_diameter_in": 0.2515,
+      "first_coil_diameter_in": 0.2515,
+      "tang_extent_in": 0.1605,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C4-10": {
+      "thread": "1/4-20 UNC",
+      "threads_per_in": 20,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.25,
+      "length_factor": 1.0,
+      "free_coils": 3.375,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 1.6875,
+      "wire_radial_limits_in": [
+        0.05,
+        0.054
+      ],
+      "wire_axial_limits_in": [
+        0.0378,
+        0.0438
+      ],
+      "wire_radial_in": 0.052,
+      "wire_axial_in": 0.0408,
+      "free_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "first_coil_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "tang_extent_limits_in": [
+        0.187,
+        0.238
+      ],
+      "free_diameter_in": 0.32,
+      "first_coil_diameter_in": 0.32,
+      "tang_extent_in": 0.2125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C4-15": {
+      "thread": "1/4-20 UNC",
+      "threads_per_in": 20,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.375,
+      "length_factor": 1.5,
+      "free_coils": 5.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 2.875,
+      "wire_radial_limits_in": [
+        0.05,
+        0.054
+      ],
+      "wire_axial_limits_in": [
+        0.0378,
+        0.0438
+      ],
+      "wire_radial_in": 0.052,
+      "wire_axial_in": 0.0408,
+      "free_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "first_coil_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "tang_extent_limits_in": [
+        0.187,
+        0.238
+      ],
+      "free_diameter_in": 0.32,
+      "first_coil_diameter_in": 0.32,
+      "tang_extent_in": 0.2125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C4-20": {
+      "thread": "1/4-20 UNC",
+      "threads_per_in": 20,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.5,
+      "length_factor": 2.0,
+      "free_coils": 8,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 4,
+      "wire_radial_limits_in": [
+        0.05,
+        0.054
+      ],
+      "wire_axial_limits_in": [
+        0.0378,
+        0.0438
+      ],
+      "wire_radial_in": 0.052,
+      "wire_axial_in": 0.0408,
+      "free_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "first_coil_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "tang_extent_limits_in": [
+        0.187,
+        0.238
+      ],
+      "free_diameter_in": 0.32,
+      "first_coil_diameter_in": 0.32,
+      "tang_extent_in": 0.2125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C4-25": {
+      "thread": "1/4-20 UNC",
+      "threads_per_in": 20,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.625,
+      "length_factor": 2.5,
+      "free_coils": 10.375,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 6.375,
+      "wire_radial_limits_in": [
+        0.05,
+        0.054
+      ],
+      "wire_axial_limits_in": [
+        0.0378,
+        0.0438
+      ],
+      "wire_radial_in": 0.052,
+      "wire_axial_in": 0.0408,
+      "free_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "first_coil_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "tang_extent_limits_in": [
+        0.187,
+        0.238
+      ],
+      "free_diameter_in": 0.32,
+      "first_coil_diameter_in": 0.32,
+      "tang_extent_in": 0.2125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C4-30": {
+      "thread": "1/4-20 UNC",
+      "threads_per_in": 20,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.75,
+      "length_factor": 3.0,
+      "free_coils": 12.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 8.75,
+      "wire_radial_limits_in": [
+        0.05,
+        0.054
+      ],
+      "wire_axial_limits_in": [
+        0.0378,
+        0.0438
+      ],
+      "wire_radial_in": 0.052,
+      "wire_axial_in": 0.0408,
+      "free_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "first_coil_diameter_limits_in": [
+        0.31,
+        0.33
+      ],
+      "tang_extent_limits_in": [
+        0.187,
+        0.238
+      ],
+      "free_diameter_in": 0.32,
+      "first_coil_diameter_in": 0.32,
+      "tang_extent_in": 0.2125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C6-10": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.375,
+      "length_factor": 1.0,
+      "free_coils": 4.375,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 1,
+      "grip_center_coils": 2.1875,
+      "wire_radial_limits_in": [
+        0.0636,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.06565,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "tang_extent_limits_in": [
+        0.271,
+        0.354
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.462,
+      "tang_extent_in": 0.3125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C6-15": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.5625,
+      "length_factor": 1.5,
+      "free_coils": 7.25,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 1,
+      "grip_center_coils": 3.625,
+      "wire_radial_limits_in": [
+        0.0636,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.06565,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "tang_extent_limits_in": [
+        0.271,
+        0.354
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.462,
+      "tang_extent_in": 0.3125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C6-20": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.75,
+      "length_factor": 2.0,
+      "free_coils": 10,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 1,
+      "grip_center_coils": 5,
+      "wire_radial_limits_in": [
+        0.0636,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.06565,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "tang_extent_limits_in": [
+        0.271,
+        0.354
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.462,
+      "tang_extent_in": 0.3125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C6-25": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.9375,
+      "length_factor": 2.5,
+      "free_coils": 12.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 1,
+      "grip_center_coils": 7.875,
+      "wire_radial_limits_in": [
+        0.0636,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.06565,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "tang_extent_limits_in": [
+        0.271,
+        0.354
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.462,
+      "tang_extent_in": 0.3125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209C6-30": {
+      "thread": "3/8-16 UNC",
+      "threads_per_in": 16,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 1.125,
+      "length_factor": 3.0,
+      "free_coils": 15.75,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 1,
+      "grip_center_coils": 10.875,
+      "wire_radial_limits_in": [
+        0.0636,
+        0.0677
+      ],
+      "wire_axial_limits_in": [
+        0.0477,
+        0.0547
+      ],
+      "wire_radial_in": 0.06565,
+      "wire_axial_in": 0.0512,
+      "free_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "first_coil_diameter_limits_in": [
+        0.452,
+        0.472
+      ],
+      "tang_extent_limits_in": [
+        0.271,
+        0.354
+      ],
+      "free_diameter_in": 0.462,
+      "first_coil_diameter_in": 0.462,
+      "tang_extent_in": 0.3125,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F1-10": {
+      "thread": "10-32 UNF",
+      "threads_per_in": 32,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.19,
+      "length_factor": 1.0,
+      "free_coils": 4.125,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 2.0625,
+      "wire_radial_limits_in": [
+        0.0295,
+        0.0338
+      ],
+      "wire_axial_limits_in": [
+        0.0231,
+        0.0273
+      ],
+      "wire_radial_in": 0.03165,
+      "wire_axial_in": 0.0252,
+      "free_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "first_coil_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "tang_extent_limits_in": [
+        0.131,
+        0.182
+      ],
+      "free_diameter_in": 0.246,
+      "first_coil_diameter_in": 0.246,
+      "tang_extent_in": 0.1565,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F1-15": {
+      "thread": "10-32 UNF",
+      "threads_per_in": 32,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.28500000000000003,
+      "length_factor": 1.5,
+      "free_coils": 6.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 3.4375,
+      "wire_radial_limits_in": [
+        0.0295,
+        0.0338
+      ],
+      "wire_axial_limits_in": [
+        0.0231,
+        0.0273
+      ],
+      "wire_radial_in": 0.03165,
+      "wire_axial_in": 0.0252,
+      "free_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "first_coil_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "tang_extent_limits_in": [
+        0.131,
+        0.182
+      ],
+      "free_diameter_in": 0.246,
+      "first_coil_diameter_in": 0.246,
+      "tang_extent_in": 0.1565,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F1-20": {
+      "thread": "10-32 UNF",
+      "threads_per_in": 32,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.38,
+      "length_factor": 2.0,
+      "free_coils": 9.5,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 4.75,
+      "wire_radial_limits_in": [
+        0.0295,
+        0.0338
+      ],
+      "wire_axial_limits_in": [
+        0.0231,
+        0.0273
+      ],
+      "wire_radial_in": 0.03165,
+      "wire_axial_in": 0.0252,
+      "free_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "first_coil_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "tang_extent_limits_in": [
+        0.131,
+        0.182
+      ],
+      "free_diameter_in": 0.246,
+      "first_coil_diameter_in": 0.246,
+      "tang_extent_in": 0.1565,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F1-25": {
+      "thread": "10-32 UNF",
+      "threads_per_in": 32,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.475,
+      "length_factor": 2.5,
+      "free_coils": 12,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 7.5,
+      "wire_radial_limits_in": [
+        0.0295,
+        0.0338
+      ],
+      "wire_axial_limits_in": [
+        0.0231,
+        0.0273
+      ],
+      "wire_radial_in": 0.03165,
+      "wire_axial_in": 0.0252,
+      "free_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "first_coil_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "tang_extent_limits_in": [
+        0.131,
+        0.182
+      ],
+      "free_diameter_in": 0.246,
+      "first_coil_diameter_in": 0.246,
+      "tang_extent_in": 0.1565,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F1-30": {
+      "thread": "10-32 UNF",
+      "threads_per_in": 32,
+      "nominal_thread_diameter_in": 0.19,
+      "nominal_length_in": 0.5700000000000001,
+      "length_factor": 3.0,
+      "free_coils": 14.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 10.125,
+      "wire_radial_limits_in": [
+        0.0295,
+        0.0338
+      ],
+      "wire_axial_limits_in": [
+        0.0231,
+        0.0273
+      ],
+      "wire_radial_in": 0.03165,
+      "wire_axial_in": 0.0252,
+      "free_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "first_coil_diameter_limits_in": [
+        0.236,
+        0.256
+      ],
+      "tang_extent_limits_in": [
+        0.131,
+        0.182
+      ],
+      "free_diameter_in": 0.246,
+      "first_coil_diameter_in": 0.246,
+      "tang_extent_in": 0.1565,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F4-10": {
+      "thread": "1/4-28 UNF",
+      "threads_per_in": 28,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.25,
+      "length_factor": 1.0,
+      "free_coils": 5,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 2.5,
+      "wire_radial_limits_in": [
+        0.0347,
+        0.0387
+      ],
+      "wire_axial_limits_in": [
+        0.0253,
+        0.0313
+      ],
+      "wire_radial_in": 0.0367,
+      "wire_axial_in": 0.0283,
+      "free_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "first_coil_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "tang_extent_limits_in": [
+        0.178,
+        0.244
+      ],
+      "free_diameter_in": 0.316,
+      "first_coil_diameter_in": 0.316,
+      "tang_extent_in": 0.211,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F4-15": {
+      "thread": "1/4-28 UNF",
+      "threads_per_in": 28,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.375,
+      "length_factor": 1.5,
+      "free_coils": 8.25,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 4.125,
+      "wire_radial_limits_in": [
+        0.0347,
+        0.0387
+      ],
+      "wire_axial_limits_in": [
+        0.0253,
+        0.0313
+      ],
+      "wire_radial_in": 0.0367,
+      "wire_axial_in": 0.0283,
+      "free_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "first_coil_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "tang_extent_limits_in": [
+        0.178,
+        0.244
+      ],
+      "free_diameter_in": 0.316,
+      "first_coil_diameter_in": 0.316,
+      "tang_extent_in": 0.211,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F4-20": {
+      "thread": "1/4-28 UNF",
+      "threads_per_in": 28,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.5,
+      "length_factor": 2.0,
+      "free_coils": 11.375,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 5.6875,
+      "wire_radial_limits_in": [
+        0.0347,
+        0.0387
+      ],
+      "wire_axial_limits_in": [
+        0.0253,
+        0.0313
+      ],
+      "wire_radial_in": 0.0367,
+      "wire_axial_in": 0.0283,
+      "free_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "first_coil_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "tang_extent_limits_in": [
+        0.178,
+        0.244
+      ],
+      "free_diameter_in": 0.316,
+      "first_coil_diameter_in": 0.316,
+      "tang_extent_in": 0.211,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F4-25": {
+      "thread": "1/4-28 UNF",
+      "threads_per_in": 28,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.625,
+      "length_factor": 2.5,
+      "free_coils": 14.5,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 8.8125,
+      "wire_radial_limits_in": [
+        0.0347,
+        0.0387
+      ],
+      "wire_axial_limits_in": [
+        0.0253,
+        0.0313
+      ],
+      "wire_radial_in": 0.0367,
+      "wire_axial_in": 0.0283,
+      "free_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "first_coil_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "tang_extent_limits_in": [
+        0.178,
+        0.244
+      ],
+      "free_diameter_in": 0.316,
+      "first_coil_diameter_in": 0.316,
+      "tang_extent_in": 0.211,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F4-30": {
+      "thread": "1/4-28 UNF",
+      "threads_per_in": 28,
+      "nominal_thread_diameter_in": 0.25,
+      "nominal_length_in": 0.75,
+      "length_factor": 3.0,
+      "free_coils": 17.625,
+      "coil_count_start_deg": 90,
+      "grip_sides": 5,
+      "grip_coils": 1,
+      "grip_center_coils": 11.9375,
+      "wire_radial_limits_in": [
+        0.0347,
+        0.0387
+      ],
+      "wire_axial_limits_in": [
+        0.0253,
+        0.0313
+      ],
+      "wire_radial_in": 0.0367,
+      "wire_axial_in": 0.0283,
+      "free_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "first_coil_diameter_limits_in": [
+        0.306,
+        0.326
+      ],
+      "tang_extent_limits_in": [
+        0.178,
+        0.244
+      ],
+      "free_diameter_in": 0.316,
+      "first_coil_diameter_in": 0.316,
+      "tang_extent_in": 0.211,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F6-10": {
+      "thread": "3/8-24 UNF",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.375,
+      "length_factor": 1.0,
+      "free_coils": 6.875,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 2,
+      "grip_center_coils": 3.4375,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "first_coil_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "tang_extent_limits_in": [
+        0.24,
+        0.353
+      ],
+      "free_diameter_in": 0.458,
+      "first_coil_diameter_in": 0.458,
+      "tang_extent_in": 0.2965,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F6-15": {
+      "thread": "3/8-24 UNF",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.5625,
+      "length_factor": 1.5,
+      "free_coils": 11,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 2,
+      "grip_center_coils": 5.5,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "first_coil_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "tang_extent_limits_in": [
+        0.24,
+        0.353
+      ],
+      "free_diameter_in": 0.458,
+      "first_coil_diameter_in": 0.458,
+      "tang_extent_in": 0.2965,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F6-20": {
+      "thread": "3/8-24 UNF",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.75,
+      "length_factor": 2.0,
+      "free_coils": 15,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 2,
+      "grip_center_coils": 7.5,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "first_coil_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "tang_extent_limits_in": [
+        0.24,
+        0.353
+      ],
+      "free_diameter_in": 0.458,
+      "first_coil_diameter_in": 0.458,
+      "tang_extent_in": 0.2965,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F6-25": {
+      "thread": "3/8-24 UNF",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 0.9375,
+      "length_factor": 2.5,
+      "free_coils": 19.125,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 2,
+      "grip_center_coils": 11.625,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "first_coil_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "tang_extent_limits_in": [
+        0.24,
+        0.353
+      ],
+      "free_diameter_in": 0.458,
+      "first_coil_diameter_in": 0.458,
+      "tang_extent_in": 0.2965,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    },
+    "MS21209F6-30": {
+      "thread": "3/8-24 UNF",
+      "threads_per_in": 24,
+      "nominal_thread_diameter_in": 0.375,
+      "nominal_length_in": 1.125,
+      "length_factor": 3.0,
+      "free_coils": 23.125,
+      "coil_count_start_deg": 90,
+      "grip_sides": 6,
+      "grip_coils": 2,
+      "grip_center_coils": 15.625,
+      "wire_radial_limits_in": [
+        0.041,
+        0.0449
+      ],
+      "wire_axial_limits_in": [
+        0.0305,
+        0.0365
+      ],
+      "wire_radial_in": 0.04295,
+      "wire_axial_in": 0.0335,
+      "free_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "first_coil_diameter_limits_in": [
+        0.448,
+        0.468
+      ],
+      "tang_extent_limits_in": [
+        0.24,
+        0.353
+      ],
+      "free_diameter_in": 0.458,
+      "first_coil_diameter_in": 0.458,
+      "tang_extent_in": 0.2965,
+      "source": "MS21209 revision E sheets 1 to 5. Coil counts and grip coil placement follow K, L, M and N. The CAD uses a regular polygon through the locking zone, a simplified six-sided wire profile and an integral tang. Grip depth, transition and free pitch are CAD selections. The break-off notch is omitted. Superseded by NASM21209.",
+      "source_url": "https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949"
+    }
+  }
+}

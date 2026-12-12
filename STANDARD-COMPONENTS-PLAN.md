@@ -956,3 +956,9 @@ The MS21208B recipe now covers all 99 designations across 18 coarse and 15 fine 
 ### Item 4.7 continuation. MS21209 screw-locking helical threaded insert
 
 Use the public MS21209 revision E drawing to check grip-coil placement, flat count, installed thread series and free insert dimensions. Track NASM21209 as its successor. [DLA MS21209 document history](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949)
+
+The `helical-insert` command now generates the first 105 qualified MS21209E designations across seven thread sizes, five nominal-length factors and three finish choices. The MS21209F6-20L representative has a 3/8-24 thread designation, a 0.750 in nominal installation length and a two-coil grip zone with six sides. The grip depth, transition, wire section, tang bend and free pitch use simplified CAD geometry. The break-off notch is omitted. Independent IFC readback verified closed geometry, coil count and diameter, grip-zone position and radial depth, and tang extent for all qualified designations. All 99 MS21208 scripts and receipts matched. Continue with the remaining MS21209E thread sizes and their five length rows. [DLA MS21209 revision E](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=39949), [NASM21209 adoption](https://quicksearch.dla.mil/qsDocDetails.aspx?ident_number=203448), [Checked recipe](data/component-recipes/ms21209e.json)
+
+### Item 5 continuation. MS21209 catalogue verification
+
+The staged catalogue contains 159 proposals, comprising 155 additions and four improvements to existing records. The combined geometry audit covers 159 representatives and 2148 additional variants. All 158 prior representative IFC hashes matched. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 159 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

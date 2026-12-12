@@ -140,6 +140,9 @@ KEY_LOCKED_INSERT_DRAWING = "MS51830G"
 HEAVY_KEY_LOCKED_INSERT_DRAWING = "MS51831H"
 EXTRA_HEAVY_KEY_LOCKED_INSERT_DRAWING = "MS51832E"
 HELICAL_INSERT_DRAWING = "MS21208B"
+LOCKING_HELICAL_INSERT_DRAWING = "MS21209E"
+HELICAL_INSERT_DRAWINGS = (HELICAL_INSERT_DRAWING, LOCKING_HELICAL_INSERT_DRAWING)
+LOCKING_HELICAL_FINISHES = {"": "Bare, dyed red", "L": "Dry-film lubricant", "P": "Cadmium plated"}
 KEY_LOCKED_INSERT_DRAWINGS = (
     KEY_LOCKED_INSERT_DRAWING, HEAVY_KEY_LOCKED_INSERT_DRAWING, EXTRA_HEAVY_KEY_LOCKED_INSERT_DRAWING
 )
@@ -1097,7 +1100,7 @@ def woodruff_key(dimensions, size, standard):
 
 
 def bored_component(dimensions, size, standard):
-    if standard == HELICAL_INSERT_DRAWING:
+    if standard in HELICAL_INSERT_DRAWINGS:
         return helical_insert(dimensions, size, standard)
     if standard in KEY_LOCKED_INSERT_DRAWINGS:
         return key_locked_insert(dimensions, size, standard)
@@ -2997,7 +3000,10 @@ def key_locked_insert(dimensions, size, standard):
 
 
 def helical_insert(dimensions, size, standard):
-    row, result = sourced_row(dimensions, standard, size)
+    locking = standard == LOCKING_HELICAL_INSERT_DRAWING
+    suffix = size[-1:] if locking and size[-1:] in ("L", "P") else ""
+    base_size = size.removesuffix(suffix)
+    row, result = sourced_row(dimensions, standard, base_size)
     outside, first, tang, radial, axial = (
         positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)")
         for key in ("free_diameter", "first_coil_diameter", "tang_extent", "wire_radial", "wire_axial")
@@ -3022,15 +3028,43 @@ def helical_insert(dimensions, size, standard):
         a = -math.pi / 2 + math.pi * step / (2 * lead_steps)
         path.append((first_radius - bend + bend * math.cos(a), bend * math.sin(a), 0))
     free_pitch = max(nominal_pitch, 1.08 * axial)
-    steps = min(254 - lead_steps - 1, math.ceil(angle / math.tau * 36))
+    available_steps = 253 - lead_steps
+    steps = min(available_steps, math.ceil(angle / math.tau * 36))
+    angles = [angle * step / steps for step in range(1, steps + 1)]
+    if locking:
+        sides = row["grip_sides"]
+        grip_center = math.tau * row["grip_center_coils"]
+        half_grip = math.pi * row["grip_coils"]
+        if not (3 <= sides <= 12 and 0 < grip_center - half_grip < grip_center + half_grip < angle):
+            raise ValueError("The grip coils must fit inside the helical insert")
+        # Include the lock polygon vertices and side midpoints in the sampling.
+        spacing = math.pi / sides
+        polygon_depth = 1 - math.cos(spacing)
+        grip_depth = min(radial * 0.12, radius * polygon_depth)
+        grip_start, grip_end = grip_center - half_grip, grip_center + half_grip
+        clearance_angle = 0.09
+        grip_points = {grip_start, grip_end}
+        grip_points.update(
+            step * spacing
+            for step in range(math.ceil((grip_start + clearance_angle) / spacing),
+                              math.floor((grip_end - clearance_angle) / spacing) + 1)
+        )
+        uniform_steps = min(steps, available_steps - len(grip_points))
+        uniform = (angle * step / uniform_steps for step in range(1, uniform_steps + 1))
+        angles = sorted(grip_points | {
+            a for a in uniform if all(abs(a - p) > clearance_angle for p in grip_points)
+        })
     transition_end = math.radians(210)
-    for step in range(1, steps + 1):
-        a = angle * step / steps
+    for a in angles:
         lead = min(a / transition_end, 1)
         r = first_radius + (radius - first_radius) * lead * lead * (3 - 2 * lead)
+        if locking:
+            blend = min(1, max(0, (half_grip - abs(a - grip_center)) / (math.pi / 4)))
+            local = (a % (2 * spacing)) - spacing
+            r -= grip_depth * blend * (1 - math.cos(spacing) / math.cos(local)) / polygon_depth
         path.append((r * math.cos(a), r * math.sin(a), free_pitch * a / math.tau))
     twist = math.degrees(free_pitch * (angle / math.tau) / math.hypot(radius, free_pitch / math.tau))
-    twist *= (len(path) - 1) / steps
+    twist *= (len(path) - 1) / len(angles)
     section = [(-half_radial, -flat), (0, -half_axial), (half_radial, -flat),
                (half_radial, flat), (0, half_axial), (-half_radial, flat)]
     result.update(
@@ -3038,10 +3072,17 @@ def helical_insert(dimensions, size, standard):
         nominal_thread_pitch_in=nominal_pitch, cad_free_pitch_in=free_pitch, free_coils=coils,
         coil_count_start_deg=row["coil_count_start_deg"], wire_radial_in=radial, wire_axial_in=axial,
         free_diameter_in=outside, first_coil_diameter_in=first, tang_extent_in=tang,
-        material="Corrosion-resistant steel", circumferential_segments_per_turn=steps * math.tau / angle,
+        material="Corrosion-resistant steel", circumferential_segments_per_turn=len(angles) * math.tau / angle,
         datum="Coil axis along Z, drive tang centerline in the XY plane",
         representation="Free-running helical threaded insert with a simplified 60-degree wire section and integral drive tang",
     )
+    if locking:
+        result.update(
+            size=size, grip_sides=sides, grip_coils=row["grip_coils"], grip_center_coils=row["grip_center_coils"],
+            cad_grip_depth_in=grip_depth,
+            surface_finish=LOCKING_HELICAL_FINISHES[suffix],
+            representation="Screw-locking helical insert with a simplified polygonal grip zone and integral drive tang",
+        )
     return f'units("in")\ncomponent = sweep({section}, {path}, twist={twist})\n', result
 
 
@@ -4422,7 +4463,7 @@ def main():
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "nutplate": (NUTPLATE_DRAWING, CORNER_NUTPLATE_DRAWING, REDUCED_NUTPLATE_DRAWING),
         "key-locked-insert": KEY_LOCKED_INSERT_DRAWINGS,
-        "helical-insert": (HELICAL_INSERT_DRAWING,),
+        "helical-insert": HELICAL_INSERT_DRAWINGS,
         "floating-nutplate": (FLOATING_NUTPLATE_DRAWING, ONE_LUG_FLOATING_NUTPLATE_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
@@ -4516,6 +4557,12 @@ def main():
                     for dash, row in dimensions["sizes"].items()
                     for material in KEY_LOCKED_INSERT_MATERIALS
                     for lock in KEY_LOCKED_INSERT_LOCKS
+                }
+            if dimensions["standard"] == LOCKING_HELICAL_INSERT_DRAWING:
+                result["sizes"] = {
+                    f"{base}{suffix}": {"thread": row["thread"], "nominal_length_in": row["nominal_length_in"]}
+                    for base, row in dimensions["sizes"].items()
+                    for suffix in LOCKING_HELICAL_FINISHES
                 }
         else:
             standard = dimensions["standard"]
