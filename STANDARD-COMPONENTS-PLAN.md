@@ -1236,3 +1236,13 @@ The `steel-bar` command now generates all 215 preferred EN 10058:2018 sections, 
 ### Item 5 continuation. EN 10058 catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7175 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand hot-finished circular hollow steel sections
+
+Use all diameter and wall-thickness pairs in EN 10210-2:2019 Annex B Table B.1. Verify the IFC envelope, nominal wall, open bore, length and end areas using Annex A.2. Keep the existing CHS 48.3 × 3.2 mm catalogue representative and use the same generator for every listed section. [DIN EN 10210-2:2019-07](https://www.dinmedia.de/en/standard/din-en-10210-2/306846700), [EN 10210-2 Annex A.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=14), [Table B.1](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=19)
+
+The `steel-tube` command now generates all 230 diameter and wall pairs in Table B.1, from 21.3 to 1219 mm outside diameter, at a caller-selected cut length. Sculta extrudes the hot-finished steel profiles with their bores defined in the section plane. This removed a Boolean export failure for the 76.1 × 2.6 × 6500 mm circular section and eliminated the Boolean triangulation error on measured end sections. The CHS 48.3 × 3.2 × 240 mm representative was regenerated with the new method and retains its draft entry. Independent IFC readback verified all 230 sections at 100 and 6500 mm for outside diameter, bore, cap area, length and closed topology. Annex A.2 dimensions for CHS 323.9 × 30 yield 27,699 mm² and 217.44 kg/m. The B.1 row gives 28,300 mm² and 222 kg/m. The geometry follows the specified diameter and wall thickness. [Annex A.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=14), [Table B.1](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=19), [CHS 323.9 × 30 row](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=22)
+
+### Item 5 continuation. EN 10210-2 circular hollow section catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7635 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

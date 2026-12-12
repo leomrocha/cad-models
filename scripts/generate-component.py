@@ -2081,23 +2081,30 @@ def stock_tube(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
     wall = positive_mm(row["wall_mm"], "Nominal wall")
     form = row["form"]
+    steel = standard == STEEL_TUBE_STANDARD
     extend = min(1, length)
-    shell_length = length + 2 * extend
     if form == "CHS":
         diameter = positive_mm(row["diameter_mm"], "Tube outside diameter")
         bore = diameter - 2 * wall
         if bore <= 0:
             raise ValueError("The tube wall must leave an open bore")
-        outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
-        inner = f"cyl({bore / 2}, {shell_length}, segs=128, z0={-extend})"
         area = math.pi / 4 * (diameter ** 2 - bore ** 2)
+        if steel:
+            angles = [2 * math.pi * step / 128 for step in range(128)]
+            outer_section, inner_section = (
+                [(radius * math.cos(angle), radius * math.sin(angle)) for angle in angles]
+                for radius in (diameter / 2, bore / 2)
+            )
+        else:
+            outer = f"cyl({diameter / 2}, {length}, segs=128, z0=0)"
+            inner = f"cyl({bore / 2}, {length + 2 * extend}, segs=128, z0={-extend})"
         result.update(diameter_mm=diameter, bore_mm=bore)
     elif form in ("SHS", "RHS"):
         width = positive_mm(row["width_mm"], "Tube section width")
         depth = positive_mm(row["depth_mm"], "Tube section depth")
         if (form == "SHS") != (width == depth):
             raise ValueError("SHS needs equal sides and RHS needs unequal sides")
-        if standard == STEEL_TUBE_STANDARD:
+        if steel:
             outer_radius, inner_radius = 1.5 * wall, wall
         else:
             outer_radius = positive_mm(row["outer_radius_mm"], "Outer corner radius")
@@ -2109,19 +2116,24 @@ def stock_tube(dimensions, size, length, standard):
             raise ValueError("The outer corner must contain the inner corner")
         outer_section = rounded_rectangle(width, depth, outer_radius)
         inner_section = rounded_rectangle(inner_width, inner_depth, inner_radius)
-        outer = f"extrude2d({outer_section}, 0, {length})"
-        inner = f"extrude2d({inner_section}, {-extend}, {length + extend})"
+        if not steel:
+            outer = f"extrude2d({outer_section}, 0, {length})"
+            inner = f"extrude2d({inner_section}, {-extend}, {length + extend})"
         area = width * depth - inner_width * inner_depth
         area -= (4 - math.pi) * (outer_radius ** 2 - inner_radius ** 2)
         result.update(width_mm=width, depth_mm=depth, outer_radius_mm=outer_radius,
                       inner_radius_mm=inner_radius)
     else:
         raise ValueError(f"Unknown stock tube form: {form}")
-    material = "Hot-finished steel" if standard == STEEL_TUBE_STANDARD else "Extruded aluminium"
+    material = "Hot-finished steel" if steel else "Extruded aluminium"
     result.update(length_mm=length, wall_mm=wall, form=form, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
                   representation=f"{material} {form} nominal section with open bore and square cut ends")
-    return f'units("mm")\ncomponent = {outer} | cut({inner})\n', result
+    if steel:
+        script = f"extrude2d({outer_section}, 0, {length}, holes={[inner_section]})"
+    else:
+        script = f"{outer} | cut({inner})"
+    return f'units("mm")\ncomponent = {script}\n', result
 
 
 def filleted_outline(vertices, radii):
