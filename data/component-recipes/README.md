@@ -104,7 +104,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Simpson CNA connector nails, ETA-04/0013](eta-04-0013-simpson-cna.json) | `nail` | `--size 'CNA4.0 type 1' --length-mm 40` or `--size 'CNA4.0 type 2' --length-mm 40 --head-diameter-mm 8` |
 | [BeA 246 wide-crown construction staples, ETA-15/0860](eta-15-0860-bea-246-staples.json) | `staple` | `--size '246 VZHZ' --length-mm 75` or `--size '246 NRHZ' --length-mm 160` |
 | [DIN 571:2016-12 partially threaded coach screws](din571-2016-coach-screws.json) | `wood-screw` | `--size 8 --length-mm 50 --thread-length-mm 35` |
-| [SPAX-S flat countersunk wood screws, ETA-12/0114 Annex A1](eta-12-0114-2024-spax-s-countersunk.json) | `wood-screw` | `--size '5 T25 partial' --length-mm 50` or `--size '5 T25 full' --length-mm 50` |
+| [SPAX-S flat countersunk wood screws, ETA-12/0114 Annex A1](eta-12-0114-2024-spax-s-countersunk.json) | `wood-screw` | `--size '5 T25 partial' --length-mm 50` or `--size '5 Z2 full' --length-mm 50` |
 | [EN 10230-1:1999 round flat-head plain wire nails](en10230-1-1999-round-flat-wire-nails.json) | `nail` | `--size '3.4 flat' --length-mm 70` (overall length) |
 | [ASTM F1554-20 uncoated anchor rods](astm-f1554-2020-anchor-rods.json) | `anchor-rod` | `--size '3/4-10 UNC' --length-in 18 --projection-thread-in 4 --head-form heavy-hex` or `--size '1 1/2-8 UN' --length-in 24 --projection-thread-in 24 --grade 55` |
 | [EN 14399-4:2015 HV bolting assemblies with EN 14399-6 washers](en14399-4-2015-hv-bolting-assemblies.json) | `hv-assembly` | `--size M16 --length-mm 60 --grip-mm 32` |

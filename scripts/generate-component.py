@@ -2751,6 +2751,32 @@ def staple(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = extrude2d({profile}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n', result
 
 
+def countersunk_type_z_drive(row, radius, land, height, overlap):
+    span = positive_mm(row["recess_span_mm"], "Cross recess span")
+    width = positive_mm(row["recess_arm_width_mm"], "Cross recess arm width")
+    depth = positive_mm(row["recess_depth_mm"], "Cross recess depth")
+    diagonal_span = 1.1 * span
+    diagonal_width = 0.2 * width
+    diagonal_depth = 0.2 * depth
+    mouth_radius = math.hypot(span, width) / 2
+    diagonal_radius = math.hypot(diagonal_span, diagonal_width) / 2
+    floor_scale = 0.48
+    if (not width < span or depth >= height or mouth_radius >= radius
+            or mouth_radius * floor_scale >= radius - max(0, depth - land)
+            or diagonal_radius >= radius - max(0, diagonal_depth - land)):
+        raise ValueError("The tapered Type Z recess must fit within the countersunk head")
+    mouth = cross_outline(span / 2, width / 2)
+    entry_scale = 1 + overlap * (1 - floor_scale) / depth
+    entry = [(x * entry_scale, y * entry_scale) for x, y in mouth]
+    diagonal = cross_outline(diagonal_span / 2, diagonal_width / 2)
+    path = [(0, 0, -overlap), (0, 0, depth)]
+    cut = (f" | cut(sweep({entry},{path},scale_end={floor_scale / entry_scale}))"
+           f" | cut(extrude2d({diagonal},{-overlap},{diagonal_depth}) | rot(0,0,45))")
+    return cut, dict(recess_type="Z", recess_number=row["recess_number"], recess_span_mm=span,
+                     recess_arm_width_mm=width, recess_depth_mm=depth, diagonal_span_mm=diagonal_span,
+                     diagonal_width_mm=diagonal_width, diagonal_depth_mm=diagonal_depth)
+
+
 def wood_screw(dimensions, size, length, standard, thread_length=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
@@ -2789,25 +2815,33 @@ def wood_screw(dimensions, size, length, standard, thread_length=None):
         form = "Hexagon head"
     else:
         diameter = positive_mm(row["head_diameter_mm"], "Countersunk head diameter")
-        depth = positive_mm(row["socket_depth_mm"], "Drive recess depth")
-        major = positive_mm(row["socket_major_mm"], "Drive major diameter")
-        minor = positive_mm(row["socket_minor_mm"], "Drive minor diameter")
         radius = diameter / 2
         land = max(0, height - (radius - shank))
         under_radius = radius - (height - land)
-        if shank >= radius or not major / 2 < radius - max(0, depth - land) or depth >= height:
-            raise ValueError("The 90-degree head and drive must fit the given shank and head height")
+        if shank >= radius:
+            raise ValueError("The countersunk head must be wider than the shank")
         profile = [(radius, 0), (under_radius, height)]
         if land:
             profile.insert(1, (radius, land))
         head = f"revolve({profile}, segs=64)"
-        outline = hexalobular_profile(major, minor)
-        recess = f" | cut(extrude2d({outline}, {-overlap}, {depth}))"
         plain_start = height - overlap
-        result.update(head_diameter_mm=diameter, socket_major_mm=major, socket_minor_mm=minor,
-                      socket_depth_mm=depth, socket_number=row["socket_number"],
+        result.update(head_diameter_mm=diameter,
                       datum="Countersunk head top Z = 0 mm, point along +Z")
-        form = "90-degree flat countersunk head with hexalobular drive"
+        if row.get("recess_type") == "Z":
+            recess, drive = countersunk_type_z_drive(row, radius, land, height, overlap)
+            result.update(drive)
+            form = "90-degree flat countersunk head with simplified Type Z drive"
+        else:
+            depth = positive_mm(row["socket_depth_mm"], "Drive recess depth")
+            major = positive_mm(row["socket_major_mm"], "Drive major diameter")
+            minor = positive_mm(row["socket_minor_mm"], "Drive minor diameter")
+            if not major / 2 < radius - max(0, depth - land) or depth >= height:
+                raise ValueError("The hexalobular drive must fit within the countersunk head")
+            outline = hexalobular_profile(major, minor)
+            recess = f" | cut(extrude2d({outline}, {-overlap}, {depth}))"
+            result.update(socket_major_mm=major, socket_minor_mm=minor,
+                          socket_depth_mm=depth, socket_number=row["socket_number"])
+            form = "90-degree flat countersunk head with hexalobular drive"
     if start <= plain_start + overlap:
         raise ValueError("The shank must extend past the head before the thread starts")
     # Keep the joins inside the end facets of the thread, away from the adjacent ring of vertices.
