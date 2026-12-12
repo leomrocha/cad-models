@@ -2958,8 +2958,10 @@ def timber_ring_connector(dimensions, size, standard):
 
 def timber_shear_plate(dimensions, size, standard):
     row, result = sourced_row(dimensions, standard, size)
+    if row["type"] == "B1":
+        return cast_timber_shear_plate(row, result)
     if row["type"] != "B2":
-        raise ValueError("This shear plate generator supports EN 912 Type B2")
+        raise ValueError("This shear plate generator supports EN 912 Types B1 and B2")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Plate height")
@@ -2990,6 +2992,59 @@ def timber_shear_plate(dimensions, size, standard):
                   cad_nail_hole_spacing_mm=2 * pitch, material="Hot-rolled steel",
                   datum="Bolt axis X = Y = 0 mm, flat underside Z = 0 mm, nail holes on X",
                   representation="Type B2 pressed timber shear plate with a curved flange and two nail holes")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128){cuts}\n', result
+
+
+def cast_timber_shear_plate(row, result):
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    tip = positive_mm(row["flange_tip_diameter_mm"], "Flange tip diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    hub = positive_mm(row["hub_diameter_mm"], "Hub diameter") / 2
+    min_web = positive_mm(row["min_web_thickness_mm"], "Minimum plate thickness")
+    thickness = positive_mm(row["max_thickness_mm"], "Maximum plate and flange thickness")
+    height = positive_mm(row["height_mm"], "Overall height")
+    hub_height = positive_mm(row["hub_height_mm"], "Hub height above plate")
+    nominal_radius = positive_mm(row["approx_flange_radius_mm"], "Approximate flange radius")
+    screw = positive_mm(row["screw_hole_diameter_mm"], "Screw hole diameter") / 2
+    pitch = positive_mm(row["screw_hole_spacing_mm"], "Screw hole spacing") / 2
+    sink = positive_mm(row["countersink_depth_mm"], "Countersink depth")
+    shoulder = height - hub_height
+    flange_root = outer - thickness
+    mouth = screw + sink
+    if not (bore < hub < pitch - mouth < pitch + mouth < flange_root < tip < outer
+            and sink < min_web <= thickness < shoulder):
+        raise ValueError("The hub, countersunk holes and tapered flange must fit within the plate")
+
+    setback = outer - tip
+    chord = math.hypot(setback, shoulder)
+    # Keep the maximum diameter at the shoulder even if the approximate radius is too small.
+    radius = max(nominal_radius, chord ** 2 / (2 * setback))
+    center_z = shoulder / 2 + setback / chord * math.sqrt(radius ** 2 - chord ** 2 / 4)
+    center_r = outer - math.sqrt(radius ** 2 - (shoulder - center_z) ** 2)
+    outside = [(center_r + math.sqrt(radius ** 2 - (z - center_z) ** 2), z)
+               for z in (shoulder * step / 20 for step in range(19, -1, -1))]
+    root_z = shoulder - min_web
+    inside = [(flange_root + (tip - flange_root) * (1 - fraction) ** 2, root_z * fraction)
+              for fraction in (step / 16 for step in range(1, 17))]
+    web = [(bore + (flange_root - bore) * fraction,
+            shoulder - thickness + (thickness - min_web) * fraction ** 2)
+           for fraction in (step / 20 for step in range(19, -1, -1))]
+    profile = ([(bore, height), (hub, height), (hub, shoulder), (outer, shoulder)]
+               + outside + inside + web + [(bore, height)])
+
+    tool = [(0, -1), (screw, -1), (screw, shoulder - sink),
+            (mouth + 1, shoulder + 1), (0, shoulder + 1), (0, -1)]
+    cuts = "".join(f" | cut(revolve({tool}, segs=64) | move({x},0,0))" for x in (-pitch, pitch))
+    result.update(type="B1", outside_diameter_mm=2 * outer, flange_tip_diameter_mm=2 * tip,
+                  bolt_hole_diameter_mm=2 * bore, hub_diameter_mm=2 * hub,
+                  min_web_thickness_mm=min_web, max_thickness_mm=thickness,
+                  height_mm=height, hub_height_mm=hub_height, embedment_mm=shoulder,
+                  approx_flange_radius_mm=nominal_radius, cad_outside_flange_radius_mm=radius,
+                  screw_hole_diameter_mm=2 * screw, screw_hole_spacing_mm=2 * pitch,
+                  countersink_depth_mm=sink, countersink_angle_deg=90,
+                  material="EN AC-AlSi9Cu3(Fe)",
+                  datum="Bolt axis X = Y = 0 mm, flange tip Z = 0 mm, screw holes on X",
+                  representation="Type B1 cast aluminium timber shear plate with opposite hub and tapered flange")
     return f'units("mm")\ncomponent = revolve({profile}, segs=128){cuts}\n', result
 
 
