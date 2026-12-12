@@ -2956,6 +2956,43 @@ def timber_ring_connector(dimensions, size, standard):
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
+def timber_shear_plate(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    if row["type"] != "B2":
+        raise ValueError("This shear plate generator supports EN 912 Type B2")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Plate height")
+    web = positive_mm(row["web_thickness_mm"], "Web thickness")
+    wall = positive_mm(row["flange_thickness_mm"], "Flange thickness")
+    bend = positive_mm(row["cad_inside_bend_radius_mm"], "Selected inside bend radius")
+    nail = positive_mm(row["cad_nail_hole_diameter_mm"], "Selected nail hole diameter") / 2
+    pitch = positive_mm(row["cad_nail_hole_spacing_mm"], "Selected nail hole spacing") / 2
+    if web != wall:
+        raise ValueError("The pressed B2 section requires equal web and flange thickness")
+    bend_axis_r = outer - wall - bend
+    bend_axis_z = web + bend
+    if not bore + nail < pitch < bend_axis_r - nail or height <= bend_axis_z:
+        raise ValueError("The flange bend and nail holes must fit within the plate")
+
+    angles = [math.pi * index / 32 for index in range(-16, 1)]
+    outer_bend = [(bend_axis_r + (bend + wall) * math.cos(angle),
+                   bend_axis_z + (bend + wall) * math.sin(angle)) for angle in angles]
+    inner_bend = [(bend_axis_r + bend * math.cos(angle),
+                   bend_axis_z + bend * math.sin(angle)) for angle in reversed(angles)]
+    profile = ([(bore, 0)] + outer_bend + [(outer, height), (outer - wall, height)]
+               + inner_bend + [(bore, web), (bore, 0)])
+    cuts = "".join(f" | cut(cyl({nail}, {web + 2}, segs=48, z0=-1) | move({x},0,0))"
+                   for x in (-pitch, pitch))
+    result.update(type="B2", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+                  height_mm=height, web_thickness_mm=web, flange_thickness_mm=wall,
+                  cad_inside_bend_radius_mm=bend, cad_nail_hole_diameter_mm=2 * nail,
+                  cad_nail_hole_spacing_mm=2 * pitch, material="Hot-rolled steel",
+                  datum="Bolt axis X = Y = 0 mm, flat underside Z = 0 mm, nail holes on X",
+                  representation="Type B2 pressed timber shear plate with a curved flange and two nail holes")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128){cuts}\n', result
+
+
 def rounded_timber_ring_profile(diameter, height, thickness, radius):
     if not height < 2 * radius or not 2 * thickness < diameter:
         raise ValueError("The rounded section must fit within the connector dimensions")
@@ -3289,6 +3326,7 @@ def main():
         "e-clip": (E_CLIP_STANDARD,),
         "wire-snap-ring": (SHAFT_WIRE_RING_STANDARD, BORE_WIRE_RING_STANDARD),
         "timber-ring-connector": (TIMBER_RING_STANDARD,),
+        "timber-shear-plate": (TIMBER_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
@@ -3458,6 +3496,8 @@ def main():
                 script, result = wire_snap_ring(dimensions, args.size, standard, args.state)
             elif args.command == "timber-ring-connector":
                 script, result = timber_ring_connector(dimensions, args.size, standard)
+            elif args.command == "timber-shear-plate":
+                script, result = timber_shear_plate(dimensions, args.size, standard)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
