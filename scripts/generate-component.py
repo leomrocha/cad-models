@@ -2262,7 +2262,26 @@ def pipe_flange(dimensions, size, facing=None, bore=None, hole_count=None, *, st
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
-def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared"):
+def flange_drill_mesh(hole, circle, count, lower, upper):
+    sides = 48
+    contour = [(hole*math.cos(math.tau*j/sides), hole*math.sin(math.tau*j/sides)) for j in range(sides)]
+    vertices = []
+    faces = []
+    for i in range(count):
+        angle = math.pi/count + math.tau*i/count
+        x, y = circle*math.cos(angle), circle*math.sin(angle)
+        vertices.extend(f"v {x+dx:.15g} {y+dy:.15g} {z:.15g}\n"
+                        for z in (lower, upper) for dx,dy in contour)
+        base = 1 + i*2*sides
+        faces.append("f " + " ".join(str(base+j) for j in reversed(range(sides))) + "\n")
+        for j in range(sides):
+            k = (j+1)%sides
+            faces.append(f"f {base+j} {base+k} {base+k+sides} {base+j+sides}\n")
+        faces.append("f " + " ".join(str(base+sides+j) for j in range(sides)) + "\n")
+    return "".join(vertices + faces)
+
+
+def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing="RF"):
     row, result = sourced_row(dimensions, WELDING_NECK_FLANGE_STANDARD, size)
     if bore is None:
         bore = row["bore_mm"]
@@ -2273,15 +2292,36 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared"):
     pipe = row["weld_end_diameter_mm"] / 2
     hub = row["hub_diameter_mm"] / 2
     outside = row["outside_diameter_mm"] / 2
-    face = row["raised_face_diameter_mm"] / 2
     circle = row["bolt_circle_mm"] / 2
     hole = row["bolt_hole_diameter_mm"] / 2
     tf = row["minimum_plate_thickness_mm"]
     length = row["length_through_hub_mm"]
-    height = row["raised_face_height_mm"]
     wall = round(pipe - inner, 12)
-    if not 0 < inner < pipe <= hub < circle - hole < circle + hole < outside or not inner < face < circle - hole:
-        raise ValueError(f"{size} bore, hub, raised face and drilling dimensions must leave positive wall and clearance")
+    if not 0 < inner < pipe <= hub < circle - hole < circle + hole < outside:
+        raise ValueError(f"{size} bore, hub and drilling dimensions must leave positive wall and clearance")
+    ring = None
+    face_outline = []
+    face = height = 0
+    if facing == "RF":
+        face = row["raised_face_diameter_mm"] / 2
+        height = row["raised_face_height_mm"]
+        if not inner < face < circle - hole:
+            raise ValueError(f"{size} raised face must clear the bore and the bolt holes")
+        face_outline = [(inner, -height), (face, -height)]
+    elif facing == "RTJ":
+        ring = row.get("ring_joint")
+        if ring is None:
+            raise ValueError(f"{size} has no ring-joint facing in Table 5")
+        height, face = ring["groove_depth_mm"], ring["outer_diameter_mm"] / 2
+        pitch, half_width = ring["pitch_diameter_mm"] / 2, ring["groove_width_mm"] / 2
+        opening_left, opening_right = pitch-half_width, pitch+half_width
+        offset = height * math.tan(math.radians(ring["half_angle_deg"]))
+        if not inner < opening_left < opening_right < min(face, circle-hole) or offset >= half_width:
+            raise ValueError(f"{size} ring-joint groove must clear the bore, face edge and bolt holes")
+        face_outline = [(inner, -height), (opening_left, -height), (opening_left+offset, 0),
+                        (opening_right-offset, 0), (opening_right, -height), (face, -height)]
+        radius = ring["bottom_radius_mm"]
+        face_outline = filleted_outline(face_outline, (0, 0, radius, radius, 0, 0))
     if weld_end == "square":
         end_outline, angles, root = [(0, pipe)], [], wall
     else:
@@ -2302,16 +2342,28 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared"):
         fillets = [0] * len(profile)
         fillets[-3] = 3
         profile = filleted_outline(profile, fillets)
-    shape, first = circular_bolted_plate(bore, outside, circle, hole, row["bolt_hole_count"], tf)
+    count = row["bolt_hole_count"]
+    mesh = None
     scripts = []
-    # Vary internal overlap to avoid sliver triangles at coincident tessellated surfaces.
-    for overlap in (.25, .125, .375, .5, .75, 1.0):
-        joint = tf - overlap
-        hub_profile = [(inner, joint), (hub, joint), *profile, (inner, joint)]
-        facing = [(inner, -height), (face, -height), (face, overlap), (inner, overlap), (inner, -height)]
-        scripts.append(f'units("mm")\ncomponent = {shape}'
-                       f' | union(revolve({hub_profile}, segs=128))'
-                       f' | union(revolve({facing}, segs=128))\n')
+    if face > circle-hole:
+        # Drill the continuous section where the raised land intersects the bolt pattern.
+        # Imported polygonal cutters avoid stale analytic-surface IDs after the cut.
+        first = math.pi/count
+        outline = face_outline + [(face, 0), (outside, 0), (outside, tf)] + profile + face_outline[:1]
+        mesh = flange_drill_mesh(hole, circle, count, -height-1, tf+1)
+        scripts.append(f'units("mm")\ncomponent = revolve({outline}, segs=128) | cut(load("profile.obj"))\n')
+    else:
+        shape, first = circular_bolted_plate(bore, outside, circle, hole, count, tf)
+        # Vary internal overlap to avoid sliver triangles at coincident tessellated surfaces.
+        for overlap in (.25, .125, .375, .5, .75, 1.0):
+            joint = tf - overlap
+            hub_profile = [(inner, joint), (hub, joint), *profile, (inner, joint)]
+            script = f'units("mm")\ncomponent = {shape} | union(revolve({hub_profile}, segs=128))'
+            if face_outline:
+                face_profile = face_outline + [(face, overlap), (inner, overlap), face_outline[0]]
+                script += f" | union(revolve({face_profile}, segs=128))"
+            scripts.append(script+"\n")
+    facing_label = {"RF": "Raised-face", "FF": "Flat-face", "RTJ": "Ring-joint"}[facing]
     result.update(
         nps=row["nps"], pressure_class=row["pressure_class"], dimensions_class=row["dimensions_class"],
         outside_diameter_mm=2 * outside, minimum_plate_thickness_mm=tf, length_through_hub_mm=length,
@@ -2321,14 +2373,17 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared"):
         weld_end_root_face_mm=root, weld_end_bevel_angles_deg=angles, weld_end_bevel_depth_mm=bevel_depth,
         weld_end_bevel_blend_radius_mm=3 if len(angles) == 2 else None,
         weld_end_straight_turn_mm=end_turn, raised_face_diameter_mm=2 * face, raised_face_height_mm=height,
+        facing=facing, ring_joint=ring,
         bolt_circle_mm=2 * circle, bolt_hole_diameter_mm=2 * hole, bolt_hole_count=row["bolt_hole_count"],
         bolt_diameter_in=row["bolt_diameter_in"], first_hole_angle_deg=math.degrees(first),
-        drilling_source_url=row["drilling_source_url"], facing_source_url=dimensions["facing_source_url"],
+        drilling_source_url=row["drilling_source_url"],
+        facing_source_url=dimensions["facing_source_url"] if ring is None else ring["source_url"],
         welding_end_source_url=dimensions["welding_end_source_url"],
         datum="Flange axis along Z, plain flange face at Z = 0 mm and weld end at positive Z",
-        representation="Raised-face welding neck flange with a straight bore and nominal smooth jointing face",
+        representation=f"{facing_label} welding neck flange "
+                       "with a straight bore and nominal smooth jointing face",
     )
-    return tuple(scripts), result
+    return tuple(scripts), mesh, result
 
 
 def flat_gasket(dimensions, size, thickness, material=None):
@@ -7891,6 +7946,8 @@ def main():
             component.add_argument("--bore-mm", type=float, help="Mating pipe inside diameter, required for purchaser-specified bores")
             component.add_argument("--weld-end", choices=("prepared", "square"), default="prepared",
                                    help="Choose the no-backing-ring profile or square unprepared stock")
+            component.add_argument("--facing", choices=("RF", "FF", "RTJ"), default="RF",
+                                   help="Choose raised face, flat face, or ring joint where listed")
         if name == "flat-gasket":
             component.add_argument("--thickness-mm", type=float, required=True)
             component.add_argument("--material", help="Optional KLINGERSIL material code")
@@ -8139,6 +8196,7 @@ def main():
                 result["sizes"] = {
                     size: {name: row[name] for name in
                            ("bore_mm", "weld_end_diameter_mm", "bolt_hole_count", "dimensions_class")}
+                          | {"ring_joint": row.get("ring_joint", {}).get("ring")}
                     for size, row in dimensions["sizes"].items()
                 }
             if dimensions["standard"] == SOCKET_WELD_COUPLING_STANDARD:
@@ -8268,7 +8326,8 @@ def main():
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
             elif args.command == "welding-neck-flange":
-                script, result = welding_neck_flange(dimensions, args.size, args.bore_mm, args.weld_end)
+                script, obj_mesh, result = welding_neck_flange(dimensions, args.size, args.bore_mm,
+                                                               args.weld_end, args.facing)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "butt-weld-elbow":
