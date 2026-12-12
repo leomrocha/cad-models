@@ -3149,8 +3149,10 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
     row, result = sourced_row(dimensions, standard, size)
     if row["type"] == "C2":
         return single_sided_timber_plate(row, result)
+    if row["type"] == "C3":
+        return oblong_timber_plate(row, result)
     if row["type"] != "C1":
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 and C2")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C3")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3265,6 +3267,55 @@ def single_sided_timber_plate(row, result):
                   representation="Type C2 single-sided toothed timber plate with a raised bolt-hole collar")
     body = plate + "".join(punches) + perimeter_teeth + "".join(raised_teeth) + holes
     return f'units("mm")\ncomponent = {body} | move(0,0,{stock / 2})\n', result
+
+
+def oblong_timber_plate(row, result):
+    length = positive_mm(row["length_mm"], "Plate length")
+    width = positive_mm(row["width_mm"], "Plate width")
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    high = positive_mm(row["high_tooth_mm"], "Tall tooth projection")
+    low = positive_mm(row["low_tooth_mm"], "Short tooth projection")
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Centre hole diameter") / 2
+    side_hole = positive_mm(row["side_hole_diameter_mm"], "Side hole diameter") / 2
+    offset = positive_mm(row["cad_side_hole_offset_mm"], "Selected side hole offset")
+    base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
+    if not (width < length and low < high and 0 < base_fraction < 1 and bore + side_hole < offset < length / 2):
+        raise ValueError("The holes and tooth heights must fit within the oblong plate")
+
+    # Fractions along each axis from the end tip to the centre of one long edge.
+    stations = [(1, 0), (0.76, 0.25), (0.79, 0.66), (0.55, 0.61),
+                (0.41, 1), (0.275, 0.76), (0.14, 1), (0, 0.76)]
+    quadrant = [(x * length / 2, y * width / 2) for x, y in stations]
+    upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
+    outline = upper + [(x, -y) for x, y in reversed(upper[1:-1])]
+    teeth = []
+    for index, (x, y) in enumerate(outline):
+        next_x, next_y = outline[(index + 1) % len(outline)]
+        dx, dy = next_x - x, next_y - y
+        edge = math.hypot(dx, dy)
+        for hole_x, radius in ((0, bore), (offset, side_hole), (-offset, side_hole)):
+            along = max(0, min(1, ((hole_x - x) * dx - y * dy) / edge ** 2))
+            if math.hypot(x + along * dx - hole_x, y + along * dy) <= radius + stock:
+                raise ValueError("A hole intersects the edge or tooth root")
+        projection = low if 4 <= index % 14 < 10 else high
+        side = 1 if index % 2 == 0 else -1
+        teeth.append(timber_plate_tooth((x + next_x) / 2, (y + next_y) / 2,
+                                        math.degrees(math.atan2(dy, dx)), edge * base_fraction / 2,
+                                        projection, stock, side))
+    cutters = []
+    for x, hole_radius in ((0, bore), (-offset, side_hole), (offset, side_hole)):
+        corner = hole_radius / math.cos(math.pi / 96)
+        cutters.append(f" | cut(cyl({corner}, {2 * stock}, segs=96, z0={-stock}) | move({x},0,0))")
+    plate = f"extrude2d({outline}, {-stock / 2}, {stock / 2})"
+    result.update(type="C3", length_mm=length, width_mm=width, height_mm=stock + 2 * high,
+                  thickness_mm=stock, high_tooth_mm=high, low_tooth_mm=low,
+                  high_teeth=16, low_teeth=12, bolt_hole_diameter_mm=2 * bore,
+                  side_hole_diameter_mm=2 * side_hole, cad_side_hole_offset_mm=offset,
+                  cad_tooth_base_fraction=base_fraction, nail_holes=False,
+                  datum="Centre hole at X = Y = 0 mm, long axis X, sheet midplane Z = 0 mm",
+                  representation="Type C3 oblong timber plate with alternating tall and short tooth groups")
+    body = plate + "".join(cutters) + "".join(teeth)
+    return f'units("mm")\ncomponent = {body}\n', result
 
 
 def timber_plate_teeth(perimeter, projection, stock, base_fraction, single_sided=False):
