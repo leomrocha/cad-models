@@ -1556,8 +1556,9 @@ def bearing_envelope(dimensions, size, standard):
                   manufacturer=row["manufacturer"], bearing_type=row["bearing_type"],
                   datum="Mounting end face Z = 0 mm, axis along +Z",
                   representation="Annular bearing mounting envelope representing d, D and total width")
-    if "catalogue_designation" in row:
-        result["catalogue_designation"] = row["catalogue_designation"]
+    for field in ("catalogue_designation", "additional_catalogue_designations", "dimension_series"):
+        if field in row:
+            result[field] = row[field]
     return script, result
 
 
