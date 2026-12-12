@@ -1126,3 +1126,13 @@ The `coiled-spring-pin` command now generates all 292 ISO 8750:2007 commercial d
 ### Item 5 continuation. ISO 8750 catalogue verification
 
 The staged catalogue contains 169 proposals. All 169 representative IFC hashes matched. The combined geometry audit covers 169 representatives and 5359 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 169 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. UPN tapered-flange channels
+
+Use the EN 10365:2017 UPN schedule and the ArcelorMittal section and taper tables. Model both flange slope regimes and the root and toe radii. Verify all 18 designations against the tabulated area, and stage one representative with a user-selectable cut length. The 2026 edition adds sizes across the standard. This recipe uses the documented 2017 UPN series. [DIN EN 10365:2017-05](https://www.dinmedia.de/en/standard/din-en-10365/256887762), [Section table](https://orangebook.arcelormittal.com/node/265), [Flange measurement and slope](https://orangebook.arcelormittal.com/node/162), [DIN EN 10365:2026-09](https://www.dinmedia.de/de/norm/din-en-10365/402764281)
+
+The `steel-open-section` command now generates all 18 UPN sections from UPN 50 to UPN 400 with a caller-selected cut length. The 8% flange slope applies through UPN 300 and the 5% slope begins at UPN 320. Each branch uses its specified flange-thickness datum and both catalogued fillet radii. The sole UPN 160 representative is 320 mm long. IFC readback verified closed geometry, height, width, the sloped faces and root and toe radii. It also checked the complete series at 100 and 6500 mm lengths. Maximum cross-sectional area deviation was 0.371% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [ArcelorMittal section table](https://orangebook.arcelormittal.com/node/265), [Flange measurement and slope](https://orangebook.arcelormittal.com/node/162)
+
+### Item 5 continuation. UPN catalogue verification
+
+The staged catalogue contains 170 proposals, comprising 166 additions and four improvements to existing records. All other 169 representative IFC hashes matched. The combined geometry audit covers 170 representatives and 5395 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 170 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

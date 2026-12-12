@@ -2160,12 +2160,27 @@ def steel_open_section(dimensions, size, length, standard):
             x = -b + web
             vertices = [(-b,-h), (b,-h), (b,-f), (x,-f), (x,f), (b,f), (b,h), (-b,h)]
             radii = [0,0,0,root,root,0,0,0]
+        elif form == "UPN":
+            toe = positive_mm(row["toe_radius_mm"], "Flange toe radius")
+            slope = 0.08 if height <= 300 else 0.05
+            flange_datum = 0 if height <= 300 else w
+            x = -b + web
+            inner_toe = f + slope * (b - flange_datum)
+            inner_root = f + slope * (x - flange_datum)
+            if not 0 < inner_root < inner_toe < h:
+                raise ValueError("Both tapered flanges must fit the channel")
+            vertices = [(-b,-h), (b,-h), (b,-inner_toe), (x,-inner_root), (x,inner_root),
+                        (b,inner_toe), (b,h), (-b,h)]
+            radii = [0,0,toe,root,root,toe,0,0]
+            result.update(toe_radius_mm=toe, flange_slope=slope,
+                          flange_thickness_from_toe_mm=b - flange_datum,
+                          reference_section_area_mm2=row.get("reference_section_area_mm2"))
         elif form in ("IPE", "HE"):
             vertices = [(-b,-h), (b,-h), (b,-f), (w,-f), (w,f), (b,f),
                         (b,h), (-b,h), (-b,f), (-w,f), (-w,-f), (-b,-f)]
             radii = [0,0,0,root,root,0,0,0,0,root,root,0]
         else:
-            raise ValueError(f"Unknown parallel-flange steel section: {form}")
+            raise ValueError(f"Unknown steel section: {form}")
     profile = filleted_outline(vertices, radii)
     result.update(length_mm=length, width_mm=width, height_mm=height, web_mm=web,
                   flange_mm=flange, root_radius_mm=root, form=form,
