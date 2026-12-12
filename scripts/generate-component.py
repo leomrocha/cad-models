@@ -155,6 +155,7 @@ SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
 BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 WELDED_FABRIC_SERIES = "BS 4483:2025 CARES preferred stock fabric"
+DIN_RAIL_SERIES = "IEC 60715:2017 TH 35 steel mounting rails"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
 HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
@@ -3389,6 +3390,71 @@ def filleted_outline(vertices, radii):
         if setbacks[i - 1] + setbacks[i] >= math.dist(vertices[i - 1], point):
             raise ValueError("Adjacent fillet tangencies must leave room on the profile edge")
     return profile
+
+
+def din_rail(dimensions, size, length, slot_pattern=None, first_slot_center=None):
+    row, result = sourced_row(dimensions, DIN_RAIL_SERIES, size)
+    length = positive_mm(length, "Rail cut length")
+    maximum = positive_mm(dimensions["maximum_stock_length_mm"], "Maximum stock length")
+    if length > maximum:
+        raise ValueError(f"{size} permits cut lengths up to {maximum:g} mm")
+    flange, height = row["width_mm"] / 2, row["height_mm"]
+    body, wall = row["body_width_mm"] / 2, row["wall_mm"]
+    inner_bend = row["inside_bend_radius_mm"]
+    outer_bend = inner_bend + wall
+    tip_height = height - row["lip_tip_thickness_mm"]
+    underside = height - wall
+    if row["lip_taper_angle_deg"] is None:
+        bevel_vertices, bevel_radii = [], []
+    else:
+        rise = tip_height - underside
+        begin = flange - rise / math.tan(math.radians(row["lip_taper_angle_deg"]))
+        bevel_vertices, bevel_radii = [(begin, underside)], [0]
+    profile = [
+        (-flange, height), (wall - body, height), (wall - body, wall), (body - wall, wall),
+        (body - wall, height), (flange, height), (flange, tip_height), *bevel_vertices,
+        (body, underside), (body, 0), (-body, 0), (-body, underside),
+        *((-x, y) for x, y in bevel_vertices), (-flange, tip_height),
+    ]
+    radii = [0, outer_bend, inner_bend, inner_bend, outer_bend, 0, 0, *bevel_radii,
+             inner_bend, outer_bend, outer_bend, inner_bend, *bevel_radii, 0]
+    outline = filleted_outline(profile, radii)
+    script = f'extrude2d({outline}, 0, {length})'
+    centers = []
+    if slot_pattern is None:
+        if first_slot_center is not None:
+            raise ValueError("A first slot centre requires a slot pattern")
+    else:
+        if slot_pattern not in row["slots"]:
+            raise ValueError(f"{size} has no {slot_pattern} mounting slot pattern")
+        slot = row["slots"][slot_pattern]
+        slot_length, slot_width, pitch = slot["length_mm"], slot["width_mm"], slot["pitch_mm"]
+        end_limit = length - slot_length / 2
+        if length <= slot_length:
+            raise ValueError("The cut length must enclose at least one complete slot")
+        if first_slot_center is None:
+            spans = math.ceil((length - slot_length) / pitch) - 1
+            first_slot_center = (length - spans * pitch) / 2
+        elif not slot_length / 2 < first_slot_center < end_limit:
+            raise ValueError("The first slot must lie strictly inside the cut ends")
+        count = math.ceil((end_limit - first_slot_center) / pitch)
+        centers = [first_slot_center + i * pitch for i in range(count)]
+        slot_outline = rounded_rectangle(slot_width, slot_length, slot_width / 2)
+        cutter = f"extrude2d({slot_outline}, {-wall - .5}, .5) | rot(90,0,0)"
+        script += f" | cut({cutter}, at={[(0, 0, z) for z in centers]})"
+        result.update(
+            slot_length_mm=slot_length, slot_width_mm=slot_width, slot_pitch_mm=pitch,
+            slot_source_url=slot["source_url"],
+        )
+    result.update(
+        length_mm=length, width_mm=2 * flange, height_mm=height, body_width_mm=2 * body, wall_mm=wall,
+        inside_bend_radius_mm=inner_bend, outside_bend_radius_mm=outer_bend,
+        lip_tip_thickness_mm=row["lip_tip_thickness_mm"], lip_taper_angle_deg=row["lip_taper_angle_deg"],
+        slot_pattern=slot_pattern, slot_centers_mm=centers,
+        datum="Rail along Z with its first cut face at Z = 0 mm and mounting underside at Y = 0 mm",
+        representation="Steel TH 35 top-hat mounting rail with rounded bends and optional full mounting slots",
+    )
+    return f'units("mm")\ncomponent = {script}\n', result
 
 
 def steel_open_section(dimensions, size, length, standard):
@@ -6724,6 +6790,7 @@ def main():
         "clt-panel": (CLT_PANEL_SERIES,),
         "lvl-panel": (LVL_PANEL_SERIES,),
         "welded-reinforcement-fabric": (WELDED_FABRIC_SERIES,),
+        "din-rail": (DIN_RAIL_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -6892,6 +6959,10 @@ def main():
             component.add_argument("--width-mm", type=float, help="Defaults to the stock sheet width")
             component.add_argument("--longitudinal-overhangs-mm", type=float, nargs=2, metavar=("X_START", "X_END"))
             component.add_argument("--transverse-overhangs-mm", type=float, nargs=2, metavar=("Y_START", "Y_END"))
+        if name == "din-rail":
+            component.add_argument("--length-mm", type=float, required=True)
+            component.add_argument("--slot-pattern", help="Mounting slot length x width from the recipe")
+            component.add_argument("--first-slot-center-mm", type=float, help="Defaults to a centred slot pattern")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -7011,6 +7082,12 @@ def main():
                                                                          "transverse_diameter_mm", "transverse_pitch_mm")}
                                   for size, row in dimensions["sizes"].items()
                               })
+            if dimensions["standard"] == DIN_RAIL_SERIES:
+                result.update(
+                    maximum_stock_length_mm=dimensions["maximum_stock_length_mm"],
+                    sizes={size: {name: row[name] for name in ("width_mm", "height_mm", "wall_mm", "slots")}
+                           for size, row in dimensions["sizes"].items()},
+                )
             if dimensions["standard"] == FLAT_GASKET_SERIES:
                 result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
@@ -7141,6 +7218,9 @@ def main():
             elif args.command == "welded-reinforcement-fabric":
                 script, result = welded_fabric(dimensions, args.size, args.length_mm, args.width_mm,
                                                args.longitudinal_overhangs_mm, args.transverse_overhangs_mm)
+            elif args.command == "din-rail":
+                script, result = din_rail(dimensions, args.size, args.length_mm,
+                                          args.slot_pattern, args.first_slot_center_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

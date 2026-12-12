@@ -1,0 +1,81 @@
+{
+  "standard": "IEC 60715:2017 TH 35 steel mounting rails",
+  "standard_url": "https://webstore.iec.ch/en/publication/29026",
+  "maximum_stock_length_mm": 2000,
+  "sizes": {
+    "TH 35-7.5": {
+      "width_mm": 35,
+      "height_mm": 7.5,
+      "body_width_mm": 27,
+      "wall_mm": 1,
+      "inside_bend_radius_mm": 0.8,
+      "lip_tip_thickness_mm": 1,
+      "lip_taper_angle_deg": null,
+      "source": "Phoenix Contact NS 35/7.5 drawing 1207649 and IEC 60715 Annex A.3.",
+      "source_url": "https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/1207649.pdf#page=2",
+      "slots": {
+        "15 x 6.2": {
+          "length_mm": 15,
+          "width_mm": 6.2,
+          "pitch_mm": 25,
+          "source_url": "https://www.phoenixcontact.com/en-us/products/din-rail-ns-35-75-perf-1000mm-0807012?type=pdf#page=2"
+        },
+        "18 x 5.2": {
+          "length_mm": 18,
+          "width_mm": 5.2,
+          "pitch_mm": 25,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=17"
+        },
+        "18 x 6.2": {
+          "length_mm": 18,
+          "width_mm": 6.2,
+          "pitch_mm": 25,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=17"
+        },
+        "25 x 5.2": {
+          "length_mm": 25,
+          "width_mm": 5.2,
+          "pitch_mm": 36,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=17"
+        }
+      }
+    },
+    "TH 35-15": {
+      "width_mm": 35,
+      "height_mm": 15,
+      "body_width_mm": 27,
+      "wall_mm": 1.5,
+      "inside_bend_radius_mm": 1.25,
+      "lip_tip_thickness_mm": 0.8,
+      "lip_taper_angle_deg": 15,
+      "source": "Phoenix Contact NS 35/15 drawing 1201714 and IEC 60715 Annex A.3.",
+      "source_url": "https://assets.rs-online.com/image/upload/v1698865812/Datasheets/4d300ea97e4b178f2d26c899c87038cc.pdf#page=2",
+      "slots": {
+        "18 x 5.2": {
+          "length_mm": 18,
+          "width_mm": 5.2,
+          "pitch_mm": 25,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=19"
+        },
+        "18 x 6.2": {
+          "length_mm": 18,
+          "width_mm": 6.2,
+          "pitch_mm": 25,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=19"
+        },
+        "25 x 5.2": {
+          "length_mm": 25,
+          "width_mm": 5.2,
+          "pitch_mm": 36,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=19"
+        },
+        "25 x 6.2": {
+          "length_mm": 25,
+          "width_mm": 6.2,
+          "pitch_mm": 36,
+          "source_url": "https://assets.dam.weidmueller.com/assets/api/eb7c830c-bf83-4f0d-ac3c-53c328a85fa9/Original/MB_KC_DIN-RAILS_AND_ELECTRICAL_BUSBARS_EN_Web.pdf#page=19"
+        }
+      }
+    }
+  }
+}

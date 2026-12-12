@@ -97,6 +97,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [KLH cross-laminated timber panels, ETA-06/0138](klh-eta-06-0138-clt-panels.json) | `clt-panel` | `--size '200 7ss TL' --length-mm 2400 --width-mm 1200 --layered` |
 | [EN 14374 Metsä Kerto LVL Q-panels](metsa-en14374-kerto-lvl-q-panels.json) | `lvl-panel` | `--size 39 --length-mm 2000 --width-mm 900 --layered` or `--size '21 II-I-II' --length-mm 2400 --width-mm 1200` |
 | [BS 4483:2025 welded reinforcement fabrics](bs4483-2025-welded-fabrics.json) | `welded-reinforcement-fabric` | `--size B785` or `--size B785 --length-mm 4600 --width-mm 2200 --longitudinal-overhangs-mm 112 88` |
+| [IEC 60715 TH 35 manufacturer mounting rails](iec60715-2017-th35-rails.json) | `din-rail` | `--size 'TH 35-7.5' --length-mm 100 --slot-pattern '15 x 6.2'` or `--size 'TH 35-15' --length-mm 2000` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |
