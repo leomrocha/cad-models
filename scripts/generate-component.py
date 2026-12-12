@@ -2628,20 +2628,35 @@ def staple(dimensions, size, length, standard):
     depth = positive_mm(row["wire_depth_mm"], "Wire depth")
     length_basic = positive_mm(row["basic_lengths_mm"][f"{length:g}"], "Basic staple length")
     radius = positive_mm(row["outer_bend_radius_mm"], "CAD outer bend radius")
-    point = positive_mm(row["point_bevel_mm"], "CAD point bevel length")
+    point_angle = row.get("point_angle_deg")
+    if point_angle is None:
+        point = positive_mm(row["point_bevel_mm"], "CAD point bevel length")
+    else:
+        point_angle = positive_number(point_angle, "Staple tip included angle (deg)")
+        if point_angle >= 180:
+            raise ValueError("The staple tip angle must be below 180 degrees")
+        point = wire / (2 * math.tan(math.radians(point_angle / 2)))
     half = crown / 2
     inside = half - wire
     if not wire < radius < half or length_basic - point <= radius:
         raise ValueError("Both staple legs, crown bends and tip bevels must fit the nominal envelope")
-    profile = filleted_outline(
-        [(-half,0), (half,0), (half,length_basic-point), (inside,length_basic),
-         (inside,wire), (-inside,wire), (-inside,length_basic), (-half,length_basic-point)],
-        [radius,radius,0,0,radius-wire,radius-wire,0,0],
-    )
+    shoulder = length_basic - point
+    if point_angle is None:
+        leg = [(half, shoulder), (inside, length_basic)]
+        representation = "U-shaped construction staple with CAD bend radii and inward bevels"
+    else:
+        leg = [(half, shoulder), (half - wire / 2, length_basic), (inside, shoulder)]
+        result["point_angle_deg"] = point_angle
+        representation = "U-shaped construction staple with two symmetric chisel points and CAD bend radii"
+    outline = [(-half,0), (half,0), *leg, (inside,wire), (-inside,wire),
+               *((-x, z) for x, z in reversed(leg))]
+    leg_radii = [0] * len(leg)
+    radii = [radius, radius, *leg_radii, radius-wire, radius-wire, *leg_radii]
+    profile = filleted_outline(outline, radii)
     result.update(length_mm=length, basic_length_mm=length_basic, crown_mm=crown, wire_width_mm=wire,
                   wire_depth_mm=depth, outer_bend_radius_mm=radius, point_bevel_mm=point,
                   datum="Crown outside contacts Z = 0 mm, legs along +Z",
-                  representation="U-shaped construction staple with CAD bend radii and inward bevels")
+                  representation=representation)
     return f'units("mm")\ncomponent = extrude2d({profile}, {-depth / 2}, {depth / 2}) | rot(90,0,0)\n', result
 
 

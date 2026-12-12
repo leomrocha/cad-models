@@ -315,7 +315,7 @@ The CNA generator covers all 16 type, diameter and length combinations in Annex 
 
 ### Item 4.6 continuation. Wide-crown construction staple
 
-Generated a BeA 246 VZHZ staple with nominal 75 mm length, 74.5 mm basic length, 27.3 mm crown and 1.84 × 2.12 mm wire section. IFC readback verified both leg tips, external dimensions and closed topology. The CAD uses selected crown bend radii and simplified inward bevels. [ETA-15/0860, Annex 1.5](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=9), [BeA 246 technical manual](https://sc-journal.com/view/2234318/bea-246160-964e-manual-45/)
+Generated a BeA 246 VZHZ staple at nominal 75 mm length with a 74.5 mm basic length, 27.3 mm crown and 1.84 × 2.12 mm wire section. The shared recipe covers 20 geometry combinations across galvanized VZHZ and stainless NRHZ. IFC readback verified both 80° chisel points, the basic length, wire and crown dimensions, and closed topology for each combination. The crown bend radius of 2.8 mm is a CAD selection. The length choices follow the ETA tables within the reviewed Type 246 ranges and are subject to commercial availability. [ETA-15/0860, Annex 1.5](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=9), [Annex 1.6](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=10), [Table A.3.6](https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=15)
 
 ### Item 4.6 continuation. Countersunk wood screw and hex-head coach screw
 

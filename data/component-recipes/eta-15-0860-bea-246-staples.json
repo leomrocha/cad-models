@@ -1,0 +1,73 @@
+{
+  "standard": "BeA/KMR, ETA-15/0860",
+  "sizes": {
+    "246 VZHZ": {
+      "crown_mm": 27.3,
+      "wire_width_mm": 1.84,
+      "wire_depth_mm": 2.12,
+      "outer_bend_radius_mm": 2.8,
+      "point_angle_deg": 80,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        100,
+        105,
+        110,
+        120,
+        130
+      ],
+      "basic_lengths_mm": {
+        "75": 74.5,
+        "80": 79.5,
+        "85": 84.5,
+        "90": 89.5,
+        "100": 99.5,
+        "105": 104.5,
+        "110": 109.5,
+        "120": 119.5,
+        "130": 129.5
+      },
+      "source": "ETA-15/0860 of 31 May 2021, Annex 1.5 for wire, lengths and point angle, and Table A.3.6 for the 27.3 mm crown. Bend radius is selected for CAD. Lengths are geometry options from the assessment table, subject to commercial availability.",
+      "source_url": "https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=9",
+      "crown_source_url": "https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=15"
+    },
+    "246 NRHZ": {
+      "crown_mm": 27.3,
+      "wire_width_mm": 1.84,
+      "wire_depth_mm": 2.12,
+      "outer_bend_radius_mm": 2.8,
+      "point_angle_deg": 80,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        100,
+        105,
+        110,
+        120,
+        130,
+        150,
+        160
+      ],
+      "basic_lengths_mm": {
+        "75": 74.5,
+        "80": 79.5,
+        "85": 84.5,
+        "90": 89.5,
+        "100": 99.5,
+        "105": 104.5,
+        "110": 109.5,
+        "120": 119.5,
+        "130": 129.5,
+        "150": 149.5,
+        "160": 159.5
+      },
+      "source": "ETA-15/0860 of 31 May 2021, Annex 1.6 for wire, lengths and point angle, and Table A.3.6 for the 27.3 mm crown. Bend radius is selected for CAD. Lengths are geometry options from the assessment table, subject to commercial availability.",
+      "source_url": "https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=10",
+      "crown_source_url": "https://www.dibt.de/pdf_storage/2021/ETA-15%210860%288.06.03-151%2121%29e.pdf#page=15"
+    }
+  }
+}
