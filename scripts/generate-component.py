@@ -49,6 +49,7 @@ V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
 OPEN_TIMING_BELT_STANDARD = "ISO 17396:2024 open-ended timing belts"
 PROFILE_G_BELT_STANDARD = "ISO 13050:2022 profile G endless synchronous belts"
 PROFILE_G_PULLEY_STANDARD = "ISO 13050:2022 profile G synchronous pulleys"
+PROFILE_H_BELT_STANDARD = "ISO 13050:2022 profile H endless synchronous belts"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
@@ -2290,22 +2291,23 @@ def profile_g_tooth(scale, start, depth, tip_chord, root_radius, width_scale=1):
     return rounded + flank
 
 
-def profile_g_circular_edge(size, teeth, root, depth, chord, left):
-    tip = root-depth
+def circular_timing_edge(size, teeth, root, depth, chord, left, direction=-1):
+    tip = root+direction*depth
     if tip <= chord/2:
         raise ValueError(f"{size} requires more teeth to fit the tip chord around the belt axis")
-    if any(abs(x) >= root-z for x,z in left):
+    if any(abs(x) >= root+direction*z for x,z in left):
         raise ValueError(f"{size} tooth profile does not fit the selected pitch radius")
-    left_edge = [(math.asin(x/(root-z)),root-z) for x,z in left]
+    left_edge = [(math.asin(x/(root+direction*z)),root+direction*z) for x,z in left]
     half_sector = math.pi/teeth
     root_angle = left_edge[0][0]
-    if root_angle <= -half_sector or any(a[0] >= b[0] for a,b in zip(left_edge,left_edge[1:])):
-        raise ValueError(f"{size} requires more teeth to preserve pitch clearance and a monotonic flank")
+    if any(not -half_sector < a <= 0 for a,_ in left_edge):
+        raise ValueError(f"{size} requires more teeth to preserve pitch clearance")
     tip_angle = -left_edge[-1][0]
     land_angles = [-half_sector+(root_angle+half_sector)*i/4 for i in range(4)]
-    sector = ([(a,root) for a in land_angles] + left_edge
-              + [(-tip_angle+2*tip_angle*i/8,tip) for i in range(1,8)]
-              + [(-a,r) for a,r in reversed(left_edge)]
+    tip_arc = [(-tip_angle+2*tip_angle*i/8,tip) for i in range(1,8)] if chord else []
+    mirror = left_edge if chord else left_edge[:-1]
+    sector = ([(a,root) for a in land_angles] + left_edge + tip_arc
+              + [(-a,r) for a,r in reversed(mirror)]
               + [(-a,root) for a in reversed(land_angles[1:])])
     return [(r*math.cos(i*2*half_sector+a),r*math.sin(i*2*half_sector+a)) for i in range(teeth) for a,r in sector]
 
@@ -2327,7 +2329,7 @@ def profile_g_belt(dimensions, size, teeth, width):
     tip, outer = root-depth, root+height-depth
     chord = row["tip_chord_mm"]
     left = profile_g_tooth(row["curve_scale_mm"], row["flank_start_coordinate_mm"], depth, chord, row["root_radius_mm"])
-    bore = profile_g_circular_edge(size,teeth,root,depth,chord,left)
+    bore = circular_timing_edge(size,teeth,root,depth,chord,left)
     segments = max(128,8*teeth)
     circumference = [math.tau*i/segments for i in range(segments)]
     back = [(outer*math.cos(a),outer*math.sin(a)) for a in circumference]
@@ -2376,7 +2378,7 @@ def profile_g_pulley(dimensions, size, teeth, nominal_width, bore, face_width=No
     scale,start = row["curve_scale_mm"],row["flank_start_coordinate_mm"]
     width_scale = (crest_width-chord)/(2*(scale-start))
     left = profile_g_tooth(scale,start,depth,chord,row["crest_radius_mm"],width_scale)
-    outline = profile_g_circular_edge(size,teeth,outer,depth,chord,left)
+    outline = circular_timing_edge(size,teeth,outer,depth,chord,left)
     bore_angles = [math.tau*i/128 for i in range(128)]
     holes = [[(bore/2*math.cos(a),bore/2*math.sin(a)) for a in bore_angles]] if bore else []
     lines = ['units("mm")', f"Pulley = extrude2d({outline}, {-width/2}, {width/2}, holes={holes})"]
@@ -2403,6 +2405,72 @@ def profile_g_pulley(dimensions, size, teeth, nominal_width, bore, face_width=No
         representation="Nominal profile G synchronous pulley with flanks fitted to the tabulated crest width and bottom chord",
     )
     return '\n'.join(lines)+'\n', result
+
+
+def profile_h_half_tooth(points, root_radius, tip_radius):
+    sign = 1 if points[-1][1] > points[0][1] else -1
+    points = [(x,sign*(y-points[0][1])) for x,y in points]
+
+    def arc(start, end, radius, side):
+        x0,y0 = start
+        x1,y1 = end
+        dx,dy = x1-x0,y1-y0
+        chord = math.hypot(dx,dy)
+        if not 0 < chord <= 2*radius:
+            raise ValueError("The tooth arc radius must span its two reference points")
+        offset = side*math.sqrt(radius**2-(chord/2)**2)/chord
+        cx,cy = (x0+x1)/2-dy*offset, (y0+y1)/2+dx*offset
+        a = math.atan2(y0-cy,x0-cx)
+        b = math.atan2(y1-cy,x1-cx)
+        turn = math.remainder(b-a,math.tau)
+        return [start, *((cx+radius*math.cos(th),cy+radius*math.sin(th))
+                       for th in (a+turn*j/12 for j in range(1,12))), end]
+
+    return arc(points[0],points[1],root_radius,1) + arc(points[2],points[3],tip_radius,-1)
+
+
+def profile_h_belt(dimensions, size, teeth, width):
+    row, result = sourced_row(dimensions, PROFILE_H_BELT_STANDARD, size)
+    if not isinstance(teeth,int) or teeth < 3:
+        raise ValueError("A circular belt requires a whole number of at least three teeth")
+    width = positive_mm(width, "Belt width")
+    width_key = f"{width:g}"
+    if width_key not in row["width_tolerances_mm"]:
+        raise ValueError(f"{size} permits nominal widths of {', '.join(row['width_tolerances_mm'])} mm")
+    pitch = row["pitch_mm"]
+    length = teeth*pitch
+    pitch_radius = length/math.tau
+    root = pitch_radius-row["pitch_line_differential_mm"]
+    radius = row["root_radius_mm"],row["tip_radius_mm"]
+    inner_tooth = profile_h_half_tooth(row["inner_half_tooth_points_mm"],*radius)
+    inner_depth = inner_tooth[-1][1]
+    bore = circular_timing_edge(size,teeth,root,inner_depth,0,inner_tooth)
+    height = row["whole_height_mm"]
+    outer = root+height-inner_depth
+    outer_points = row["outer_half_tooth_points_mm"]
+    outer_depth = 0
+    if outer_points:
+        outer_tooth = profile_h_half_tooth(outer_points,*radius)
+        outer_depth = outer_tooth[-1][1]
+        if height <= inner_depth+outer_depth:
+            raise ValueError(f"{size} must have positive backing thickness")
+        outline = circular_timing_edge(size,teeth,outer-outer_depth,outer_depth,0,outer_tooth,direction=1)
+    else:
+        segments = max(128,8*teeth)
+        phis = (math.tau*i/segments for i in range(segments))
+        outline = [(outer*math.cos(a),outer*math.sin(a)) for a in phis]
+    width_band = 0 if length <= 840 else 1 if length <= 1680 else 2
+    result.update(
+        teeth=teeth, pitch_mm=pitch, nominal_pitch_length_mm=length, pitch_diameter_mm=2*pitch_radius,
+        inner_root_diameter_mm=2*root, inside_diameter_mm=2*(root-inner_depth), outside_diameter_mm=2*outer,
+        whole_height_mm=height, inner_tooth_height_mm=inner_depth, outer_tooth_height_mm=outer_depth,
+        backing_thickness_mm=height-inner_depth-outer_depth, root_radius_mm=radius[0], tip_radius_mm=radius[1],
+        double_sided=bool(outer_points), width_mm=width, width_tolerance_mm=row["width_tolerances_mm"][width_key][width_band],
+        pitch_line_differential_mm=row["pitch_line_differential_mm"], width_table_source_url=dimensions["width_table_source_url"],
+        datum="Circular belt axis along Z, width centred on Z = 0 mm, double-sided teeth aligned",
+        representation="Endless profile H synchronous belt with circular root and tip arcs",
+    )
+    return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={[bore]})\n', result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -8305,6 +8373,7 @@ def main():
         "open-timing-belt": (OPEN_TIMING_BELT_STANDARD,),
         "profile-g-belt": (PROFILE_G_BELT_STANDARD,),
         "profile-g-pulley": (PROFILE_G_PULLEY_STANDARD,),
+        "profile-h-belt": (PROFILE_H_BELT_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -8420,7 +8489,7 @@ def main():
             cut.add_argument("--teeth", type=int, help="Cut length expressed as a whole number of pitches")
             component.add_argument("--layout", choices=("single", "double-aligned", "double-staggered"), default="single")
             component.add_argument("--height-mm", type=float, help="Select a listed overall height")
-        if name == "profile-g-belt":
+        if name in ("profile-g-belt", "profile-h-belt"):
             component.add_argument("--width-mm", type=float, required=True)
             component.add_argument("--teeth", type=int, required=True)
         if name == "profile-g-pulley":
@@ -8725,6 +8794,11 @@ def main():
                                                           "listed_outside_diameters_mm")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == PROFILE_H_BELT_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("pitch_mm", "width_tolerances_mm", "whole_height_mm")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -8882,6 +8956,8 @@ def main():
             elif args.command == "profile-g-pulley":
                 script, result = profile_g_pulley(dimensions, args.size, args.teeth, args.width_mm, args.bore_mm,
                                                    args.face_width_mm, args.flanges, args.guide_flange_mm)
+            elif args.command == "profile-h-belt":
+                script, result = profile_h_belt(dimensions, args.size, args.teeth, args.width_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
@@ -9090,7 +9166,7 @@ def main():
             if args.command == "open-timing-belt":
                 tooth_tracks = 1 if args.layout == "single" else 2
                 export_limit = max(export_limit, math.ceil(result["pitch_count"])*tooth_tracks*256*1024)
-            if args.command in ("profile-g-belt", "profile-g-pulley"):
+            if args.command in ("profile-g-belt", "profile-g-pulley", "profile-h-belt"):
                 export_limit = max(export_limit, args.teeth*256*1024)
             result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh,
                                                 export_limit=export_limit)

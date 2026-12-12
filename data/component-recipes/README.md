@@ -180,6 +180,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 17396:2024 open-ended timing belts](iso17396-2024-open-timing-belts.json) | `open-timing-belt` | `--size AT5 --width-mm 16 --teeth 6 --layout double-staggered` or `--size T5 --width-mm 10 --length-mm 120`. |
 | [ISO 13050:2022 profile G endless synchronous belts](iso13050-2022-profile-g-synchronous-belts.json) | `profile-g-belt` | `--size G8M --teeth 80 --width-mm 36` or `--size G14M --teeth 144 --width-mm 125`. |
 | [ISO 13050:2022 profile G synchronous pulleys](iso13050-2022-profile-g-synchronous-pulleys.json) | `profile-g-pulley` | `--size G8M --teeth 34 --width-mm 36 --bore-mm 20`. Add `--flanges 2 --guide-flange-mm 95 2` to supply optional guide dimensions. |
+| [ISO 13050:2022 profile H and DH endless synchronous belts](iso13050-2022-profile-h-synchronous-belts.json) | `profile-h-belt` | `--size H8M --teeth 80 --width-mm 30` or `--size DH8M --teeth 80 --width-mm 50`. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

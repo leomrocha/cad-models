@@ -1,0 +1,799 @@
+{
+  "standard": "ISO 13050:2022 profile H endless synchronous belts",
+  "standard_url": "https://www.iso.org/standard/82453.html",
+  "width_table_source_url": "https://previewnorm.com/iso/ISO%2013050-2022%20PDF.pdf#page=21",
+  "sizes": {
+    "H3M": {
+      "pitch_mm": 3,
+      "pitch_line_differential_mm": 0.381,
+      "root_radius_mm": 0.3,
+      "tip_radius_mm": 0.86,
+      "inner_half_tooth_points_mm": [
+        [
+          -1.14,
+          0
+        ],
+        [
+          -0.83,
+          -0.3
+        ],
+        [
+          -0.83,
+          -0.35
+        ],
+        [
+          0,
+          -1.21
+        ]
+      ],
+      "width_tolerances_mm": {
+        "6": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "9": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "15": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 2.4,
+      "outer_half_tooth_points_mm": null
+    },
+    "DH3M": {
+      "pitch_mm": 3,
+      "pitch_line_differential_mm": 0.381,
+      "root_radius_mm": 0.3,
+      "tip_radius_mm": 0.86,
+      "inner_half_tooth_points_mm": [
+        [
+          -1.14,
+          0
+        ],
+        [
+          -0.83,
+          -0.3
+        ],
+        [
+          -0.83,
+          -0.35
+        ],
+        [
+          0,
+          -1.21
+        ]
+      ],
+      "width_tolerances_mm": {
+        "6": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "9": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "15": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 3.2,
+      "outer_half_tooth_points_mm": [
+        [
+          -1.14,
+          0.76
+        ],
+        [
+          -0.83,
+          1.06
+        ],
+        [
+          -0.83,
+          1.11
+        ],
+        [
+          0,
+          1.97
+        ]
+      ]
+    },
+    "H5M": {
+      "pitch_mm": 5,
+      "pitch_line_differential_mm": 0.572,
+      "root_radius_mm": 0.41,
+      "tip_radius_mm": 1.5,
+      "inner_half_tooth_points_mm": [
+        [
+          -1.85,
+          0
+        ],
+        [
+          -1.44,
+          -0.42
+        ],
+        [
+          -1.44,
+          -0.53
+        ],
+        [
+          0,
+          -2.08
+        ]
+      ],
+      "width_tolerances_mm": {
+        "9": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "15": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "25": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 3.8,
+      "outer_half_tooth_points_mm": null
+    },
+    "DH5M": {
+      "pitch_mm": 5,
+      "pitch_line_differential_mm": 0.572,
+      "root_radius_mm": 0.41,
+      "tip_radius_mm": 1.5,
+      "inner_half_tooth_points_mm": [
+        [
+          -1.85,
+          0
+        ],
+        [
+          -1.44,
+          -0.42
+        ],
+        [
+          -1.44,
+          -0.53
+        ],
+        [
+          0,
+          -2.08
+        ]
+      ],
+      "width_tolerances_mm": {
+        "9": [
+          [
+            -0.8,
+            0.4
+          ],
+          [
+            -0.8,
+            0.4
+          ],
+          null
+        ],
+        "15": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "25": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 5.3,
+      "outer_half_tooth_points_mm": [
+        [
+          -1.85,
+          1.14
+        ],
+        [
+          -1.44,
+          1.56
+        ],
+        [
+          -1.44,
+          1.67
+        ],
+        [
+          0,
+          3.22
+        ]
+      ]
+    },
+    "H8M": {
+      "pitch_mm": 8,
+      "pitch_line_differential_mm": 0.686,
+      "root_radius_mm": 0.76,
+      "tip_radius_mm": 2.59,
+      "inner_half_tooth_points_mm": [
+        [
+          -3.3,
+          0
+        ],
+        [
+          -2.55,
+          -0.65
+        ],
+        [
+          -2.47,
+          -1.17
+        ],
+        [
+          0,
+          -3.38
+        ]
+      ],
+      "width_tolerances_mm": {
+        "20": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "30": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "50": [
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ]
+        ],
+        "85": [
+          [
+            -1.6,
+            1.6
+          ],
+          [
+            -2,
+            1.6
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 6,
+      "outer_half_tooth_points_mm": null
+    },
+    "DH8M": {
+      "pitch_mm": 8,
+      "pitch_line_differential_mm": 0.686,
+      "root_radius_mm": 0.76,
+      "tip_radius_mm": 2.59,
+      "inner_half_tooth_points_mm": [
+        [
+          -3.3,
+          0
+        ],
+        [
+          -2.55,
+          -0.65
+        ],
+        [
+          -2.47,
+          -1.17
+        ],
+        [
+          0,
+          -3.38
+        ]
+      ],
+      "width_tolerances_mm": {
+        "20": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "30": [
+          [
+            -0.8,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            0.8
+          ]
+        ],
+        "50": [
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ]
+        ],
+        "85": [
+          [
+            -1.6,
+            1.6
+          ],
+          [
+            -2,
+            1.6
+          ],
+          [
+            -2,
+            2
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 8.1,
+      "outer_half_tooth_points_mm": [
+        [
+          -3.3,
+          1.37
+        ],
+        [
+          -2.55,
+          2.02
+        ],
+        [
+          -2.47,
+          2.54
+        ],
+        [
+          0,
+          4.75
+        ]
+      ]
+    },
+    "H14M": {
+      "pitch_mm": 14,
+      "pitch_line_differential_mm": 1.397,
+      "root_radius_mm": 1.42,
+      "tip_radius_mm": 4.46,
+      "inner_half_tooth_points_mm": [
+        [
+          -5.78,
+          0
+        ],
+        [
+          -4.36,
+          -1.29
+        ],
+        [
+          -4.3,
+          -1.97
+        ],
+        [
+          0,
+          -6.02
+        ]
+      ],
+      "width_tolerances_mm": {
+        "40": [
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ]
+        ],
+        "55": [
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ],
+          [
+            -1.6,
+            1.6
+          ]
+        ],
+        "85": [
+          [
+            -1.6,
+            1.6
+          ],
+          [
+            -2,
+            1.6
+          ],
+          [
+            -2,
+            2
+          ]
+        ],
+        "115": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ],
+        "170": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 10,
+      "outer_half_tooth_points_mm": null
+    },
+    "DH14M": {
+      "pitch_mm": 14,
+      "pitch_line_differential_mm": 1.397,
+      "root_radius_mm": 1.42,
+      "tip_radius_mm": 4.46,
+      "inner_half_tooth_points_mm": [
+        [
+          -5.78,
+          0
+        ],
+        [
+          -4.36,
+          -1.29
+        ],
+        [
+          -4.3,
+          -1.97
+        ],
+        [
+          0,
+          -6.02
+        ]
+      ],
+      "width_tolerances_mm": {
+        "40": [
+          [
+            -1.2,
+            0.8
+          ],
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ]
+        ],
+        "55": [
+          [
+            -1.2,
+            1.2
+          ],
+          [
+            -1.6,
+            1.2
+          ],
+          [
+            -1.6,
+            1.6
+          ]
+        ],
+        "85": [
+          [
+            -1.6,
+            1.6
+          ],
+          [
+            -2,
+            1.6
+          ],
+          [
+            -2,
+            2
+          ]
+        ],
+        "115": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ],
+        "170": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 14.8,
+      "outer_half_tooth_points_mm": [
+        [
+          -5.78,
+          2.79
+        ],
+        [
+          -4.36,
+          4.08
+        ],
+        [
+          -4.3,
+          4.76
+        ],
+        [
+          0,
+          8.81
+        ]
+      ]
+    },
+    "H20M": {
+      "pitch_mm": 20,
+      "pitch_line_differential_mm": 2.159,
+      "root_radius_mm": 2.03,
+      "tip_radius_mm": 6.4,
+      "inner_half_tooth_points_mm": [
+        [
+          -8.34,
+          0
+        ],
+        [
+          -6.32,
+          -1.84
+        ],
+        [
+          -6.22,
+          -2.9
+        ],
+        [
+          0,
+          -8.68
+        ]
+      ],
+      "width_tolerances_mm": {
+        "115": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ],
+        "170": [
+          [
+            -2.4,
+            2.4
+          ],
+          [
+            -2.8,
+            2.4
+          ],
+          [
+            -3.2,
+            2.4
+          ]
+        ],
+        "230": [
+          null,
+          null,
+          [
+            -6.4,
+            4.8
+          ]
+        ],
+        "290": [
+          null,
+          null,
+          [
+            -6.4,
+            4.8
+          ]
+        ],
+        "340": [
+          null,
+          null,
+          [
+            -6.4,
+            4.8
+          ]
+        ]
+      },
+      "source": "ISO 13050:2022 Figure 8 and Tables 9 and 10.",
+      "source_url": "https://standards.theiteh.com/catalog/standards/iso/1ab35798-3583-4e07-b16b-3b18be61a4fe/iso-13050-2022",
+      "whole_height_mm": 13.2,
+      "outer_half_tooth_points_mm": null
+    }
+  }
+}

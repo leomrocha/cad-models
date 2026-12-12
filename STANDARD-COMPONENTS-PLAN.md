@@ -1904,3 +1904,5 @@ Sculta IFC readback verified 71 pulleys, including the 64 listed groove counts, 
 ### Item 4.4 continuation. Generate ISO 13050 profile H endless synchronous belts
 
 Use the five H and four DH sections in Table 9 and the 35 width selections in Table 10. Fit the root and tip arcs through the tabulated endpoints using the specified radii. Use the tabulated pitch-line differential and overall height. For DH sections, align the tooth trains and preserve both tooth heights while resolving the backing to the tabulated overall height. Check both annular sections, radii, phase, pitch length and closed topology. Stage one H8M belt. [Profile H tooth dimensions](https://previewnorm.com/iso/ISO%2013050-2022%20PDF.pdf#page=20), [Widths and tolerances](https://previewnorm.com/iso/ISO%2013050-2022%20PDF.pdf#page=21)
+
+Sculta IFC readback verified 39 belts, covering all 35 width selections and all nine profiles. It checked the tabulated section points and radii, pitch length, double-sided phase, annular volume and closed topology. Stage the H8M profile with 80 teeth and a 30 mm width.
