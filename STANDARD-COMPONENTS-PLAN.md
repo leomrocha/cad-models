@@ -1774,3 +1774,9 @@ Sculta IFC readback verified 162 nominal and dimensional-boundary cases. Checks 
 Use the SI tee rows in Table 6.1-1 for 27 NPS and class pairs. Preserve the three socket depths and bores, the common centre-to-bottom dimension and its tolerance, and the body wall. Join the cylindrical body bores and taper the outside of each branch to its collar. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [tee sketch and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19)
 
 Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks covered all three end faces and shoulders, socket and body bores, outside dimensions, volume and closed topology. Stage one NPS 1 Class 3000 tee.
+
+### Item 4.5 continuation. Generate ASME B16.11 equal-end socket-weld crosses
+
+Use the SI cross rows in Table 6.1-1 for 27 NPS and class pairs. Use equal socket and body dimensions on all four arms, perpendicular run axes, the specified centre-to-bottom tolerance and the selected outside collar transition. [ASME B16.11-2021](https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021), [cross sketch and dimensions](https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19)
+
+Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks covered all four sockets, cylindrical bore intersections, body walls, outside dimensions, volume and closed topology. Stage one NPS 1 Class 3000 cross.
