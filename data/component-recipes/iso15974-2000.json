@@ -1,0 +1,152 @@
+{
+  "standard": "ISO 15974:2000",
+  "standard_url": "https://www.iso.org/standard/29616.html",
+  "dimension_source_url": "https://cdn.standards.iteh.ai/samples/29616/9bdc4d0dc8324b5c9a3f01a41854dfde/ISO-15974-2000.pdf",
+  "closed_end": true,
+  "countersink_angle_deg": 120,
+  "notes": [
+    "Figure 1 and Tables 1 and 2, nominal lengths with published grip ranges.",
+    "Uses the maximum head diameter and mandrel shank diameter and the minimum mandrel projection by default.",
+    "Overall length includes the nominal 120 degree countersunk head. Head height is derived from the cone and checked against the upper limit.",
+    "The blind face of the sleeve is closed. Internal cap thickness, mandrel pocket and mandrel bulb profile are CAD assumptions.",
+    "The bore uses a 0.02 mm diametral CAD clearance."
+  ],
+  "sizes": {
+    "3.2": {
+      "source": "ISO 15974:2000 Figure 1 and Tables 1 and 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/29616/9bdc4d0dc8324b5c9a3f01a41854dfde/ISO-15974-2000.pdf#page=6",
+      "diameter_mm": 3.2,
+      "maximum_head_diameter_mm": 6.7,
+      "maximum_head_height_mm": 1.3,
+      "maximum_mandrel_diameter_mm": 1.85,
+      "minimum_mandrel_projection_mm": 25,
+      "hole_range_mm": [
+        3.3,
+        3.4
+      ],
+      "lengths_mm": [
+        8.0,
+        9.5,
+        11.0,
+        12.5
+      ],
+      "grip_ranges_mm": {
+        "8": [
+          2,
+          3.5
+        ],
+        "9.5": [
+          3.5,
+          5
+        ],
+        "11": [
+          5,
+          6.5
+        ],
+        "12.5": [
+          6.5,
+          8
+        ]
+      }
+    },
+    "4": {
+      "source": "ISO 15974:2000 Figure 1 and Tables 1 and 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/29616/9bdc4d0dc8324b5c9a3f01a41854dfde/ISO-15974-2000.pdf#page=6",
+      "diameter_mm": 4,
+      "maximum_head_diameter_mm": 8.4,
+      "maximum_head_height_mm": 1.7,
+      "maximum_mandrel_diameter_mm": 2.35,
+      "minimum_mandrel_projection_mm": 25,
+      "hole_range_mm": [
+        4.1,
+        4.2
+      ],
+      "lengths_mm": [
+        8.0,
+        9.5,
+        11.0,
+        12.5,
+        14.5
+      ],
+      "grip_ranges_mm": {
+        "8": [
+          2,
+          3.5
+        ],
+        "9.5": [
+          3.5,
+          5
+        ],
+        "11": [
+          5,
+          6.5
+        ],
+        "12.5": [
+          6.5,
+          8
+        ],
+        "14.5": [
+          8,
+          10
+        ]
+      }
+    },
+    "4.8": {
+      "source": "ISO 15974:2000 Figure 1 and Tables 1 and 2",
+      "source_url": "https://cdn.standards.iteh.ai/samples/29616/9bdc4d0dc8324b5c9a3f01a41854dfde/ISO-15974-2000.pdf#page=6",
+      "diameter_mm": 4.8,
+      "maximum_head_diameter_mm": 10.1,
+      "maximum_head_height_mm": 2,
+      "maximum_mandrel_diameter_mm": 2.77,
+      "minimum_mandrel_projection_mm": 27,
+      "hole_range_mm": [
+        4.9,
+        5.0
+      ],
+      "lengths_mm": [
+        8.5,
+        9.5,
+        11.0,
+        13.0,
+        14.5,
+        16.0,
+        18.0,
+        21.0
+      ],
+      "grip_ranges_mm": {
+        "8.5": [
+          2.5,
+          3.5
+        ],
+        "9.5": [
+          3.5,
+          5
+        ],
+        "11": [
+          5,
+          6.5
+        ],
+        "13": [
+          6.5,
+          8
+        ],
+        "14.5": [
+          8,
+          9.5
+        ],
+        "16": [
+          9.5,
+          11
+        ],
+        "18": [
+          11,
+          13
+        ],
+        "21": [
+          13,
+          16
+        ]
+      }
+    }
+  }
+}
