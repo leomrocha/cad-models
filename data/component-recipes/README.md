@@ -92,6 +92,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.9-2024 straight butt-weld tees](asme-b16.9-2024-straight-tees.json) | `butt-weld-tee` | `--size 4 --wall-mm 6.02` or `--size 26 --wall-mm 12 --outlet-mm 500` |
 | [ASME B16.9-2024 reducing outlet tees](asme-b16.9-2024-reducing-tees.json) | `butt-weld-tee` | `--size '4 x 2' --wall-mm 6.02 --outlet-wall-mm 3.91` |
 | [ASME B16.9-2024 straight butt-weld crosses](asme-b16.9-2024-straight-crosses.json) | `butt-weld-cross` | `--size 4 --wall-mm 6.02` |
+| [ASME B16.9-2024 concentric and eccentric butt-weld reducers](asme-b16.9-2024-reducers.json) | `butt-weld-reducer` | `--size '6 x 4' --wall-mm 7.11 --small-wall-mm 6.02 --alignment eccentric` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

@@ -1,0 +1,1206 @@
+{
+  "standard": "ASME B16.9-2024 Table 6.1-11",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-9-factory-made-wrought-buttwelding-fittings",
+  "weld_end_standard": "ASME B16.25-2022",
+  "weld_end_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-25-buttwelding-ends",
+  "weld_end_figures_url": "https://www.talholland.nl/wp-content/uploads/2022/05/04_B16.25.pdf#page=3",
+  "sizes": {
+    "3/4 x 1/2": {
+      "large_nps": "3/4",
+      "small_nps": "1/2",
+      "large_outside_diameter_mm": 26.7,
+      "small_outside_diameter_mm": 21.3,
+      "end_to_end_mm": 38,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3/4 x 3/8": {
+      "large_nps": "3/4",
+      "small_nps": "3/8",
+      "large_outside_diameter_mm": 26.7,
+      "small_outside_diameter_mm": 17.3,
+      "end_to_end_mm": 38,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1 x 3/4": {
+      "large_nps": "1",
+      "small_nps": "3/4",
+      "large_outside_diameter_mm": 33.4,
+      "small_outside_diameter_mm": 26.7,
+      "end_to_end_mm": 51,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1 x 1/2": {
+      "large_nps": "1",
+      "small_nps": "1/2",
+      "large_outside_diameter_mm": 33.4,
+      "small_outside_diameter_mm": 21.3,
+      "end_to_end_mm": 51,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/4 x 1": {
+      "large_nps": "1-1/4",
+      "small_nps": "1",
+      "large_outside_diameter_mm": 42.2,
+      "small_outside_diameter_mm": 33.4,
+      "end_to_end_mm": 51,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/4 x 3/4": {
+      "large_nps": "1-1/4",
+      "small_nps": "3/4",
+      "large_outside_diameter_mm": 42.2,
+      "small_outside_diameter_mm": 26.7,
+      "end_to_end_mm": 51,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/4 x 1/2": {
+      "large_nps": "1-1/4",
+      "small_nps": "1/2",
+      "large_outside_diameter_mm": 42.2,
+      "small_outside_diameter_mm": 21.3,
+      "end_to_end_mm": 51,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/2 x 1-1/4": {
+      "large_nps": "1-1/2",
+      "small_nps": "1-1/4",
+      "large_outside_diameter_mm": 48.3,
+      "small_outside_diameter_mm": 42.2,
+      "end_to_end_mm": 64,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/2 x 1": {
+      "large_nps": "1-1/2",
+      "small_nps": "1",
+      "large_outside_diameter_mm": 48.3,
+      "small_outside_diameter_mm": 33.4,
+      "end_to_end_mm": 64,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/2 x 3/4": {
+      "large_nps": "1-1/2",
+      "small_nps": "3/4",
+      "large_outside_diameter_mm": 48.3,
+      "small_outside_diameter_mm": 26.7,
+      "end_to_end_mm": 64,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "1-1/2 x 1/2": {
+      "large_nps": "1-1/2",
+      "small_nps": "1/2",
+      "large_outside_diameter_mm": 48.3,
+      "small_outside_diameter_mm": 21.3,
+      "end_to_end_mm": 64,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2 x 1-1/2": {
+      "large_nps": "2",
+      "small_nps": "1-1/2",
+      "large_outside_diameter_mm": 60.3,
+      "small_outside_diameter_mm": 48.3,
+      "end_to_end_mm": 76,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2 x 1-1/4": {
+      "large_nps": "2",
+      "small_nps": "1-1/4",
+      "large_outside_diameter_mm": 60.3,
+      "small_outside_diameter_mm": 42.2,
+      "end_to_end_mm": 76,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2 x 1": {
+      "large_nps": "2",
+      "small_nps": "1",
+      "large_outside_diameter_mm": 60.3,
+      "small_outside_diameter_mm": 33.4,
+      "end_to_end_mm": 76,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2 x 3/4": {
+      "large_nps": "2",
+      "small_nps": "3/4",
+      "large_outside_diameter_mm": 60.3,
+      "small_outside_diameter_mm": 26.7,
+      "end_to_end_mm": 76,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2-1/2 x 2": {
+      "large_nps": "2-1/2",
+      "small_nps": "2",
+      "large_outside_diameter_mm": 73.0,
+      "small_outside_diameter_mm": 60.3,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2-1/2 x 1-1/2": {
+      "large_nps": "2-1/2",
+      "small_nps": "1-1/2",
+      "large_outside_diameter_mm": 73.0,
+      "small_outside_diameter_mm": 48.3,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2-1/2 x 1-1/4": {
+      "large_nps": "2-1/2",
+      "small_nps": "1-1/4",
+      "large_outside_diameter_mm": 73.0,
+      "small_outside_diameter_mm": 42.2,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "2-1/2 x 1": {
+      "large_nps": "2-1/2",
+      "small_nps": "1",
+      "large_outside_diameter_mm": 73.0,
+      "small_outside_diameter_mm": 33.4,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3 x 2-1/2": {
+      "large_nps": "3",
+      "small_nps": "2-1/2",
+      "large_outside_diameter_mm": 88.9,
+      "small_outside_diameter_mm": 73.0,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3 x 2": {
+      "large_nps": "3",
+      "small_nps": "2",
+      "large_outside_diameter_mm": 88.9,
+      "small_outside_diameter_mm": 60.3,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3 x 1-1/2": {
+      "large_nps": "3",
+      "small_nps": "1-1/2",
+      "large_outside_diameter_mm": 88.9,
+      "small_outside_diameter_mm": 48.3,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3 x 1-1/4": {
+      "large_nps": "3",
+      "small_nps": "1-1/4",
+      "large_outside_diameter_mm": 88.9,
+      "small_outside_diameter_mm": 42.2,
+      "end_to_end_mm": 89,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3-1/2 x 3": {
+      "large_nps": "3-1/2",
+      "small_nps": "3",
+      "large_outside_diameter_mm": 101.6,
+      "small_outside_diameter_mm": 88.9,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3-1/2 x 2-1/2": {
+      "large_nps": "3-1/2",
+      "small_nps": "2-1/2",
+      "large_outside_diameter_mm": 101.6,
+      "small_outside_diameter_mm": 73.0,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3-1/2 x 2": {
+      "large_nps": "3-1/2",
+      "small_nps": "2",
+      "large_outside_diameter_mm": 101.6,
+      "small_outside_diameter_mm": 60.3,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3-1/2 x 1-1/2": {
+      "large_nps": "3-1/2",
+      "small_nps": "1-1/2",
+      "large_outside_diameter_mm": 101.6,
+      "small_outside_diameter_mm": 48.3,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "3-1/2 x 1-1/4": {
+      "large_nps": "3-1/2",
+      "small_nps": "1-1/4",
+      "large_outside_diameter_mm": 101.6,
+      "small_outside_diameter_mm": 42.2,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "4 x 3-1/2": {
+      "large_nps": "4",
+      "small_nps": "3-1/2",
+      "large_outside_diameter_mm": 114.3,
+      "small_outside_diameter_mm": 101.6,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "4 x 3": {
+      "large_nps": "4",
+      "small_nps": "3",
+      "large_outside_diameter_mm": 114.3,
+      "small_outside_diameter_mm": 88.9,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "4 x 2-1/2": {
+      "large_nps": "4",
+      "small_nps": "2-1/2",
+      "large_outside_diameter_mm": 114.3,
+      "small_outside_diameter_mm": 73.0,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "4 x 2": {
+      "large_nps": "4",
+      "small_nps": "2",
+      "large_outside_diameter_mm": 114.3,
+      "small_outside_diameter_mm": 60.3,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "4 x 1-1/2": {
+      "large_nps": "4",
+      "small_nps": "1-1/2",
+      "large_outside_diameter_mm": 114.3,
+      "small_outside_diameter_mm": 48.3,
+      "end_to_end_mm": 102,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "5 x 4": {
+      "large_nps": "5",
+      "small_nps": "4",
+      "large_outside_diameter_mm": 141.3,
+      "small_outside_diameter_mm": 114.3,
+      "end_to_end_mm": 127,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "5 x 3-1/2": {
+      "large_nps": "5",
+      "small_nps": "3-1/2",
+      "large_outside_diameter_mm": 141.3,
+      "small_outside_diameter_mm": 101.6,
+      "end_to_end_mm": 127,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "5 x 3": {
+      "large_nps": "5",
+      "small_nps": "3",
+      "large_outside_diameter_mm": 141.3,
+      "small_outside_diameter_mm": 88.9,
+      "end_to_end_mm": 127,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "5 x 2-1/2": {
+      "large_nps": "5",
+      "small_nps": "2-1/2",
+      "large_outside_diameter_mm": 141.3,
+      "small_outside_diameter_mm": 73.0,
+      "end_to_end_mm": 127,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "5 x 2": {
+      "large_nps": "5",
+      "small_nps": "2",
+      "large_outside_diameter_mm": 141.3,
+      "small_outside_diameter_mm": 60.3,
+      "end_to_end_mm": 127,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "6 x 5": {
+      "large_nps": "6",
+      "small_nps": "5",
+      "large_outside_diameter_mm": 168.3,
+      "small_outside_diameter_mm": 141.3,
+      "end_to_end_mm": 140,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "6 x 4": {
+      "large_nps": "6",
+      "small_nps": "4",
+      "large_outside_diameter_mm": 168.3,
+      "small_outside_diameter_mm": 114.3,
+      "end_to_end_mm": 140,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "6 x 3-1/2": {
+      "large_nps": "6",
+      "small_nps": "3-1/2",
+      "large_outside_diameter_mm": 168.3,
+      "small_outside_diameter_mm": 101.6,
+      "end_to_end_mm": 140,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "6 x 3": {
+      "large_nps": "6",
+      "small_nps": "3",
+      "large_outside_diameter_mm": 168.3,
+      "small_outside_diameter_mm": 88.9,
+      "end_to_end_mm": 140,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "6 x 2-1/2": {
+      "large_nps": "6",
+      "small_nps": "2-1/2",
+      "large_outside_diameter_mm": 168.3,
+      "small_outside_diameter_mm": 73.0,
+      "end_to_end_mm": 140,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "8 x 6": {
+      "large_nps": "8",
+      "small_nps": "6",
+      "large_outside_diameter_mm": 219.1,
+      "small_outside_diameter_mm": 168.3,
+      "end_to_end_mm": 152,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "8 x 5": {
+      "large_nps": "8",
+      "small_nps": "5",
+      "large_outside_diameter_mm": 219.1,
+      "small_outside_diameter_mm": 141.3,
+      "end_to_end_mm": 152,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "8 x 4": {
+      "large_nps": "8",
+      "small_nps": "4",
+      "large_outside_diameter_mm": 219.1,
+      "small_outside_diameter_mm": 114.3,
+      "end_to_end_mm": 152,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "8 x 3-1/2": {
+      "large_nps": "8",
+      "small_nps": "3-1/2",
+      "large_outside_diameter_mm": 219.1,
+      "small_outside_diameter_mm": 101.6,
+      "end_to_end_mm": 152,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "10 x 8": {
+      "large_nps": "10",
+      "small_nps": "8",
+      "large_outside_diameter_mm": 273.0,
+      "small_outside_diameter_mm": 219.1,
+      "end_to_end_mm": 178,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "10 x 6": {
+      "large_nps": "10",
+      "small_nps": "6",
+      "large_outside_diameter_mm": 273.0,
+      "small_outside_diameter_mm": 168.3,
+      "end_to_end_mm": 178,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "10 x 5": {
+      "large_nps": "10",
+      "small_nps": "5",
+      "large_outside_diameter_mm": 273.0,
+      "small_outside_diameter_mm": 141.3,
+      "end_to_end_mm": 178,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "10 x 4": {
+      "large_nps": "10",
+      "small_nps": "4",
+      "large_outside_diameter_mm": 273.0,
+      "small_outside_diameter_mm": 114.3,
+      "end_to_end_mm": 178,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "12 x 10": {
+      "large_nps": "12",
+      "small_nps": "10",
+      "large_outside_diameter_mm": 323.8,
+      "small_outside_diameter_mm": 273.0,
+      "end_to_end_mm": 203,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "12 x 8": {
+      "large_nps": "12",
+      "small_nps": "8",
+      "large_outside_diameter_mm": 323.8,
+      "small_outside_diameter_mm": 219.1,
+      "end_to_end_mm": 203,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "12 x 6": {
+      "large_nps": "12",
+      "small_nps": "6",
+      "large_outside_diameter_mm": 323.8,
+      "small_outside_diameter_mm": 168.3,
+      "end_to_end_mm": 203,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "12 x 5": {
+      "large_nps": "12",
+      "small_nps": "5",
+      "large_outside_diameter_mm": 323.8,
+      "small_outside_diameter_mm": 141.3,
+      "end_to_end_mm": 203,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "14 x 12": {
+      "large_nps": "14",
+      "small_nps": "12",
+      "large_outside_diameter_mm": 355.6,
+      "small_outside_diameter_mm": 323.8,
+      "end_to_end_mm": 330,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "14 x 10": {
+      "large_nps": "14",
+      "small_nps": "10",
+      "large_outside_diameter_mm": 355.6,
+      "small_outside_diameter_mm": 273.0,
+      "end_to_end_mm": 330,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "14 x 8": {
+      "large_nps": "14",
+      "small_nps": "8",
+      "large_outside_diameter_mm": 355.6,
+      "small_outside_diameter_mm": 219.1,
+      "end_to_end_mm": 330,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "14 x 6": {
+      "large_nps": "14",
+      "small_nps": "6",
+      "large_outside_diameter_mm": 355.6,
+      "small_outside_diameter_mm": 168.3,
+      "end_to_end_mm": 330,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "16 x 14": {
+      "large_nps": "16",
+      "small_nps": "14",
+      "large_outside_diameter_mm": 406.4,
+      "small_outside_diameter_mm": 355.6,
+      "end_to_end_mm": 356,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "16 x 12": {
+      "large_nps": "16",
+      "small_nps": "12",
+      "large_outside_diameter_mm": 406.4,
+      "small_outside_diameter_mm": 323.8,
+      "end_to_end_mm": 356,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "16 x 10": {
+      "large_nps": "16",
+      "small_nps": "10",
+      "large_outside_diameter_mm": 406.4,
+      "small_outside_diameter_mm": 273.0,
+      "end_to_end_mm": 356,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "16 x 8": {
+      "large_nps": "16",
+      "small_nps": "8",
+      "large_outside_diameter_mm": 406.4,
+      "small_outside_diameter_mm": 219.1,
+      "end_to_end_mm": 356,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=34"
+    },
+    "18 x 16": {
+      "large_nps": "18",
+      "small_nps": "16",
+      "large_outside_diameter_mm": 457.0,
+      "small_outside_diameter_mm": 406.4,
+      "end_to_end_mm": 381,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "18 x 14": {
+      "large_nps": "18",
+      "small_nps": "14",
+      "large_outside_diameter_mm": 457.0,
+      "small_outside_diameter_mm": 355.6,
+      "end_to_end_mm": 381,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "18 x 12": {
+      "large_nps": "18",
+      "small_nps": "12",
+      "large_outside_diameter_mm": 457.0,
+      "small_outside_diameter_mm": 323.8,
+      "end_to_end_mm": 381,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "18 x 10": {
+      "large_nps": "18",
+      "small_nps": "10",
+      "large_outside_diameter_mm": 457.0,
+      "small_outside_diameter_mm": 273.0,
+      "end_to_end_mm": 381,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "20 x 18": {
+      "large_nps": "20",
+      "small_nps": "18",
+      "large_outside_diameter_mm": 508.0,
+      "small_outside_diameter_mm": 457.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "20 x 16": {
+      "large_nps": "20",
+      "small_nps": "16",
+      "large_outside_diameter_mm": 508.0,
+      "small_outside_diameter_mm": 406.4,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "20 x 14": {
+      "large_nps": "20",
+      "small_nps": "14",
+      "large_outside_diameter_mm": 508.0,
+      "small_outside_diameter_mm": 355.6,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "20 x 12": {
+      "large_nps": "20",
+      "small_nps": "12",
+      "large_outside_diameter_mm": 508.0,
+      "small_outside_diameter_mm": 323.8,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "22 x 20": {
+      "large_nps": "22",
+      "small_nps": "20",
+      "large_outside_diameter_mm": 559.0,
+      "small_outside_diameter_mm": 508.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "22 x 18": {
+      "large_nps": "22",
+      "small_nps": "18",
+      "large_outside_diameter_mm": 559.0,
+      "small_outside_diameter_mm": 457.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "22 x 16": {
+      "large_nps": "22",
+      "small_nps": "16",
+      "large_outside_diameter_mm": 559.0,
+      "small_outside_diameter_mm": 406.4,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "22 x 14": {
+      "large_nps": "22",
+      "small_nps": "14",
+      "large_outside_diameter_mm": 559.0,
+      "small_outside_diameter_mm": 355.4,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions. The table prints 355.4 mm for the small end in this row.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "24 x 22": {
+      "large_nps": "24",
+      "small_nps": "22",
+      "large_outside_diameter_mm": 610.0,
+      "small_outside_diameter_mm": 559.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "24 x 20": {
+      "large_nps": "24",
+      "small_nps": "20",
+      "large_outside_diameter_mm": 610.0,
+      "small_outside_diameter_mm": 508.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "24 x 18": {
+      "large_nps": "24",
+      "small_nps": "18",
+      "large_outside_diameter_mm": 610.0,
+      "small_outside_diameter_mm": 457.0,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "24 x 16": {
+      "large_nps": "24",
+      "small_nps": "16",
+      "large_outside_diameter_mm": 610.0,
+      "small_outside_diameter_mm": 406.4,
+      "end_to_end_mm": 508,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "26 x 24": {
+      "large_nps": "26",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 660.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "26 x 22": {
+      "large_nps": "26",
+      "small_nps": "22",
+      "large_outside_diameter_mm": 660.0,
+      "small_outside_diameter_mm": 559.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "26 x 20": {
+      "large_nps": "26",
+      "small_nps": "20",
+      "large_outside_diameter_mm": 660.0,
+      "small_outside_diameter_mm": 508.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "26 x 18": {
+      "large_nps": "26",
+      "small_nps": "18",
+      "large_outside_diameter_mm": 660.0,
+      "small_outside_diameter_mm": 457.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "28 x 26": {
+      "large_nps": "28",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 711.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "28 x 24": {
+      "large_nps": "28",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 711.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "28 x 20": {
+      "large_nps": "28",
+      "small_nps": "20",
+      "large_outside_diameter_mm": 711.0,
+      "small_outside_diameter_mm": 508.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "28 x 18": {
+      "large_nps": "28",
+      "small_nps": "18",
+      "large_outside_diameter_mm": 711.0,
+      "small_outside_diameter_mm": 457.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "30 x 28": {
+      "large_nps": "30",
+      "small_nps": "28",
+      "large_outside_diameter_mm": 762.0,
+      "small_outside_diameter_mm": 711.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "30 x 26": {
+      "large_nps": "30",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 762.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "30 x 24": {
+      "large_nps": "30",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 762.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "30 x 20": {
+      "large_nps": "30",
+      "small_nps": "20",
+      "large_outside_diameter_mm": 762.0,
+      "small_outside_diameter_mm": 508.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "32 x 30": {
+      "large_nps": "32",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 813.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "32 x 28": {
+      "large_nps": "32",
+      "small_nps": "28",
+      "large_outside_diameter_mm": 813.0,
+      "small_outside_diameter_mm": 711.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "32 x 26": {
+      "large_nps": "32",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 813.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "32 x 24": {
+      "large_nps": "32",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 813.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "34 x 32": {
+      "large_nps": "34",
+      "small_nps": "32",
+      "large_outside_diameter_mm": 864.0,
+      "small_outside_diameter_mm": 813.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "34 x 30": {
+      "large_nps": "34",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 864.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "34 x 26": {
+      "large_nps": "34",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 864.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "34 x 24": {
+      "large_nps": "34",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 864.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "36 x 34": {
+      "large_nps": "36",
+      "small_nps": "34",
+      "large_outside_diameter_mm": 914.0,
+      "small_outside_diameter_mm": 864.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "36 x 32": {
+      "large_nps": "36",
+      "small_nps": "32",
+      "large_outside_diameter_mm": 914.0,
+      "small_outside_diameter_mm": 813.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "36 x 30": {
+      "large_nps": "36",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 914.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "36 x 26": {
+      "large_nps": "36",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 914.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "36 x 24": {
+      "large_nps": "36",
+      "small_nps": "24",
+      "large_outside_diameter_mm": 914.0,
+      "small_outside_diameter_mm": 610.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 36": {
+      "large_nps": "38",
+      "small_nps": "36",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 914.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 34": {
+      "large_nps": "38",
+      "small_nps": "34",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 864.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 32": {
+      "large_nps": "38",
+      "small_nps": "32",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 813.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 30": {
+      "large_nps": "38",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 28": {
+      "large_nps": "38",
+      "small_nps": "28",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 711.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "38 x 26": {
+      "large_nps": "38",
+      "small_nps": "26",
+      "large_outside_diameter_mm": 965.0,
+      "small_outside_diameter_mm": 660.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "40 x 38": {
+      "large_nps": "40",
+      "small_nps": "38",
+      "large_outside_diameter_mm": 1016.0,
+      "small_outside_diameter_mm": 965.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "40 x 36": {
+      "large_nps": "40",
+      "small_nps": "36",
+      "large_outside_diameter_mm": 1016.0,
+      "small_outside_diameter_mm": 914.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "40 x 34": {
+      "large_nps": "40",
+      "small_nps": "34",
+      "large_outside_diameter_mm": 1016.0,
+      "small_outside_diameter_mm": 864.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "40 x 32": {
+      "large_nps": "40",
+      "small_nps": "32",
+      "large_outside_diameter_mm": 1016.0,
+      "small_outside_diameter_mm": 813.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "40 x 30": {
+      "large_nps": "40",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 1016.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 40": {
+      "large_nps": "42",
+      "small_nps": "40",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 1016.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 38": {
+      "large_nps": "42",
+      "small_nps": "38",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 965.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 36": {
+      "large_nps": "42",
+      "small_nps": "36",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 914.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 34": {
+      "large_nps": "42",
+      "small_nps": "34",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 864.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 32": {
+      "large_nps": "42",
+      "small_nps": "32",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 813.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "42 x 30": {
+      "large_nps": "42",
+      "small_nps": "30",
+      "large_outside_diameter_mm": 1067.0,
+      "small_outside_diameter_mm": 762.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "44 x 42": {
+      "large_nps": "44",
+      "small_nps": "42",
+      "large_outside_diameter_mm": 1118.0,
+      "small_outside_diameter_mm": 1067.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "44 x 40": {
+      "large_nps": "44",
+      "small_nps": "40",
+      "large_outside_diameter_mm": 1118.0,
+      "small_outside_diameter_mm": 1016.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "44 x 38": {
+      "large_nps": "44",
+      "small_nps": "38",
+      "large_outside_diameter_mm": 1118.0,
+      "small_outside_diameter_mm": 965.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "44 x 36": {
+      "large_nps": "44",
+      "small_nps": "36",
+      "large_outside_diameter_mm": 1118.0,
+      "small_outside_diameter_mm": 914.0,
+      "end_to_end_mm": 610,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "46 x 44": {
+      "large_nps": "46",
+      "small_nps": "44",
+      "large_outside_diameter_mm": 1168.0,
+      "small_outside_diameter_mm": 1118.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "46 x 42": {
+      "large_nps": "46",
+      "small_nps": "42",
+      "large_outside_diameter_mm": 1168.0,
+      "small_outside_diameter_mm": 1067.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "46 x 40": {
+      "large_nps": "46",
+      "small_nps": "40",
+      "large_outside_diameter_mm": 1168.0,
+      "small_outside_diameter_mm": 1016.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "46 x 38": {
+      "large_nps": "46",
+      "small_nps": "38",
+      "large_outside_diameter_mm": 1168.0,
+      "small_outside_diameter_mm": 965.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "48 x 46": {
+      "large_nps": "48",
+      "small_nps": "46",
+      "large_outside_diameter_mm": 1219.0,
+      "small_outside_diameter_mm": 1168.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "48 x 44": {
+      "large_nps": "48",
+      "small_nps": "44",
+      "large_outside_diameter_mm": 1219.0,
+      "small_outside_diameter_mm": 1118.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "48 x 42": {
+      "large_nps": "48",
+      "small_nps": "42",
+      "large_outside_diameter_mm": 1219.0,
+      "small_outside_diameter_mm": 1067.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    },
+    "48 x 40": {
+      "large_nps": "48",
+      "small_nps": "40",
+      "large_outside_diameter_mm": 1219.0,
+      "small_outside_diameter_mm": 1016.0,
+      "end_to_end_mm": 711,
+      "source": "ASME B16.9-2024 Table 6.1-11 SI dimensions.",
+      "source_url": "https://www.gxpipetech.com/uploads/file/20250724/piping-solutions-asme-b16.9-2024-factory-made-wrought-buttwelding-fittings.pdf#page=35"
+    }
+  }
+}

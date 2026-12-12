@@ -59,6 +59,7 @@ SHORT_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-5"
 STRAIGHT_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Tee"
 STRAIGHT_CROSS_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Cross"
 REDUCING_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-8 Reducing Outlet Tee"
+BUTT_WELD_REDUCER_STANDARD = "ASME B16.9-2024 Table 6.1-11"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2300,10 +2301,13 @@ def annular_sweep_mesh(stations, inner):
         nx, ny = math.sin(direction), -math.cos(direction)
         for r in (radius, inner):
             vertices.extend(f"v {x + r * c * nx:.12g} {y + r * c * ny:.12g} {r * s:.12g}\n" for c, s in ring)
+    return "".join(vertices + annular_ring_faces(len(stations), sides))
 
+
+def annular_ring_faces(station_count, sides):
     faces = []
     stride = 2 * sides
-    last = (len(stations) - 1) * stride
+    last = (station_count - 1) * stride
     for j in range(sides):
         k = (j + 1) % sides
         faces.append(f"f {j+1} {k+1} {sides+k+1} {sides+j+1}\n")
@@ -2313,7 +2317,7 @@ def annular_sweep_mesh(stations, inner):
             inner_j, inner_k = outer_j + sides, outer_k + sides
             faces.append(f"f {inner_j} {inner_k} {inner_k+stride} {inner_j+stride}\n")
         faces.append(f"f {last+j+1} {last+sides+j+1} {last+sides+k+1} {last+k+1}\n")
-    return "".join(vertices + faces)
+    return faces
 
 
 def weld_end_profile(inner, outer, wall):
@@ -2484,6 +2488,58 @@ def butt_weld_junction(dimensions, size, wall, outlet_length=None, outlet_wall=N
         datum=datum, representation=representation,
     )
     return script, result
+
+
+def butt_weld_reducer(dimensions, size, large_wall, small_wall=None, alignment="concentric"):
+    row, result = sourced_row(dimensions, BUTT_WELD_REDUCER_STANDARD, size)
+    length = positive_mm(row["end_to_end_mm"], "End-to-end length")
+    large = positive_mm(row["large_outside_diameter_mm"], "Large outside diameter") / 2
+    small = positive_mm(row["small_outside_diameter_mm"], "Small outside diameter") / 2
+    large_wall = positive_mm(large_wall, "Large-end wall thickness")
+    small_wall = large_wall if small_wall is None else positive_mm(small_wall, "Small-end wall thickness")
+    large_bore, small_bore = large - large_wall, small - small_wall
+    if not 0 < large_bore < large or not 0 < small_bore < small < large:
+        raise ValueError("Both walls must leave an open bore and the small end must have a smaller outside diameter")
+    if alignment not in ("concentric", "eccentric"):
+        raise ValueError("Choose concentric or eccentric alignment")
+
+    large_end, large_angles, large_root = weld_end_profile(large_bore, large, large_wall)
+    small_end, small_angles, small_root = weld_end_profile(small_bore, small, small_wall)
+    land = min(3, length / 16)
+    start = large_end[-1][0] + land
+    end = length - small_end[-1][0] - land
+    if end <= start:
+        raise ValueError("The two weld ends must leave room for the reduction")
+    shift = large - small if alignment == "eccentric" else 0
+    stations = [(depth, 0, radius, large_bore) for depth, radius in large_end]
+    stations.extend([(start, 0, large, large_bore), (end, shift, small, small_bore)])
+    stations.extend((length - depth, shift, radius, small_bore) for depth, radius in reversed(small_end))
+    result.update(
+        alignment=alignment, large_nps=row["large_nps"], small_nps=row["small_nps"], end_to_end_mm=length,
+        large_outside_diameter_at_bevel_mm=2 * large, small_outside_diameter_at_bevel_mm=2 * small,
+        large_bore_mm=2 * large_bore, small_bore_mm=2 * small_bore,
+        large_wall_thickness_mm=large_wall, small_wall_thickness_mm=small_wall,
+        centerline_offset_mm=shift, transition_start_mm=start, transition_end_mm=end,
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        large_weld_end_angles_deg=large_angles, small_weld_end_angles_deg=small_angles,
+        large_root_face_mm=large_root, small_root_face_mm=small_root,
+        large_weld_end_depth_mm=large_end[-1][0], small_weld_end_depth_mm=small_end[-1][0],
+        datum="Large end centred at the origin, small end at positive Z. Eccentric offset along +X",
+        representation=f"Nominal {alignment} conical reducer with circular bores and butt-weld ends",
+    )
+    if alignment == "concentric":
+        profile = [(outer, z) for z, _, outer, _ in stations]
+        profile.extend((inner, z) for z, _, _, inner in reversed(stations))
+        return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=96)\n', None, result
+    sides = 96
+    ring = [(math.cos(math.tau * j / sides), math.sin(math.tau * j / sides)) for j in range(sides)]
+    vertices = [
+        f"v {x + radius * c:.12g} {-radius * s:.12g} {z:.12g}\n"
+        for z, x, outer, inner in stations
+        for radius in (outer, inner)
+        for c, s in ring
+    ]
+    return None, "".join(vertices + annular_ring_faces(len(stations), sides)), result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6532,6 +6588,7 @@ def main():
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
         "butt-weld-tee": (STRAIGHT_TEE_STANDARD, REDUCING_TEE_STANDARD),
         "butt-weld-cross": (STRAIGHT_CROSS_STANDARD,),
+        "butt-weld-reducer": (BUTT_WELD_REDUCER_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6635,6 +6692,10 @@ def main():
         if name == "butt-weld-tee":
             component.add_argument("--outlet-mm", type=float, help="Optional outlet center-to-end where the table allows it")
             component.add_argument("--outlet-wall-mm", type=float, help="Optional reducing outlet wall thickness")
+        if name == "butt-weld-reducer":
+            component.add_argument("--wall-mm", type=float, required=True, help="Nominal large-end wall thickness")
+            component.add_argument("--small-wall-mm", type=float, help="Defaults to the large-end wall thickness")
+            component.add_argument("--alignment", choices=("concentric", "eccentric"), default="concentric")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6705,7 +6766,7 @@ def main():
                                                    "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm",
                                                    "center_to_end_mm", "center_to_center_mm", "back_to_face_mm",
                                                    "run_center_to_end_mm", "outlet_center_to_end_mm",
-                                                   "outlet_length_recommended_only")
+                                                   "outlet_length_recommended_only", "end_to_end_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6847,6 +6908,9 @@ def main():
                 script, result = butt_weld_junction(dimensions, args.size, args.wall_mm,
                                                     getattr(args, "outlet_mm", None),
                                                     getattr(args, "outlet_wall_mm", None))
+            elif args.command == "butt-weld-reducer":
+                script, obj_mesh, result = butt_weld_reducer(dimensions, args.size, args.wall_mm,
+                                                            args.small_wall_mm, args.alignment)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
