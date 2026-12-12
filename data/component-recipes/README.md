@@ -105,6 +105,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [SKF metric SY and SYJ cast pillow-block units](skf-13728-metric-pillow-blocks.json) | `pillow-block` | `--size 'SY 25 TF'` or `--size 'SYJ 75 TF'` |
 | [SKF metric FY and FYJ cast square-flanged units](skf-13728-metric-square-flange-units.json) | `square-flanged-bearing` | `--size 'FY 25 TF'` or `--size 'FYJ 75 TF'` |
 | [SKF metric FYTB and FYTJ cast oval-flanged units](skf-13728-metric-oval-flange-units.json) | `oval-flanged-bearing` | `--size 'FYTB 25 TF'` or `--size 'FYTJ 50 TF'` |
+| [SKF metric FYC cast round-flanged units](skf-13728-metric-round-flange-units.json) | `round-flanged-bearing` | `--size 'FYC 25 TF'` or `--size 'FYC 65 TF'` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |
 | [SKF NA needle roller bearings with machined rings, ISO 1206 mounting envelopes](iso1206-2023-skf-na-needle.json) | `bearing-envelope` | `--size 'NA 4904'` or `--size 'NA 4904 2RS'` |
