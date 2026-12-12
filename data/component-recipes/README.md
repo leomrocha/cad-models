@@ -107,6 +107,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [IEC 60715 C-section mounting rails](iec60715-2017-c-section-rails.json) | `din-rail` | `--size 'C 40' --length-mm 160` |
 | [IEC 60715 G 32 mounting rails](iec60715-2017-g-section-rails.json) | `din-rail` | `--size 'G 32' --length-mm 100 --slot-pattern '15 x 6.2'` |
 | [EN 14195 MFO CW drywall studs](en14195-mfo-cw-drywall-studs.json) | `drywall-stud` | `--size '1S C75' --length-mm 2600` or `--size '1E C50' --length-mm 2600 --thickness-mm 0.5` |
+| [EN 14195 MFO UW drywall tracks](en14195-mfo-uw-drywall-tracks.json) | `drywall-track` | `--size '1S U75' --length-mm 3000` or `--size '1E U50' --length-mm 4000 --thickness-mm 0.5` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF metric SY and SYJ cast pillow-block units](skf-13728-metric-pillow-blocks.json) | `pillow-block` | `--size 'SY 25 TF'` or `--size 'SYJ 75 TF'` |
 | [SKF metric FY and FYJ cast square-flanged units](skf-13728-metric-square-flange-units.json) | `square-flanged-bearing` | `--size 'FY 25 TF'` or `--size 'FYJ 75 TF'` |

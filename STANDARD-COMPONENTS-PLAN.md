@@ -1786,3 +1786,9 @@ Sculta IFC readback verified 81 nominal and dimensional-boundary cases. Checks c
 Use the dimensioned MFO 1S and 1E CW sections in nominal widths 50, 75 and 100 mm. Generate the 48.8, 73.8 and 98.8 mm web envelopes, unequal flange heights, 6 mm return lips and two 1.5 mm web ribs. Accept 0.50 to 0.60 mm sheet and cuts up to 4000 mm. Use selected bend radii and rib ramps with smooth flange surfaces and an unpunched web. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO 1S CW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=5), [MFO 1E CW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=7)
 
 Sculta IFC readback verified 55 configurations. Checks covered the flange levels, return lips, rib heights and positions, sheet wall, cut faces, volume and closed topology. Stage one 160 mm cut of MFO 1S C75.
+
+### Item 4.5 continuation. Generate EN 14195 MFO UW drywall tracks
+
+Use the dimensioned MFO 1S and 1E UW sections for 50, 75 and 100 mm widths, with 40 mm standard or 30 mm eco flanges. Generate two 1.5 mm web ribs and preserve the section through arbitrary cuts up to 4000 mm in 0.50 to 0.60 mm sheet. Use smooth flanges, the selected rib toe offset of 6.6 mm and selected bend radii. [EN 14195:2014](https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992), [MFO 1S UW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=6), [MFO 1E UW drawings](https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=8)
+
+Sculta IFC readback verified 55 configurations covering width, flange heights, rib geometry, wall, cut length, volume and closed topology. Stage one 160 mm cut of MFO 1S U75.

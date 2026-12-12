@@ -1,0 +1,102 @@
+{
+  "standard": "EN 14195:2014 MFO UW cold-formed drywall tracks",
+  "standard_url": "https://landingpage.bsigroup.com/LandingPage/Standard?UPI=000000000030251992",
+  "thickness_range_mm": [
+    0.5,
+    0.6
+  ],
+  "inside_bend_radius_mm": 0.6,
+  "rib_inside_bend_radius_mm": 0.25,
+  "sizes": {
+    "1S U50": {
+      "nominal_width_mm": 50,
+      "width_mm": 50,
+      "left_flange_mm": 40,
+      "right_flange_mm": 40,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S U50 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=6"
+    },
+    "1S U75": {
+      "nominal_width_mm": 75,
+      "width_mm": 75,
+      "left_flange_mm": 40,
+      "right_flange_mm": 40,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S U75 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=6"
+    },
+    "1S U100": {
+      "nominal_width_mm": 100,
+      "width_mm": 100,
+      "left_flange_mm": 40,
+      "right_flange_mm": 40,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1S U100 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=6"
+    },
+    "1E U50": {
+      "nominal_width_mm": 50,
+      "width_mm": 50,
+      "left_flange_mm": 30,
+      "right_flange_mm": 30,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E U50 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=8"
+    },
+    "1E U75": {
+      "nominal_width_mm": 75,
+      "width_mm": 75,
+      "left_flange_mm": 30,
+      "right_flange_mm": 30,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E U75 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=8"
+    },
+    "1E U100": {
+      "nominal_width_mm": 100,
+      "width_mm": 100,
+      "left_flange_mm": 30,
+      "right_flange_mm": 30,
+      "rib_toe_offset_mm": 6.6,
+      "rib_width_mm": 6,
+      "rib_height_mm": 1.5,
+      "stock_lengths_mm": [
+        3000,
+        4000
+      ],
+      "source": "MFO drywall framing catalogue, 1E U100 cross-section and stock lengths.",
+      "source_url": "https://www.mfo.pl/sites/default/files/MFO-katalog-G-K_ENG.pdf#page=8"
+    }
+  }
+}
