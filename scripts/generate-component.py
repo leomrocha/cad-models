@@ -59,6 +59,7 @@ WOODRUFF_KEY_STANDARD = "DIN 6888:2022-03"
 EXTERNAL_RING_STANDARD = "DIN 471:2011-04"
 INTERNAL_RING_STANDARD = "DIN 472:2017-06"
 E_CLIP_STANDARD = "DIN 6799:2026-05"
+SHAFT_WIRE_RING_STANDARD = "DIN 9925:2019-12"
 BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 CYLINDRICAL_ROLLER_STANDARD = "ISO 12297-1:2021"
 NEEDLE_ROLLER_STANDARD = "ISO 3096:2018"
@@ -2881,6 +2882,36 @@ def e_clip(dimensions, size, standard, state):
     return f'units("mm")\ncomponent = extrude2d({profile}, 0, {thickness})\n', result
 
 
+def wire_snap_ring(dimensions, size, standard, state):
+    row, result = sourced_row(dimensions, standard, size)
+    shaft = positive_mm(row["shaft_diameter_mm"], "Shaft diameter")
+    groove = positive_mm(row["groove_diameter_mm"], "Groove diameter")
+    groove_radius = positive_mm(row["groove_radius_mm"], "Groove section radius")
+    free_bore = positive_mm(row["free_bore_mm"], "Free inside diameter")
+    gap = positive_mm(row["free_gap_mm"], "Approximate free end gap")
+    wire = positive_mm(row["wire_diameter_mm"], "Wire diameter")
+    if not gap < free_bore < groove < shaft < groove + 2 * wire or groove_radius < wire / 2:
+        raise ValueError("The wire needs clearance in the groove and must project beyond the shaft")
+
+    section_radius = wire / 2
+    free_rail = free_bore / 2 + section_radius
+    free_angle = math.tau - 2 * math.asin(gap / free_bore)
+    rail = groove / 2 + section_radius if state == "seated" else free_rail
+    sweep = free_angle * free_rail / rail
+    half_opening = (math.tau - sweep) / 2
+    station_angles = [half_opening + sweep * index / 192 for index in range(193)]
+    path = [(rail * math.cos(angle), rail * math.sin(angle), section_radius) for angle in station_angles]
+    section = [(section_radius * math.cos(math.tau * index / 24),
+                section_radius * math.sin(math.tau * index / 24)) for index in range(24)]
+    result.update(state=state, shaft_diameter_mm=shaft, groove_diameter_mm=groove,
+                  groove_radius_mm=groove_radius, free_bore_mm=free_bore, free_gap_mm=gap,
+                  wire_diameter_mm=wire, bore_mm=2 * rail - wire, outside_diameter_mm=2 * rail + wire,
+                  centreline_length_mm=free_rail * free_angle,
+                  datum="Shaft axis X = Y = 0 mm, opening along +X, lower wire tangent Z = 0 mm",
+                  representation=f"External round-wire snap ring with flat cut ends in the {state} state")
+    return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
+
+
 def retaining_ring(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     free_od_or_id = positive_mm(row["free_diameter_mm"], "Reference free diameter")
@@ -3061,6 +3092,7 @@ def main():
         "external-retaining-ring": (EXTERNAL_RING_STANDARD,),
         "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
         "e-clip": (E_CLIP_STANDARD,),
+        "wire-snap-ring": (SHAFT_WIRE_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
@@ -3126,7 +3158,7 @@ def main():
         if name == "disc-spring":
             component.add_argument("--deflection-mm", type=float, default=0.0,
                                    help="Reduce the free height by this geometric displacement")
-        if name == "e-clip":
+        if name in ("e-clip", "wire-snap-ring"):
             component.add_argument("--state", choices=("free", "seated"), default="free",
                                    help="Choose the free outline or the nominal seated assembly envelope")
         if name in LENGTH_COMMANDS:
@@ -3226,6 +3258,8 @@ def main():
                 script, result = bearing_locking_clip(dimensions, args.size, standard)
             elif args.command == "e-clip":
                 script, result = e_clip(dimensions, args.size, standard, args.state)
+            elif args.command == "wire-snap-ring":
+                script, result = wire_snap_ring(dimensions, args.size, standard, args.state)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
