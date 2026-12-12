@@ -1549,6 +1549,10 @@ Use the 24 SR diameter pairs and the Table 1 limits to cover 92 DN/PN designatio
 
 Use the SI columns of Table 6.1-1 to generate 45° and 90° elbows for all 33 NPS designations from 1/2 to 48. Take nominal wall thickness as input. Use a square end through 3 mm, a 37.5° bevel over 3 mm through 22 mm, and a 37.5° and 10° compound bevel above 22 mm, with a nominal 1.6 mm root face on bevelled ends. Use a circular constant bore and tangent weld-end sections to meet the tabulated center-to-end distance. The model uses nominal weld-end intersections and the geometry for a joint without backing rings. Sculta IFC readback passed 247 cases covering size, angle, bore, both end planes, and square, single and compound weld ends. Keep one NPS 4, 90°, 6.02 mm wall representative. [ASME B16.9-2024](https://www.asme.org/codes-standards/find-codes-standards/b16-9-factory-made-wrought-buttwelding-fittings), [Table 6.1-1](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=19), [ASME B16.25-2022](https://www.asme.org/codes-standards/find-codes-standards/b16-25-buttwelding-ends)
 
+### Item 4.5 continuation. ASME B16.9 short-radius butt-weld elbow sizes
+
+Extend the elbow generator with the 19 NPS 1 through 24 short-radius 90° rows in Table 6.1-4. Use the same wall and weld-end parameters and the shorter center-to-end distance from the table. Sculta IFC readback passed 90 square and bevelled cases. The extension reproduced all 247 long-radius meshes and receipts and uses the existing elbow catalogue representative. [ASME B16.9-2024 Table 6.1-4](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=21)
+
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

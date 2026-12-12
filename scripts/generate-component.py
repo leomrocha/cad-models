@@ -52,6 +52,7 @@ FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
 TONGUE_GROOVE_GASKET_SERIES = "EN 1514-1:1997 Garlock Form TG"
 SPIGOT_RECESS_GASKET_SERIES = "EN 1514-1:1997 Type SR"
 LONG_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-1"
+SHORT_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-4"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2307,10 +2308,12 @@ def elbow_mesh(center_to_end, bend_radius, angle, inner, outer, end_profile):
 
 
 def butt_weld_elbow(dimensions, size, angle, wall):
-    row, result = sourced_row(dimensions, LONG_RADIUS_ELBOW_STANDARD, size)
-    if angle not in (45, 90):
-        raise ValueError("Choose a 45 or 90 degree elbow")
-    center_to_end = positive_mm(row["center_to_end_mm"][str(angle)], "Center-to-end")
+    standard = dimensions["standard"]
+    row, result = sourced_row(dimensions, standard, size)
+    centers = row["center_to_end_mm"]
+    if str(angle) not in centers:
+        raise ValueError(f"{standard} NPS {size} supports {' or '.join(centers)} degrees")
+    center_to_end = positive_mm(centers[str(angle)], "Center-to-end")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
     wall = positive_mm(wall, "Nominal wall thickness")
     inner = outer - wall
@@ -6379,7 +6382,7 @@ def main():
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
-        "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD,),
+        "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
