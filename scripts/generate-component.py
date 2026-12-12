@@ -40,6 +40,7 @@ INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
+O_RING_STANDARD = "ISO 3601-1:2012"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -1620,6 +1621,22 @@ def bored_component(dimensions, size, standard, *, washer_form=None):
     )
     result.update(bore_mm=bore, thickness_mm=height, datum="Lower bearing plane Z = 0 mm")
     return script, result
+
+
+def o_ring(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    inside = positive_mm(row["inside_diameter_mm"], "Inside diameter")
+    section = positive_mm(row["cross_section_diameter_mm"], "Cross-section diameter")
+    inside_tolerance = positive_mm(row["inside_tolerance_mm"], "Inside diameter tolerance")
+    section_tolerance = positive_mm(row["cross_section_tolerance_mm"], "Cross-section diameter tolerance")
+    if inside <= inside_tolerance or section <= section_tolerance:
+        raise ValueError("The dimensional tolerances must leave a positive bore and cross-section diameter")
+    result.update(diameter_class=dimensions["diameter_class"], inside_diameter_mm=inside,
+                  outside_diameter_mm=inside + 2 * section, cross_section_diameter_mm=section,
+                  inside_tolerance_mm=inside_tolerance, cross_section_tolerance_mm=section_tolerance,
+                  datum="Ring axis along Z, section centres at Z = 0 mm",
+                  representation="Nominal free-state O-ring with circular cross-section")
+    return f'units("mm")\ncomponent = torus({(inside + section) / 2},{section / 2},segs=96,rings=48)\n', result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -5537,6 +5554,7 @@ def main():
         "beveled-washer": (HARDENED_WASHER_STANDARD,),
         "direct-tension-indicator": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "dti-face-washer": (DIRECT_TENSION_INDICATOR_STANDARD,),
+        "o-ring": (O_RING_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5766,6 +5784,8 @@ def main():
                 )
             elif args.command == "dti-face-washer":
                 script, result = dti_face_washer(dimensions, args.size, standard)
+            elif args.command == "o-ring":
+                script, result = o_ring(dimensions, args.size, standard)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

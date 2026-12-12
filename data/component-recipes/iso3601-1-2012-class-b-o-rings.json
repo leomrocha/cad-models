@@ -1,0 +1,2802 @@
+{
+  "standard": "ISO 3601-1:2012",
+  "diameter_class": "B",
+  "standard_url": "https://www.iso.org/standard/58043.html",
+  "technical_reference": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf",
+  "source": "Trelleborg O-Rings & Back-up Rings, June 2024, Table 34, Class B.",
+  "modeling_notes": "Nominal free-state torus. Inside and cross-section diameter tolerances are metadata. Rows use millimetre dimensions from Table 34.",
+  "sizes": {
+    "001B": {
+      "inside_diameter_mm": 0.74,
+      "cross_section_diameter_mm": 1.02,
+      "inside_tolerance_mm": 0.12,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "002B": {
+      "inside_diameter_mm": 1.07,
+      "cross_section_diameter_mm": 1.27,
+      "inside_tolerance_mm": 0.12,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "003B": {
+      "inside_diameter_mm": 1.42,
+      "cross_section_diameter_mm": 1.52,
+      "inside_tolerance_mm": 0.12,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "004B": {
+      "inside_diameter_mm": 1.78,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.13,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "005B": {
+      "inside_diameter_mm": 2.57,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.13,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "006B": {
+      "inside_diameter_mm": 2.9,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.13,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "007B": {
+      "inside_diameter_mm": 3.68,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.14,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "008B": {
+      "inside_diameter_mm": 4.47,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.15,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "009B": {
+      "inside_diameter_mm": 5.28,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.15,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "010B": {
+      "inside_diameter_mm": 6.07,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.16,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "011B": {
+      "inside_diameter_mm": 7.65,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.17,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "012B": {
+      "inside_diameter_mm": 9.25,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.18,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "013B": {
+      "inside_diameter_mm": 10.82,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.2,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "014B": {
+      "inside_diameter_mm": 12.42,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.21,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "015B": {
+      "inside_diameter_mm": 14.0,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.22,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "016B": {
+      "inside_diameter_mm": 15.6,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.23,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "017B": {
+      "inside_diameter_mm": 17.17,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.24,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "018B": {
+      "inside_diameter_mm": 18.77,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.26,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "019B": {
+      "inside_diameter_mm": 20.35,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.27,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "020B": {
+      "inside_diameter_mm": 21.95,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.28,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "021B": {
+      "inside_diameter_mm": 23.52,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.29,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "022B": {
+      "inside_diameter_mm": 25.12,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.3,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "023B": {
+      "inside_diameter_mm": 26.7,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.31,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "024B": {
+      "inside_diameter_mm": 28.3,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.33,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "025B": {
+      "inside_diameter_mm": 29.87,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.34,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "026B": {
+      "inside_diameter_mm": 31.47,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.35,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "027B": {
+      "inside_diameter_mm": 33.05,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.36,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "028B": {
+      "inside_diameter_mm": 34.65,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.37,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "029B": {
+      "inside_diameter_mm": 37.82,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.39,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "030B": {
+      "inside_diameter_mm": 41.0,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.42,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "031B": {
+      "inside_diameter_mm": 44.17,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.44,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "032B": {
+      "inside_diameter_mm": 47.35,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.46,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "033B": {
+      "inside_diameter_mm": 50.52,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.48,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "034B": {
+      "inside_diameter_mm": 53.7,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.51,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "035B": {
+      "inside_diameter_mm": 56.87,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.53,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "036B": {
+      "inside_diameter_mm": 60.05,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.55,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 80.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=80"
+    },
+    "037B": {
+      "inside_diameter_mm": 63.22,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.57,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "038B": {
+      "inside_diameter_mm": 66.4,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.59,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "039B": {
+      "inside_diameter_mm": 69.57,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.62,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "040B": {
+      "inside_diameter_mm": 72.75,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.64,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "041B": {
+      "inside_diameter_mm": 75.92,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.66,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "042B": {
+      "inside_diameter_mm": 82.27,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.7,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "043B": {
+      "inside_diameter_mm": 88.62,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.75,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "044B": {
+      "inside_diameter_mm": 94.97,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.79,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "045B": {
+      "inside_diameter_mm": 101.32,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.83,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "046B": {
+      "inside_diameter_mm": 107.67,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.88,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "047B": {
+      "inside_diameter_mm": 114.02,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.92,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "048B": {
+      "inside_diameter_mm": 120.37,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 0.96,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "049B": {
+      "inside_diameter_mm": 126.72,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 1.01,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "050B": {
+      "inside_diameter_mm": 133.07,
+      "cross_section_diameter_mm": 1.78,
+      "inside_tolerance_mm": 1.05,
+      "cross_section_tolerance_mm": 0.08,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "102B": {
+      "inside_diameter_mm": 1.24,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.12,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "103B": {
+      "inside_diameter_mm": 2.06,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.13,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "104B": {
+      "inside_diameter_mm": 2.84,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.13,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "105B": {
+      "inside_diameter_mm": 3.63,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.14,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "106B": {
+      "inside_diameter_mm": 4.42,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.15,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "107B": {
+      "inside_diameter_mm": 5.23,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.15,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "108B": {
+      "inside_diameter_mm": 6.02,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.16,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "109B": {
+      "inside_diameter_mm": 7.59,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.17,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "110B": {
+      "inside_diameter_mm": 9.19,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.18,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "111B": {
+      "inside_diameter_mm": 10.77,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.2,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "112B": {
+      "inside_diameter_mm": 12.37,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.21,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "113B": {
+      "inside_diameter_mm": 13.94,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.22,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "114B": {
+      "inside_diameter_mm": 15.54,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.23,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "115B": {
+      "inside_diameter_mm": 17.12,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.24,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "116B": {
+      "inside_diameter_mm": 18.72,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.26,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "117B": {
+      "inside_diameter_mm": 20.29,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.27,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "118B": {
+      "inside_diameter_mm": 21.89,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.28,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "119B": {
+      "inside_diameter_mm": 23.47,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.29,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "120B": {
+      "inside_diameter_mm": 25.07,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.3,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "121B": {
+      "inside_diameter_mm": 26.64,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.31,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "122B": {
+      "inside_diameter_mm": 28.24,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.33,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "123B": {
+      "inside_diameter_mm": 29.82,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.34,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "124B": {
+      "inside_diameter_mm": 31.42,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.35,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "125B": {
+      "inside_diameter_mm": 32.99,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.36,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "126B": {
+      "inside_diameter_mm": 34.59,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.37,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "127B": {
+      "inside_diameter_mm": 36.17,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.38,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 81.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=81"
+    },
+    "128B": {
+      "inside_diameter_mm": 37.77,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.39,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "129B": {
+      "inside_diameter_mm": 39.34,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.4,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "130B": {
+      "inside_diameter_mm": 40.94,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.42,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "131B": {
+      "inside_diameter_mm": 42.52,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.43,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "132B": {
+      "inside_diameter_mm": 44.12,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.44,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "133B": {
+      "inside_diameter_mm": 45.69,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.45,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "134B": {
+      "inside_diameter_mm": 47.29,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.46,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "135B": {
+      "inside_diameter_mm": 48.9,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.47,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "136B": {
+      "inside_diameter_mm": 50.47,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.48,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "137B": {
+      "inside_diameter_mm": 52.07,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.49,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "138B": {
+      "inside_diameter_mm": 53.64,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.51,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "139B": {
+      "inside_diameter_mm": 55.25,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.52,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "140B": {
+      "inside_diameter_mm": 56.82,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.53,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "141B": {
+      "inside_diameter_mm": 58.42,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.54,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "142B": {
+      "inside_diameter_mm": 59.99,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.55,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "143B": {
+      "inside_diameter_mm": 61.6,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.56,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "144B": {
+      "inside_diameter_mm": 63.17,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.57,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "145B": {
+      "inside_diameter_mm": 64.77,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.58,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "146B": {
+      "inside_diameter_mm": 66.34,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.59,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "147B": {
+      "inside_diameter_mm": 67.95,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.61,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "148B": {
+      "inside_diameter_mm": 69.52,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.62,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "149B": {
+      "inside_diameter_mm": 71.12,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.63,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "150B": {
+      "inside_diameter_mm": 72.69,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.64,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "151B": {
+      "inside_diameter_mm": 75.87,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.66,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "152B": {
+      "inside_diameter_mm": 82.22,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.7,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "153B": {
+      "inside_diameter_mm": 88.57,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.75,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "154B": {
+      "inside_diameter_mm": 94.92,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.79,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "155B": {
+      "inside_diameter_mm": 101.27,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.83,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "156B": {
+      "inside_diameter_mm": 107.62,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.88,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "157B": {
+      "inside_diameter_mm": 113.97,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.92,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "158B": {
+      "inside_diameter_mm": 120.32,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 0.96,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "159B": {
+      "inside_diameter_mm": 126.67,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.0,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "160B": {
+      "inside_diameter_mm": 133.02,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.05,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "161B": {
+      "inside_diameter_mm": 139.37,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.09,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "162B": {
+      "inside_diameter_mm": 145.72,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.13,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "163B": {
+      "inside_diameter_mm": 152.07,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.17,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "164B": {
+      "inside_diameter_mm": 158.42,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.22,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "165B": {
+      "inside_diameter_mm": 164.77,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.26,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "166B": {
+      "inside_diameter_mm": 171.12,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.3,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "167B": {
+      "inside_diameter_mm": 177.47,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.34,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 82.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=82"
+    },
+    "168B": {
+      "inside_diameter_mm": 183.82,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.38,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "169B": {
+      "inside_diameter_mm": 190.17,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.43,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "170B": {
+      "inside_diameter_mm": 196.52,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.47,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "171B": {
+      "inside_diameter_mm": 202.87,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.51,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "172B": {
+      "inside_diameter_mm": 209.22,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.55,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "173B": {
+      "inside_diameter_mm": 215.57,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.59,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "174B": {
+      "inside_diameter_mm": 221.92,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.63,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "175B": {
+      "inside_diameter_mm": 228.27,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.68,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "176B": {
+      "inside_diameter_mm": 234.62,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.72,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "177B": {
+      "inside_diameter_mm": 240.97,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.76,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "178B": {
+      "inside_diameter_mm": 247.32,
+      "cross_section_diameter_mm": 2.62,
+      "inside_tolerance_mm": 1.8,
+      "cross_section_tolerance_mm": 0.09,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "201B": {
+      "inside_diameter_mm": 4.34,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.15,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "202B": {
+      "inside_diameter_mm": 5.94,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.16,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "203B": {
+      "inside_diameter_mm": 7.52,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.17,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "204B": {
+      "inside_diameter_mm": 9.12,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.18,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "205B": {
+      "inside_diameter_mm": 10.69,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.2,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "206B": {
+      "inside_diameter_mm": 12.29,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.21,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "207B": {
+      "inside_diameter_mm": 13.87,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.22,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "208B": {
+      "inside_diameter_mm": 15.47,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.23,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "209B": {
+      "inside_diameter_mm": 17.04,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.24,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "210B": {
+      "inside_diameter_mm": 18.64,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.25,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "211B": {
+      "inside_diameter_mm": 20.22,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.27,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "212B": {
+      "inside_diameter_mm": 21.82,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.28,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "213B": {
+      "inside_diameter_mm": 23.39,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.29,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "214B": {
+      "inside_diameter_mm": 24.99,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.3,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "215B": {
+      "inside_diameter_mm": 26.57,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.31,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "216B": {
+      "inside_diameter_mm": 28.17,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.32,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "217B": {
+      "inside_diameter_mm": 29.74,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.34,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "218B": {
+      "inside_diameter_mm": 31.34,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.35,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "219B": {
+      "inside_diameter_mm": 32.92,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.36,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "220B": {
+      "inside_diameter_mm": 34.52,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.37,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "221B": {
+      "inside_diameter_mm": 36.09,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.38,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "222B": {
+      "inside_diameter_mm": 37.69,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.39,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "223B": {
+      "inside_diameter_mm": 40.87,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.42,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "224B": {
+      "inside_diameter_mm": 44.04,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.44,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "225B": {
+      "inside_diameter_mm": 47.22,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.46,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "226B": {
+      "inside_diameter_mm": 50.39,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.48,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "227B": {
+      "inside_diameter_mm": 53.57,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.51,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "228B": {
+      "inside_diameter_mm": 56.74,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.53,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "229B": {
+      "inside_diameter_mm": 59.92,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.55,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 83.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=83"
+    },
+    "230B": {
+      "inside_diameter_mm": 63.09,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.57,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "231B": {
+      "inside_diameter_mm": 66.27,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.59,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "232B": {
+      "inside_diameter_mm": 69.44,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.62,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "233B": {
+      "inside_diameter_mm": 72.62,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.64,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "234B": {
+      "inside_diameter_mm": 75.79,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.66,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "235B": {
+      "inside_diameter_mm": 78.97,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.68,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "236B": {
+      "inside_diameter_mm": 82.14,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.7,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "237B": {
+      "inside_diameter_mm": 85.32,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.72,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "238B": {
+      "inside_diameter_mm": 88.49,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.75,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "239B": {
+      "inside_diameter_mm": 91.67,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.77,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "240B": {
+      "inside_diameter_mm": 94.84,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.79,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "241B": {
+      "inside_diameter_mm": 98.02,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.81,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "242B": {
+      "inside_diameter_mm": 101.19,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.83,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "243B": {
+      "inside_diameter_mm": 104.37,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.85,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "244B": {
+      "inside_diameter_mm": 107.54,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.88,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "245B": {
+      "inside_diameter_mm": 110.72,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.9,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "246B": {
+      "inside_diameter_mm": 113.89,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.92,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "247B": {
+      "inside_diameter_mm": 117.07,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.94,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "248B": {
+      "inside_diameter_mm": 120.24,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.96,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "249B": {
+      "inside_diameter_mm": 123.42,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 0.98,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "250B": {
+      "inside_diameter_mm": 126.59,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.0,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "251B": {
+      "inside_diameter_mm": 129.77,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.03,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "252B": {
+      "inside_diameter_mm": 132.94,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.05,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "253B": {
+      "inside_diameter_mm": 136.12,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.07,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "254B": {
+      "inside_diameter_mm": 139.29,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.09,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "255B": {
+      "inside_diameter_mm": 142.47,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.11,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "256B": {
+      "inside_diameter_mm": 145.64,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.13,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "257B": {
+      "inside_diameter_mm": 148.82,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.15,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "258B": {
+      "inside_diameter_mm": 151.99,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.17,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "259B": {
+      "inside_diameter_mm": 158.34,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.22,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "260B": {
+      "inside_diameter_mm": 164.69,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.26,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "261B": {
+      "inside_diameter_mm": 171.04,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.3,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "262B": {
+      "inside_diameter_mm": 177.39,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.34,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "263B": {
+      "inside_diameter_mm": 183.74,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.38,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "264B": {
+      "inside_diameter_mm": 190.09,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.43,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "265B": {
+      "inside_diameter_mm": 196.44,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.47,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "266B": {
+      "inside_diameter_mm": 202.79,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.51,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "267B": {
+      "inside_diameter_mm": 209.14,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.55,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "268B": {
+      "inside_diameter_mm": 215.49,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.59,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "269B": {
+      "inside_diameter_mm": 221.84,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.63,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 84.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=84"
+    },
+    "270B": {
+      "inside_diameter_mm": 228.19,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.68,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "271B": {
+      "inside_diameter_mm": 234.54,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.72,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "272B": {
+      "inside_diameter_mm": 240.89,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.76,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "273B": {
+      "inside_diameter_mm": 247.24,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.8,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "274B": {
+      "inside_diameter_mm": 253.59,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.84,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "275B": {
+      "inside_diameter_mm": 266.29,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 1.92,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "276B": {
+      "inside_diameter_mm": 278.99,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.0,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "277B": {
+      "inside_diameter_mm": 291.69,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.09,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "278B": {
+      "inside_diameter_mm": 304.39,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.17,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "279B": {
+      "inside_diameter_mm": 329.79,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.33,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "280B": {
+      "inside_diameter_mm": 355.19,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.49,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "281B": {
+      "inside_diameter_mm": 380.59,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.65,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "282B": {
+      "inside_diameter_mm": 405.26,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.81,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "283B": {
+      "inside_diameter_mm": 430.66,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 2.97,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "284B": {
+      "inside_diameter_mm": 456.06,
+      "cross_section_diameter_mm": 3.53,
+      "inside_tolerance_mm": 3.13,
+      "cross_section_tolerance_mm": 0.1,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "309B": {
+      "inside_diameter_mm": 10.46,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.19,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "310B": {
+      "inside_diameter_mm": 12.07,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.21,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "311B": {
+      "inside_diameter_mm": 13.64,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.22,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "312B": {
+      "inside_diameter_mm": 15.24,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.23,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "313B": {
+      "inside_diameter_mm": 16.81,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.24,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "314B": {
+      "inside_diameter_mm": 18.42,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.25,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "315B": {
+      "inside_diameter_mm": 19.99,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.26,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "316B": {
+      "inside_diameter_mm": 21.59,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.28,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "317B": {
+      "inside_diameter_mm": 23.16,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.29,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "318B": {
+      "inside_diameter_mm": 24.77,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.3,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "319B": {
+      "inside_diameter_mm": 26.34,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.31,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "320B": {
+      "inside_diameter_mm": 27.94,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.32,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "321B": {
+      "inside_diameter_mm": 29.51,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.33,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "322B": {
+      "inside_diameter_mm": 31.12,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.35,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "323B": {
+      "inside_diameter_mm": 32.69,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.36,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "324B": {
+      "inside_diameter_mm": 34.29,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.37,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "325B": {
+      "inside_diameter_mm": 37.47,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.39,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "326B": {
+      "inside_diameter_mm": 40.64,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.41,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "327B": {
+      "inside_diameter_mm": 43.82,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.44,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "328B": {
+      "inside_diameter_mm": 46.99,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.46,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "329B": {
+      "inside_diameter_mm": 50.17,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.48,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "330B": {
+      "inside_diameter_mm": 53.34,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.5,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "331B": {
+      "inside_diameter_mm": 56.52,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.53,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "332B": {
+      "inside_diameter_mm": 59.69,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.55,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "333B": {
+      "inside_diameter_mm": 62.87,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.57,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 85.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=85"
+    },
+    "334B": {
+      "inside_diameter_mm": 66.04,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.59,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "335B": {
+      "inside_diameter_mm": 69.22,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.61,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "336B": {
+      "inside_diameter_mm": 72.39,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.64,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "337B": {
+      "inside_diameter_mm": 75.57,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.66,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "338B": {
+      "inside_diameter_mm": 78.74,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.68,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "339B": {
+      "inside_diameter_mm": 81.92,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.7,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "340B": {
+      "inside_diameter_mm": 85.09,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.72,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "341B": {
+      "inside_diameter_mm": 88.27,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.74,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "342B": {
+      "inside_diameter_mm": 91.44,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.77,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "343B": {
+      "inside_diameter_mm": 94.62,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.79,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "344B": {
+      "inside_diameter_mm": 97.79,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.81,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "345B": {
+      "inside_diameter_mm": 100.97,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.83,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "346B": {
+      "inside_diameter_mm": 104.14,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.85,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "347B": {
+      "inside_diameter_mm": 107.32,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.87,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "348B": {
+      "inside_diameter_mm": 110.49,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.9,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "349B": {
+      "inside_diameter_mm": 113.67,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.92,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "350B": {
+      "inside_diameter_mm": 116.84,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.94,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "351B": {
+      "inside_diameter_mm": 120.02,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.96,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "352B": {
+      "inside_diameter_mm": 123.19,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 0.98,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "353B": {
+      "inside_diameter_mm": 126.37,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.0,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "354B": {
+      "inside_diameter_mm": 129.54,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.02,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "355B": {
+      "inside_diameter_mm": 132.72,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.05,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "356B": {
+      "inside_diameter_mm": 135.89,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.07,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "357B": {
+      "inside_diameter_mm": 139.07,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.09,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "358B": {
+      "inside_diameter_mm": 142.24,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.11,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "359B": {
+      "inside_diameter_mm": 145.42,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.13,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "360B": {
+      "inside_diameter_mm": 148.59,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.15,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "361B": {
+      "inside_diameter_mm": 151.77,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.17,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "362B": {
+      "inside_diameter_mm": 158.12,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.21,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "363B": {
+      "inside_diameter_mm": 164.47,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.26,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "364B": {
+      "inside_diameter_mm": 170.82,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.3,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "365B": {
+      "inside_diameter_mm": 177.17,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.34,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "366B": {
+      "inside_diameter_mm": 183.52,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.38,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "367B": {
+      "inside_diameter_mm": 189.87,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.42,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "368B": {
+      "inside_diameter_mm": 196.22,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.47,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "369B": {
+      "inside_diameter_mm": 202.57,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.51,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "370B": {
+      "inside_diameter_mm": 208.92,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.55,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "371B": {
+      "inside_diameter_mm": 215.27,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.59,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "372B": {
+      "inside_diameter_mm": 221.62,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.63,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "373B": {
+      "inside_diameter_mm": 227.97,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.67,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 86.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=86"
+    },
+    "374B": {
+      "inside_diameter_mm": 234.32,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.72,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "375B": {
+      "inside_diameter_mm": 240.67,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.76,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "376B": {
+      "inside_diameter_mm": 247.02,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.8,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "377B": {
+      "inside_diameter_mm": 253.37,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.76,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "378B": {
+      "inside_diameter_mm": 266.07,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 1.92,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "379B": {
+      "inside_diameter_mm": 278.77,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.0,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "380B": {
+      "inside_diameter_mm": 291.47,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.09,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "381B": {
+      "inside_diameter_mm": 304.17,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.17,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "382B": {
+      "inside_diameter_mm": 329.57,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.33,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "383B": {
+      "inside_diameter_mm": 354.97,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.49,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "384B": {
+      "inside_diameter_mm": 380.37,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.65,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "385B": {
+      "inside_diameter_mm": 405.26,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.81,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "386B": {
+      "inside_diameter_mm": 430.66,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 2.97,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "387B": {
+      "inside_diameter_mm": 456.06,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.13,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "388B": {
+      "inside_diameter_mm": 481.46,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.29,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "389B": {
+      "inside_diameter_mm": 506.86,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.45,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "390B": {
+      "inside_diameter_mm": 532.26,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.61,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "391B": {
+      "inside_diameter_mm": 557.66,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.77,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "392B": {
+      "inside_diameter_mm": 582.68,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 3.92,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "393B": {
+      "inside_diameter_mm": 608.08,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 4.08,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "394B": {
+      "inside_diameter_mm": 633.48,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 4.24,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "395B": {
+      "inside_diameter_mm": 658.88,
+      "cross_section_diameter_mm": 5.33,
+      "inside_tolerance_mm": 4.4,
+      "cross_section_tolerance_mm": 0.13,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "425B": {
+      "inside_diameter_mm": 113.67,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 0.92,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "426B": {
+      "inside_diameter_mm": 116.84,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 0.94,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "427B": {
+      "inside_diameter_mm": 120.02,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 0.96,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "428B": {
+      "inside_diameter_mm": 123.19,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 0.98,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "429B": {
+      "inside_diameter_mm": 126.37,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.0,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "430B": {
+      "inside_diameter_mm": 129.54,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.02,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "431B": {
+      "inside_diameter_mm": 132.72,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.05,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "432B": {
+      "inside_diameter_mm": 135.89,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.07,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "433B": {
+      "inside_diameter_mm": 139.07,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.09,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "434B": {
+      "inside_diameter_mm": 142.24,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.11,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "435B": {
+      "inside_diameter_mm": 145.42,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.13,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "436B": {
+      "inside_diameter_mm": 148.59,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.15,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "437B": {
+      "inside_diameter_mm": 151.77,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.17,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "438B": {
+      "inside_diameter_mm": 158.12,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.21,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "439B": {
+      "inside_diameter_mm": 164.47,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.26,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "440B": {
+      "inside_diameter_mm": 170.82,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.3,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "441B": {
+      "inside_diameter_mm": 177.17,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.34,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "442B": {
+      "inside_diameter_mm": 183.52,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.38,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 87.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=87"
+    },
+    "443B": {
+      "inside_diameter_mm": 189.87,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.42,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "444B": {
+      "inside_diameter_mm": 196.22,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.47,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "445B": {
+      "inside_diameter_mm": 202.57,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.51,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "446B": {
+      "inside_diameter_mm": 215.27,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.59,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "447B": {
+      "inside_diameter_mm": 227.97,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.67,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "448B": {
+      "inside_diameter_mm": 240.67,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.76,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "449B": {
+      "inside_diameter_mm": 253.37,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.84,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "450B": {
+      "inside_diameter_mm": 266.07,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 1.92,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "451B": {
+      "inside_diameter_mm": 278.77,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.0,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "452B": {
+      "inside_diameter_mm": 291.47,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.09,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "453B": {
+      "inside_diameter_mm": 304.17,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.17,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "454B": {
+      "inside_diameter_mm": 316.87,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.25,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "455B": {
+      "inside_diameter_mm": 329.57,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.33,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "456B": {
+      "inside_diameter_mm": 342.27,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.41,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "457B": {
+      "inside_diameter_mm": 354.97,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.49,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "458B": {
+      "inside_diameter_mm": 367.67,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.57,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "459B": {
+      "inside_diameter_mm": 380.37,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.65,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "460B": {
+      "inside_diameter_mm": 393.07,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.73,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "461B": {
+      "inside_diameter_mm": 405.26,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.81,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "462B": {
+      "inside_diameter_mm": 417.96,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.89,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "463B": {
+      "inside_diameter_mm": 430.66,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 2.97,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "464B": {
+      "inside_diameter_mm": 443.36,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.05,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "465B": {
+      "inside_diameter_mm": 456.06,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.13,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "466B": {
+      "inside_diameter_mm": 468.76,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.21,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "467B": {
+      "inside_diameter_mm": 481.46,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.29,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "468B": {
+      "inside_diameter_mm": 494.16,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.37,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "469B": {
+      "inside_diameter_mm": 506.86,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.45,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "470B": {
+      "inside_diameter_mm": 532.26,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.61,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "471B": {
+      "inside_diameter_mm": 557.66,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.77,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "472B": {
+      "inside_diameter_mm": 582.68,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 3.92,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "473B": {
+      "inside_diameter_mm": 608.08,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 4.08,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "474B": {
+      "inside_diameter_mm": 633.48,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 4.24,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    },
+    "475B": {
+      "inside_diameter_mm": 658.88,
+      "cross_section_diameter_mm": 6.99,
+      "inside_tolerance_mm": 4.4,
+      "cross_section_tolerance_mm": 0.15,
+      "source": "Trelleborg Table 34 page 88.",
+      "source_url": "https://www.trelleborg.com/-/media/tss-media-repository/tss_website/pdf-and-other-literature/catalogs/o_ring_gb_en.pdf#page=88"
+    }
+  }
+}
