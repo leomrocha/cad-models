@@ -95,6 +95,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.9-2024 concentric and eccentric butt-weld reducers](asme-b16.9-2024-reducers.json) | `butt-weld-reducer` | `--size '6 x 4' --wall-mm 7.11 --small-wall-mm 6.02 --alignment eccentric` |
 | [ASME B16.9-2024 ellipsoidal butt-weld caps](asme-b16.9-2024-caps.json) | `butt-weld-cap` | `--size 4 --wall-mm 6.02` or `--size 48 --wall-mm 35 --length-mm 385` |
 | [KLH cross-laminated timber panels, ETA-06/0138](klh-eta-06-0138-clt-panels.json) | `clt-panel` | `--size '200 7ss TL' --length-mm 2400 --width-mm 1200 --layered` |
+| [EN 14374 Metsä Kerto LVL Q-panels](metsa-en14374-kerto-lvl-q-panels.json) | `lvl-panel` | `--size 39 --length-mm 2000 --width-mm 900 --layered` or `--size '21 II-I-II' --length-mm 2400 --width-mm 1200` |
 | [SKF single-row deep-groove ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-deep-groove.json) | `bearing-envelope` | `--size 6204` |
 | [SKF single-row angular-contact ball bearings, ISO 15 mounting envelopes](iso15-2017-skf-angular-contact.json) | `bearing-envelope` | `--size 7205` |
 | [SKF single-row cylindrical roller bearings, ISO 15 mounting envelopes](iso15-2017-skf-cylindrical-roller.json) | `bearing-envelope` | `--size 206` |

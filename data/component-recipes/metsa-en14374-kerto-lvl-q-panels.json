@@ -1,0 +1,1041 @@
+{
+  "standard": "EN 14374:2004 Mets\u00e4 Kerto LVL Q-panel",
+  "manufacturer": "Mets\u00e4 Wood",
+  "product_source_url": "https://www.metsagroup.com/metsawood/products-and-services/products/kerto-lvl/q-panel/",
+  "product_certificate_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/eurofins_product_certificate_kerto_lvl_s-beam_q-panel.pdf#page=4",
+  "minimum_normal_length_mm": 2000,
+  "minimum_normal_width_mm": 200,
+  "maximum_width_mm": 2500,
+  "wide_length_threshold_mm": 1830,
+  "maximum_length_mm": 25000,
+  "maximum_wide_length_mm": 20000,
+  "sizes": {
+    "21 I-III-I": {
+      "thickness_mm": 21,
+      "layup": "I\u2013III\u2013I",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [],
+      "certificate_widths_mm": [],
+      "strength_class": "LVL 32 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "21 II-I-II": {
+      "thickness_mm": 21,
+      "layup": "II\u2013I\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [],
+      "certificate_widths_mm": [],
+      "strength_class": "LVL 32 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "24": {
+      "thickness_mm": 24,
+      "layup": "II\u2013II\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [],
+      "certificate_widths_mm": [],
+      "strength_class": "LVL 32 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "27": {
+      "thickness_mm": 27,
+      "layup": "II\u2013III\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "30": {
+      "thickness_mm": 30,
+      "layup": "II\u2013IIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [],
+      "certificate_widths_mm": [],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "33": {
+      "thickness_mm": 33,
+      "layup": "II\u2013IIIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "39": {
+      "thickness_mm": 39,
+      "layup": "II\u2013III\u2013III\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "45": {
+      "thickness_mm": 45,
+      "layup": "II\u2013IIII\u2013IIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "51": {
+      "thickness_mm": 51,
+      "layup": "II\u2013IIIII\u2013IIIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        400,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "57": {
+      "thickness_mm": 57,
+      "layup": "II\u2013III\u2013IIIII\u2013III\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        400,
+        450,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "63": {
+      "thickness_mm": 63,
+      "layup": "II\u2013III\u2013III\u2013III\u2013III\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        400,
+        450,
+        500,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "69": {
+      "thickness_mm": 69,
+      "layup": "II\u2013IIII\u2013III\u2013III\u2013IIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        400,
+        450,
+        500,
+        600,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    },
+    "75": {
+      "thickness_mm": 75,
+      "layup": "II\u2013IIIII\u2013III\u2013III\u2013IIIII\u2013II",
+      "plies": [
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "T"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        },
+        {
+          "thickness_mm": 3,
+          "grain": "L"
+        }
+      ],
+      "common_widths_mm": [
+        900,
+        1200,
+        1250,
+        1800,
+        1820,
+        2400,
+        2500
+      ],
+      "certificate_widths_mm": [
+        200,
+        225,
+        260,
+        300,
+        360,
+        400,
+        450,
+        500,
+        600,
+        1800,
+        2500
+      ],
+      "strength_class": "LVL 36 C",
+      "source": "Mets\u00e4 Wood Kerto LVL Q-panel European product datasheet, October 2026, page 2.",
+      "source_url": "https://www.metsagroup.com/contentassets/f8ff384a208d4786959efa4bca9fab2c/kerto-lvl-q-panel-product-datasheet-en.pdf#page=2"
+    }
+  }
+}

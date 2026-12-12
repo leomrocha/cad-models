@@ -144,6 +144,7 @@ SAWN_SOFTWOOD_STANDARD = "EN 1313-1:2010"
 GLULAM_STANDARD = "EN 14080:2013"
 LVL_STANDARD = "EN 14374:2004 Metsä Kerto LVL S-beam"
 CLT_PANEL_SERIES = "KLH CLT ETA-06/0138 Standard Panel Types"
+LVL_PANEL_SERIES = "EN 14374:2004 Metsä Kerto LVL Q-panel"
 WIRE_NAIL_STANDARD = "EN 10230-1:1999"
 RING_NAIL_SERIES = "Simpson CNA, ETA-04/0013"
 STAPLE_SERIES = "BeA/KMR, ETA-15/0860"
@@ -3644,16 +3645,7 @@ def timber_section(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
-def clt_panel(dimensions, size, length, width, layered=False):
-    row, result = sourced_row(dimensions, CLT_PANEL_SERIES, size)
-    length = positive_mm(length, "Panel cut length")
-    width = positive_mm(width, "Panel cut width")
-    max_length = positive_mm(dimensions["maximum_length_mm"], "Maximum panel length")
-    max_width = positive_mm(dimensions["maximum_width_mm"], "Maximum panel width")
-    if length > max_length or width > max_width:
-        raise ValueError(f"{size} permits cut sizes up to {max_length:g} × {max_width:g} mm")
-    thickness = positive_mm(row["thickness_mm"], "Nominal panel thickness")
-    plies = row["plies"]
+def laminated_panel_geometry(thickness, length, width, plies, layered):
     directions = {ply["grain"] for ply in plies}
     if len(plies) < 3 or directions != {"L", "T"}:
         raise ValueError("A panel requires at least three plies with longitudinal and transverse grains")
@@ -3675,6 +3667,19 @@ def clt_panel(dimensions, size, length, width, layered=False):
         position = end
     if not math.isclose(position, thickness, rel_tol=0, abs_tol=1e-8):
         raise ValueError(f"The plies must add up to the nominal thickness of {thickness:g} mm")
+    return "".join(script), schedule
+
+
+def clt_panel(dimensions, size, length, width, layered=False):
+    row, result = sourced_row(dimensions, CLT_PANEL_SERIES, size)
+    length = positive_mm(length, "Panel cut length")
+    width = positive_mm(width, "Panel cut width")
+    max_length = positive_mm(dimensions["maximum_length_mm"], "Maximum panel length")
+    max_width = positive_mm(dimensions["maximum_width_mm"], "Maximum panel width")
+    if length > max_length or width > max_width:
+        raise ValueError(f"{size} permits cut sizes up to {max_length:g} × {max_width:g} mm")
+    thickness = positive_mm(row["thickness_mm"], "Nominal panel thickness")
+    script, schedule = laminated_panel_geometry(thickness, length, width, row["plies"], layered)
     result.update(
         manufacturer=dimensions["manufacturer"], technical_assessment_url=dimensions["technical_assessment_url"],
         panel_type=row["panel_type"], construction=row["construction"],
@@ -3683,7 +3688,38 @@ def clt_panel(dimensions, size, length, width, layered=False):
         representation=("Rectangular cross-laminated timber panel with one touching solid per nominal ply"
                         if layered else "Rectangular cross-laminated timber panel envelope with ply metadata"),
     )
-    return "".join(script), result
+    return script, result
+
+
+def lvl_panel(dimensions, size, length, width, layered=False):
+    row, result = sourced_row(dimensions, LVL_PANEL_SERIES, size)
+    length = positive_mm(length, "Panel cut length")
+    width = positive_mm(width, "Panel cut width")
+    max_width = positive_mm(dimensions["maximum_width_mm"], "Maximum panel width")
+    length_limit = "maximum_wide_length_mm" if width > dimensions["wide_length_threshold_mm"] else "maximum_length_mm"
+    max_length = positive_mm(dimensions[length_limit], "Maximum panel length at this width")
+    if width > max_width or length > max_length:
+        raise ValueError(f"At the selected width, {size} permits a length up to {max_length:g} mm and width up to {max_width:g} mm")
+    thickness = positive_mm(row["thickness_mm"], "Nominal panel thickness")
+    script, schedule = laminated_panel_geometry(thickness, length, width, row["plies"], layered)
+    thickness_deviation = 1 if thickness <= 27 else 2 if thickness <= 57 else 3
+    width_deviation = 2 if width < 400 else width * .005
+    result.update(
+        manufacturer=dimensions["manufacturer"], product_certificate_url=dimensions["product_certificate_url"],
+        nominal_layup=row["layup"], strength_class=row["strength_class"], layered=layered, plies=schedule,
+        length_mm=length, width_mm=width, thickness_mm=thickness, maximum_length_at_width_mm=max_length,
+        common_width=width in row["common_widths_mm"], certificate_width=width in row["certificate_widths_mm"],
+        short_length_by_request=length < dimensions["minimum_normal_length_mm"],
+        narrow_width_by_request=width < dimensions["minimum_normal_width_mm"],
+        reference_moisture_percent=10, reference_moisture_tolerance_percent=2,
+        thickness_deviation_mm=[-thickness_deviation, thickness_deviation],
+        width_deviation_mm=[-width_deviation, width_deviation], length_deviation_mm=[-5, 5],
+        en14374_thickness_deviation_mm=[round(-.4 - .03 * thickness, 3), round(.8 + .03 * thickness, 3)],
+        datum="Length along X, width along Y, plan centre at X = Y = 0 mm and lower face at Z = 0 mm",
+        representation=("Unsanded Kerto Q-panel with one touching solid per nominal veneer"
+                        if layered else "Unsanded rectangular Kerto Q-panel envelope with veneer metadata"),
+    )
+    return script, result
 
 
 def nail(dimensions, size, length, standard, head_diameter=None):
@@ -6636,6 +6672,7 @@ def main():
         "aluminium-t-slot": (T_SLOT_SERIES, ALUFAB_METRIC_T_SLOT_SERIES),
         "timber-section": (SOLID_TIMBER_STANDARD, SAWN_SOFTWOOD_STANDARD, GLULAM_STANDARD, LVL_STANDARD),
         "clt-panel": (CLT_PANEL_SERIES,),
+        "lvl-panel": (LVL_PANEL_SERIES,),
         "nail": (WIRE_NAIL_STANDARD, RING_NAIL_SERIES),
         "staple": (STAPLE_SERIES,),
         "wood-screw": (COACH_SCREW_STANDARD, WOOD_SCREW_SERIES),
@@ -6795,7 +6832,7 @@ def main():
         if name == "butt-weld-cap":
             component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness")
             component.add_argument("--length-mm", type=float, help="Agreed cap length where Table 6.1-10 has no fixed value")
-        if name == "clt-panel":
+        if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
             component.add_argument("--layered", action="store_true", help="Export each physical ply as a separate solid")
@@ -6900,6 +6937,17 @@ def main():
                                   size: {field: row[field] for field in ("thickness_mm", "panel_type", "construction", "plies")}
                                   for size, row in dimensions["sizes"].items()
                               })
+            if dimensions["standard"] == LVL_PANEL_SERIES:
+                result.update(
+                    maximum_width_mm=dimensions["maximum_width_mm"],
+                    maximum_length_mm=dimensions["maximum_length_mm"],
+                    maximum_wide_length_mm=dimensions["maximum_wide_length_mm"],
+                    wide_length_threshold_mm=dimensions["wide_length_threshold_mm"],
+                    sizes={
+                        size: {field: row[field] for field in ("thickness_mm", "layup", "common_widths_mm", "certificate_widths_mm")}
+                        for size, row in dimensions["sizes"].items()
+                    },
+                )
             if dimensions["standard"] == FLAT_GASKET_SERIES:
                 result["materials"] = dimensions["materials"]
             if dimensions["standard"] == UNHARDENED_TAPPED_PIN_STANDARD:
@@ -7025,6 +7073,8 @@ def main():
                 script, result = butt_weld_cap(dimensions, args.size, args.wall_mm, args.length_mm)
             elif args.command == "clt-panel":
                 script, result = clt_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
+            elif args.command == "lvl-panel":
+                script, result = lvl_panel(dimensions, args.size, args.length_mm, args.width_mm, args.layered)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
