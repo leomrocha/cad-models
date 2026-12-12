@@ -187,6 +187,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.5:2025 socket-welding flanges](asme-b16.5-2025-socket-welding-flanges.json) | `socket-welding-flange` | `--size '2 Class 150'` or `--size '2 Class 600' --bore-mm 52.6 --socket-mm 61.9 --facing RTJ`. The higher-class tables leave the through bore to the purchaser. |
 | [ASME B16.5:2025 lapped joint flanges](asme-b16.5-2025-lapped-joint-flanges.json) | `lapped-joint-flange` | `--size '4 Class 150'` or `--size '12 Class 600' --hub-taper-deg 7`. The generator applies the tabulated corner radius to the flat bearing face. |
 | [ASME B16.9:2024 lap joint stub ends](asme-b16.9-2024-lap-joint-stub-ends.json) | `lap-joint-stub-end` | `--size 4 --pattern short --wall-mm 6.02` or `--size 12 --pattern long --wall-mm 10.31 --length-mm 270`. |
+| [ISO 53 and ISO 54 external spur gears](iso53-1998-iso54-1996-external-spur-gears.json) | `spur-gear` | `--size A --module-mm 2 --teeth 32 --face-width-mm 16 --bore-mm 15`. Select basic rack A through D and optionally set `--profile-shift` or `--tooth-thinning-mm`. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

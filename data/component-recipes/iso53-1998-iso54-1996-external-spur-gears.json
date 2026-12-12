@@ -1,0 +1,90 @@
+{
+  "standard": "ISO 53:1998 and ISO 54:1996 external spur gears",
+  "standard_url": "https://www.iso.org/standard/22643.html",
+  "geometry_standard_url": "https://www.iso.org/standard/84949.html",
+  "modules_standard_url": "https://www.iso.org/standard/22644.html",
+  "modules_source_url": "https://cdn.standards.iteh.ai/samples/22644/6739e15772394d1da7ca534f2de3a1dd/ISO-54-1996.pdf#page=4",
+  "modules_mm": {
+    "I": [
+      1,
+      1.25,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      32,
+      40,
+      50
+    ],
+    "II": [
+      1.125,
+      1.375,
+      1.75,
+      2.25,
+      2.75,
+      3.5,
+      4.5,
+      5.5,
+      6.5,
+      7,
+      9,
+      11,
+      14,
+      18,
+      22,
+      28,
+      36,
+      45
+    ]
+  },
+  "discouraged_modules_mm": [
+    6.5
+  ],
+  "sizes": {
+    "A": {
+      "pressure_angle_deg": 20,
+      "addendum_coefficient": 1,
+      "dedendum_coefficient": 1.25,
+      "root_clearance_coefficient": 0.25,
+      "tool_tip_radius_coefficient": 0.38,
+      "source": "ISO 53:1998 Annex A Table A.1, with modules from ISO 54:1996 Table 1",
+      "source_url": "https://law.resource.org/pub/in/bis/S01/is.2535.1.2004.pdf#page=10"
+    },
+    "B": {
+      "pressure_angle_deg": 20,
+      "addendum_coefficient": 1,
+      "dedendum_coefficient": 1.25,
+      "root_clearance_coefficient": 0.25,
+      "tool_tip_radius_coefficient": 0.3,
+      "source": "ISO 53:1998 Annex A Table A.1, with modules from ISO 54:1996 Table 1",
+      "source_url": "https://law.resource.org/pub/in/bis/S01/is.2535.1.2004.pdf#page=10"
+    },
+    "C": {
+      "pressure_angle_deg": 20,
+      "addendum_coefficient": 1,
+      "dedendum_coefficient": 1.25,
+      "root_clearance_coefficient": 0.25,
+      "tool_tip_radius_coefficient": 0.25,
+      "source": "ISO 53:1998 Annex A Table A.1, with modules from ISO 54:1996 Table 1",
+      "source_url": "https://law.resource.org/pub/in/bis/S01/is.2535.1.2004.pdf#page=10"
+    },
+    "D": {
+      "pressure_angle_deg": 20,
+      "addendum_coefficient": 1,
+      "dedendum_coefficient": 1.4,
+      "root_clearance_coefficient": 0.4,
+      "tool_tip_radius_coefficient": 0.39,
+      "source": "ISO 53:1998 Annex A Table A.1, with modules from ISO 54:1996 Table 1",
+      "source_url": "https://law.resource.org/pub/in/bis/S01/is.2535.1.2004.pdf#page=10"
+    }
+  }
+}

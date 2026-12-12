@@ -52,6 +52,7 @@ PROFILE_G_PULLEY_STANDARD = "ISO 13050:2022 profile G synchronous pulleys"
 PROFILE_H_BELT_STANDARD = "ISO 13050:2022 profile H endless synchronous belts"
 IMPERIAL_TIMING_BELT_STANDARD = "ISO 19347:2015 imperial-pitch trapezoidal synchronous belts"
 IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pulleys"
+SPUR_GEAR_STANDARD = "ISO 53:1998 and ISO 54:1996 external spur gears"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
@@ -2544,7 +2545,7 @@ def imperial_timing_belt(dimensions, size, teeth, width, layout="single"):
     return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={[bore]})\n', result
 
 
-def repeat_pulley_groove(left, outer, floor, teeth):
+def repeat_radial_groove(left, outer, floor, teeth):
     left = [(math.atan2(x,y),math.hypot(x,y)) for x,y in left]
     half_sector = math.pi/teeth
     if any(not -half_sector < a < 0 for a,_ in left):
@@ -2581,14 +2582,14 @@ def straight_timing_pulley_profile(outer, floor, floor_width, beta, crest_radius
                     (math.pi+beta+(math.pi/2-beta)*i/8 for i in range(9)))
     else:
         left.append((floor_x,floor))
-    return repeat_pulley_groove(left,outer,floor,teeth)
+    return repeat_radial_groove(left,outer,floor,teeth)
 
 
-def trim_rack_crest_loop(crest, flank):
-    # For small pulleys the crest and flank envelopes can cross before their nominal join.
-    for i,(a,b) in enumerate(zip(crest,crest[1:])):
+def trim_rack_envelope_loop(first, second):
+    # At small tooth counts the envelope branches can cross before their nominal join.
+    for i,(a,b) in enumerate(zip(first,first[1:])):
         ux,uy = b[0]-a[0],b[1]-a[1]
-        for j,(c,d) in enumerate(zip(flank,flank[1:])):
+        for j,(c,d) in enumerate(zip(second,second[1:])):
             vx,vy = d[0]-c[0],d[1]-c[1]
             determinant = ux*vy-uy*vx
             if abs(determinant) < 1e-18:
@@ -2597,8 +2598,16 @@ def trim_rack_crest_loop(crest, flank):
             t = (dx*vy-dy*vx)/determinant
             v = (dx*uy-dy*ux)/determinant
             if 0 < t < 1 and 0 < v < 1:
-                return crest[:i+1]+[(a[0]+t*ux,a[1]+t*uy)]+flank[j+1:]
-    return crest+flank[1:]
+                return first[:i+1]+[(a[0]+t*ux,a[1]+t*uy)]+second[j+1:]
+    return first+second[1:]
+
+
+def rack_envelope_point(pitch_radius, x, radial, slope):
+    # The rack's instantaneous motion is tangent to its profile at contact.
+    tangent = radial*slope
+    roll = (x-tangent)/pitch_radius
+    base = pitch_radius+radial
+    return tangent*math.cos(roll)+base*math.sin(roll),base*math.cos(roll)-tangent*math.sin(roll)
 
 
 def involute_timing_pulley_profile(pitch_radius, offset, rack, teeth):
@@ -2611,12 +2620,7 @@ def involute_timing_pulley_profile(pitch_radius, offset, rack, teeth):
     floor_cx = -half_tip+tip_radius*setback
 
     def envelope(x, depth, slope):
-        # At contact the rack's motion is tangent to its profile.
-        radial = -offset-depth
-        tangent = radial*slope
-        roll = (x-tangent)/pitch_radius
-        base = pitch_radius+radial
-        return tangent*math.cos(roll)+base*math.sin(roll),base*math.cos(roll)-tangent*math.sin(roll)
+        return rack_envelope_point(pitch_radius,x,-offset-depth,slope)
 
     def arc(x, depth, radius, start, end):
         angles = [start+(end-start)*i/32 for i in range(33)]
@@ -2628,9 +2632,9 @@ def involute_timing_pulley_profile(pitch_radius, offset, rack, teeth):
     flank = [envelope(crest_start[0]+(floor_start[0]-crest_start[0])*i/32,
                       crest_start[1]+(floor_start[1]-crest_start[1])*i/32,1/taper) for i in range(33)]
     floor_arc = arc(floor_cx,height-tip_radius,tip_radius,math.pi-beta,math.pi/2)
-    left = trim_rack_crest_loop(crest,flank)+floor_arc[1:]
+    left = trim_rack_envelope_loop(crest,flank)+floor_arc[1:]
     outer = pitch_radius-offset
-    return repeat_pulley_groove(left,outer,outer-height,teeth)
+    return repeat_radial_groove(left,outer,outer-height,teeth)
 
 
 def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_width=None, flanges=0,
@@ -2694,6 +2698,73 @@ def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_wi
         representation=representation, **groove,
     )
     return script, result
+
+
+def spur_gear(dimensions, size, module, teeth, width, bore=0, shift=0, thinning=0):
+    row, result = sourced_row(dimensions, SPUR_GEAR_STANDARD, size)
+    module = positive_mm(module,"Normal module")
+    series = next((name for name,modules in dimensions["modules_mm"].items() if module in modules),None)
+    if series is None:
+        raise ValueError(f"{module:g} mm is not an ISO 54 normal module")
+    if not isinstance(teeth,int) or teeth < 3:
+        raise ValueError("A spur gear requires at least three whole teeth")
+    width = positive_mm(width,"Gear face width")
+    alpha = math.radians(row["pressure_angle_deg"])
+    taper = math.tan(alpha)
+    pitch_radius = module*teeth/2
+    circular_pitch = math.pi*module
+    base_radius = pitch_radius*math.cos(alpha)
+    addendum = (row["addendum_coefficient"]+shift)*module
+    dedendum = (row["dedendum_coefficient"]-shift)*module
+    tool_tip_radius = row["tool_tip_radius_coefficient"]*module
+    fillet_setback = tool_tip_radius*(1-math.sin(alpha))
+    if not addendum > 0 or not fillet_setback < dedendum < pitch_radius:
+        raise ValueError("The gear must leave an addendum, a reference-circle flank and a positive root radius")
+    nominal_thickness = circular_pitch/2+2*shift*module*taper
+    thickness = nominal_thickness-thinning
+    if not 0 <= thinning or not 0 < thickness < circular_pitch:
+        raise ValueError("Tooth thinning must leave positive reference tooth thickness and tooth space")
+    root, outer = pitch_radius-dedendum,pitch_radius+addendum
+    bore = float(bore)
+    if not 0 <= bore/2 < root:
+        raise ValueError("The bore must be zero for an unbored gear or smaller than the root diameter")
+
+    def rack_flank_x(radial):
+        return -(circular_pitch-thickness)/2-radial*taper
+
+    # Intersect the rack-generated involute with the cylindrical tip surface.
+    cotangent = 1/taper
+    crest_delta = outer**2-pitch_radius**2
+    upper = crest_delta/(pitch_radius+math.sqrt(pitch_radius**2+(1+cotangent**2)*crest_delta))
+    lower = -dedendum+fillet_setback
+    flank_heights = [upper*i/32 for i in range(32,-1,-1)]+[lower*i/32 for i in range(1,33)]
+    flank = [rack_envelope_point(pitch_radius,rack_flank_x(v),v,cotangent) for v in flank_heights]
+    tip_centre = rack_flank_x(-dedendum)+fillet_setback/math.cos(alpha)
+    if tip_centre >= 0:
+        raise ValueError("The selected tool radius must leave a gap between the root transitions")
+    angles = (math.pi-alpha+(alpha-math.pi/2)*i/32 for i in range(33))
+    fillet = [rack_envelope_point(pitch_radius,tip_centre+tool_tip_radius*math.cos(a),
+                                  -dedendum+tool_tip_radius*(1-math.sin(a)),-math.cos(a)/math.sin(a))
+              for a in angles]
+    left = trim_rack_envelope_loop(flank,fillet)
+    outline = repeat_radial_groove(left,outer,root,teeth)
+    bore_angles = (math.tau*i/128 for i in range(128))
+    holes = [[(bore/2*math.cos(a),bore/2*math.sin(a)) for a in bore_angles]] if bore else []
+    result.update(
+        rack_type=size, module_mm=module, module_series=series,
+        module_discouraged=module in dimensions["discouraged_modules_mm"], teeth=teeth,
+        pressure_angle_deg=row["pressure_angle_deg"], profile_shift_coefficient=shift, tooth_thinning_mm=thinning,
+        reference_tooth_thickness_mm=thickness, circular_pitch_mm=circular_pitch, base_pitch_mm=circular_pitch*math.cos(alpha),
+        reference_diameter_mm=2*pitch_radius, base_diameter_mm=2*base_radius, tip_diameter_mm=2*outer,
+        root_diameter_mm=2*root, addendum_mm=addendum, dedendum_mm=dedendum,
+        basic_rack_clearance_mm=module*row["root_clearance_coefficient"], generated_tool_tip_radius_mm=tool_tip_radius,
+        root_transition_trimmed=len(left)<len(flank)+len(fillet)-1, tip_tooth_thickness_mm=2*outer*(math.pi/teeth+math.atan2(*left[0])),
+        face_width_mm=width, bore_mm=bore, modules_source_url=dimensions["modules_source_url"],
+        geometry_standard_url=dimensions["geometry_standard_url"],
+        datum="Gear axis along Z, face centred on Z = 0 mm and a tooth space centred on +X",
+        representation="External spur gear with involute flanks and a root envelope generated from a rounded reference rack",
+    )
+    return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={holes})\n', result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -8764,6 +8835,7 @@ def main():
         "profile-h-belt": (PROFILE_H_BELT_STANDARD,),
         "imperial-timing-belt": (IMPERIAL_TIMING_BELT_STANDARD,),
         "imperial-timing-pulley": (IMPERIAL_TIMING_PULLEY_STANDARD,),
+        "spur-gear": (SPUR_GEAR_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -8898,6 +8970,13 @@ def main():
         if name == "imperial-timing-pulley":
             component.add_argument("--floor-radius-mm", type=float, help="Defaults to the maximum groove floor radius")
             component.add_argument("--groove", choices=("straight","involute"), default="straight")
+        if name == "spur-gear":
+            component.add_argument("--module-mm", type=float, required=True)
+            component.add_argument("--teeth", type=int, required=True)
+            component.add_argument("--face-width-mm", type=float, required=True)
+            component.add_argument("--bore-mm", type=float, default=0)
+            component.add_argument("--profile-shift", type=float, default=0, help="Dimensionless profile shift coefficient")
+            component.add_argument("--tooth-thinning-mm", type=float, default=0, help="Tooth thickness reduction at the reference circle")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9252,6 +9331,14 @@ def main():
                                                           "groove_floor_radius_maximum_mm", "involute_racks") if field in row}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SPUR_GEAR_STANDARD:
+                result["modules_mm"] = dimensions["modules_mm"]
+                result["discouraged_modules_mm"] = dimensions["discouraged_modules_mm"]
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("pressure_angle_deg","addendum_coefficient",
+                                                          "dedendum_coefficient","tool_tip_radius_coefficient")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -9417,6 +9504,9 @@ def main():
                 script, result = imperial_timing_pulley(dimensions, args.size, args.teeth, args.width_mm, args.bore_mm,
                                                          args.face_width_mm, args.flanges, args.guide_flange_mm,
                                                          args.floor_radius_mm,args.groove)
+            elif args.command == "spur-gear":
+                script, result = spur_gear(dimensions, args.size, args.module_mm,args.teeth,args.face_width_mm,
+                                           args.bore_mm,args.profile_shift,args.tooth_thinning_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
@@ -9638,6 +9728,8 @@ def main():
                 export_limit = max(export_limit, math.ceil(result["pitch_count"])*tooth_tracks*256*1024)
             if args.command in ("profile-g-belt", "profile-g-pulley", "profile-h-belt", "imperial-timing-pulley"):
                 export_limit = max(export_limit, args.teeth*256*1024)
+            if args.command == "spur-gear":
+                export_limit = max(export_limit, args.teeth*512*1024)
             if args.command == "imperial-timing-belt":
                 tooth_tracks = 1 if args.layout == "single" else 2
                 export_limit = max(export_limit, args.teeth*tooth_tracks*256*1024)
