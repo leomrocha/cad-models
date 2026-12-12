@@ -169,6 +169,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 9982:2021 industrial V-ribbed belts](iso9982-2021-v-ribbed-belts.json) | `v-ribbed-belt` | `--size PK --effective-length-mm 800 --ribs 6 --mounted-diameter-mm 80` or omit the mounted diameter for a circular loop |
 | [ISO 10243:2019 light die springs](iso10243-2019-light-die-springs.json) | `die-spring` | `--size '10 x 5' --length-mm 32` for the fit envelope or add `--coil 9.2 1.7 1.1 8` for an illustrative coil |
 | ISO 10243:2019 [medium](iso10243-2019-medium-die-springs.json), [strong](iso10243-2019-strong-die-springs.json) and [extra-strong](iso10243-2019-extra-strong-die-springs.json) die springs | `die-spring` | Select the rate class with `--dimensions`, then use `--size '20 x 10' --length-mm 64 --installed-height-mm 50` |
+| [ASME B16.5:2025 raised-face welding neck flanges](asme-b16.5-2025-welding-neck-flanges.json) | `welding-neck-flange` | `--size '4 Class 150'` or `--size '6 Class 900' --bore-mm 148.192` where the purchaser supplies the bore. Add `--weld-end square` for unprepared stock. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
