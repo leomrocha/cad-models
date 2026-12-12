@@ -2563,11 +2563,16 @@ def timber_section(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = {shape}\n', result
 
 
-def nail(dimensions, size, length, standard):
+def nail(dimensions, size, length, standard, head_diameter=None):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     check_length(row, size, length, "mm")
     shank = result["diameter_mm"] / 2
-    head = positive_mm(row["head_diameter_mm"], "Head diameter") / 2
+    default_head = positive_mm(row["head_diameter_mm"], "Head diameter")
+    if head_diameter is None:
+        head_diameter = default_head
+    if head_diameter not in row.get("head_diameters_mm", [default_head]):
+        raise ValueError(f"Head diameter {head_diameter:g} mm is unavailable for {size}")
+    head = head_diameter / 2
     thickness = positive_mm(row["head_thickness_mm"], "Head thickness")
     angle = positive_number(row["point_angle_deg"], "Point angle (deg)")
     if angle >= 180 or shank >= head:
@@ -2582,14 +2587,15 @@ def nail(dimensions, size, length, standard):
         neck_top = positive_mm(row["neck_diameter_mm"], "Maximum neck diameter") / 2
         root = positive_mm(row["root_diameter_mm"], "Ring root diameter") / 2
         crest = positive_mm(row["crest_diameter_mm"], "Ring crest diameter") / 2
-        pitch = positive_mm(row["ring_pitch_mm"], "CAD ring pitch")
+        target_pitch = positive_mm(row["ring_pitch_mm"], "CAD ring pitch")
         if not root < shank < crest < neck_top < head:
             raise ValueError("The ring and neck diameters must fit below the nail head")
         point_start = length_under_head - root / math.tan(math.radians(angle / 2))
         ring_start = point_start - ring_length
-        count = math.floor(ring_length / pitch + 1e-10)
+        count = math.floor(ring_length / target_pitch + 1e-10)
         if ring_start <= neck or not 1 <= count <= 200:
             raise ValueError("The ringed region must fit between the neck and point")
+        pitch = ring_length / count
         profile.extend([(neck_top,0), (shank,neck), (shank,ring_start), (root,ring_start)])
         for i in range(count):
             start = ring_start + i * pitch
@@ -5103,6 +5109,8 @@ def main():
         if name == "shaft-collar":
             component.add_argument("--tip-clearance-mm", type=float, default=0.1,
                                    help="Distance from the working bore to the screw tip")
+        if name == "nail":
+            component.add_argument("--head-diameter-mm", type=float, help="Head diameter option from the drawing")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -5322,6 +5330,9 @@ def main():
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                                standard, point_form=args.point_form)
+            elif args.command == "nail":
+                script, result = nail(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                      standard, head_diameter=args.head_diameter_mm)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
@@ -5351,8 +5362,6 @@ def main():
                     build = aluminium_t_slot
                 elif args.command == "timber-section":
                     build = timber_section
-                elif args.command == "nail":
-                    build = nail
                 elif args.command == "staple":
                     build = staple
                 elif args.command == "wood-screw":

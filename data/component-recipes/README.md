@@ -101,6 +101,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [Alufab metric square four-slot aluminium fit profiles](alufab-metric-four-sided-t-slots.json) | `aluminium-t-slot` | `--size TS40-40M --length-mm 160` |
 | [Alufab metric rectangular six-slot aluminium fit profiles](alufab-metric-six-slot-rectangles.json) | `aluminium-t-slot` | `--size TS20-40M --length-mm 160` |
 | [Alufab metric square profiles with one or two active slots](alufab-metric-square-closed-face-t-slots.json) | `aluminium-t-slot` | `--size 'TS20-20M BISLOT AD' --length-mm 160` |
+| [Simpson CNA connector nails, ETA-04/0013](eta-04-0013-simpson-cna.json) | `nail` | `--size 'CNA4.0 type 1' --length-mm 40` or `--size 'CNA4.0 type 2' --length-mm 40 --head-diameter-mm 8` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

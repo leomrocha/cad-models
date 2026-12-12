@@ -1,0 +1,187 @@
+{
+  "standard": "Simpson CNA, ETA-04/0013",
+  "sizes": {
+    "CNA3.1 type 1": {
+      "diameter_mm": 3.1,
+      "head_diameter_mm": 6.2,
+      "head_diameters_mm": [
+        6.2
+      ],
+      "head_thickness_mm": 1,
+      "point_angle_deg": 40,
+      "neck_length_mm": 2.1,
+      "neck_diameter_mm": 4.6,
+      "root_diameter_mm": 2.7,
+      "crest_diameter_mm": 3.4,
+      "ring_pitch_mm": 1.25,
+      "lengths_mm": [
+        40,
+        60
+      ],
+      "variants": {
+        "40": {
+          "length_under_head_mm": 40,
+          "profiled_length_mm": 25.4
+        },
+        "60": {
+          "length_under_head_mm": 60,
+          "profiled_length_mm": 45.4
+        }
+      },
+      "source": "ETA-04/0013 dated 2019-11-12, Annex A Drawing 1 and nominal size table. CAD adjusts the selected target ring pitch to span the profiled length and approximates the point with a cone.",
+      "source_url": "https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10"
+    },
+    "CNA3.7 type 1": {
+      "diameter_mm": 3.7,
+      "head_diameter_mm": 7.4,
+      "head_diameters_mm": [
+        7.4
+      ],
+      "head_thickness_mm": 1.4,
+      "point_angle_deg": 40,
+      "neck_length_mm": 2.3,
+      "neck_diameter_mm": 5.4,
+      "root_diameter_mm": 3.3,
+      "crest_diameter_mm": 4.1,
+      "ring_pitch_mm": 1.25,
+      "lengths_mm": [
+        50
+      ],
+      "variants": {
+        "50": {
+          "length_under_head_mm": 50,
+          "profiled_length_mm": 34.5
+        }
+      },
+      "source": "ETA-04/0013 dated 2019-11-12, Annex A Drawing 1 and nominal size table. CAD adjusts the selected target ring pitch to span the profiled length and approximates the point with a cone.",
+      "source_url": "https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10"
+    },
+    "CNA4.0 type 1": {
+      "diameter_mm": 4.0,
+      "head_diameter_mm": 7,
+      "head_diameters_mm": [
+        7,
+        8
+      ],
+      "head_thickness_mm": 1.5,
+      "point_angle_deg": 40,
+      "neck_length_mm": 3.5,
+      "neck_diameter_mm": 5.6,
+      "root_diameter_mm": 3.6,
+      "crest_diameter_mm": 4.4,
+      "ring_pitch_mm": 1.25,
+      "lengths_mm": [
+        35,
+        40,
+        50,
+        60,
+        75,
+        100
+      ],
+      "variants": {
+        "35": {
+          "length_under_head_mm": 33.5,
+          "profiled_length_mm": 20
+        },
+        "40": {
+          "length_under_head_mm": 38.5,
+          "profiled_length_mm": 25
+        },
+        "50": {
+          "length_under_head_mm": 48.5,
+          "profiled_length_mm": 35
+        },
+        "60": {
+          "length_under_head_mm": 58.5,
+          "profiled_length_mm": 45
+        },
+        "75": {
+          "length_under_head_mm": 75,
+          "profiled_length_mm": 59
+        },
+        "100": {
+          "length_under_head_mm": 100,
+          "profiled_length_mm": 64
+        }
+      },
+      "source": "ETA-04/0013 dated 2019-11-12, Annex A Drawing 1 and nominal size table. CAD adjusts the selected target ring pitch to span the profiled length and approximates the point with a cone.",
+      "source_url": "https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10"
+    },
+    "CNA4.0 type 2": {
+      "diameter_mm": 4.0,
+      "head_diameter_mm": 7,
+      "head_diameters_mm": [
+        7,
+        8
+      ],
+      "head_thickness_mm": 1.5,
+      "point_angle_deg": 40,
+      "neck_length_mm": 3.5,
+      "neck_diameter_mm": 5.6,
+      "root_diameter_mm": 3.6,
+      "crest_diameter_mm": 4.4,
+      "ring_pitch_mm": 1.25,
+      "lengths_mm": [
+        35,
+        40,
+        50,
+        60
+      ],
+      "variants": {
+        "35": {
+          "length_under_head_mm": 35,
+          "profiled_length_mm": 19
+        },
+        "40": {
+          "length_under_head_mm": 40,
+          "profiled_length_mm": 24
+        },
+        "50": {
+          "length_under_head_mm": 50,
+          "profiled_length_mm": 34
+        },
+        "60": {
+          "length_under_head_mm": 60,
+          "profiled_length_mm": 44
+        }
+      },
+      "source": "ETA-04/0013 dated 2019-11-12, Annex A Drawing 1 and nominal size table. CAD adjusts the selected target ring pitch to span the profiled length and approximates the point with a cone.",
+      "source_url": "https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10"
+    },
+    "CNA6.0 type 1": {
+      "diameter_mm": 6.0,
+      "head_diameter_mm": 12,
+      "head_diameters_mm": [
+        12
+      ],
+      "head_thickness_mm": 2,
+      "point_angle_deg": 40,
+      "neck_length_mm": 2.7,
+      "neck_diameter_mm": 8,
+      "root_diameter_mm": 5.5,
+      "crest_diameter_mm": 6.5,
+      "ring_pitch_mm": 1.25,
+      "lengths_mm": [
+        60,
+        80,
+        100
+      ],
+      "variants": {
+        "60": {
+          "length_under_head_mm": 60,
+          "profiled_length_mm": 41
+        },
+        "80": {
+          "length_under_head_mm": 80,
+          "profiled_length_mm": 61
+        },
+        "100": {
+          "length_under_head_mm": 100,
+          "profiled_length_mm": 61
+        }
+      },
+      "source": "ETA-04/0013 dated 2019-11-12, Annex A Drawing 1 and nominal size table. CAD adjusts the selected target ring pitch to span the profiled length and approximates the point with a cone.",
+      "source_url": "https://www.strongtie.dk/sites/default/files/field_media_file_2/2023/09/29/193354/eta-04-0013-2019-12-11-cor1.pdf#page=10"
+    }
+  }
+}
