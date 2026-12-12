@@ -1246,3 +1246,13 @@ The `steel-tube` command now generates all 230 diameter and wall pairs in Table 
 ### Item 5 continuation. EN 10210-2 circular hollow section catalogue verification
 
 The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7635 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Expand hot-finished square hollow steel sections
+
+Use the EN 10210-2:2019 Table B.2 side and wall-thickness pairs. Model the Annex A.3 calculation radii of 1.5 times the nominal wall outside and one wall thickness inside. Keep the existing 50 × 50 × 4 mm representative entry and verify the full series for bore, side, wall, corner radii, cut length and end areas. [Annex A.3](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=15), [Table B.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=27)
+
+The `steel-tube` command now generates all 143 square hollow sections in Table B.2, from 40 to 400 mm sides, at any positive cut length accepted by the exporter. The 50 × 50 × 4 × 240 mm representative was regenerated with the bore defined in the section plane and retains its draft entry. IFC readback at 100 and 6500 mm verified both outside sides, wall thickness, the inner and outer corner radii, both cap areas, the open bore and closed topology for all 143 designations. All nominal areas and theoretical masses agreed within 0.6% with the rounded source values. [Table B.2](https://www.botopsteelpipes.com/wp-content/uploads/2024/08/EN-10210-2-2019.pdf#page=27)
+
+### Item 5 continuation. EN 10210-2 square hollow section catalogue verification
+
+The staged catalogue contains 171 proposals. All 171 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 7921 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

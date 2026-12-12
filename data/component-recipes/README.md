@@ -59,6 +59,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [EN 10061:2003 hexagonal bars](en10061-2003-hex-bar.json) | `steel-bar` | `--size 19 --length-mm 160 --corner-radius-mm 0` |
 | [EN 10058:2018 flat bars and wide flats](en10058-2018-flat-bar.json) | `steel-bar` | `--size 40x8 --length-mm 160` |
 | [EN 10210-2:2019 circular hollow sections](en10210-2-2019-chs.json) | `steel-tube` | `--size 'CHS 48.3x3.2' --length-mm 240` |
+| [EN 10210-2:2019 square hollow sections](en10210-2-2019-shs.json) | `steel-tube` | `--size 'SHS 50x50x4' --length-mm 240` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
