@@ -61,6 +61,7 @@ INTERNAL_RING_STANDARD = "DIN 472:2017-06"
 E_CLIP_STANDARD = "DIN 6799:2026-05"
 SHAFT_WIRE_RING_STANDARD = "DIN 9925:2019-12"
 BORE_WIRE_RING_STANDARD = "DIN 9926:2019-12"
+TIMBER_RING_STANDARD = "EN 912:2011"
 BEARING_BALL_STANDARD = "ISO 3290-1:2014"
 CYLINDRICAL_ROLLER_STANDARD = "ISO 12297-1:2021"
 NEEDLE_ROLLER_STANDARD = "ISO 3096:2018"
@@ -2927,6 +2928,41 @@ def wire_snap_ring(dimensions, size, standard, state):
     return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
+def timber_ring_connector(dimensions, size, standard):
+    row, result = sourced_row(dimensions, standard, size)
+    diameter = positive_mm(row["outside_diameter_mm"], "Outside diameter")
+    nominal_height = positive_mm(row["height_mm"], "Nominal connector height")
+    nominal_thickness = positive_mm(row["thickness_mm"], "Nominal wall thickness")
+    nominal_radius = positive_mm(row["section_radius_mm"], "Nominal section radius")
+    height = positive_mm(row.get("cad_height_mm", nominal_height), "Modeled height")
+    thickness = positive_mm(row.get("cad_thickness_mm", nominal_thickness), "Modeled wall thickness")
+    radius = positive_mm(row.get("cad_section_radius_mm", nominal_radius), "Modeled section radius")
+    if max(abs(height - nominal_height), abs(thickness - nominal_thickness),
+           abs(radius - nominal_radius)) > 0.5:
+        raise ValueError("Selected Type A1 dimensions must be within 0.5 mm of the nominal dimensions")
+    if not height < 2 * radius or not 2 * thickness < diameter:
+        raise ValueError("The rounded section must fit within the connector dimensions")
+
+    outer = diameter / 2
+    half_height = height / 2
+    stations = [half_height * index / 16 for index in range(-16, 17)]
+    setbacks = [z ** 2 / (radius + math.sqrt(radius ** 2 - z ** 2)) for z in stations]
+    land_width = thickness - 2 * setbacks[-1]
+    if land_width <= 0:
+        raise ValueError("The Type A1 section arcs must leave material at the end faces")
+    profile = [(outer - setback, z + half_height) for z, setback in zip(stations, setbacks)]
+    profile += [(outer - thickness + setback, z + half_height)
+                for z, setback in reversed(list(zip(stations, setbacks)))]
+    profile.append(profile[0])
+    result.update(type="A1", outside_diameter_mm=diameter, nominal_height_mm=nominal_height,
+                  nominal_thickness_mm=nominal_thickness, nominal_section_radius_mm=nominal_radius,
+                  height_mm=height, thickness_mm=thickness, section_radius_mm=radius,
+                  end_land_width_mm=land_width, material="EN AC-AlSi9Cu3(Fe)",
+                  datum="Connector axis X = Y = 0 mm, lower face Z = 0 mm, largest diameter at mid-height",
+                  representation="Closed Type A1 timber ring connector with a rounded section and flat end lands")
+    return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
+
+
 def retaining_ring(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     free_od_or_id = positive_mm(row["free_diameter_mm"], "Reference free diameter")
@@ -3108,6 +3144,7 @@ def main():
         "internal-retaining-ring": (INTERNAL_RING_STANDARD,),
         "e-clip": (E_CLIP_STANDARD,),
         "wire-snap-ring": (SHAFT_WIRE_RING_STANDARD, BORE_WIRE_RING_STANDARD),
+        "timber-ring-connector": (TIMBER_RING_STANDARD,),
         "bearing-ball": (BEARING_BALL_STANDARD,),
         "cylindrical-roller": (CYLINDRICAL_ROLLER_STANDARD,),
         "needle-roller": (NEEDLE_ROLLER_STANDARD,),
@@ -3275,6 +3312,8 @@ def main():
                 script, result = e_clip(dimensions, args.size, standard, args.state)
             elif args.command == "wire-snap-ring":
                 script, result = wire_snap_ring(dimensions, args.size, standard, args.state)
+            elif args.command == "timber-ring-connector":
+                script, result = timber_ring_connector(dimensions, args.size, standard)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
