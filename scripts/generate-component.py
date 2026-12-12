@@ -3151,8 +3151,10 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
         return single_sided_timber_plate(row, result)
     if row["type"] in ("C3", "C4"):
         return oblong_timber_plate(row, result)
+    if row["type"] == "C5":
+        return square_timber_plate(row, result)
     if row["type"] != "C1":
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C4")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C5")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3351,6 +3353,49 @@ def oblong_plate_outline(length, width, single_sided):
     quadrant = [(x * length / 2, y * width / 2) for x, y in stations]
     upper = quadrant + [(-x, y) for x, y in reversed(quadrant[:-1])]
     return upper + [(x, -y) for x, y in reversed(upper[1:-1])]
+
+
+def square_timber_plate(row, result):
+    side_length = positive_mm(row["side_length_mm"], "Plate side length")
+    opening = positive_mm(row["opening_side_mm"], "Clear opening side length")
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    height = positive_mm(row["height_mm"], "Overall height")
+    nail = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter") / 2
+    corner_pitch = positive_mm(row["cad_nail_offset_mm"], "Selected corner hole offset")
+    base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
+    half_side = side_length / 2
+    half_opening = opening / 2
+    outer_root = positive_mm(row["cad_outer_root_mm"], "Selected outside tooth root distance")
+    inner_peak = positive_mm(row["cad_inner_peak_mm"], "Selected inner tooth peak distance")
+    if not (half_opening < inner_peak < outer_root < half_side and
+            inner_peak + nail + stock < corner_pitch and
+            2 * corner_pitch + math.sqrt(2) * (nail + stock) < half_side + outer_root and
+            height > stock and 0 < base_fraction < 1):
+        raise ValueError("The opening and corner holes must fit between the tooth rows")
+    outside = square_timber_outline(half_side, outer_root, outer_root, 8)
+    inside = square_timber_outline(inner_peak, half_opening, half_opening, 4)
+    projection = (height - stock) / 2
+    plate = (f"extrude2d({outside}, {-stock / 2}, {stock / 2})"
+             f" | cut(extrude2d({inside}, {-stock}, {stock}))")
+    teeth = timber_plate_teeth(outside, projection, stock, base_fraction)
+    teeth += timber_plate_teeth(list(reversed(inside)), projection, stock, base_fraction)
+    holes = "".join(f" | cut(cyl({nail}, {2 * stock}, segs=32, z0={-stock}) | move({x},{y},0))"
+                    for x in (-corner_pitch, corner_pitch) for y in (-corner_pitch, corner_pitch))
+    result.update(type="C5", side_length_mm=side_length, opening_side_mm=opening, height_mm=height,
+                  thickness_mm=stock, outer_teeth=len(outside), inner_teeth=len(inside),
+                  tooth_projection_mm=projection, cad_outer_root_mm=outer_root,
+                  cad_inner_peak_mm=inner_peak, cad_tooth_base_fraction=base_fraction,
+                  nail_holes=True, cad_nail_diameter_mm=2 * nail, cad_nail_offset_mm=corner_pitch,
+                  datum="Opening centred at X = Y = 0 mm, sides parallel to axes, sheet midplane Z = 0 mm",
+                  representation="Type C5 square timber plate with alternating outer and inner teeth")
+    return f'units("mm")\ncomponent = {plate}{teeth}{holes}\n', result
+
+
+def square_timber_outline(peak, root, run, zigzag_edges):
+    # Each side includes its final tip. The edge to the next side forms the corner tooth.
+    right = [(peak if index % 2 == 0 else root, -run + 2 * run * index / zigzag_edges)
+             for index in range(zigzag_edges + 1)]
+    return right + [(-y, x) for x, y in right] + [(-x, -y) for x, y in right] + [(y, -x) for x, y in right]
 
 
 def timber_plate_teeth(perimeter, projection, stock, base_fraction, single_sided=False):
