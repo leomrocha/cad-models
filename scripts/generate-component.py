@@ -99,6 +99,7 @@ SQUARE_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-1"
 LUG_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-2"
 COUNTERSUNK_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-3"
 REDUCING_PIPE_BUSHING_STANDARD = "ASME B16.14-2024 Table 7-4"
+PIPE_LOCKNUT_STANDARD = "ASME B16.14-2024 Table 7-5"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4785,6 +4786,38 @@ def reducing_pipe_bushing(dimensions, size, head="hex", envelope="pitch", extern
                   female_thread_end_diameter_mm=2*shoulder,core_tip_diameter_mm=2*core_radius,
                   datum="External small end at Z = 0 mm and female face at the upper end",
                   representation=f"Reducing pipe bushing with an {location} {head} head and smooth tapered NPT envelopes")
+    return script,result
+
+
+def pipe_locknut(dimensions, size, material="malleable", stock="cast", head="hex", bore_mode="pitch", height=None):
+    row,result = sourced_row(dimensions,PIPE_LOCKNUT_STANDARD,size.strip().replace(" ","-"))
+    if head=="octagon" and result["size"]!="4":
+        raise ValueError("Table 7-5 specifies the octagon option for NPS 4")
+    flats = row["cast_iron_flats_mm"] if material=="cast-iron" else row["malleable_or_ductile_flats_mm"]
+    if stock=="bar":
+        if row["hex_bar_flats_in"] is None or material=="cast-iron":
+            raise ValueError(f"NPS {size} has no listed bar-stock hexagon for this material")
+        flats = 25.4*row["hex_bar_flats_in"]
+    if flats is None:
+        raise ValueError(f"NPS {size} has no listed cast-iron width")
+    minimum = row["minimum_thickness_mm"]
+    height = minimum if height is None else positive_mm(height,"Locknut thickness")
+    if height < minimum:
+        raise ValueError(f"Locknut thickness must be at least {minimum:g} mm")
+    low,high = row["npsl_pitch_range_in"]
+    bore_in = {"minor":row["npsl_minimum_minor_in"],"pitch-min":low,"pitch":(low+high)/2,"pitch-max":high}[bore_mode]
+    bore = 25.4*bore_in/2
+    recess = row["minimum_recess_diameter_mm"]/2
+    depth = row["recess_depth_mm"]
+    sides = 6 if head=="hex" else 8
+    corner = flats/(2*math.cos(math.pi/sides))
+    tool = [(recess,-1),(recess,0),(bore,depth),(bore,height+1)]
+    script = f'units("mm")\nLocknut = cyl({corner},{height},segs={sides},z0=0) | cut(revolve({tool},segs=96))\n'
+    result.update(row,source_url=dimensions["table_url"],npsl_source_url=dimensions["npsl_source_url"],head=head,
+                  material=material,stock=stock,thickness_mm=height,flats_mm=flats,bore_mode=bore_mode,
+                  npsl_bore_mm=2*bore,pitch_mm=25.4/row["threads_per_inch"],
+                  datum="Packing face at Z = 0 mm and straight bore along Z",
+                  representation=f"Straight NPSL {head} pipe locknut with a packing recess and a smooth {bore_mode} envelope")
     return script,result
 
 
@@ -11319,6 +11352,7 @@ def main():
         "lug-pipe-plug": (LUG_PIPE_PLUG_STANDARD,),
         "countersunk-pipe-plug": (COUNTERSUNK_PIPE_PLUG_STANDARD,),
         "reducing-pipe-bushing": (REDUCING_PIPE_BUSHING_STANDARD,),
+        "pipe-locknut": (PIPE_LOCKNUT_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11722,6 +11756,12 @@ def main():
             component.add_argument("--external-thread-length-mm", type=float)
             component.add_argument("--internal-thread-length-mm", type=float)
             component.add_argument("--head-height-mm", type=float)
+        if name == "pipe-locknut":
+            component.add_argument("--material", choices=("malleable","ductile","cast-iron"), default="malleable")
+            component.add_argument("--stock", choices=("cast","bar"), default="cast")
+            component.add_argument("--head", choices=("hex","octagon"), default="hex")
+            component.add_argument("--bore-mode", choices=("minor","pitch-min","pitch","pitch-max"), default="pitch")
+            component.add_argument("--thickness-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11847,7 +11887,8 @@ def main():
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD,
-                                          LUG_PIPE_PLUG_STANDARD,COUNTERSUNK_PIPE_PLUG_STANDARD,REDUCING_PIPE_BUSHING_STANDARD):
+                                          LUG_PIPE_PLUG_STANDARD,COUNTERSUNK_PIPE_PLUG_STANDARD,REDUCING_PIPE_BUSHING_STANDARD,
+                                          PIPE_LOCKNUT_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -12317,6 +12358,10 @@ def main():
                 script, result = reducing_pipe_bushing(
                     dimensions,args.size,args.head,args.thread_envelope,args.external_thread_length_mm,
                     args.internal_thread_length_mm,args.head_height_mm,
+                )
+            elif args.command == "pipe-locknut":
+                script, result = pipe_locknut(
+                    dimensions,args.size,args.material,args.stock,args.head,args.bore_mode,args.thickness_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(
