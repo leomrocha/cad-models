@@ -1,0 +1,541 @@
+{
+  "standard": "EN 14399-7:2018",
+  "bolt_property_classes": [
+    "8.8",
+    "10.9"
+  ],
+  "drawing_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=9",
+  "modeling_notes": "The length schedule and profile are from Table 2 and Figure 1. CAD uses a 90 degree cone, midpoint head diameter, fillet and straight-walled slot, and an ISO metric pitch-diameter thread envelope.",
+  "sizes": {
+    "M12": {
+      "diameter_mm": 12,
+      "pitch_mm": 1.75,
+      "nominal_head_height_mm": 8,
+      "head_diameter_limits_mm": [
+        23.16,
+        24
+      ],
+      "slot_span_limits_mm": [
+        15.5,
+        16.5
+      ],
+      "slot_width_limits_mm": [
+        2.5,
+        3
+      ],
+      "slot_depth_limits_mm": [
+        3,
+        4.5
+      ],
+      "fillet_radius_limits_mm": [
+        1.2,
+        1.6
+      ],
+      "reference_thread_lengths_mm": [
+        30
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=10",
+      "fully_threaded_lengths_mm": [
+        45,
+        50
+      ]
+    },
+    "M14": {
+      "diameter_mm": 14,
+      "pitch_mm": 2,
+      "nominal_head_height_mm": 9,
+      "head_diameter_limits_mm": [
+        27.16,
+        28
+      ],
+      "slot_span_limits_mm": [
+        18.5,
+        19.5
+      ],
+      "slot_width_limits_mm": [
+        2.5,
+        3
+      ],
+      "slot_depth_limits_mm": [
+        3,
+        4.5
+      ],
+      "fillet_radius_limits_mm": [
+        1.2,
+        1.6
+      ],
+      "reference_thread_lengths_mm": [
+        34,
+        40
+      ],
+      "preferred": false,
+      "lengths_mm": [
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=10",
+      "fully_threaded_lengths_mm": [
+        60
+      ]
+    },
+    "M16": {
+      "diameter_mm": 16,
+      "pitch_mm": 2,
+      "nominal_head_height_mm": 10,
+      "head_diameter_limits_mm": [
+        31.16,
+        32
+      ],
+      "slot_span_limits_mm": [
+        21.5,
+        22.5
+      ],
+      "slot_width_limits_mm": [
+        2.5,
+        3
+      ],
+      "slot_depth_limits_mm": [
+        3,
+        4.5
+      ],
+      "fillet_radius_limits_mm": [
+        1.2,
+        1.6
+      ],
+      "reference_thread_lengths_mm": [
+        38,
+        44
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=10",
+      "fully_threaded_lengths_mm": [
+        55,
+        60,
+        65
+      ]
+    },
+    "M18": {
+      "diameter_mm": 18,
+      "pitch_mm": 2.5,
+      "nominal_head_height_mm": 12,
+      "head_diameter_limits_mm": [
+        35,
+        36
+      ],
+      "slot_span_limits_mm": [
+        24.5,
+        25.5
+      ],
+      "slot_width_limits_mm": [
+        3,
+        3.5
+      ],
+      "slot_depth_limits_mm": [
+        3.5,
+        5
+      ],
+      "fillet_radius_limits_mm": [
+        1.5,
+        2
+      ],
+      "reference_thread_lengths_mm": [
+        42,
+        48
+      ],
+      "preferred": false,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=10",
+      "fully_threaded_lengths_mm": [
+        75
+      ]
+    },
+    "M20": {
+      "diameter_mm": 20,
+      "pitch_mm": 2.5,
+      "nominal_head_height_mm": 13,
+      "head_diameter_limits_mm": [
+        39,
+        40
+      ],
+      "slot_span_limits_mm": [
+        27.5,
+        28.5
+      ],
+      "slot_width_limits_mm": [
+        3,
+        3.5
+      ],
+      "slot_depth_limits_mm": [
+        3.5,
+        5
+      ],
+      "fillet_radius_limits_mm": [
+        1.5,
+        2
+      ],
+      "reference_thread_lengths_mm": [
+        46,
+        52
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=10",
+      "fully_threaded_lengths_mm": [
+        65,
+        70,
+        75,
+        80
+      ]
+    },
+    "M22": {
+      "diameter_mm": 22,
+      "pitch_mm": 2.5,
+      "nominal_head_height_mm": 14,
+      "head_diameter_limits_mm": [
+        43,
+        44
+      ],
+      "slot_span_limits_mm": [
+        29.5,
+        30.5
+      ],
+      "slot_width_limits_mm": [
+        3,
+        3.5
+      ],
+      "slot_depth_limits_mm": [
+        3.5,
+        5
+      ],
+      "fillet_radius_limits_mm": [
+        1.5,
+        2
+      ],
+      "reference_thread_lengths_mm": [
+        50,
+        56
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=11",
+      "fully_threaded_lengths_mm": [
+        65,
+        70,
+        75,
+        80,
+        85
+      ]
+    },
+    "M24": {
+      "diameter_mm": 24,
+      "pitch_mm": 3,
+      "nominal_head_height_mm": 16,
+      "head_diameter_limits_mm": [
+        47,
+        48
+      ],
+      "slot_span_limits_mm": [
+        32.5,
+        33.5
+      ],
+      "slot_width_limits_mm": [
+        3,
+        3.5
+      ],
+      "slot_depth_limits_mm": [
+        3.5,
+        5
+      ],
+      "fillet_radius_limits_mm": [
+        1.5,
+        2
+      ],
+      "reference_thread_lengths_mm": [
+        54,
+        60
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=11",
+      "fully_threaded_lengths_mm": [
+        75,
+        80,
+        85,
+        90,
+        95
+      ]
+    },
+    "M27": {
+      "diameter_mm": 27,
+      "pitch_mm": 3,
+      "nominal_head_height_mm": 17.5,
+      "head_diameter_limits_mm": [
+        53,
+        54
+      ],
+      "slot_span_limits_mm": [
+        36.5,
+        37.5
+      ],
+      "slot_width_limits_mm": [
+        3,
+        3.5
+      ],
+      "slot_depth_limits_mm": [
+        3.5,
+        5
+      ],
+      "fillet_radius_limits_mm": [
+        2,
+        2.5
+      ],
+      "reference_thread_lengths_mm": [
+        60,
+        66
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        80,
+        85,
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=11",
+      "fully_threaded_lengths_mm": [
+        80,
+        85,
+        90,
+        95,
+        100
+      ]
+    },
+    "M30": {
+      "diameter_mm": 30,
+      "pitch_mm": 3.5,
+      "nominal_head_height_mm": 19.5,
+      "head_diameter_limits_mm": [
+        58.8,
+        60
+      ],
+      "slot_span_limits_mm": [
+        41.5,
+        42.5
+      ],
+      "slot_width_limits_mm": [
+        3.5,
+        4
+      ],
+      "slot_depth_limits_mm": [
+        4,
+        5.5
+      ],
+      "fillet_radius_limits_mm": [
+        2,
+        2.5
+      ],
+      "reference_thread_lengths_mm": [
+        66,
+        72
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        90,
+        95,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=11",
+      "fully_threaded_lengths_mm": [
+        90,
+        95,
+        100,
+        110
+      ]
+    },
+    "M36": {
+      "diameter_mm": 36,
+      "pitch_mm": 4,
+      "nominal_head_height_mm": 23,
+      "head_diameter_limits_mm": [
+        70.8,
+        72
+      ],
+      "slot_span_limits_mm": [
+        49.5,
+        50.5
+      ],
+      "slot_width_limits_mm": [
+        3.5,
+        4
+      ],
+      "slot_depth_limits_mm": [
+        4,
+        5.5
+      ],
+      "fillet_radius_limits_mm": [
+        2,
+        2.5
+      ],
+      "reference_thread_lengths_mm": [
+        78,
+        84
+      ],
+      "preferred": true,
+      "lengths_mm": [
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "source": "EN 14399-7:2018 Figure 1 and Table 2, HR countersunk bolt.",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36675/9bae42e5134e40a689b34c6d8e32e8b6/SIST-EN-14399-7-2018.pdf#page=11",
+      "fully_threaded_lengths_mm": [
+        110,
+        120,
+        130,
+        140
+      ]
+    }
+  }
+}

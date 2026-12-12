@@ -132,6 +132,7 @@ BENT_REBAR_STANDARD = "BS 8666:2020 shape 21"
 L_REBAR_STANDARD = "BS 8666:2020 shape 11"
 HV_ASSEMBLY_STANDARD = "EN 14399-4:2015"
 HR_ASSEMBLY_STANDARD = "EN 14399-3:2015"
+HR_COUNTERSUNK_STANDARD = "EN 14399-7:2018"
 REBAR_STANDARD = "BS 4449:2005+A3:2016"
 UNIVERSAL_RIVET_DRAWING = "MS20470H"
 FLUSH_RIVET_DRAWING = "MS20426L"
@@ -2876,6 +2877,56 @@ def structural_bolt_assembly(dimensions, size, length, grip, standard):
     return script, result
 
 
+def hr_countersunk_bolt(dimensions, size, length, grade):
+    row, result = sourced_row(dimensions, HR_COUNTERSUNK_STANDARD, size)
+    if length not in row["lengths_mm"]:
+        raise ValueError(f"{length:g} mm is outside the Table 2 length schedule for {size}")
+    if grade not in dimensions["bolt_property_classes"]:
+        raise ValueError(f"{grade} is not available in this bolt recipe")
+    pitch = positive_mm(row["pitch_mm"], "Thread pitch")
+    shank = positive_mm(row["diameter_mm"], "Nominal shank diameter") / 2
+    head = sum(row["head_diameter_limits_mm"]) / 4
+    height = positive_mm(row["nominal_head_height_mm"], "Nominal head height")
+    fillet = sum(row["fillet_radius_limits_mm"]) / 2
+    slot_span, slot_width, slot_depth = (sum(row[field]) / 2 for field in
+                                       ("slot_span_limits_mm", "slot_width_limits_mm", "slot_depth_limits_mm"))
+    land = height - (head - shank) - fillet * (math.sqrt(2) - 1)
+    if not 0 < land < height or math.hypot(slot_span, slot_width) / 2 >= head - max(0, slot_depth - land):
+        raise ValueError("The countersink profile must contain the head slot")
+    reference = row["reference_thread_lengths_mm"][0 if length <= 125 else 1]
+    minimum_unthreaded = length - reference - 5 * pitch
+    fully_threaded = length in row["fully_threaded_lengths_mm"]
+    if fully_threaded:
+        unthreaded, full_thread = height, height + 2 * pitch
+        limits = [None, height + 4 * pitch]
+    else:
+        unthreaded, full_thread = minimum_unthreaded + 3 * pitch, length - reference
+        limits = [minimum_unthreaded, full_thread]
+    thread_radius = positive_mm(shank - 3 * math.sqrt(3) * pitch / 16, "Thread pitch radius")
+    tip_chamfer = 0.3 * pitch
+    if not height <= unthreaded < full_thread < length - tip_chamfer:
+        raise ValueError("The bolt must leave room for the runout and thread envelope")
+    arc = [(shank + fillet * (1 + math.cos(math.pi + i * math.pi / 32)),
+            height + fillet * math.sin(math.pi + i * math.pi / 32)) for i in range(8, 0, -1)]
+    profile = [(head, 0), (head, land), *arc, (shank, height)]
+    if not fully_threaded:
+        profile.append((shank, unthreaded))
+    profile.extend([(thread_radius, full_thread), (thread_radius, length - tip_chamfer),
+                    (thread_radius - tip_chamfer, length)])
+    result.update(diameter_mm=2 * shank, length_mm=length, pitch_mm=pitch, property_class=grade,
+                  head_diameter_mm=2 * head, head_height_mm=height, countersink_angle_deg=90,
+                  head_land_mm=land, fillet_radius_mm=fillet, slot_span_mm=slot_span,
+                  slot_width_mm=slot_width, slot_depth_mm=slot_depth, fully_threaded=fully_threaded,
+                  unthreaded_length_mm=unthreaded, full_thread_start_mm=full_thread,
+                  unthreaded_min_mm=limits[0], full_thread_start_max_mm=limits[1],
+                  length_of_full_thread_envelope_mm=length - tip_chamfer - full_thread,
+                  thread_pitch_diameter_mm=2 * thread_radius, tip_chamfer_mm=tip_chamfer,
+                  datum="Head top Z = 0 mm, nominal overall length along +Z",
+                  representation="90-degree slotted HR countersunk bolt with a simplified pitch-diameter thread envelope")
+    return (f'units("mm")\ncomponent = revolve({profile}, segs=96)'
+            f' | cut(box({slot_span},{slot_width},{slot_depth + 1},z0=-1))\n'), result
+
+
 def rebar(dimensions, size, length, ribs, grade=None):
     row, result = dimension_row(dimensions, REBAR_STANDARD, size, metric_thread=False)
     nominal = result["diameter_mm"]
@@ -5292,6 +5343,7 @@ def main():
         "l-rebar": (L_REBAR_STANDARD,),
         "hv-assembly": (HV_ASSEMBLY_STANDARD,),
         "hr-assembly": (HR_ASSEMBLY_STANDARD,),
+        "hr-countersunk-bolt": (HR_COUNTERSUNK_STANDARD,),
         "rebar": (REBAR_STANDARD,),
         "solid-rivet": (UNIVERSAL_RIVET_DRAWING, FLUSH_RIVET_DRAWING),
         "blind-rivet": (BLIND_RIVET_SERIES,),
@@ -5405,6 +5457,9 @@ def main():
         if name in ("hv-assembly", "hr-assembly"):
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--grip-mm", type=float, required=True, help="Space between the two washers")
+        if name == "hr-countersunk-bolt":
+            component.add_argument("--length-mm", type=float, required=True, help="Overall bolt length including the head")
+            component.add_argument("--grade", choices=("8.8", "10.9"), default="10.9")
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
@@ -5493,6 +5548,9 @@ def main():
                     positive_mm(args.grip_mm, "Grip between washers"),
                     standard,
                 )
+            elif args.command == "hr-countersunk-bolt":
+                script, result = hr_countersunk_bolt(dimensions, args.size,
+                                                     positive_mm(args.length_mm, "Overall bolt length"), args.grade)
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
                                        positive_mm(args.length_mm, "Bar length"), args.ribs, grade=args.grade)
