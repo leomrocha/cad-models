@@ -30,7 +30,27 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 10,
+          "maximum_teeth": 23,
+          "pressure_angle_deg": 28,
+          "tooth_height_mm": 0.64,
+          "virtual_tip_width_mm": 0.61,
+          "tip_radius_mm": 0.3,
+          "root_radius_mm": 0.23
+        },
+        {
+          "minimum_teeth": 24,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 0.64,
+          "virtual_tip_width_mm": 0.67,
+          "tip_radius_mm": 0.3,
+          "root_radius_mm": 0.23
+        }
+      ]
     },
     "XXL": {
       "pitch_mm": 3.175,
@@ -57,7 +77,18 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 10,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 25,
+          "tooth_height_mm": 0.84,
+          "virtual_tip_width_mm": 0.96,
+          "tip_radius_mm": 0.3,
+          "root_radius_mm": 0.28
+        }
+      ]
     },
     "XL": {
       "pitch_mm": 5.08,
@@ -84,7 +115,18 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 10,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 25,
+          "tooth_height_mm": 1.4,
+          "virtual_tip_width_mm": 1.27,
+          "tip_radius_mm": 0.61,
+          "root_radius_mm": 0.61
+        }
+      ]
     },
     "L": {
       "pitch_mm": 9.525,
@@ -111,7 +153,18 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 10,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 2.13,
+          "virtual_tip_width_mm": 3.1,
+          "tip_radius_mm": 0.86,
+          "root_radius_mm": 0.53
+        }
+      ]
     },
     "H": {
       "pitch_mm": 12.7,
@@ -146,7 +199,27 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 14,
+          "maximum_teeth": 19,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 2.59,
+          "virtual_tip_width_mm": 4.24,
+          "tip_radius_mm": 1.47,
+          "root_radius_mm": 1.04
+        },
+        {
+          "minimum_teeth": 20,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 2.59,
+          "virtual_tip_width_mm": 4.24,
+          "tip_radius_mm": 1.47,
+          "root_radius_mm": 1.42
+        }
+      ]
     },
     "XH": {
       "pitch_mm": 22.225,
@@ -173,7 +246,18 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 18,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 6.88,
+          "virtual_tip_width_mm": 7.59,
+          "tip_radius_mm": 2.01,
+          "root_radius_mm": 1.93
+        }
+      ]
     },
     "XXH": {
       "pitch_mm": 31.75,
@@ -204,7 +288,19 @@
         ]
       },
       "source": "ISO 19347:2015 Table 10, cross-checked against ISO 5294:2012 Table 2",
-      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8"
+      "source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=8",
+      "involute_racks": [
+        {
+          "minimum_teeth": 18,
+          "maximum_teeth": null,
+          "pressure_angle_deg": 20,
+          "tooth_height_mm": 10.29,
+          "virtual_tip_width_mm": 11.61,
+          "tip_radius_mm": 2.69,
+          "root_radius_mm": 2.82
+        }
+      ]
     }
-  }
+  },
+  "rack_source_url": "https://cdn.standards.iteh.ai/samples/56003/86677ea4519e4cecb685f0db6a2f74f6/ISO-5294-2012.pdf#page=7"
 }

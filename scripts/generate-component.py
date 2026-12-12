@@ -2540,6 +2540,17 @@ def imperial_timing_belt(dimensions, size, teeth, width, layout="single"):
     return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={[bore]})\n', result
 
 
+def repeat_pulley_groove(left, outer, floor, teeth):
+    left = [(math.atan2(x,y),math.hypot(x,y)) for x,y in left]
+    half_sector = math.pi/teeth
+    if any(not -half_sector < a < 0 for a,_ in left):
+        raise ValueError("The groove profile must leave a crest land between adjacent grooves")
+    land_angles = [-half_sector+(left[0][0]+half_sector)*i/4 for i in range(4)]
+    sector = ([(a,outer) for a in land_angles] + left + [(0,floor)]
+              + [(-a,r) for a,r in reversed(left)] + [(-a,outer) for a in reversed(land_angles[1:])])
+    return [(r*math.cos(i*2*half_sector+a),r*math.sin(i*2*half_sector+a)) for i in range(teeth) for a,r in sector]
+
+
 def straight_timing_pulley_profile(outer, floor, floor_width, beta, crest_radius, floor_radius, teeth):
     sine, cosine = math.sin(beta),math.cos(beta)
     floor_x = -floor_width/2
@@ -2566,18 +2577,60 @@ def straight_timing_pulley_profile(outer, floor, floor_width, beta, crest_radius
                     (math.pi+beta+(math.pi/2-beta)*i/8 for i in range(9)))
     else:
         left.append((floor_x,floor))
-    left = [(math.atan2(x,y),math.hypot(x,y)) for x,y in left]
-    half_sector = math.pi/teeth
-    if any(not -half_sector < a < 0 for a,_ in left):
-        raise ValueError("The groove profile must leave a crest land between adjacent grooves")
-    land_angles = [-half_sector+(left[0][0]+half_sector)*i/4 for i in range(4)]
-    sector = ([(a,outer) for a in land_angles] + left + [(0,floor)]
-              + [(-a,r) for a,r in reversed(left)] + [(-a,outer) for a in reversed(land_angles[1:])])
-    return [(r*math.cos(i*2*half_sector+a),r*math.sin(i*2*half_sector+a)) for i in range(teeth) for a,r in sector]
+    return repeat_pulley_groove(left,outer,floor,teeth)
+
+
+def trim_rack_crest_loop(crest, flank):
+    # For small pulleys the crest and flank envelopes can cross before their nominal join.
+    for i,(a,b) in enumerate(zip(crest,crest[1:])):
+        ux,uy = b[0]-a[0],b[1]-a[1]
+        for j,(c,d) in enumerate(zip(flank,flank[1:])):
+            vx,vy = d[0]-c[0],d[1]-c[1]
+            determinant = ux*vy-uy*vx
+            if abs(determinant) < 1e-18:
+                continue
+            dx,dy = c[0]-a[0],c[1]-a[1]
+            t = (dx*vy-dy*vx)/determinant
+            v = (dx*uy-dy*ux)/determinant
+            if 0 < t < 1 and 0 < v < 1:
+                return crest[:i+1]+[(a[0]+t*ux,a[1]+t*uy)]+flank[j+1:]
+    return crest+flank[1:]
+
+
+def involute_timing_pulley_profile(pitch_radius, offset, rack, teeth):
+    beta = math.radians(rack["pressure_angle_deg"])
+    height, half_tip = rack["tooth_height_mm"], rack["virtual_tip_width_mm"]/2
+    tip_radius, root_radius = rack["tip_radius_mm"], rack["root_radius_mm"]
+    taper = math.tan(beta)
+    setback = math.tan(math.pi/4-beta/2)
+    crest_cx = -half_tip-height*taper-root_radius*setback
+    floor_cx = -half_tip+tip_radius*setback
+
+    def envelope(x, depth, slope):
+        # At contact the rack's motion is tangent to its profile.
+        radial = -offset-depth
+        tangent = radial*slope
+        roll = (x-tangent)/pitch_radius
+        base = pitch_radius+radial
+        return tangent*math.cos(roll)+base*math.sin(roll),base*math.cos(roll)-tangent*math.sin(roll)
+
+    def arc(x, depth, radius, start, end):
+        angles = [start+(end-start)*i/32 for i in range(33)]
+        return [envelope(x+radius*math.cos(a),depth+radius*math.sin(a),-math.cos(a)/math.sin(a)) for a in angles]
+
+    crest = arc(crest_cx,root_radius,root_radius,-math.pi/2,-beta)
+    crest_start = crest_cx+root_radius*math.cos(beta),root_radius*(1-math.sin(beta))
+    floor_start = floor_cx-tip_radius*math.cos(beta),height-tip_radius*(1-math.sin(beta))
+    flank = [envelope(crest_start[0]+(floor_start[0]-crest_start[0])*i/32,
+                      crest_start[1]+(floor_start[1]-crest_start[1])*i/32,1/taper) for i in range(33)]
+    floor_arc = arc(floor_cx,height-tip_radius,tip_radius,math.pi-beta,math.pi/2)
+    left = trim_rack_crest_loop(crest,flank)+floor_arc[1:]
+    outer = pitch_radius-offset
+    return repeat_pulley_groove(left,outer,outer-height,teeth)
 
 
 def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_width=None, flanges=0,
-                           flange_dimensions=None, floor_radius=None):
+                           flange_dimensions=None, floor_radius=None, groove_style="straight"):
     row, result = sourced_row(dimensions, IMPERIAL_TIMING_PULLEY_STANDARD, size)
     if not isinstance(teeth,int) or teeth < row["minimum_teeth"]:
         raise ValueError(f"{size} requires at least {row['minimum_teeth']} whole grooves")
@@ -2593,31 +2646,48 @@ def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_wi
     pitch = row["pitch_mm"]
     pitch_radius = teeth*pitch/math.tau
     outer = pitch_radius-row["pitch_line_differential_mm"]
-    depth = row["groove_depth_mm"]
+    if groove_style not in ("straight","involute"):
+        raise ValueError("Choose straight or involute grooves")
+    rack = None
+    if groove_style == "involute":
+        if floor_radius is not None:
+            raise ValueError("Involute grooves use the specified rack radii")
+        rack = next(entry for entry in row["involute_racks"] if teeth >= entry["minimum_teeth"]
+                    and (entry["maximum_teeth"] is None or teeth <= entry["maximum_teeth"]))
+    depth = rack["tooth_height_mm"] if rack else row["groove_depth_mm"]
     floor = outer-depth
     bore = float(bore)
     if not 0 <= bore/2 < floor:
         raise ValueError("The bore must be zero for a blank or smaller than the groove-root diameter")
-    max_floor_radius = row["groove_floor_radius_maximum_mm"]
-    floor_radius = max_floor_radius if floor_radius is None else float(floor_radius)
-    if not 0 <= floor_radius <= max_floor_radius:
-        raise ValueError(f"The groove floor radius must be between 0 and {max_floor_radius:g} mm")
-    beta = row["flank_half_angle_deg"]
-    floor_width, crest_radius = row["groove_virtual_floor_width_mm"],row["crest_radius_mm"]
-    outline = straight_timing_pulley_profile(outer,floor,floor_width,math.radians(beta),crest_radius,floor_radius,teeth)
+    if rack:
+        outline = involute_timing_pulley_profile(pitch_radius,row["pitch_line_differential_mm"],rack,teeth)
+        groove = dict(groove_style=groove_style,reference_rack=rack,reference_rack_url=dimensions["rack_source_url"])
+        representation = "Nominal synchronous pulley with rack-generated involute grooves and optional flat guide flanges"
+        result.update(source="ISO 19347:2015 Table 9, cross-checked against ISO 5294:2012 Table 1",
+                      source_url=dimensions["rack_source_url"])
+    else:
+        max_floor_radius = row["groove_floor_radius_maximum_mm"]
+        floor_radius = max_floor_radius if floor_radius is None else float(floor_radius)
+        if not 0 <= floor_radius <= max_floor_radius:
+            raise ValueError(f"The groove floor radius must be between 0 and {max_floor_radius:g} mm")
+        beta = row["flank_half_angle_deg"]
+        floor_width, crest_radius = row["groove_virtual_floor_width_mm"],row["crest_radius_mm"]
+        outline = straight_timing_pulley_profile(outer,floor,floor_width,math.radians(beta),crest_radius,floor_radius,teeth)
+        groove = dict(groove_virtual_floor_width_mm=floor_width,flank_half_angle_deg=beta,
+                      groove_floor_radius_mm=floor_radius,groove_crest_radius_mm=crest_radius)
+        representation = "Nominal synchronous pulley with straight-sided grooves and optional flat guide flanges"
     minimum_guide_diameter = 2*(outer+row["minimum_guide_height_mm"])
     script, flange_diameter, flange_thickness = timing_pulley_solids(
         outline,width,bore,flanges,flange_dimensions,minimum_guide_diameter)
     result.update(
         teeth=teeth, pitch_mm=pitch, pitch_diameter_mm=2*pitch_radius, outside_diameter_mm=2*outer,
         pitch_line_differential_mm=row["pitch_line_differential_mm"], groove_root_diameter_mm=2*floor,
-        groove_depth_mm=depth, groove_virtual_floor_width_mm=floor_width, flank_half_angle_deg=beta,
-        groove_floor_radius_mm=floor_radius, groove_crest_radius_mm=crest_radius,
+        groove_depth_mm=depth,
         nominal_width_mm=float(width_key), minimum_face_width_mm=minimum_width, face_width_mm=width, bore_mm=bore,
         minimum_guide_diameter_mm=minimum_guide_diameter, guide_flange_count=flanges,
         guide_flange_diameter_mm=flange_diameter, guide_flange_thickness_mm=flange_thickness,
         width_source_url=dimensions["width_source_url"], datum="Pulley axis along Z, toothed face centred on Z = 0 mm",
-        representation="Nominal synchronous pulley with straight-sided grooves and optional flat guide flanges",
+        representation=representation, **groove,
     )
     return script, result
 
@@ -8654,6 +8724,7 @@ def main():
             component.add_argument("--guide-flange-mm", nargs=2, type=float, metavar=("DIAMETER","THICKNESS"))
         if name == "imperial-timing-pulley":
             component.add_argument("--floor-radius-mm", type=float, help="Defaults to the maximum groove floor radius")
+            component.add_argument("--groove", choices=("straight","involute"), default="straight")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -8962,7 +9033,7 @@ def main():
             if dimensions["standard"] == IMPERIAL_TIMING_PULLEY_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pitch_mm", "minimum_teeth", "minimum_face_widths_mm",
-                                                          "groove_floor_radius_maximum_mm")}
+                                                          "groove_floor_radius_maximum_mm", "involute_racks") if field in row}
                     for size,row in dimensions["sizes"].items()
                 }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
@@ -9129,7 +9200,7 @@ def main():
             elif args.command == "imperial-timing-pulley":
                 script, result = imperial_timing_pulley(dimensions, args.size, args.teeth, args.width_mm, args.bore_mm,
                                                          args.face_width_mm, args.flanges, args.guide_flange_mm,
-                                                         args.floor_radius_mm)
+                                                         args.floor_radius_mm,args.groove)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
