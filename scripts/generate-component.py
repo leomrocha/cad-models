@@ -41,6 +41,7 @@ INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DIRECT_TENSION_INDICATOR_STANDARD = "EN 14399-9:2018"
 O_RING_STANDARD = "ISO 3601-1:2012"
+RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -1641,6 +1642,49 @@ def o_ring(dimensions, size, standard):
     if "application" in dimensions:
         result["application"] = dimensions["application"]
     return f'units("mm")\ncomponent = torus({(inside + section) / 2},{section / 2},segs=96,rings=48)\n', result
+
+
+def radial_shaft_seal(dimensions, size, design, compound):
+    row, result = sourced_row(dimensions, RADIAL_SHAFT_SEAL_SERIES, size)
+    if design not in dimensions["designs"] or compound not in dimensions["compounds"]:
+        raise ValueError("The seal design and compound must be listed in the recipe")
+    shaft = positive_mm(row["shaft_mm"], "Nominal shaft diameter")
+    bore = positive_mm(row["housing_bore_mm"], "Nominal housing bore")
+    width = positive_mm(row["width_mm"], "Nominal seal width")
+    inner, outer = shaft / 2, bore / 2
+    depth = positive_mm(outer - inner, "Available radial section")
+    auxiliary = dimensions["designs"][design]["auxiliary_lip"]
+    clearance = 0.04 * depth if auxiliary else None
+    if auxiliary:
+        air_lip = [(0.21, 0.22), (0.04, 0.13), (0.04, 0.05), (0.2, 0.08), (0.29, 0)]
+    else:
+        air_lip = [(0.29, 0)]
+    # Section coordinates run radially out from the shaft and axially toward the oil.
+    rubber_section = [(0.97, 0), (1, 0.05), (1, 0.94), (0.965, 1),
+                      (0.82, 1), (0.76, 0.38), (0.43, 0.29), (0.22, 0.66),
+                      (0.14, 0.76), (0, 0.70), (0.12, 0.55), (0.23, 0.32), *air_lip]
+    insert_section = [(0.88, 0.1), (0.88, 0.87), (0.82, 0.87),
+                      (0.82, 0.18), (0.38, 0.18), (0.38, 0.1)]
+    rubber = [(inner + u * depth, v * width) for u, v in [*rubber_section, rubber_section[0]]]
+    insert = [(inner + u * depth, v * width) for u, v in [*insert_section, insert_section[0]]]
+    spring_centre = inner + 0.24 * depth
+    spring_radius = min(0.065 * depth, 0.08 * width)
+    spring_z = 0.69 * width
+    materials = dimensions["compounds"][compound]
+    result.update(design=design, compound=compound, materials=materials, diameter_mm=shaft,
+                  outside_diameter_mm=bore, width_mm=width, iso_din_size=row["iso_din_size"],
+                  auxiliary_lip=auxiliary, auxiliary_lip_radial_clearance_mm=clearance,
+                  garter_spring_centre_diameter_mm=2 * spring_centre,
+                  garter_spring_section_mm=2 * spring_radius, garter_spring_z_mm=spring_z,
+                  datum="Air-side face Z = 0 mm, oil side along +Z",
+                  representation="Radial shaft seal mounting dimensions with schematic sealing lips, insert and spring envelope")
+    return (
+        'units("mm")\n'
+        f"steel_insert = revolve({insert},segs=96)\n"
+        f"garter_spring = torus({spring_centre},{spring_radius},segs=96,rings=16) | move(0,0,{spring_z})\n"
+        f"elastomer = revolve({rubber},segs=96) | cut(steel_insert)"
+        f" | cut(torus({spring_centre},{1.07 * spring_radius},segs=96,rings=16) | move(0,0,{spring_z}))\n"
+    ), result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -5559,6 +5603,7 @@ def main():
         "direct-tension-indicator": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "dti-face-washer": (DIRECT_TENSION_INDICATOR_STANDARD,),
         "o-ring": (O_RING_STANDARD,),
+        "radial-shaft-seal": (RADIAL_SHAFT_SEAL_SERIES,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -5626,6 +5671,9 @@ def main():
             component.add_argument("--property-designation", choices=("H8", "H10"), default="H10")
             component.add_argument("--protrusion-count", type=int, default=6)
             component.add_argument("--protrusion-height-mm", type=float, default=1.2)
+        if name == "radial-shaft-seal":
+            component.add_argument("--design", choices=("HMS5", "HMSA10"), default="HMS5")
+            component.add_argument("--compound", choices=("RG", "V"), default="RG")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5790,6 +5838,8 @@ def main():
                 script, result = dti_face_washer(dimensions, args.size, standard)
             elif args.command == "o-ring":
                 script, result = o_ring(dimensions, args.size, standard)
+            elif args.command == "radial-shaft-seal":
+                script, result = radial_shaft_seal(dimensions, args.size, args.design, args.compound)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
