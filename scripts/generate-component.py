@@ -2034,6 +2034,95 @@ def v_ribbed_pulley(dimensions, size, diameter, grooves, bore, face_margin=None)
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
+def belt_capsule_mesh(profile, centre_distance):
+    # Each cross-section follows the exact radial normal of a semicircle or the straight-span normal.
+    # The two ends of each semicircle are distinct from the ends of the opposite semicircle.
+    stations = []
+    for sign, start in ((1, -math.pi / 2), (-1, math.pi / 2)):
+        for i in range(49):
+            angle = start + math.pi * i / 48
+            stations.append((sign * centre_distance / 2, math.cos(angle), math.sin(angle)))
+    vertices = [
+        f"v {centre + radius * nx:.12g} {radius * ny:.12g} {z:.12g}\n"
+        for centre, nx, ny in stations
+        for radius, z in profile
+    ]
+    count = len(profile)
+    faces = []
+    for i in range(len(stations)):
+        start = i * count + 1
+        next_start = ((i + 1) % len(stations)) * count + 1
+        for j in range(count):
+            k = (j + 1) % count
+            faces.append(f"f {start + j} {next_start + j} {next_start + k} {start + k}\n")
+    return "".join(vertices + faces)
+
+
+def v_ribbed_belt(dimensions, size, length, ribs, mounted_diameter=None):
+    row, result = sourced_row(dimensions, V_RIBBED_PULLEY_STANDARD, size)
+    length = positive_mm(length, "Effective length")
+    if not row["minimum_length_exclusive_mm"] < length <= row["maximum_length_mm"]:
+        raise ValueError(f"{size} requires an effective length over {row['minimum_length_exclusive_mm']} "
+                         f"and up to {row['maximum_length_mm']} mm")
+    if not 1 <= ribs <= 32:
+        raise ValueError("Choose 1 to 32 ribs")
+    pitch = positive_mm(row["rib_pitch_mm"], "Rib pitch")
+    tip_radius = positive_mm(row["tip_radius_mm"], "Rib tip radius")
+    root_radius = positive_mm(row["groove_root_radius_mm"], "Rib bottom radius")
+    height = positive_mm(row["reference_height_mm"], "Nominal belt height")
+    ball_diameter = positive_mm(row["checking_ball_diameter_mm"], "Checking ball diameter")
+    balls_offset = positive_mm(row["diameter_over_balls_offset_mm"], "Gauge diameter offset")
+    positive_deviation = next(tolerance for maximum, tolerance in dimensions["length_tolerance_bands_mm"]
+                              if length <= maximum)
+    centre_distance = None
+    if mounted_diameter is None:
+        effective_radius = length / math.tau
+    else:
+        mounted_diameter = positive_mm(mounted_diameter, "Pulley effective diameter")
+        if mounted_diameter < row["minimum_pulley_effective_diameter_mm"]:
+            raise ValueError(f"Pulley effective diameter is below the minimum for {size}")
+        effective_radius = mounted_diameter / 2
+        centre_distance = (length - math.pi * mounted_diameter) / 2
+        if centre_distance < mounted_diameter:
+            raise ValueError("The chosen length and equal pulley diameters must leave space between the pulleys")
+    half_angle = math.radians(20)
+    inverse_sine = 1 / math.sin(half_angle)
+    clearance = .04
+    apex = effective_radius + (balls_offset - ball_diameter * (1 + inverse_sine)) / 2 + clearance
+    tip_centre = apex + tip_radius * inverse_sine
+    root_centre = apex + pitch / (2 * math.tan(half_angle)) - root_radius * inverse_sine
+    inner, outer = tip_centre - tip_radius, tip_centre - tip_radius + height
+    if not 0 < inner < root_centre + root_radius < outer:
+        raise ValueError("The nominal rib shape must leave a belt backing")
+    tangent = math.pi / 2 - half_angle
+    arc = [(math.sin(tangent * i / 4), math.cos(tangent * i / 4)) for i in range(-4, 5)]
+    width = ribs * pitch
+    profile = [(outer, -width / 2), (outer, width / 2)]
+    for i in range(ribs + 1):
+        root = (ribs / 2 - i) * pitch
+        used_arc = arc[4:] if i == 0 else arc[:5] if i == ribs else arc
+        profile.extend((root_centre + root_radius * radial, root - root_radius * axial)
+                       for axial, radial in used_arc)
+        if i < ribs:
+            tip = root - pitch / 2
+            profile.extend((tip_centre - tip_radius * radial, tip - tip_radius * axial)
+                           for axial, radial in arc)
+    result.update(
+        designation=f"{ribs}{size}{length:g}", effective_length_mm=length, rib_count=ribs, rib_pitch_mm=pitch,
+        width_mm=width, belt_height_mm=height, rib_angle_deg=40, rib_tip_radius_mm=tip_radius,
+        rib_bottom_radius_mm=root_radius, effective_length_deviation_mm=[-2 * positive_deviation, positive_deviation],
+        fixture_circumferences_mm=row["fixture_circumferences_mm"],
+        measuring_force_per_rib_n=row["measuring_force_per_rib_n"], seating_clearance_mm=clearance,
+        effective_path_diameter_mm=2 * effective_radius, pulley_centre_distance_mm=centre_distance,
+        inner_wrap_radius_mm=inner, outer_wrap_radius_mm=outer,
+        datum="Belt width along Z, loop centred at X = Y = Z = 0 mm",
+        representation="Nominal V-ribbed belt with a circular free loop or an equal-pulley layout",
+    )
+    if centre_distance is not None:
+        return None, belt_capsule_mesh(profile, centre_distance), result
+    return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', None, result
+
+
 def bearing_ball(dimensions, size, standard):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     radius = result["diameter_mm"] / 2
@@ -6061,6 +6150,7 @@ def main():
         "roller-chain-sprocket": (ROLLER_CHAIN_SERIES,),
         "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
         "v-ribbed-pulley": (V_RIBBED_PULLEY_STANDARD,),
+        "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6144,6 +6234,11 @@ def main():
             component.add_argument("--grooves", type=int, required=True)
             component.add_argument("--bore-mm", type=float, required=True, help="Use zero for an unbored blank")
             component.add_argument("--face-margin-mm", type=float, help="Groove centre to end face, defaults to the standard minimum")
+        if name == "v-ribbed-belt":
+            component.add_argument("--effective-length-mm", type=float, required=True)
+            component.add_argument("--ribs", type=int, required=True)
+            component.add_argument("--mounted-diameter-mm", type=float,
+                                   help="Optional effective diameter of the two equal pulleys")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6210,7 +6305,8 @@ def main():
                     size: {key: row[key] for key in ("lengths_mm", "lengths_in", "length_codes", "grip_sizes",
                                                    "length_sizes", "length_range_mm", "custom_length_mm", "head_diameters_mm",
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
-                                                   "minimum_effective_diameter_mm")
+                                                   "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
+                                                   "maximum_length_mm")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6332,6 +6428,9 @@ def main():
             elif args.command == "v-ribbed-pulley":
                 script, result = v_ribbed_pulley(dimensions, args.size, args.effective_diameter_mm,
                                                  args.grooves, args.bore_mm, args.face_margin_mm)
+            elif args.command == "v-ribbed-belt":
+                script, obj_mesh, result = v_ribbed_belt(dimensions, args.size, args.effective_length_mm,
+                                                       args.ribs, args.mounted_diameter_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
@@ -6444,7 +6543,8 @@ def main():
                                                  washer_form=getattr(args, "washer_form", None))
             output = args.out.absolute()
             export_limit = EXPORT_LIMIT_BYTES
-            if args.command == "v-ribbed-pulley" and args.grooves > 16:
+            if ((args.command == "v-ribbed-pulley" and args.grooves > 16) or
+                    (args.command == "v-ribbed-belt" and args.ribs > 16)):
                 # Large rounded profiles multiply indexed vertices by the number of grooves.
                 export_limit *= 3
             result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh,

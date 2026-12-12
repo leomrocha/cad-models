@@ -1,0 +1,144 @@
+{
+  "standard": "ISO 9982:2021",
+  "standard_url": "https://www.iso.org/standard/82249.html",
+  "profile_figure_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=14",
+  "measurement_table_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+  "length_table_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=17",
+  "length_tolerance_bands_mm": [
+    [
+      500,
+      4
+    ],
+    [
+      750,
+      5
+    ],
+    [
+      1000,
+      6
+    ],
+    [
+      1500,
+      8
+    ],
+    [
+      2000,
+      10
+    ],
+    [
+      3000,
+      12
+    ],
+    [
+      4000,
+      15
+    ],
+    [
+      6000,
+      20
+    ],
+    [
+      8000,
+      30
+    ],
+    [
+      12500,
+      45
+    ],
+    [
+      17000,
+      60
+    ]
+  ],
+  "sizes": {
+    "PH": {
+      "rib_pitch_mm": 1.6,
+      "tip_radius_mm": 0.3,
+      "groove_root_radius_mm": 0.2,
+      "reference_height_mm": 3,
+      "checking_ball_diameter_mm": 1,
+      "diameter_over_balls_offset_mm": 0.11,
+      "minimum_pulley_effective_diameter_mm": 13,
+      "minimum_length_exclusive_mm": 200,
+      "maximum_length_mm": 3000,
+      "fixture_circumferences_mm": [
+        100,
+        300
+      ],
+      "measuring_force_per_rib_n": 30,
+      "source_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+      "source": "ISO 9982:2021 Figure 4 and Tables 3 and 8–10. CAD selects circular tangent rib details and a nominal seating clearance."
+    },
+    "PJ": {
+      "rib_pitch_mm": 2.34,
+      "tip_radius_mm": 0.4,
+      "groove_root_radius_mm": 0.25,
+      "reference_height_mm": 4,
+      "checking_ball_diameter_mm": 1.5,
+      "diameter_over_balls_offset_mm": 0.23,
+      "minimum_pulley_effective_diameter_mm": 20,
+      "minimum_length_exclusive_mm": 200,
+      "maximum_length_mm": 3000,
+      "fixture_circumferences_mm": [
+        100,
+        300
+      ],
+      "measuring_force_per_rib_n": 50,
+      "source_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+      "source": "ISO 9982:2021 Figure 4 and Tables 3 and 8–10. CAD selects circular tangent rib details and a nominal seating clearance."
+    },
+    "PK": {
+      "rib_pitch_mm": 3.56,
+      "tip_radius_mm": 0.5,
+      "groove_root_radius_mm": 0.25,
+      "reference_height_mm": 6,
+      "checking_ball_diameter_mm": 2.5,
+      "diameter_over_balls_offset_mm": 0.99,
+      "minimum_pulley_effective_diameter_mm": 45,
+      "minimum_length_exclusive_mm": 200,
+      "maximum_length_mm": 3000,
+      "fixture_circumferences_mm": [
+        200,
+        300
+      ],
+      "measuring_force_per_rib_n": 100,
+      "source_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+      "source": "ISO 9982:2021 Figure 4 and Tables 3 and 8–10. CAD selects circular tangent rib details and a nominal seating clearance."
+    },
+    "PL": {
+      "rib_pitch_mm": 4.7,
+      "tip_radius_mm": 0.4,
+      "groove_root_radius_mm": 0.4,
+      "reference_height_mm": 10,
+      "checking_ball_diameter_mm": 3.5,
+      "diameter_over_balls_offset_mm": 2.36,
+      "minimum_pulley_effective_diameter_mm": 75,
+      "minimum_length_exclusive_mm": 750,
+      "maximum_length_mm": 8000,
+      "fixture_circumferences_mm": [
+        300,
+        500
+      ],
+      "measuring_force_per_rib_n": 200,
+      "source_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+      "source": "ISO 9982:2021 Figure 4 and Tables 3 and 8–10. CAD selects circular tangent rib details and a nominal seating clearance."
+    },
+    "PM": {
+      "rib_pitch_mm": 9.4,
+      "tip_radius_mm": 0.75,
+      "groove_root_radius_mm": 0.75,
+      "reference_height_mm": 17,
+      "checking_ball_diameter_mm": 7,
+      "diameter_over_balls_offset_mm": 4.53,
+      "minimum_pulley_effective_diameter_mm": 180,
+      "minimum_length_exclusive_mm": 2000,
+      "maximum_length_mm": 17000,
+      "fixture_circumferences_mm": [
+        800
+      ],
+      "measuring_force_per_rib_n": 450,
+      "source_url": "https://www.normsplash.com/FreeDownload/114785584/ISO-9982-2021-en.pdf#page=15",
+      "source": "ISO 9982:2021 Figure 4 and Tables 3 and 8–10. CAD selects circular tangent rib details and a nominal seating clearance."
+    }
+  }
+}
