@@ -56,6 +56,7 @@ SHORT_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-4"
 THREE_D_RADIUS_ELBOW_STANDARD = "ASME B16.9-2024 Table 6.1-6"
 LONG_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-3"
 SHORT_RADIUS_RETURN_STANDARD = "ASME B16.9-2024 Table 6.1-5"
+STRAIGHT_TEE_STANDARD = "ASME B16.9-2024 Table 6.1-7 Straight Tee"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
 UNHARDENED_PIN_STANDARD = "ISO 2338:1997"
 TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
@@ -2394,6 +2395,51 @@ def butt_weld_return(dimensions, size, wall):
         representation="Round constant-bore 180 degree return with nominal weld ends for a joint without backing rings",
     )
     return mesh, result
+
+
+def butt_weld_tee(dimensions, size, wall, outlet_length=None):
+    row, result = sourced_row(dimensions, STRAIGHT_TEE_STANDARD, size)
+    run_length = positive_mm(row["run_center_to_end_mm"], "Run center-to-end")
+    default_outlet = positive_mm(row["outlet_center_to_end_mm"], "Outlet center-to-end")
+    if outlet_length is None:
+        outlet_length = default_outlet
+    elif row["outlet_length_recommended_only"]:
+        outlet_length = positive_mm(outlet_length, "Outlet center-to-end")
+    else:
+        raise ValueError(f"NPS {size} has a fixed outlet center-to-end of {default_outlet:g} mm")
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter at bevel") / 2
+    wall = positive_mm(wall, "Nominal wall thickness")
+    inner = outer - wall
+    if not 0 < inner < outer:
+        raise ValueError("The nominal wall thickness must leave an open bore")
+    end_profile, bevel_angles, root_face = weld_end_profile(inner, outer, wall)
+    end_depth = end_profile[-1][0]
+    if min(run_length, outlet_length) - end_depth <= outer:
+        raise ValueError("The weld ends must clear the intersection of the run and outlet")
+
+    run_start = [(r, depth - run_length) for depth, r in end_profile]
+    run_end = [(r, run_length - depth) for depth, r in reversed(end_profile)]
+    run = [(0, -run_length), *run_start, *run_end, (0, run_length)]
+    outlet = [(0, 0), (outer, 0),
+              *((r, outlet_length - depth) for depth, r in reversed(end_profile)), (0, outlet_length)]
+    script = (
+        'units("mm")\n'
+        f"component = revolve({run}, segs=96) | rot(0,90,0)"
+        f" | union(revolve({outlet}, segs=96) | rot(-90,0,0))"
+        f" | cut(cyl({inner}, {2 * run_length + 2}, segs=96, z0={-run_length - 1}) | rot(0,90,0)"
+        f" | union(cyl({inner}, {outlet_length + 1}, segs=96, z0=0) | rot(-90,0,0)))\n"
+    )
+    result.update(
+        nps=size, run_center_to_end_mm=run_length, outlet_center_to_end_mm=outlet_length,
+        tabulated_outlet_center_to_end_mm=default_outlet,
+        outlet_length_recommended_only=row["outlet_length_recommended_only"],
+        outside_diameter_at_bevel_mm=2 * outer, bore_mm=2 * inner, wall_thickness_mm=wall,
+        weld_end_standard=dimensions["weld_end_standard"], weld_end_standard_url=dimensions["weld_end_standard_url"],
+        weld_end_angles_deg=bevel_angles, root_face_mm=root_face, weld_end_depth_mm=end_depth,
+        datum="Run along X and outlet along +Y. Their axes intersect at the origin",
+        representation="Straight equal tee with intersecting cylindrical bores and nominal weld ends",
+    )
+    return script, result
 
 
 def bearing_ball(dimensions, size, standard):
@@ -6431,6 +6477,7 @@ def main():
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
+        "butt-weld-tee": (STRAIGHT_TEE_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
         "disc-spring": (DISC_SPRING_STANDARD,),
         "bearing-locknut": (BEARING_LOCKNUT_STANDARD, CLIP_LOCKNUT_STANDARD),
@@ -6529,8 +6576,10 @@ def main():
             component.add_argument("--material", help="Optional KLINGERSIL material code")
         if name == "butt-weld-elbow":
             component.add_argument("--angle-deg", type=int, choices=(45, 90), required=True)
-        if name in ("butt-weld-elbow", "butt-weld-return"):
-            component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness at both weld ends")
+        if name in ("butt-weld-elbow", "butt-weld-return", "butt-weld-tee"):
+            component.add_argument("--wall-mm", type=float, required=True, help="Nominal wall thickness at the weld ends")
+        if name == "butt-weld-tee":
+            component.add_argument("--outlet-mm", type=float, help="Optional outlet center-to-end for NPS 26 and larger")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -6599,7 +6648,9 @@ def main():
                                                    "grades", "thread_classes", "datum_diameters_mm", "min_face_margin_mm",
                                                    "minimum_effective_diameter_mm", "minimum_length_exclusive_mm",
                                                    "maximum_length_mm", "bolt_holes", "alternate_bolt_holes", "bore_mm",
-                                                   "center_to_end_mm", "center_to_center_mm", "back_to_face_mm")
+                                                   "center_to_end_mm", "center_to_center_mm", "back_to_face_mm",
+                                                   "run_center_to_end_mm", "outlet_center_to_end_mm",
+                                                   "outlet_length_recommended_only")
                            if key in row}
                     for size, row in dimensions["sizes"].items()
                 },
@@ -6737,6 +6788,8 @@ def main():
             elif args.command == "butt-weld-return":
                 obj_mesh, result = butt_weld_return(dimensions, args.size, args.wall_mm)
                 script = None
+            elif args.command == "butt-weld-tee":
+                script, result = butt_weld_tee(dimensions, args.size, args.wall_mm, args.outlet_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":

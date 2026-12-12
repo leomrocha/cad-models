@@ -1,0 +1,273 @@
+{
+  "standard": "ASME B16.9-2024 Table 6.1-7 Straight Tee",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-9-factory-made-wrought-buttwelding-fittings",
+  "weld_end_standard": "ASME B16.25-2022",
+  "weld_end_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-25-buttwelding-ends",
+  "weld_end_figures_url": "https://www.talholland.nl/wp-content/uploads/2022/05/04_B16.25.pdf#page=3",
+  "sizes": {
+    "1/2": {
+      "outside_diameter_mm": 21.3,
+      "run_center_to_end_mm": 25,
+      "outlet_center_to_end_mm": 25,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "3/4": {
+      "outside_diameter_mm": 26.7,
+      "run_center_to_end_mm": 29,
+      "outlet_center_to_end_mm": 29,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "1": {
+      "outside_diameter_mm": 33.4,
+      "run_center_to_end_mm": 38,
+      "outlet_center_to_end_mm": 38,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "1-1/4": {
+      "outside_diameter_mm": 42.2,
+      "run_center_to_end_mm": 48,
+      "outlet_center_to_end_mm": 48,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "1-1/2": {
+      "outside_diameter_mm": 48.3,
+      "run_center_to_end_mm": 57,
+      "outlet_center_to_end_mm": 57,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "2": {
+      "outside_diameter_mm": 60.3,
+      "run_center_to_end_mm": 64,
+      "outlet_center_to_end_mm": 64,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "2-1/2": {
+      "outside_diameter_mm": 73.0,
+      "run_center_to_end_mm": 76,
+      "outlet_center_to_end_mm": 76,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "3": {
+      "outside_diameter_mm": 88.9,
+      "run_center_to_end_mm": 86,
+      "outlet_center_to_end_mm": 86,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "3-1/2": {
+      "outside_diameter_mm": 101.6,
+      "run_center_to_end_mm": 95,
+      "outlet_center_to_end_mm": 95,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "4": {
+      "outside_diameter_mm": 114.3,
+      "run_center_to_end_mm": 105,
+      "outlet_center_to_end_mm": 105,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "5": {
+      "outside_diameter_mm": 141.3,
+      "run_center_to_end_mm": 124,
+      "outlet_center_to_end_mm": 124,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "6": {
+      "outside_diameter_mm": 168.3,
+      "run_center_to_end_mm": 143,
+      "outlet_center_to_end_mm": 143,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "8": {
+      "outside_diameter_mm": 219.1,
+      "run_center_to_end_mm": 178,
+      "outlet_center_to_end_mm": 178,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "10": {
+      "outside_diameter_mm": 273.0,
+      "run_center_to_end_mm": 216,
+      "outlet_center_to_end_mm": 216,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "12": {
+      "outside_diameter_mm": 323.8,
+      "run_center_to_end_mm": 254,
+      "outlet_center_to_end_mm": 254,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "14": {
+      "outside_diameter_mm": 355.6,
+      "run_center_to_end_mm": 279,
+      "outlet_center_to_end_mm": 279,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "16": {
+      "outside_diameter_mm": 406.4,
+      "run_center_to_end_mm": 305,
+      "outlet_center_to_end_mm": 305,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "18": {
+      "outside_diameter_mm": 457.0,
+      "run_center_to_end_mm": 343,
+      "outlet_center_to_end_mm": 343,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "20": {
+      "outside_diameter_mm": 508.0,
+      "run_center_to_end_mm": 381,
+      "outlet_center_to_end_mm": 381,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "22": {
+      "outside_diameter_mm": 559.0,
+      "run_center_to_end_mm": 419,
+      "outlet_center_to_end_mm": 419,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "24": {
+      "outside_diameter_mm": 610.0,
+      "run_center_to_end_mm": 432,
+      "outlet_center_to_end_mm": 432,
+      "outlet_length_recommended_only": false,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "26": {
+      "outside_diameter_mm": 660.0,
+      "run_center_to_end_mm": 495,
+      "outlet_center_to_end_mm": 495,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "28": {
+      "outside_diameter_mm": 711.0,
+      "run_center_to_end_mm": 521,
+      "outlet_center_to_end_mm": 521,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "30": {
+      "outside_diameter_mm": 762.0,
+      "run_center_to_end_mm": 559,
+      "outlet_center_to_end_mm": 559,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "32": {
+      "outside_diameter_mm": 813.0,
+      "run_center_to_end_mm": 597,
+      "outlet_center_to_end_mm": 597,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "34": {
+      "outside_diameter_mm": 864.0,
+      "run_center_to_end_mm": 635,
+      "outlet_center_to_end_mm": 635,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "36": {
+      "outside_diameter_mm": 914.0,
+      "run_center_to_end_mm": 673,
+      "outlet_center_to_end_mm": 673,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "38": {
+      "outside_diameter_mm": 965.0,
+      "run_center_to_end_mm": 711,
+      "outlet_center_to_end_mm": 711,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "40": {
+      "outside_diameter_mm": 1016.0,
+      "run_center_to_end_mm": 749,
+      "outlet_center_to_end_mm": 749,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "42": {
+      "outside_diameter_mm": 1067.0,
+      "run_center_to_end_mm": 762,
+      "outlet_center_to_end_mm": 711,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "44": {
+      "outside_diameter_mm": 1118.0,
+      "run_center_to_end_mm": 813,
+      "outlet_center_to_end_mm": 762,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "46": {
+      "outside_diameter_mm": 1168.0,
+      "run_center_to_end_mm": 851,
+      "outlet_center_to_end_mm": 800,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    },
+    "48": {
+      "outside_diameter_mm": 1219.0,
+      "run_center_to_end_mm": 889,
+      "outlet_center_to_end_mm": 838,
+      "outlet_length_recommended_only": true,
+      "source": "ASME B16.9-2024 Table 6.1-7 SI dimensions and Note 1.",
+      "source_url": "https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=24"
+    }
+  }
+}
