@@ -1392,3 +1392,13 @@ The `aluminium-bar` command now generates all nine round bar dies, from diameter
 ### Item 5 continuation. Aliplast round bar catalogue verification
 
 The staged catalogue contains 175 proposals. All 175 representative IFC hashes matched. The combined geometry audit covers 175 representatives and 10010 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 175 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. Add square extruded aluminium bars
+
+Use Aliplast's published square-bar die schedule for nominal sides and radii. Include the corrected 0.3 mm corner radius for M1.90166 from the 2025 catalogue. Provide one M1.90043 20 mm square representative. EN 755-4:2008 is the dimensional tolerance reference. [Nominal square bar drawing](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12), [Revised corner radius](https://aliplastextrusion.pl/wp-content/uploads/2025/06/Katalog-profili-standardowych-Extrusion.pdf#page=16), [DIN EN 755-4:2008-06](https://www.dinmedia.de/en/standard/din-en-755-4/102909548)
+
+The `aluminium-bar` command now generates all four square bar dies from the 2021 schedule, with sides of 15, 20, 30 and 40 mm. The draft representative is M1.90043, 20 × 20 × 160 mm. Independent IFC readback at 100 and 6500 mm verified both sides, the corner radius, cut length, both end areas and closed solid topology. Every nominal perimeter and theoretical mass agreed within 0.6% with the rounded Aliplast values. [Square bar schedule](https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12), [Revised corner radius](https://aliplastextrusion.pl/wp-content/uploads/2025/06/Katalog-profili-standardowych-Extrusion.pdf#page=16)
+
+### Item 5 continuation. Aliplast square bar catalogue verification
+
+The staged catalogue contains 176 proposals. All 176 representative IFC hashes matched. The combined geometry audit covers 176 representatives and 10018 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 176 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

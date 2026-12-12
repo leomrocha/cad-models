@@ -2090,11 +2090,30 @@ def ellipse_outline(width, depth):
 
 def aluminium_bar(dimensions, size, length, standard):
     row, result = sourced_row(dimensions, standard, size)
-    diameter = positive_mm(row["diameter_mm"], "Bar diameter")
-    result.update(diameter_mm=diameter, length_mm=length, nominal_area_mm2=math.pi * diameter ** 2 / 4,
+    if "diameter_mm" in row:
+        diameter = positive_mm(row["diameter_mm"], "Bar diameter")
+        shape = f"cyl({diameter / 2}, {length}, segs=96, z0=0)"
+        area = math.pi * diameter ** 2 / 4
+        section = "Round"
+        result.update(diameter_mm=diameter)
+    else:
+        width = positive_mm(row["width_mm"], "Bar width")
+        thickness = positive_mm(row["thickness_mm"], "Bar thickness")
+        radius = positive_mm(row["corner_radius_mm"], "Corner radius") if row["corner_radius_mm"] != 0 else 0
+        if width < thickness or 2 * radius > thickness:
+            raise ValueError("The corner radius and thickness must fit within the bar section")
+        profile = rounded_rectangle(width, thickness, radius) if radius else (
+            [(-width / 2, -thickness / 2), (width / 2, -thickness / 2),
+             (width / 2, thickness / 2), (-width / 2, thickness / 2)]
+        )
+        shape = f"extrude2d({profile}, 0, {length})"
+        area = width * thickness - (4 - math.pi) * radius ** 2
+        section = "Square" if width == thickness else "Rectangular"
+        result.update(width_mm=width, thickness_mm=thickness, corner_radius_mm=radius)
+    result.update(length_mm=length, nominal_area_mm2=area,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
-                  representation="Round extruded aluminium bar with square cut ends")
-    return f'units("mm")\ncomponent = cyl({diameter / 2}, {length}, segs=96, z0=0)\n', result
+                  representation=f"{section} extruded aluminium bar with square cut ends")
+    return f'units("mm")\ncomponent = {shape}\n', result
 
 
 def stock_tube(dimensions, size, length, standard):

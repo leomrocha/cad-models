@@ -1,0 +1,33 @@
+{
+  "standard": "Aliplast standard profiles 2021",
+  "sizes": {
+    "M1.90201": {
+      "width_mm": 15.0,
+      "thickness_mm": 15.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.9, row 1. Nominal square bar die geometry.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90043": {
+      "width_mm": 20.0,
+      "thickness_mm": 20.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.9, row 2. Nominal square bar die geometry.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90214": {
+      "width_mm": 30.0,
+      "thickness_mm": 30.0,
+      "corner_radius_mm": 0.5,
+      "source": "Aliplast standard profile catalogue 2021 section 1.9, row 3. Nominal square bar die geometry.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2021/08/Aliplast-Extrusion-Catalogue-of-Standard-Profiles-08.2021.pdf#page=12"
+    },
+    "M1.90166": {
+      "width_mm": 40.0,
+      "thickness_mm": 40.0,
+      "corner_radius_mm": 0.3,
+      "source": "Aliplast 2025 square bar schedule corrects the corner radius to 0.3 mm for M1.90166.",
+      "source_url": "https://aliplastextrusion.pl/wp-content/uploads/2025/06/Katalog-profili-standardowych-Extrusion.pdf#page=16"
+    }
+  }
+}
