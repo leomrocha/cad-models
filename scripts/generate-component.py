@@ -2175,6 +2175,21 @@ def steel_open_section(dimensions, size, length, standard):
             result.update(toe_radius_mm=toe, flange_slope=slope,
                           flange_thickness_from_toe_mm=b - flange_datum,
                           reference_section_area_mm2=row.get("reference_section_area_mm2"))
+        elif form == "IPN":
+            toe = positive_mm(row["toe_radius_mm"], "Flange toe radius")
+            slope = 0.14
+            flange_datum = b / 2
+            inner_toe = f + slope * (b - flange_datum)
+            inner_root = f + slope * (w - flange_datum)
+            if not 0 < inner_root < inner_toe < h:
+                raise ValueError("Both tapered flanges must fit the I section")
+            vertices = [(-b,-h), (b,-h), (b,-inner_toe), (w,-inner_root), (w,inner_root),
+                        (b,inner_toe), (b,h), (-b,h), (-b,inner_toe), (-w,inner_root),
+                        (-w,-inner_root), (-b,-inner_toe)]
+            radii = [0,0,toe,root,root,toe,0,0,toe,root,root,toe]
+            result.update(toe_radius_mm=toe, flange_slope=slope,
+                          flange_thickness_from_toe_mm=b - flange_datum,
+                          reference_section_area_mm2=row.get("reference_section_area_mm2"))
         elif form in ("IPE", "HE"):
             vertices = [(-b,-h), (b,-h), (b,-f), (w,-f), (w,f), (b,f),
                         (b,h), (-b,h), (-b,f), (-w,f), (-w,-f), (-b,-f)]

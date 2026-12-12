@@ -1136,3 +1136,13 @@ The `steel-open-section` command now generates all 18 UPN sections from UPN 50 t
 ### Item 5 continuation. UPN catalogue verification
 
 The staged catalogue contains 170 proposals, comprising 166 additions and four improvements to existing records. All other 169 representative IFC hashes matched. The combined geometry audit covers 170 representatives and 5395 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 170 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.5 continuation. IPN tapered-flange I sections
+
+Implement the EN 10365:2017 IPN series from the manufacturer drawing and section table. Model the 14% inner flange slopes, thickness at one quarter of overall flange width from the toe, and all root and toe radii. Compare the IFC end areas to the source areas and use one physical representative. [DIN EN 10365:2017-05](https://www.dinmedia.de/en/standard/din-en-10365/256887762), [ArcelorMittal drawing and section properties](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=88)
+
+The `steel-open-section` command now generates all 21 IPN sections from IPN 80 to IPN 600 and accepts a caller-selected cut length. The one IPN 180 representative is 400 mm long. Its 14% inner flange slopes use the thickness datum one quarter of overall flange width from the toes. The model includes both catalogued fillet radii. Independent IFC readback verified closed geometry, section envelope, all sloped faces and radii at 100 and 6500 mm lengths across the complete series. The maximum section area deviation was 0.353% against the rounded manufacturer values. The previous steel section scripts and receipts matched. [ArcelorMittal drawing and section properties](https://amprojects-b5.aware.be/repository/FS/Brochures/Sections-merchant-bars-brochure.pdf#page=88)
+
+### Item 5 continuation. IPN catalogue verification
+
+The staged catalogue contains 171 proposals, comprising 167 additions and four improvements to existing records. All other 170 representative IFC hashes matched. The combined geometry audit covers 171 representatives and 5437 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 171 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
