@@ -1965,7 +1965,12 @@ def guide_rail(dimensions, size, length, standard):
     min_end = positive_mm(row["min_end_mm"], "Minimum end distance")
     max_end = positive_mm(row["max_end_mm"], "Maximum end distance")
     minimum = positive_mm(row["min_length_mm"], "Minimum rail length")
-    maximum = positive_mm(row["max_symmetric_length_mm"], "Maximum symmetric rail length")
+    standard_maximum = positive_mm(row["max_symmetric_length_mm"], "Maximum symmetric rail length")
+    request_only_maximum = row.get("request_only_max_symmetric_length_mm")
+    maximum = (positive_mm(request_only_maximum, "Maximum request-only rail length")
+               if request_only_maximum is not None else standard_maximum)
+    if maximum < standard_maximum:
+        raise ValueError("The request-only maximum must be at least the standard maximum")
     if not bore < counterbore < width or depth >= height or pitch <= counterbore:
         raise ValueError("The mounting holes and counterbores must fit the rail")
     if not counterbore / 2 < min_end <= max_end or not minimum <= length <= maximum:
@@ -1986,6 +1991,11 @@ def guide_rail(dimensions, size, length, standard):
                   end_distance_mm=end, mounting_positions_mm=positions,
                   datum="Rail mounting plane Z = 0 mm, left end X = 0 mm",
                   representation="Guide rail installation envelope with a symmetric counterbored mounting pattern")
+    if request_only_maximum is not None:
+        result["request_only_length"] = length > standard_maximum
+    for field in ("mounting_bolt", "catalogue_mass_kg_per_m"):
+        if field in row:
+            result[field] = row[field]
     return script + "\n", result
 
 
