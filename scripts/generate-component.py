@@ -3147,8 +3147,10 @@ def flanged_timber_shear_plate(row, result):
 
 def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
     row, result = sourced_row(dimensions, standard, size)
+    if row["type"] == "C2":
+        return single_sided_timber_plate(row, result)
     if row["type"] != "C1":
-        raise ValueError("This toothed plate generator supports EN 912 Type C1")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 and C2")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3204,22 +3206,90 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False):
     return f'units("mm")\ncomponent = {plate}{additions}{holes}\n', result
 
 
-def timber_plate_teeth(perimeter, projection, stock, base_fraction):
+def single_sided_timber_plate(row, result):
+    outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
+    bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
+    height = positive_mm(row["height_mm"], "Overall height")
+    stock = positive_mm(row["thickness_mm"], "Sheet thickness")
+    collar = positive_mm(row["collar_height_mm"], "Collar height above underside")
+    root = positive_mm(row["cad_outer_root_diameter_mm"], "Selected outside root diameter") / 2
+    base_fraction = positive_number(row["cad_tooth_base_fraction"], "Selected tooth base fraction")
+    nail = positive_mm(row["cad_nail_diameter_mm"], "Selected nail hole diameter") / 2
+    pitch = positive_mm(row["cad_nail_spacing_mm"], "Selected nail hole spacing") / 2
+    outer_teeth = row["outer_teeth"]
+    inner_teeth = row["inner_teeth"]
+    if not (isinstance(outer_teeth, int) and outer_teeth >= 4
+            and isinstance(inner_teeth, int) and inner_teeth >= 0):
+        raise ValueError("Tooth counts must be nonnegative integers with at least four exterior teeth")
+    if not (stock < collar < height and bore + stock < pitch - nail < pitch + nail < root - stock
+            and root < outer and 0 < base_fraction < 1):
+        raise ValueError("The bore, collar, nail holes and tooth profiles must fit within the plate")
+
+    projection = height - stock
+    outer_angles = (math.pi * index / outer_teeth for index in range(2 * outer_teeth))
+    outside = [((outer if index % 2 == 0 else root) * math.cos(angle),
+                (outer if index % 2 == 0 else root) * math.sin(angle))
+               for index, angle in enumerate(outer_angles)]
+    segments = 128
+    bore_corner = bore / math.cos(math.pi / segments)
+    plate = (f"extrude2d({outside}, {-stock / 2}, {stock / 2})"
+             f" | union(cyl({bore_corner + stock}, {collar - stock / 4}, segs={segments}, z0={-stock / 4}))"
+             f" | cut(cyl({bore_corner}, {collar + 2 * stock}, segs={segments}, z0={-stock}))")
+    perimeter_teeth = timber_plate_teeth(outside, projection, stock, base_fraction, single_sided=True)
+    tooth_circle = None
+    punches, raised_teeth = [], []
+    if inner_teeth:
+        tooth_circle = positive_mm(row["inner_tooth_circle_mm"], "Inner tooth circle diameter")
+        bend_radius = tooth_circle / 2
+        half_base = positive_mm(row["cad_inner_tooth_base_mm"], "Selected inner tooth base width") / 2
+        if (bend_radius - stock <= bore + stock
+                or math.hypot(bend_radius, half_base) >= root
+                or bend_radius + projection >= root):
+            raise ValueError("The inner teeth and their punch openings must fit between the collar and outer edge")
+        punch = [(bend_radius, -half_base), (bend_radius + projection, 0), (bend_radius, half_base)]
+        for index in range(inner_teeth):
+            angle = 90 + index * 360 / inner_teeth
+            theta = math.radians(angle)
+            punches.append(f" | cut(extrude2d({punch}, {-stock}, {stock}) | rot(0,0,{angle}))")
+            raised_teeth.append(timber_plate_tooth(bend_radius * math.cos(theta), bend_radius * math.sin(theta),
+                                                  angle + 90, half_base, projection, stock, 1))
+    holes = "".join(f" | cut(cyl({nail}, {2 * stock}, segs=32, z0={-stock}) | move({x},0,0))"
+                    for x in (-pitch, pitch))
+    result.update(type="C2", outside_diameter_mm=2 * outer, bolt_hole_diameter_mm=2 * bore,
+                  height_mm=height, thickness_mm=stock, collar_height_mm=collar,
+                  outer_teeth=outer_teeth, inner_teeth=inner_teeth, inner_tooth_circle_mm=tooth_circle,
+                  tooth_projection_mm=projection, cad_outer_root_diameter_mm=2 * root,
+                  cad_tooth_base_fraction=base_fraction, cad_inner_tooth_base_mm=2 * half_base if inner_teeth else None,
+                  nail_holes=True, cad_nail_diameter_mm=2 * nail, cad_nail_spacing_mm=2 * pitch,
+                  datum="Bolt axis X = Y = 0 mm, underside Z = 0 mm, nail holes on X",
+                  representation="Type C2 single-sided toothed timber plate with a raised bolt-hole collar")
+    body = plate + "".join(punches) + perimeter_teeth + "".join(raised_teeth) + holes
+    return f'units("mm")\ncomponent = {body} | move(0,0,{stock / 2})\n', result
+
+
+def timber_plate_teeth(perimeter, projection, stock, base_fraction, single_sided=False):
     teeth = []
     for index, (x, y) in enumerate(perimeter):
+        if single_sided and index % 2:
+            continue
         next_x, next_y = perimeter[(index + 1) % len(perimeter)]
         dx, dy = next_x - x, next_y - y
         angle = math.degrees(math.atan2(dy, dx))
         half_base = math.hypot(dx, dy) * base_fraction / 2
         side = 1 if index % 2 == 0 else -1
-        face = side * stock / 2
-        tip = face + side * projection
-        section = [(-half_base, 0), (half_base, 0), (half_base, face), (0, tip), (-half_base, face)]
-        # A clockwise hole edge and a counterclockwise outside edge both keep the steel to their left.
-        tooth = (f"extrude2d({section}, {-stock * 1.02}, {-stock * 0.02}) | rot(90,0,{angle})"
-                 f" | move({(x + next_x) / 2},{(y + next_y) / 2},0)")
-        teeth.append(f" | union({tooth})")
+        teeth.append(timber_plate_tooth((x + next_x) / 2, (y + next_y) / 2,
+                                        angle, half_base, projection, stock, side))
     return "".join(teeth)
+
+
+def timber_plate_tooth(x, y, angle, half_base, projection, stock, side):
+    face = side * stock / 2
+    tip = face + side * projection
+    section = [(-half_base, 0), (half_base, 0), (half_base, face), (0, tip), (-half_base, face)]
+    # Keep the steel to the left of the oriented fold line.
+    tooth = (f"extrude2d({section}, {-stock * 1.02}, {-stock * 0.02}) | rot(90,0,{angle})"
+             f" | move({x},{y},0)")
+    return f" | union({tooth})"
 
 
 def rounded_timber_ring_profile(diameter, height, thickness, radius):
