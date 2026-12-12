@@ -1868,3 +1868,9 @@ Sculta IFC readback verified 408 assemblies across all 136 NPS and class combina
 ### Item 4.5 continuation. Extend spiral-wound gaskets to ASME B16.47 Series A and B
 
 Join the winding and ring bore dimensions in Tables SW-2.1-2, SW-2.1-3, SW-2.1-5 and SW-2.1-6. Cover the 84 designations in each series and the Class 900 limit at NPS 48. Apply the same winding and ring geometry at the large diameters and retain the existing spiral-wound gasket draft. [Series A winding dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=33), [Series B winding dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=35), [Series A and B inner-ring diameters](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=38)
+
+Sculta IFC readback verified 504 assemblies across the 168 designations, including NPS 60 and the Class 900 boundary. The 408 existing B16.5 variants reproduced their previous scripts and receipts. Both series use the existing spiral-wound gasket catalogue draft.
+
+### Item 4.5 continuation. Generate ASME B16.20 grooved metal gaskets with covering layers
+
+Read the 136 ASME B16.5 combinations from Table GM-2.1-1. Model opposed concentric grooves, the two conforming covers and a centering ring. Use the Section GM-2 thickness ranges, the 90° groove, the 1.0 mm nominal pitch, and the 0.30 mm nominal depth and bottom radius in Figure GM-2.1-1. Use a one-piece core and centering ring and check the groove geometry, layer thicknesses and assembly topology. Stage one NPS 4 Class 150 gasket. [Groove detail and size table](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=49)

@@ -50,7 +50,10 @@ WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 TYPE_BX_GASKET_STANDARD = "ASME B16.20-2023 Type BX ring-joint gaskets"
-SPIRAL_WOUND_GASKET_STANDARD = "ASME B16.20-2023 spiral-wound gaskets for ASME B16.5 flanges"
+SPIRAL_WOUND_GASKET_STANDARDS = (
+    "ASME B16.20-2023 spiral-wound gaskets for ASME B16.5 flanges",
+    "ASME B16.20-2023 spiral-wound gaskets for ASME B16.47 flanges",
+)
 BLIND_FLANGE_STANDARD = "EN 1092-1:2018 Type 05"
 FLAT_GASKET_SERIES = "EN 1514-1 KLINGER Information 70.1.1 Type IBC"
 FULL_FACE_GASKET_SERIES = "EN 1514-1 Garlock and KWO Form FF"
@@ -2499,9 +2502,13 @@ def pressure_ring_joint_gasket(dimensions, size, section="octagonal", radius_fra
 
 def spiral_wound_gasket(dimensions, size, filler="graphite", inner_ring=None,
                         winding_thickness=None, ring_thickness=None):
-    row, result = sourced_row(dimensions, SPIRAL_WOUND_GASKET_STANDARD, size)
+    if dimensions["standard"] not in SPIRAL_WOUND_GASKET_STANDARDS:
+        raise ValueError("Choose an ASME B16.20 spiral-wound gasket dimension recipe")
+    row, result = sourced_row(dimensions, dimensions["standard"], size)
     if filler not in ("graphite", "ptfe"):
         raise ValueError("Choose graphite or ptfe filler")
+    if inner_ring not in (None, "include", "omit"):
+        raise ValueError("Choose whether to include or omit the inner ring")
     inner_required = filler == "ptfe" or row["inner_ring_required_by_class"]
     if inner_ring == "omit" and inner_required:
         raise ValueError(f"{size} requires an inner ring with {filler} filler")
@@ -2524,7 +2531,7 @@ def spiral_wound_gasket(dimensions, size, filler="graphite", inner_ring=None,
     winding_half, ring_half = winding/2, rings/2
     inside_land = r_inner+bead if has_inner else r_inner
     outside_land = r_outer-bead
-    if not 0 < r_bore < r_inner < inside_land+clearance < outside_land < r_outer < r_center:
+    if not 0 < r_bore < r_inner < inside_land+clearance < outside_land < r_outer < r_center-clearance:
         raise ValueError(f"{size} ring diameters must leave room for the retaining profiles")
     seal = [(inside_land,-winding_half), (outside_land,-winding_half), (outside_land,-span),
             (r_outer,0), (outside_land,span), (outside_land,winding_half), (inside_land,winding_half)]
@@ -2550,6 +2557,8 @@ def spiral_wound_gasket(dimensions, size, filler="graphite", inner_ring=None,
         rules_source_url=dimensions["rules_source_url"], datum="Gasket axis along Z, assembly centred on Z = 0 mm",
         representation="Spiral-wound gasket winding envelope and centering ring, with inner ring when specified",
     )
+    if "flange_series" in row:
+        result["flange_series"] = row["flange_series"]
     return 'units("mm")\n' + '\n'.join(lines) + '\n', result
 
 
@@ -8005,7 +8014,7 @@ def main():
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
-        "spiral-wound-gasket": (SPIRAL_WOUND_GASKET_STANDARD,),
+        "spiral-wound-gasket": SPIRAL_WOUND_GASKET_STANDARDS,
         "butt-weld-elbow": (LONG_RADIUS_ELBOW_STANDARD, SHORT_RADIUS_ELBOW_STANDARD,
                             THREE_D_RADIUS_ELBOW_STANDARD),
         "butt-weld-return": (LONG_RADIUS_RETURN_STANDARD, SHORT_RADIUS_RETURN_STANDARD),
@@ -8389,7 +8398,7 @@ def main():
                            ("outside_diameter_mm", "height_mm", "pressure_passage_diameter_mm")}
                     for size, row in dimensions["sizes"].items()
                 }
-            if dimensions["standard"] == SPIRAL_WOUND_GASKET_STANDARD:
+            if dimensions["standard"] in SPIRAL_WOUND_GASKET_STANDARDS:
                 result["sizes"] = {
                     size: {field: row[field] for field in
                            ("winding_inside_diameter_mm", "winding_outside_diameter_mm",
