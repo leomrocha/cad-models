@@ -176,6 +176,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASME B16.20:2023 spiral-wound gaskets for B16.5](asme-b16.20-2023-b16.5-spiral-wound-gaskets.json) | `spiral-wound-gasket` | `--size '4 Class 150' --filler graphite` or `--size '4 Class 150' --filler graphite --inner-ring omit` where omission is permitted. |
 | [ASME B16.20:2023 spiral-wound gaskets for B16.47](asme-b16.20-2023-b16.47-spiral-wound-gaskets.json) | `spiral-wound-gasket` | `--size '60 Class 600 Series B' --filler ptfe` or `--size '48 Class 900 Series A'`. |
 | [ASME B16.20:2023 grooved metal gaskets for B16.5](asme-b16.20-2023-b16.5-grooved-metal-gaskets.json) | `grooved-metal-gasket` | `--size '4 Class 150' --covering graphite`. Set the core, covering, centering ring, pitch and depth with the corresponding `--*-mm` flags. |
+| [ASME B16.20:2023 grooved metal gaskets for B16.47](asme-b16.20-2023-b16.47-grooved-metal-gaskets.json) | `grooved-metal-gasket` | `--size '60 Class 600 Series B' --groove-pitch-mm 0.9 --groove-depth-mm 0.25`. |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

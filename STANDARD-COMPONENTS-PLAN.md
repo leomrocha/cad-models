@@ -1880,3 +1880,9 @@ Sculta IFC readback verified 63 assemblies across all 21 NPS sizes at nominal di
 ### Item 4.5 continuation. Extend grooved metal gaskets to ASME B16.47 Series A and B
 
 Use the 168 series, size and class designations in the SI portions of Tables GM-2.1-2 and GM-2.1-3. Use the existing core and cover geometry, with finer circumferential tessellation on the larger rings. Exercise both series at the largest sizes and the Class 900 boundary. Keep the existing grooved metal gasket draft. [Series A gasket dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=51), [Series B gasket dimensions](https://www.alekvs.com/wp-content/uploads/2026/09/1_ASME-B16.20-2023-Metallic-Gaskets-for-Pipe-Flanges.pdf#page=53)
+
+Sculta IFC readback verified 108 assemblies across the 18 NPS sizes in each series. The script generator checked all 168 designations at nominal dimensions and the thickness and groove limits. The 408 prior B16.5 script cases reproduced their geometry and existing receipt values.
+
+### Item 4.4 continuation. Generate ISO 17396 metric open-ended synchronous belts
+
+Use the four T and four AT profiles in Tables 1 and 2 and the 31 width selections in Table 3. Generate a straight cut length from either a length or a pitch count. Include single-sided, aligned double-sided and staggered double-sided sections where the ISO table gives the overall height. Derive the complementary head or root width from tooth height and flank angle. Generate the head and root radii, partial teeth at cut faces and the alternative AT10 and AT20 single-sided heights. Stage one AT5 belt with staggered teeth. [ISO 17396:2024](https://www.iso.org/standard/88593.html), [Tooth sections and belt widths](https://cdn.standards.iteh.ai/samples/88593/f5dfe5f2a1864ef58b4556eed767b4ab/ISO-17396-2024.pdf#page=9)
