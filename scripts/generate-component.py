@@ -53,6 +53,7 @@ PROFILE_H_BELT_STANDARD = "ISO 13050:2022 profile H endless synchronous belts"
 IMPERIAL_TIMING_BELT_STANDARD = "ISO 19347:2015 imperial-pitch trapezoidal synchronous belts"
 IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pulleys"
 SPUR_GEAR_STANDARD = "ISO 53:1998 and ISO 54:1996 external spur gears"
+STRAIGHT_GEAR_RACK_STANDARD = "ISO 53:1998 and ISO 54:1996 straight gear racks"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
@@ -2200,7 +2201,7 @@ def v_ribbed_belt(dimensions, size, length, ribs, mounted_diameter=None):
 
 def timing_belt_cut_edge(tooth, pitch, length, phase):
     domain = [(x+(i+.5+phase)*pitch, y)
-              for i in range(-1, math.ceil(length/pitch)+1) for x,y in tooth]
+              for i in range(-2, math.ceil(length/pitch)+1) for x,y in tooth]
     stations = [x for x,_ in domain]
 
     def at(x):
@@ -2700,12 +2701,17 @@ def imperial_timing_pulley(dimensions, size, teeth, nominal_width, bore, face_wi
     return script, result
 
 
-def spur_gear(dimensions, size, module, teeth, width, bore=0, shift=0, thinning=0):
-    row, result = sourced_row(dimensions, SPUR_GEAR_STANDARD, size)
+def iso54_module(dimensions, module):
     module = positive_mm(module,"Normal module")
     series = next((name for name,modules in dimensions["modules_mm"].items() if module in modules),None)
     if series is None:
         raise ValueError(f"{module:g} mm is not an ISO 54 normal module")
+    return module,series
+
+
+def spur_gear(dimensions, size, module, teeth, width, bore=0, shift=0, thinning=0):
+    row, result = sourced_row(dimensions, SPUR_GEAR_STANDARD, size)
+    module,series = iso54_module(dimensions,module)
     if not isinstance(teeth,int) or teeth < 3:
         raise ValueError("A spur gear requires at least three whole teeth")
     width = positive_mm(width,"Gear face width")
@@ -2765,6 +2771,51 @@ def spur_gear(dimensions, size, module, teeth, width, bore=0, shift=0, thinning=
         representation="External spur gear with involute flanks and a root envelope generated from a rounded reference rack",
     )
     return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}, holes={holes})\n', result
+
+
+def straight_gear_rack(dimensions, size, module, width, backing, length=None, teeth=None, phase=0, thinning=0):
+    row, result = sourced_row(dimensions, STRAIGHT_GEAR_RACK_STANDARD, size)
+    module,series = iso54_module(dimensions,module)
+    width = positive_mm(width,"Rack face width")
+    backing = positive_mm(backing,"Backing thickness below the tooth root")
+    pitch = math.pi*module
+    if teeth is not None:
+        if length is not None or not isinstance(teeth,int) or teeth < 1:
+            raise ValueError("Specify a positive whole number of pitches or a rack cut length")
+        length = pitch*teeth
+    length = positive_mm(length,"Rack cut length")
+    if not 0 <= phase < 1:
+        raise ValueError("Tooth phase must be between zero and one pitch, excluding one")
+    angle = row["pressure_angle_deg"]
+    taper = math.tan(math.radians(angle))
+    addendum = row["addendum_coefficient"]*module
+    dedendum = row["dedendum_coefficient"]*module
+    half_reference = pitch/4-thinning/2
+    half_tip = half_reference-addendum*taper
+    half_root = half_reference+dedendum*taper
+    if not 0 <= thinning or not 0 < half_tip < half_root < pitch/2:
+        raise ValueError("Tooth thinning must leave positive rack tip thickness")
+    root_radius = row["rack_root_radius_coefficient"]*module
+    section = [(-pitch/2,-dedendum),(-half_root,-dedendum),(-half_tip,addendum),
+               (half_tip,addendum),(half_root,-dedendum),(pitch/2,-dedendum)]
+    tooth = filleted_outline(section,(0,root_radius,0,0,root_radius,0),steps=12)[1:-1]
+    top = timing_belt_cut_edge(tooth,pitch,length,phase)
+    bottom = -dedendum-backing
+    outline = [(0,bottom),(length,bottom),*reversed(top)]
+    result.update(
+        rack_type=size, module_mm=module, module_series=series,
+        module_discouraged=module in dimensions["discouraged_modules_mm"],
+        pressure_angle_deg=angle, cut_length_mm=length, face_width_mm=width, backing_thickness_mm=backing,
+        pitch_mm=pitch, number_of_pitches=length/pitch, tooth_phase_pitches=phase, tooth_thinning_mm=thinning,
+        reference_tooth_thickness_mm=2*half_reference, tip_tooth_thickness_mm=2*half_tip,
+        addendum_mm=addendum, dedendum_mm=dedendum, root_radius_mm=root_radius,
+        basic_rack_clearance_mm=module*row["root_clearance_coefficient"],
+        overall_height_mm=addendum+dedendum+backing, left_cut_face_height_mm=top[0][1]-bottom,
+        right_cut_face_height_mm=top[-1][1]-bottom, modules_source_url=dimensions["modules_source_url"],
+        datum="Cut length along X, width centred on Y = 0 mm and pitch line at Z = 0 mm",
+        representation="Straight gear rack cut with nominal sharp tips, tangent root fillets and a rectangular backing",
+    )
+    return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}) | rot(90, 0, 0)\n', result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -8836,6 +8887,7 @@ def main():
         "imperial-timing-belt": (IMPERIAL_TIMING_BELT_STANDARD,),
         "imperial-timing-pulley": (IMPERIAL_TIMING_PULLEY_STANDARD,),
         "spur-gear": (SPUR_GEAR_STANDARD,),
+        "straight-gear-rack": (STRAIGHT_GEAR_RACK_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -8977,6 +9029,15 @@ def main():
             component.add_argument("--bore-mm", type=float, default=0)
             component.add_argument("--profile-shift", type=float, default=0, help="Dimensionless profile shift coefficient")
             component.add_argument("--tooth-thinning-mm", type=float, default=0, help="Tooth thickness reduction at the reference circle")
+        if name == "straight-gear-rack":
+            component.add_argument("--module-mm", type=float, required=True)
+            component.add_argument("--face-width-mm", type=float, required=True)
+            component.add_argument("--backing-mm", type=float, required=True, help="Rack thickness below the tooth roots")
+            cut = component.add_mutually_exclusive_group(required=True)
+            cut.add_argument("--length-mm", type=float)
+            cut.add_argument("--teeth", type=int, help="Whole pitch count used to set the cut length")
+            component.add_argument("--tooth-phase", type=float, default=0, help="Tooth phase at the first cut, expressed in pitches")
+            component.add_argument("--tooth-thinning-mm", type=float, default=0, help="Tooth thickness reduction at the reference line")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9331,12 +9392,14 @@ def main():
                                                           "groove_floor_radius_maximum_mm", "involute_racks") if field in row}
                     for size,row in dimensions["sizes"].items()
                 }
-            if dimensions["standard"] == SPUR_GEAR_STANDARD:
+            if dimensions["standard"] in (SPUR_GEAR_STANDARD,STRAIGHT_GEAR_RACK_STANDARD):
                 result["modules_mm"] = dimensions["modules_mm"]
                 result["discouraged_modules_mm"] = dimensions["discouraged_modules_mm"]
+                radius_field = ("tool_tip_radius_coefficient" if dimensions["standard"] == SPUR_GEAR_STANDARD
+                                else "rack_root_radius_coefficient")
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pressure_angle_deg","addendum_coefficient",
-                                                          "dedendum_coefficient","tool_tip_radius_coefficient")}
+                                                          "dedendum_coefficient",radius_field)}
                     for size,row in dimensions["sizes"].items()
                 }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
@@ -9507,6 +9570,10 @@ def main():
             elif args.command == "spur-gear":
                 script, result = spur_gear(dimensions, args.size, args.module_mm,args.teeth,args.face_width_mm,
                                            args.bore_mm,args.profile_shift,args.tooth_thinning_mm)
+            elif args.command == "straight-gear-rack":
+                script, result = straight_gear_rack(dimensions, args.size, args.module_mm,args.face_width_mm,
+                                                     args.backing_mm,args.length_mm,args.teeth,args.tooth_phase,
+                                                     args.tooth_thinning_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
@@ -9730,6 +9797,8 @@ def main():
                 export_limit = max(export_limit, args.teeth*256*1024)
             if args.command == "spur-gear":
                 export_limit = max(export_limit, args.teeth*512*1024)
+            if args.command == "straight-gear-rack":
+                export_limit = max(export_limit, math.ceil(result["number_of_pitches"])*128*1024)
             if args.command == "imperial-timing-belt":
                 tooth_tracks = 1 if args.layout == "single" else 2
                 export_limit = max(export_limit, args.teeth*tooth_tracks*256*1024)
