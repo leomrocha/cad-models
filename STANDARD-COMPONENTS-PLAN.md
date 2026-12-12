@@ -1096,3 +1096,13 @@ The `slotted-spring-pin` command now generates all 688 commercial diameter and l
 ### Item 5 continuation. ISO 8752 catalogue verification
 
 The staged catalogue contains 167 proposals. All other 166 representative IFC hashes matched. The combined geometry audit covers 167 representatives and 4597 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 167 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
+
+### Item 4.3 continuation. Heavy-duty coiled spring pins
+
+Implement the ISO 8748:2007 dimensional series and materials. Verify the free-state strip and both lead-ins against the drawing and table. Derive a parametric spiral with documented clearance and qualify one catalogue representative. [ISO 8748:2007](https://www.iso.org/standard/40661.html), [Drawing](https://cdn.standards.iteh.ai/samples/40661/b01a07652933482cb0b9aa065c86c9f8/ISO-8748-2007.pdf#page=5), [Commercial length and section chart](https://cdn.standards.iteh.ai/samples/40661/b01a07652933482cb0b9aa065c86c9f8/ISO-8748-2007.pdf#page=6)
+
+The `coiled-spring-pin` command now generates all 268 ISO 8748:2007 commercial diameter and length pairs from Ø1.5 to Ø20 mm, plus 20 mm steps above 200 mm. The three material selections set the designation and tabulated double-shear metadata. The single Ø8 × 40 mm spring steel draft uses a Ø8.25 mm free outside diameter, 0.90 mm strip, and Ø7.80 mm end limit. The model uses a selected 2.25-turn spiral and radial clearance. Its trimmed lead-ins approximate the swaged shape. Independent IFC readback verified all 268 commercial geometries and one 220 mm model per diameter for a closed mesh, spiral thickness and clearance, outside diameter and lead-in dimensions. The legacy ISO 8750 geometry and receipt matched. [Material and fit requirements](https://cdn.standards.iteh.ai/samples/40661/b01a07652933482cb0b9aa065c86c9f8/ISO-8748-2007.pdf#page=7)
+
+### Item 5 continuation. ISO 8748 catalogue verification
+
+The staged catalogue contains 168 proposals, comprising 164 additions and four improvements to existing records. All other 167 representative IFC hashes matched. The combined geometry audit covers 168 representatives and 4878 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 168 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.

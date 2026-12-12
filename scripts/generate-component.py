@@ -51,6 +51,8 @@ CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
 LIGHT_SLOTTED_PIN_STANDARD = "ISO 13337:2009"
 COILED_PIN_STANDARD = "ISO 8750:2007"
+HEAVY_COILED_PIN_STANDARD = "ISO 8748:2007"
+COILED_PIN_STANDARDS = (COILED_PIN_STANDARD, HEAVY_COILED_PIN_STANDARD)
 PARALLEL_GROOVED_PIN_STANDARD = "ISO 8740:1997"
 TAPER_GROOVED_PIN_STANDARD = "ISO 8744:1997"
 HALF_TAPER_GROOVED_PIN_STANDARD = "ISO 8745:1997"
@@ -657,8 +659,10 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
     taper_series = standard == TAPER_PIN_STANDARD and "pin_types" in dimensions
     slotted_series = standard in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions
-    extended_20 = ((taper_series or slotted_series or standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD,
-                                                                CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD))
+    coiled_series = standard in COILED_PIN_STANDARDS and "materials" in dimensions
+    extended_20 = ((taper_series or slotted_series or coiled_series
+                    or standard in (*TAPPED_PIN_STANDARDS, HEADLESS_CLEVIS_PIN_STANDARD,
+                                    CLEVIS_PIN_STANDARD, UNHARDENED_PIN_STANDARD))
                    and length > 200 and length % 20 == 0)
     extended_external = standard == EXTERNAL_THREAD_TAPER_PIN_STANDARD and length > 400 and length % 40 == 0
     hardened_series = standard == DOWEL_PIN_STANDARD and "material_forms" in dimensions
@@ -715,7 +719,18 @@ def pin_component(dimensions, size, length, standard, *, point_form="A",
         if material_code != "St" or chamfer_ends != 2:
             raise ValueError("This legacy dataset provides the original steel geometry with two chamfers")
         return slotted_pin(row, result, length)
-    if standard == COILED_PIN_STANDARD:
+    if standard in COILED_PIN_STANDARDS:
+        if coiled_series:
+            materials = dimensions["materials"]
+            if material_code not in materials:
+                raise ValueError(f"{standard} requires one of {tuple(materials)}")
+            result.update(
+                material_code=material_code, material=materials[material_code],
+                bore_fit="H12", min_double_shear_kn=row["min_double_shear_kn"][material_code],
+                designation=f"{standard.split(':', 1)[0]} – {size} × {length:g} – {material_code}",
+            )
+        elif material_code != "St":
+            raise ValueError("This legacy dataset provides the original steel geometry")
         return coiled_pin(row, result, length)
     if standard == PARALLEL_GROOVED_PIN_STANDARD:
         return parallel_grooved_pin(row, result, length)
@@ -4713,7 +4728,7 @@ def main():
         "headless-clevis-pin": (HEADLESS_CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
         "light-slotted-spring-pin": (LIGHT_SLOTTED_PIN_STANDARD,),
-        "coiled-spring-pin": (COILED_PIN_STANDARD,),
+        "coiled-spring-pin": COILED_PIN_STANDARDS,
         "parallel-grooved-pin": (PARALLEL_GROOVED_PIN_STANDARD,),
         "taper-grooved-pin": TAPER_GROOVED_PIN_STANDARDS,
         "centre-grooved-pin": CENTRE_GROOVED_PIN_STANDARDS,
@@ -4806,9 +4821,10 @@ def main():
         if name in ("unhardened-parallel-pin", "unhardened-tapped-dowel-pin"):
             component.add_argument("--material", choices=("St", "A1"), default="St",
                                    help="St for unhardened steel or A1 for austenitic stainless steel")
-        if name in ("slotted-spring-pin", "light-slotted-spring-pin"):
+        if name in ("slotted-spring-pin", "light-slotted-spring-pin", "coiled-spring-pin"):
             component.add_argument("--material", choices=("St", "A", "C"), default="St",
                                    help="St for steel, A for austenitic or C for martensitic stainless steel")
+        if name in ("slotted-spring-pin", "light-slotted-spring-pin"):
             component.add_argument("--chamfer-ends", type=int, choices=(1, 2), default=2,
                                    help="One chamfer is permitted from nominal diameter 10 mm")
         if name == "parallel-dowel-pin":
@@ -4890,6 +4906,8 @@ def main():
                 result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] in (SLOTTED_PIN_STANDARD, LIGHT_SLOTTED_PIN_STANDARD) and "materials" in dimensions:
                 result.update(materials=list(dimensions["materials"]), single_chamfer_min_diameter_mm=10)
+            if dimensions["standard"] in COILED_PIN_STANDARDS and "materials" in dimensions:
+                result["materials"] = list(dimensions["materials"])
             if dimensions["standard"] == DOWEL_PIN_STANDARD and "material_forms" in dimensions:
                 result["material_forms"] = list(dimensions["material_forms"])
             if dimensions["standard"] == TAPER_PIN_STANDARD and "pin_types" in dimensions:
@@ -4984,6 +5002,9 @@ def main():
             elif args.command in ("slotted-spring-pin", "light-slotted-spring-pin"):
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_code=args.material, chamfer_ends=args.chamfer_ends)
+            elif args.command == "coiled-spring-pin":
+                script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
+                                               material_code=args.material)
             elif args.command == "parallel-dowel-pin":
                 script, result = pin_component(dimensions, args.size, positive_mm(args.length_mm, "Length"), standard,
                                                material_form=args.material_form)
