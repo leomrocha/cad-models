@@ -2474,15 +2474,43 @@ def aluminium_t_slot(dimensions, size, length, standard):
         offsets = (0,)
         holes = [core]
         result["side_mm"] = width
-    top = face_outline(width / 2, depth / 2, offsets)
-    end = face_outline(depth / 2, width / 2, (0,))
-    outline = top + [(y, -x) for x, y in end] + [(-x, -y) for x, y in top] + [(-y, x) for x, y in end]
-    slot_count = 2 * len(offsets) + 2
+    face_names = ("top", "right", "bottom", "left")
+    slotted_faces = row.get("slotted_faces", face_names)
+    if not slotted_faces or len(set(slotted_faces)) != len(slotted_faces) or not set(slotted_faces) <= set(face_names):
+        raise ValueError("The slotted faces must be distinct selections from top, right, bottom and left")
+    faces = (
+        ("top", width / 2, depth / 2, offsets, lambda x, y: (x, y)),
+        ("right", depth / 2, width / 2, (0,), lambda x, y: (y, -x)),
+        ("bottom", width / 2, depth / 2, offsets, lambda x, y: (-x, -y)),
+        ("left", depth / 2, width / 2, (0,), lambda x, y: (-y, x)),
+    )
+    outline = []
+    slot_count = 0
+    for face, span, surface, positions, rotate_point in faces:
+        active = positions if face in slotted_faces else ()
+        slot_count += len(active)
+        outline.extend(rotate_point(x, y) for x, y in face_outline(span, surface, active))
+    if "closed_face_wall_mm" in row:
+        wall = positive_mm(row["closed_face_wall_mm"], "Closed face wall thickness")
+        relief_depth = positive_mm(row["closed_face_void_depth_mm"], "Closed face cavity depth")
+        relief_floor = positive_mm(row["closed_face_floor_width_mm"], "Closed face cavity floor width") / 2
+        if not wall < shoulder < relief_depth < half - bore / 2 or relief_floor >= min(b, half - relief_depth):
+            raise ValueError("The closed-face cavity must fit inside the profile and clear the bores")
+        for face, _, surface, _, rotate_point in faces:
+            if face not in slotted_faces:
+                outline_cavity = [(-b, surface - wall), (-b, surface - shoulder),
+                                  (-relief_floor, surface - relief_depth), (relief_floor, surface - relief_depth),
+                                  (b, surface - shoulder), (b, surface - wall)]
+                holes.append([rotate_point(x, y) for x, y in outline_cavity])
+        result.update(closed_face_wall_mm=wall, closed_face_void_depth_mm=relief_depth,
+                      closed_face_floor_width_mm=2 * relief_floor, closed_face_cavity_count=4 - len(slotted_faces))
+    count_text = ("", "One", "Two", "Three", "Four", "Five", "Six")[slot_count]
     result.update(length_mm=length, width_mm=width, depth_mm=depth, mouth_mm=mouth, pocket_mm=pocket, bore_mm=bore,
                   lip_mm=lip, pocket_shoulder_depth_mm=shoulder, pocket_floor_depth_mm=floor,
                   pocket_floor_width_mm=floor_width, slot_count=slot_count, bore_count=len(offsets),
+                  slotted_faces=slotted_faces,
                   datum="Section centered in X and Y, cut end at Z = 0 mm",
-                  representation=f"{'Six' if rectangular else 'Four'}-slot aluminium mounting profile with selected lip and web geometry")
+                  representation=f"{count_text}-slot aluminium mounting profile with selected lip and web geometry")
     if "catalogue_estimated_area_mm2" in row:
         result["catalogue_estimated_area_mm2"] = row["catalogue_estimated_area_mm2"]
     return f'units("mm")\ncomponent = extrude2d({outline}, 0, {length}, holes={holes})\n', result
