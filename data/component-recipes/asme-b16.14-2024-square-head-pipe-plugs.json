@@ -1,0 +1,23 @@
+{
+  "standard": "ASME B16.14-2024 Table 7-1",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-14-ferrous-pipe-plugs-bushings-locknuts-pipe-threads",
+  "table_url": "https://www.bmicanada.com/products/bmi_crn_malleable_jinan-bmi.pdf#page=23",
+  "npt_source_url": "https://law.resource.org/pub/us/cfr/ibr/inc/asme/asme.b01.20.1.2013.pdf#page=17",
+  "npt_standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b1201-pipe-threads-general-purpose-inch",
+  "npt_diameter_taper": 16,
+  "npt_basic_thread_height_over_pitch": 0.8,
+  "sizes": {
+    "1/8": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 9.4, "minimum_head_height_mm": 6.1, "head_flats_in": 0.28125, "core_wall_mm": null, "npt_threads_per_inch": 27, "npt_pitch_diameter_at_small_end_in": 0.36351},
+    "1/4": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 11.2, "minimum_head_height_mm": 7.1, "head_flats_in": 0.375, "core_wall_mm": null, "npt_threads_per_inch": 18, "npt_pitch_diameter_at_small_end_in": 0.47739},
+    "3/8": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 12.2, "minimum_head_height_mm": 7.9, "head_flats_in": 0.4375, "core_wall_mm": null, "npt_threads_per_inch": 18, "npt_pitch_diameter_at_small_end_in": 0.61201},
+    "1/2": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 14.2, "minimum_head_height_mm": 9.7, "head_flats_in": 0.5625, "core_wall_mm": 4.1, "npt_threads_per_inch": 14, "npt_pitch_diameter_at_small_end_in": 0.75843},
+    "3/4": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 16.0, "minimum_head_height_mm": 11.2, "head_flats_in": 0.625, "core_wall_mm": 4.6, "npt_threads_per_inch": 14, "npt_pitch_diameter_at_small_end_in": 0.96768},
+    "1": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 19.1, "minimum_head_height_mm": 12.7, "head_flats_in": 0.8125, "core_wall_mm": 5.1, "npt_threads_per_inch": 11.5, "npt_pitch_diameter_at_small_end_in": 1.21363},
+    "1-1/4": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 20.3, "minimum_head_height_mm": 14.2, "head_flats_in": 0.9375, "core_wall_mm": 5.6, "npt_threads_per_inch": 11.5, "npt_pitch_diameter_at_small_end_in": 1.55713},
+    "1-1/2": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 21.1, "minimum_head_height_mm": 15.8, "head_flats_in": 1.125, "core_wall_mm": 6.1, "npt_threads_per_inch": 11.5, "npt_pitch_diameter_at_small_end_in": 1.79609},
+    "2": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 22.4, "minimum_head_height_mm": 17.3, "head_flats_in": 1.3125, "core_wall_mm": 6.6, "npt_threads_per_inch": 11.5, "npt_pitch_diameter_at_small_end_in": 2.26902},
+    "2-1/2": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 27.2, "minimum_head_height_mm": 18.8, "head_flats_in": 1.5, "core_wall_mm": 7.4, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 2.71953},
+    "3": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 28.7, "minimum_head_height_mm": 20.3, "head_flats_in": 1.6875, "core_wall_mm": 7.9, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 3.34063},
+    "3-1/2": {"source": "ASME B16.14-2024 Table 7-1", "minimum_thread_length_mm": 30.0, "minimum_head_height_mm": 21.8, "head_flats_in": 1.875, "core_wall_mm": 8.6, "npt_threads_per_inch": 8, "npt_pitch_diameter_at_small_end_in": 3.8375}
+  }
+}

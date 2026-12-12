@@ -95,6 +95,7 @@ SOCKET_WELD_COUPLING_STANDARD = "ASME B16.11-2021 Table 6.1-2 couplings"
 SOCKET_WELD_CAP_STANDARD = "ASME B16.11-2021 Table 6.1-2 caps"
 SOCKET_WELD_ELBOW_STANDARD = "ASME B16.11-2021 Table 6.1-1 elbows"
 MALLEABLE_THREADED_ELBOW_STANDARD = "ASME B16.3-2021 Class 150"
+SQUARE_PIPE_PLUG_STANDARD = "ASME B16.14-2024 Table 7-1"
 SOCKET_WELD_TEE_STANDARD = "ASME B16.11-2021 Table 6.1-1 tees"
 SOCKET_WELD_CROSS_STANDARD = "ASME B16.11-2021 Table 6.1-1 crosses"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
@@ -4609,6 +4610,49 @@ def malleable_threaded_cap(dimensions, size, top="rounded", interior="recessed",
                   finished_top_wall_mm=height-apex,thread_depth_mm=depth,npt_bore_at_thread_end_mm=2*thread_root,
                   rib_count=4 if rib else 0,datum="Open face at Z = 0 mm with blind cavity along Z",
                   representation=f"Cast Class 150 {top} cap with a {interior} bore and a smooth tapered NPT envelope")
+    return f'units("mm")\n{script}\n',result
+
+
+def square_pipe_plug(dimensions, size, form="solid", envelope="major", length=None, head_height=None):
+    row,result = sourced_row(dimensions,SQUARE_PIPE_PLUG_STANDARD,size.strip().replace(" ","-"))
+    min_thread,min_head = row["minimum_thread_length_mm"],row["minimum_head_height_mm"]
+    length = min_thread if length is None else positive_mm(length,"Thread length")
+    head = min_head if head_height is None else positive_mm(head_height,"Head height")
+    if length < min_thread or head < min_head:
+        raise ValueError(f"NPS {size} requires at least {min_thread:g} mm of thread and a {min_head:g} mm head")
+    wall = row["core_wall_mm"]
+    if form=="cored" and wall is None:
+        raise ValueError(f"NPS {size} only has a solid square-head form")
+    flats = row["head_flats_in"]*25.4
+    pitch = 25.4/row["npt_threads_per_inch"]
+    diameter = row["npt_pitch_diameter_at_small_end_in"]*25.4
+    thread_height = dimensions["npt_basic_thread_height_over_pitch"]*pitch
+    diameter_taper = dimensions["npt_diameter_taper"]
+    start = (diameter+{"minor":-thread_height,"pitch":0,"major":thread_height}[envelope])/2
+    end = start+length/(2*diameter_taper)
+    overlap = min(.12*head,.4*pitch)
+    external = [(start,0),(end,length),(end,length+overlap)]
+    script = f'Plug = revolve({external},segs=96) | union(box({flats},{flats},{head},z0={length}))'
+    core_floor = None
+    if form=="cored":
+        root = (diameter-thread_height)/2
+        mouth = root-.78*wall
+        shoulder_z = length-.2*wall
+        inner = root+shoulder_z/(2*diameter_taper)-wall
+        core = [(mouth,-1),(mouth,0),(root-wall,.28*wall),
+                (inner,shoulder_z),(inner,shoulder_z+.18*wall)]
+        core_flats = flats-2*wall
+        core_floor = length+head-wall
+        core_start = shoulder_z-.15*wall
+        script += (
+            f" | cut(revolve({core},segs=96))"
+            f" | cut(box({core_flats},{core_flats},{core_floor-core_start},z0={core_start}))"
+        )
+    result.update(row,source_url=dimensions["table_url"],npt_source_url=dimensions["npt_source_url"],form=form,
+                  thread_envelope=envelope,length_mm=length,head_height_mm=head,head_flats_mm=flats,pitch_mm=pitch,
+                  thread_tip_diameter_mm=2*start,thread_shoulder_diameter_mm=2*end,core_floor_mm=core_floor,
+                  datum="Small end at Z = 0 mm, with head above the tapered thread",
+                  representation=f"{form.capitalize()} square-head pipe plug with a smooth tapered {envelope} NPT envelope")
     return f'units("mm")\n{script}\n',result
 
 
@@ -11139,6 +11183,7 @@ def main():
         "malleable-threaded-junction": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-coupling": (MALLEABLE_THREADED_ELBOW_STANDARD,),
         "malleable-threaded-cap": (MALLEABLE_THREADED_ELBOW_STANDARD,),
+        "square-pipe-plug": (SQUARE_PIPE_PLUG_STANDARD,),
         "socket-weld-tee": (SOCKET_WELD_TEE_STANDARD,),
         "socket-weld-cross": (SOCKET_WELD_CROSS_STANDARD,),
         "spring-washer": (SPRING_WASHER_DRAWING, CONICAL_WASHER_STANDARD),
@@ -11520,6 +11565,11 @@ def main():
             component.add_argument("--interior", choices=("recessed","plain"), default="recessed")
             component.add_argument("--height-mm", type=float)
             component.add_argument("--bore-mode", choices=("minor","pitch","major"), default="pitch")
+        if name == "square-pipe-plug":
+            component.add_argument("--form", choices=("solid","cored"), default="solid")
+            component.add_argument("--thread-envelope", choices=("minor","pitch","major"), default="major")
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--head-height-mm", type=float)
         if name in ("clt-panel", "lvl-panel"):
             component.add_argument("--length-mm", type=float, required=True, help="Panel dimension along X")
             component.add_argument("--width-mm", type=float, required=True, help="Panel dimension along Y")
@@ -11644,7 +11694,7 @@ def main():
                                           STANDARD_TUBE_CLAMP_BODY_STANDARD,HEAVY_TUBE_CLAMP_BODY_STANDARD,
                                           TWIN_TUBE_CLAMP_BODY_STANDARD,WORM_HOSE_CLAMP_STANDARD):
                 result["sizes"] = dimensions["sizes"]
-            if dimensions["standard"] == MALLEABLE_THREADED_ELBOW_STANDARD:
+            if dimensions["standard"] in (MALLEABLE_THREADED_ELBOW_STANDARD,SQUARE_PIPE_PLUG_STANDARD):
                 result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
@@ -12097,6 +12147,10 @@ def main():
             elif args.command == "malleable-threaded-cap":
                 script, result = malleable_threaded_cap(
                     dimensions,args.size,args.top,args.interior,args.height_mm,args.bore_mode,
+                )
+            elif args.command == "square-pipe-plug":
+                script, result = square_pipe_plug(
+                    dimensions,args.size,args.form,args.thread_envelope,args.length_mm,args.head_height_mm,
                 )
             elif args.command in ("socket-weld-tee", "socket-weld-cross"):
                 script, result = socket_weld_junction(
