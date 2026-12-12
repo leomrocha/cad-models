@@ -180,8 +180,66 @@
       "source_url": "https://store.astm.org/f0436_f0436m-24.html",
       "bolt_diameter_in": 1.5,
       "edge_distance_in": 1.3125
+    },
+    "M12 square beveled": {
+      "side_mm": 44,
+      "bore_mm": 14.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html"
+    },
+    "M12 clipped square beveled": {
+      "side_mm": 44,
+      "bore_mm": 14.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html",
+      "edge_distance_mm": 10.5
+    },
+    "M14 square beveled": {
+      "side_mm": 44,
+      "bore_mm": 16.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html"
+    },
+    "M14 clipped square beveled": {
+      "side_mm": 44,
+      "bore_mm": 16.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html",
+      "edge_distance_mm": 12.2
+    },
+    "M16 square beveled": {
+      "side_mm": 44,
+      "bore_mm": 18.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html"
+    },
+    "M16 clipped square beveled": {
+      "side_mm": 44,
+      "bore_mm": 18.2,
+      "mean_thickness_mm": 8,
+      "material": "Hardened steel",
+      "surface_finish": "Plain",
+      "source": "F436/F436M-24 metric beveled washer dimensions, sizes in scope \u00a71.2.2.2.",
+      "source_url": "https://store.astm.org/f0436_f0436m-24.html",
+      "edge_distance_mm": 14
     }
   },
   "technical_reference": "https://www.coburnmyers.com/uploads/f436%20hardened%20washers.pdf#page=2",
-  "modeling_notes": "The engineering drawing lists nominal bore, mean thickness and clip distance, and minimum side A. The CAD selects side A and puts the clipped edge on the thin side."
+  "modeling_notes": "The inch CAD uses drawing side A and nominal bore, mean thickness and clip distance. Metric CAD uses midrange side, bore and mean thickness and the listed minimum clip distance. The specified clipped edge is on the thin side. The rectangular option extends the transverse width across the slope.",
+  "metric_technical_reference": "https://www.pmaewgroup.com/pages/specifications/astm/astm-f436-f436m.html"
 }

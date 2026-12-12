@@ -113,7 +113,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [BS 8666:2020 Shape 21 U-bars](bs8666-2020-shape21-u-bars.json) | `u-rebar` | `--size 'H12 B500B' --leg-a-mm 300 --width-b-mm 240 --leg-c-mm 250` |
 | [BS 8666:2020 Shape 11 L-bars](bs8666-2020-shape11-l-bars.json) | `l-rebar` | `--size 'H12 B500B' --leg-a-mm 300 --leg-b-mm 250` |
 | [Bolte SD1 installed shear studs, ETA-11/0120](iso13918-2017-bolte-sd1-installed-studs.json) | `shear-stud` | `--size 22 --length-mm 125` or `--size 25 --length-mm 163.5 --head-diameter-mm 40` |
-| [ASTM F436/F436M-24 square beveled washers](astm-f436-2024-beveled-washers.json) | `beveled-washer` | `--size "3/4 square beveled"` or `--size "3/4 clipped square beveled"` |
+| [ASTM F436/F436M-24 square and rectangular beveled washers](astm-f436-2024-beveled-washers.json) | `beveled-washer` | `--size "3/4 square beveled"` or `--size "M16 clipped square beveled" --transverse-width-mm 50` |
 | [ASTM F436/F436M-24 circular hardened washers](astm-f436-2024-circular-washers.json) | `plain-washer` | `--size M16 --washer-form clipped` or `--size "1/2" --washer-form extra-thick` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.

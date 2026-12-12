@@ -3115,34 +3115,43 @@ def countersunk_washer(dimensions, size, standard):
             f' | cut(revolve({tool}, segs=64))\n'), result
 
 
-def beveled_washer(dimensions, size, standard):
+def beveled_washer(dimensions, size, standard, *, transverse_width=None):
     row, result = sourced_row(dimensions, standard, size)
-    side = positive_number(row["side_in"], "Square side (in)") * MM_PER_INCH
-    thickness = positive_number(row["mean_thickness_in"], "Mean thickness (in)") * MM_PER_INCH
-    bore = positive_number(row["bore_in"], "Washer bore (in)") * MM_PER_INCH
+    metric = "side_mm" in row
+    scale = 1 if metric else MM_PER_INCH
+    unit = "mm" if metric else "in"
+    side = positive_number(row[f"side_{unit}"], f"Washer side ({unit})") * scale
+    thickness = positive_number(row[f"mean_thickness_{unit}"], f"Mean thickness ({unit})") * scale
+    bore = positive_number(row[f"bore_{unit}"], f"Washer bore ({unit})") * scale
     half_side = side / 2
+    width = side if transverse_width is None else positive_mm(transverse_width, "Transverse width")
+    if width < side:
+        raise ValueError(f"The transverse width must be at least {side:g} mm")
     low, high = thickness - half_side / 6, thickness + half_side / 6
     near_edge = half_side
-    shape = "square"
-    if "edge_distance_in" in row:
+    shape = "square" if width == side else "rectangular"
+    if "edge_distance_mm" in row and metric:
+        near_edge = positive_mm(row["edge_distance_mm"], "Clipped edge distance")
+    elif "edge_distance_in" in row and not metric:
         edge = positive_number(row["edge_distance_in"], "Clipped edge distance (in)")
         bolt = positive_number(row["bolt_diameter_in"], "Nominal bolt diameter (in)")
         if edge < bolt * 7 / 8:
             raise ValueError("The clipped edge must be at least 7/8 of the bolt diameter from the bore centre")
         near_edge = edge * MM_PER_INCH
-        shape = "clipped square"
+    if f"edge_distance_{unit}" in row:
+        shape = f"clipped {shape}"
         result["clipped_edge_distance_mm"] = near_edge
     far_edge = side - near_edge
     if low <= 0 or bore / 2 >= min(near_edge, far_edge):
         raise ValueError("The square beveled section must leave material around the bore and at the thin edge")
     outline = [(-near_edge, 0), (far_edge, 0), (far_edge, high), (-near_edge, low)]
-    result.update(side_mm=side, bore_mm=bore, mean_thickness_mm=thickness, taper=1 / 6,
+    result.update(side_mm=side, transverse_width_mm=width, bore_mm=bore, mean_thickness_mm=thickness, taper=1 / 6,
                   edge_thickness_mm=[low, high], material=row["material"], surface_finish=row["surface_finish"],
                   datum="Flat bearing face Z = 0 mm, thickness rises along +X",
                   representation=f"Hardened {shape} washer with a 1:6 beveled bearing face and a cylindrical bore")
     return (
         'units("mm")\n'
-        f"component = extrude2d({outline}, {-half_side}, {half_side}) | rot(90,0,0)"
+        f"component = extrude2d({outline}, {-width / 2}, {width / 2}) | rot(90,0,0)"
         f" | cut(cyl({bore / 2}, {high + 2}, segs=64, z0=-1))\n"
     ), result
 
@@ -5291,6 +5300,9 @@ def main():
         if name == "plain-washer":
             component.add_argument("--washer-form", choices=("circular", "clipped", "extra-thick"),
                                    help="Choose the form in an ASTM F436/F436M washer recipe")
+        if name == "beveled-washer":
+            component.add_argument("--transverse-width-mm", type=float,
+                                   help="Extend the width across the slope for a rectangular washer")
         if name == "timber-toothed-plate":
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
@@ -5427,7 +5439,8 @@ def main():
             elif args.command == "aircraft-screw":
                 script, result = aircraft_screw(dimensions, args.size, args.length_code, standard)
             elif args.command == "beveled-washer":
-                script, result = beveled_washer(dimensions, args.size, standard)
+                script, result = beveled_washer(dimensions, args.size, standard,
+                                                transverse_width=args.transverse_width_mm)
             elif args.command == "floating-nutplate":
                 script, result = floating_nutplate(dimensions, args.size, standard, args.float_x_in, args.float_y_in)
             elif args.command == "spherical-plain-bearing":
