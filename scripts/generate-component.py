@@ -25,6 +25,7 @@ SLOTTED_PAN_STANDARD = "ISO 1580:2011"
 HEXALOBULAR_PAN_STANDARD = "ISO 14583:2011"
 SET_SCREW_STANDARD = "ISO 4026:2003"
 CONE_SET_SCREW_STANDARD = "ISO 4027:2003"
+DOG_SET_SCREW_STANDARD = "ISO 4028:2003"
 ROD_STANDARD = "DIN 976-1:2016-09"
 STUD_STANDARD = "DIN 938:2012-12"
 BOLT_STANDARD = "ISO 4014:2022"
@@ -288,7 +289,8 @@ FLOATING_NUTPLATE_DRAWING = "MS21075H"
 ONE_LUG_FLOATING_NUTPLATE_DRAWING = "MS21061G"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
-HEADLESS_COMMANDS = ("flat-point-set-screw", "cone-point-set-screw", "threaded-rod", "double-end-stud")
+HEADLESS_COMMANDS = ("flat-point-set-screw", "cone-point-set-screw", "dog-point-set-screw",
+                     "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
@@ -614,7 +616,7 @@ def headed_fastener(dimensions, size, length, standard):
     return script, result
 
 
-def socket_set_screw(row, result, length, *, cone_point=False):
+def socket_set_screw(row, result, length, *, cone_point=False, dog_length=None):
     radius = result["diameter_mm"] / 2
     pitch = row["pitch_mm"]
     point_radius = row["point_diameter_mm"] / 2
@@ -628,11 +630,15 @@ def socket_set_screw(row, result, length, *, cone_point=False):
     point_chamfer = (radius - point_radius) / math.tan(math.radians(point_angle / 2))
     if point_angle == 90:
         point_chamfer = radius - point_radius
+    point_shoulder = length - (dog_length or 0)
     if not (0 < flats / math.sqrt(3) < drive_radius < radius and
-            0 < point_radius < radius and drive_chamfer < depth < length - point_chamfer):
+            0 < point_radius < radius and drive_chamfer < depth < point_shoulder - point_chamfer):
         raise ValueError("The hex socket and end chamfers must fit within the screw body")
     profile = [(drive_radius, 0), (radius, drive_chamfer),
-               (radius, length - point_chamfer), (point_radius, length)]
+               (radius, point_shoulder - point_chamfer), (point_radius, point_shoulder)]
+    if dog_length is not None:
+        profile.append((point_radius, length))
+        result["dog_length_mm"] = dog_length
     extension = depth / 4
     script = (f"fastener = revolve({profile}, segs=64)"
               f" | cut(cyl({flats / math.sqrt(3):.16g}, {depth + extension}, "
@@ -647,7 +653,7 @@ def socket_set_screw(row, result, length, *, cone_point=False):
     return script
 
 
-def headless_fastener(dimensions, size, length, standard):
+def headless_fastener(dimensions, size, length, standard, *, dog_length=None):
     row, result = dimension_row(dimensions, standard, size)
     check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
@@ -655,7 +661,17 @@ def headless_fastener(dimensions, size, length, standard):
     script = f"fastener = cyl({radius}, {length}, segs=64, z0=0)"
     representation = "Smooth nominal diameter envelope of a Form A threaded rod"
     datum = "Start face Z = 0 mm, opposite end along +Z"
-    if standard == CONE_SET_SCREW_STANDARD or (standard == SET_SCREW_STANDARD and "drive_chamfer_angle_deg" in row):
+    if standard == DOG_SET_SCREW_STANDARD:
+        short = length <= row["maximum_short_length_mm"]
+        lower, upper = row["short_dog_length_mm" if short else "long_dog_length_mm"]
+        dog_length = lower if dog_length is None else dog_length
+        if not lower <= dog_length <= upper:
+            raise ValueError(f"{size} at {length:g} mm requires a dog point from {lower:g} to {upper:g} mm")
+        script = socket_set_screw(row, result, length, dog_length=dog_length)
+        representation = "Dog-point set screw with cylindrical tip, hex recess and smooth nominal shaft"
+        datum = "Hex socket face Z = 0 mm, dog point along +Z"
+        result.update(dog_length_range_mm=[lower, upper], short_dog_point=short)
+    elif standard == CONE_SET_SCREW_STANDARD or (standard == SET_SCREW_STANDARD and "drive_chamfer_angle_deg" in row):
         cone_point = standard == CONE_SET_SCREW_STANDARD
         script = socket_set_screw(row, result, length, cone_point=cone_point)
         name = "Truncated cone-point" if cone_point else "Flat-point"
@@ -11224,6 +11240,7 @@ def main():
         "slotted-pan-screw": (SLOTTED_PAN_STANDARD,),
         "hexalobular-pan-screw": (HEXALOBULAR_PAN_STANDARD,),
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "cone-point-set-screw": (CONE_SET_SCREW_STANDARD,),
+        "dog-point-set-screw": (DOG_SET_SCREW_STANDARD,),
         "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
@@ -11409,6 +11426,8 @@ def main():
     for name, options in standards.items():
         component = commands.add_parser(name, help=f"Generate an IFC for {' or '.join(options)}")
         component.add_argument("--size", required=True, help="Designation in the dimension file")
+        if name == "dog-point-set-screw":
+            component.add_argument("--dog-length-mm", type=float, help="Point projection within the tabulated range")
         if name in ("spherical-plain-bearing", "rod-end"):
             component.add_argument("--tilt-deg", type=float, default=0, help="Inner ring tilt about Y")
         if name == "shaft-collar":
@@ -12584,6 +12603,9 @@ def main():
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
+            elif args.command == "dog-point-set-screw":
+                script, result = headless_fastener(dimensions, args.size, positive_mm(args.length_mm, "Length"),
+                                                   standard, dog_length=args.dog_length_mm)
             elif args.command in LENGTH_COMMANDS:
                 inches = standard == INCH_BOLT_STANDARD
                 units = "in" if inches else "mm"
