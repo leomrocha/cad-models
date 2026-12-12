@@ -1,0 +1,580 @@
+{
+  "standard": "ISO 1234:1997",
+  "sizes": {
+    "0.6": {
+      "diameter_mm": 0.6,
+      "material": "Steel",
+      "wire_diameter_mm": 0.45,
+      "wire_diameter_limits_mm": [
+        0.4,
+        0.5
+      ],
+      "leg_gap_mm": 0.024,
+      "head_width_mm": 0.95,
+      "head_width_limits_mm": [
+        0.9,
+        1
+      ],
+      "head_length_mm": 2,
+      "leg_extension_mm": 1.2,
+      "leg_extension_limits_mm": [
+        0.8,
+        1.6
+      ],
+      "lengths_mm": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "0.8": {
+      "diameter_mm": 0.8,
+      "material": "Steel",
+      "wire_diameter_mm": 0.65,
+      "wire_diameter_limits_mm": [
+        0.6,
+        0.7
+      ],
+      "leg_gap_mm": 0.032,
+      "head_width_mm": 1.3,
+      "head_width_limits_mm": [
+        1.2,
+        1.4
+      ],
+      "head_length_mm": 2.4,
+      "leg_extension_mm": 1.2,
+      "leg_extension_limits_mm": [
+        0.8,
+        1.6
+      ],
+      "lengths_mm": [
+        5,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "1": {
+      "diameter_mm": 1,
+      "material": "Steel",
+      "wire_diameter_mm": 0.85,
+      "wire_diameter_limits_mm": [
+        0.8,
+        0.9
+      ],
+      "leg_gap_mm": 0.04,
+      "head_width_mm": 1.7,
+      "head_width_limits_mm": [
+        1.6,
+        1.8
+      ],
+      "head_length_mm": 3,
+      "leg_extension_mm": 1.2,
+      "leg_extension_limits_mm": [
+        0.8,
+        1.6
+      ],
+      "lengths_mm": [
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "1.2": {
+      "diameter_mm": 1.2,
+      "material": "Steel",
+      "wire_diameter_mm": 0.95,
+      "wire_diameter_limits_mm": [
+        0.9,
+        1
+      ],
+      "leg_gap_mm": 0.048,
+      "head_width_mm": 1.85,
+      "head_width_limits_mm": [
+        1.7,
+        2
+      ],
+      "head_length_mm": 3,
+      "leg_extension_mm": 1.875,
+      "leg_extension_limits_mm": [
+        1.25,
+        2.5
+      ],
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "1.6": {
+      "diameter_mm": 1.6,
+      "material": "Steel",
+      "wire_diameter_mm": 1.35,
+      "wire_diameter_limits_mm": [
+        1.3,
+        1.4
+      ],
+      "leg_gap_mm": 0.064,
+      "head_width_mm": 2.6,
+      "head_width_limits_mm": [
+        2.4,
+        2.8
+      ],
+      "head_length_mm": 3.2,
+      "leg_extension_mm": 1.875,
+      "leg_extension_limits_mm": [
+        1.25,
+        2.5
+      ],
+      "lengths_mm": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25,
+        28,
+        32
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "2": {
+      "diameter_mm": 2,
+      "material": "Steel",
+      "wire_diameter_mm": 1.75,
+      "wire_diameter_limits_mm": [
+        1.7,
+        1.8
+      ],
+      "leg_gap_mm": 0.08,
+      "head_width_mm": 3.4,
+      "head_width_limits_mm": [
+        3.2,
+        3.6
+      ],
+      "head_length_mm": 4,
+      "leg_extension_mm": 2,
+      "leg_extension_limits_mm": [
+        1.25,
+        2.5
+      ],
+      "lengths_mm": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "2.5": {
+      "diameter_mm": 2.5,
+      "material": "Steel",
+      "wire_diameter_mm": 2.2,
+      "wire_diameter_limits_mm": [
+        2.1,
+        2.3
+      ],
+      "leg_gap_mm": 0.1,
+      "head_width_mm": 4.3,
+      "head_width_limits_mm": [
+        4,
+        4.6
+      ],
+      "head_length_mm": 5,
+      "leg_extension_mm": 1.875,
+      "leg_extension_limits_mm": [
+        1.25,
+        2.5
+      ],
+      "lengths_mm": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "3.2": {
+      "diameter_mm": 3.2,
+      "material": "Steel",
+      "wire_diameter_mm": 2.8,
+      "wire_diameter_limits_mm": [
+        2.7,
+        2.9
+      ],
+      "leg_gap_mm": 0.128,
+      "head_width_mm": 5.45,
+      "head_width_limits_mm": [
+        5.1,
+        5.8
+      ],
+      "head_length_mm": 6.4,
+      "leg_extension_mm": 2.4,
+      "leg_extension_limits_mm": [
+        1.6,
+        3.2
+      ],
+      "lengths_mm": [
+        14,
+        16,
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "4": {
+      "diameter_mm": 4,
+      "material": "Steel",
+      "wire_diameter_mm": 3.6,
+      "wire_diameter_limits_mm": [
+        3.5,
+        3.7
+      ],
+      "leg_gap_mm": 0.16,
+      "head_width_mm": 6.95,
+      "head_width_limits_mm": [
+        6.5,
+        7.4
+      ],
+      "head_length_mm": 8,
+      "leg_extension_mm": 3.0,
+      "leg_extension_limits_mm": [
+        2,
+        4
+      ],
+      "lengths_mm": [
+        18,
+        20,
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        71,
+        80
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "5": {
+      "diameter_mm": 5,
+      "material": "Steel",
+      "wire_diameter_mm": 4.5,
+      "wire_diameter_limits_mm": [
+        4.4,
+        4.6
+      ],
+      "leg_gap_mm": 0.2,
+      "head_width_mm": 8.6,
+      "head_width_limits_mm": [
+        8,
+        9.2
+      ],
+      "head_length_mm": 10,
+      "leg_extension_mm": 3.0,
+      "leg_extension_limits_mm": [
+        2,
+        4
+      ],
+      "lengths_mm": [
+        22,
+        25,
+        28,
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        71,
+        80,
+        90,
+        100
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "6.3": {
+      "diameter_mm": 6.3,
+      "material": "Steel",
+      "wire_diameter_mm": 5.8,
+      "wire_diameter_limits_mm": [
+        5.7,
+        5.9
+      ],
+      "leg_gap_mm": 0.252,
+      "head_width_mm": 11.05,
+      "head_width_limits_mm": [
+        10.3,
+        11.8
+      ],
+      "head_length_mm": 12.6,
+      "leg_extension_mm": 3.0,
+      "leg_extension_limits_mm": [
+        2,
+        4
+      ],
+      "lengths_mm": [
+        32,
+        36,
+        40,
+        45,
+        50,
+        56,
+        63,
+        71,
+        80,
+        90,
+        100,
+        112,
+        125
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "8": {
+      "diameter_mm": 8,
+      "material": "Steel",
+      "wire_diameter_mm": 7.4,
+      "wire_diameter_limits_mm": [
+        7.3,
+        7.5
+      ],
+      "leg_gap_mm": 0.32,
+      "head_width_mm": 14.05,
+      "head_width_limits_mm": [
+        13.1,
+        15
+      ],
+      "head_length_mm": 16,
+      "leg_extension_mm": 3.0,
+      "leg_extension_limits_mm": [
+        2,
+        4
+      ],
+      "lengths_mm": [
+        40,
+        45,
+        50,
+        56,
+        63,
+        71,
+        80,
+        90,
+        100,
+        112,
+        125,
+        140,
+        160
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "10": {
+      "diameter_mm": 10,
+      "material": "Steel",
+      "wire_diameter_mm": 9.4,
+      "wire_diameter_limits_mm": [
+        9.3,
+        9.5
+      ],
+      "leg_gap_mm": 0.4,
+      "head_width_mm": 17.8,
+      "head_width_limits_mm": [
+        16.6,
+        19
+      ],
+      "head_length_mm": 20,
+      "leg_extension_mm": 4.725,
+      "leg_extension_limits_mm": [
+        3.15,
+        6.3
+      ],
+      "lengths_mm": [
+        45,
+        50,
+        56,
+        63,
+        71,
+        80,
+        90,
+        100,
+        112,
+        125,
+        140,
+        160,
+        180,
+        200
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "13": {
+      "diameter_mm": 13,
+      "material": "Steel",
+      "wire_diameter_mm": 12.25,
+      "wire_diameter_limits_mm": [
+        12.1,
+        12.4
+      ],
+      "leg_gap_mm": 0.52,
+      "head_width_mm": 23.25,
+      "head_width_limits_mm": [
+        21.7,
+        24.8
+      ],
+      "head_length_mm": 26,
+      "leg_extension_mm": 4.725,
+      "leg_extension_limits_mm": [
+        3.15,
+        6.3
+      ],
+      "lengths_mm": [
+        71,
+        80,
+        90,
+        100,
+        112,
+        125,
+        140,
+        160,
+        180,
+        200,
+        224,
+        250
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "16": {
+      "diameter_mm": 16,
+      "material": "Steel",
+      "wire_diameter_mm": 15.25,
+      "wire_diameter_limits_mm": [
+        15.1,
+        15.4
+      ],
+      "leg_gap_mm": 0.64,
+      "head_width_mm": 28.9,
+      "head_width_limits_mm": [
+        27,
+        30.8
+      ],
+      "head_length_mm": 32,
+      "leg_extension_mm": 4.725,
+      "leg_extension_limits_mm": [
+        3.15,
+        6.3
+      ],
+      "lengths_mm": [
+        112,
+        125,
+        140,
+        160,
+        180,
+        200,
+        224,
+        250,
+        280
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    },
+    "20": {
+      "diameter_mm": 20,
+      "material": "Steel",
+      "wire_diameter_mm": 19.15,
+      "wire_diameter_limits_mm": [
+        19,
+        19.3
+      ],
+      "leg_gap_mm": 0.8,
+      "head_width_mm": 36.15,
+      "head_width_limits_mm": [
+        33.8,
+        38.5
+      ],
+      "head_length_mm": 40,
+      "leg_extension_mm": 4.725,
+      "leg_extension_limits_mm": [
+        3.15,
+        6.3
+      ],
+      "lengths_mm": [
+        160,
+        180,
+        200,
+        224,
+        250,
+        280
+      ],
+      "source": "ISO 1234:1997 Figure 1 and Tables 1 and 2. Midpoint wire and eye dimensions are used with a CAD-selected unformed gap and a smooth curved shoulder. The ends are square.",
+      "source_url": "https://www.iso.org/standard/20000.html"
+    }
+  }
+}

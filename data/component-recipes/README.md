@@ -37,6 +37,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ISO 8738:1986](iso8738-1986.json) | `plain-washer` | `--size 8` |
 | [ISO 2340:1986](iso2340-1986.json) | `headless-clevis-pin` | `--size 'B 20' --length-mm 100` |
 | [ISO 2341:1986](iso2341-1986.json) | `clevis-pin` | `--size 'B 8' --length-mm 40` |
+| [ISO 1234:1997](iso1234-1997.json) | `split-pin` | `--size 2 --length-mm 20` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 

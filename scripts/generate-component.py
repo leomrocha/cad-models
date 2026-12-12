@@ -1172,6 +1172,8 @@ def headed_grooved_pin(row, result, length, standard, point_form):
 
 
 def split_pin(row, result, length):
+    if "wire_diameter_mm" in row:
+        return formed_split_pin(row, result, length)
     span = positive_mm(row["leg_span_mm"], "Leg span")
     clearance = positive_mm(row["leg_gap_mm"], "Gap between unformed legs")
     depth = positive_mm(row["strip_depth_mm"], "Simplified section depth")
@@ -1205,6 +1207,43 @@ def split_pin(row, result, length):
                   datum="Eye-to-leg transition Z = 0 mm, unformed legs along +Z",
                   representation="Unformed split pin with eye, unequal legs and simplified constant-depth section")
     return script, result
+
+
+def formed_split_pin(row, result, length):
+    diameter = positive_mm(row["wire_diameter_mm"], "Paired leg diameter")
+    clearance = positive_mm(row["leg_gap_mm"], "Gap between unformed legs")
+    eye = positive_mm(row["head_width_mm"], "Eye width")
+    setback = positive_mm(row["head_length_mm"], "Eye end to length datum")
+    extension = positive_mm(row["leg_extension_mm"], "Long-leg extension")
+    half_gap = clearance / 2
+    wire_radius = (diameter - clearance) / 2
+    eye_radius = eye / 2 - wire_radius
+    eye_axis = eye / 2 - setback
+    if not clearance < diameter < min(eye, result["diameter_mm"]) or eye_axis >= 0:
+        raise ValueError("The half-round legs and eye must fit the split-pin dimensions")
+
+    shoulder = []
+    for step in range(17):
+        t = step / 16
+        x = half_gap + (eye_radius - half_gap) * t * t * (3 - 2 * t)
+        shoulder.append((x, 0, eye_axis * t))
+    path = [(half_gap, 0, length + extension), *shoulder]
+    for step in range(1, 96):
+        angle = -math.pi * step / 96
+        path.append((eye_radius * math.cos(angle), 0, eye_axis + eye_radius * math.sin(angle)))
+    path.extend([(-x, y, z) for x, y, z in reversed(shoulder)])
+    path.append((-half_gap, 0, length))
+    section = [
+        (wire_radius * math.cos(math.pi * step / 24), -wire_radius * math.sin(math.pi * step / 24))
+        for step in range(25)
+    ]
+    result.update(
+        length_mm=length, leg_extension_mm=extension, leg_gap_mm=clearance,
+        leg_envelope_diameter_mm=diameter, head_width_mm=eye, head_length_mm=setback,
+        material=row["material"], datum="Eye-to-leg transition Z = 0 mm, unformed legs along +Z",
+        representation="Unformed split pin with continuous half-round wire, an eye and unequal legs",
+    )
+    return f'units("mm")\ncomponent = sweep({section}, {path})\n', result
 
 
 def keyway_depths(row):
