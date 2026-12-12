@@ -56,6 +56,7 @@ IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pul
 SPUR_GEAR_STANDARD = "ISO 53:1998 and ISO 54:1996 external spur gears"
 STRAIGHT_GEAR_RACK_STANDARD = "ISO 53:1998 and ISO 54:1996 straight gear racks"
 CASTOR_PLATE_STANDARD = "ISO 22883:2004 castor top plates"
+CASTOR_STEM_STANDARD = "ISO 22883:2004 solid castor stems"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
@@ -2930,6 +2931,69 @@ def castor_top_plate(dimensions, size, thickness, bolt=None, wheel=None, slot_sp
         representation="Castor top plate with nominal medium-clearance mounting holes or slots",
     )
     return f'units("mm")\ncomponent = extrude2d({outline}, {-thickness}, 0, holes={holes})\n', result
+
+
+def castor_solid_stem(dimensions, size, nominal=None, actual=None, length=None, collar=None,
+                      cross_hole="none", hole=None, hole_centre=None):
+    row, result = sourced_row(dimensions, CASTOR_STEM_STANDARD, size)
+    diameters = row["stem_diameters_mm"]
+    nominal = diameters[0] if nominal is None else nominal
+    if nominal not in diameters:
+        raise ValueError(f"{size} permits nominal stem diameters of {', '.join(map(str,diameters))} mm")
+    tolerance = dimensions["stem_diameter_negative_tolerance_mm"]
+    actual = nominal if actual is None else positive_mm(actual,"Actual stem diameter")
+    if not 0 <= round(nominal-actual,12) <= tolerance:
+        raise ValueError(f"The stem diameter must be {nominal-tolerance:g} to {nominal:g} mm")
+    minimum_length = dimensions["minimum_length_diameter_ratio"]*nominal
+    length = minimum_length if length is None else positive_mm(length,"Stem length above the collar")
+    if length < minimum_length:
+        raise ValueError(f"The stem must extend at least {minimum_length:g} mm above the collar")
+    collar_diameter, collar_thickness = collar or (2*nominal,nominal/4)
+    collar_diameter = positive_mm(collar_diameter,"Collar diameter")
+    collar_thickness = positive_mm(collar_thickness,"Collar thickness")
+    if collar_diameter <= actual:
+        raise ValueError("The collar diameter must exceed the stem diameter")
+    r = actual/2
+    c = collar_diameter/2
+    section = [(0,-collar_thickness),(c,-collar_thickness),(c,0),(r,0),(r,length),(0,length)]
+    shape = f"revolve({section}, segs=128)"
+    thread = None
+    if cross_hole not in ("none","plain","threaded"):
+        raise ValueError("Choose no cross hole, a plain bore or a threaded cross hole")
+    if hole is not None and cross_hole != "plain":
+        raise ValueError("Set the cross-hole diameter only for the plain form")
+    if cross_hole == "none" and hole_centre is not None:
+        raise ValueError("Set a cross-hole position only for a stem with a cross hole")
+    if cross_hole == "plain":
+        low, high = dimensions["plain_cross_hole_range_mm"]
+        hole = low if hole is None else positive_mm(hole,"Plain cross-hole diameter")
+        if not low <= hole <= high:
+            raise ValueError(f"The plain cross-hole diameter must be {low:g} to {high:g} mm")
+    elif cross_hole == "threaded":
+        thread = dimensions["threaded_cross_hole"]
+        hole = thread["major_diameter_mm"]-5*math.sqrt(3)*thread["pitch_mm"]/8
+    scripts = (f'units("mm")\ncomponent = {shape}\n',)
+    if hole is not None:
+        reference = dimensions["cross_hole_centre_mm"]
+        position_tolerance = dimensions["cross_hole_centre_tolerance_mm"]
+        hole_centre = reference if hole_centre is None else positive_mm(hole_centre,"Cross-hole centre above the collar")
+        if abs(round(hole_centre-reference,12)) > position_tolerance or not hole/2 < hole_centre < length-hole/2:
+            raise ValueError(f"The cross-hole centre must be within {position_tolerance:g} mm of {reference:g} mm above the collar")
+        # Alternate circle sampling avoids slivers where the two tessellated cylinders cross.
+        scripts = tuple(f'units("mm")\ncomponent = {shape} | cut('
+                        f'cyl({hole/2},{actual+2},segs={segments},z0={-r-1}) | rot(0,90,0) | move(0,0,{hole_centre}))\n'
+                        for segments in (64,60,68,72,56))
+    result.update(
+        wheel_diameter_mm=row["wheel_diameter_mm"], nominal_stem_diameter_mm=nominal, stem_diameter_mm=actual,
+        stem_diameter_negative_tolerance_mm=tolerance, minimum_stem_length_mm=minimum_length, stem_length_mm=length,
+        collar_diameter_mm=collar_diameter, collar_thickness_mm=collar_thickness,
+        cross_hole_form=cross_hole, cross_hole_diameter_mm=hole, cross_hole_centre_mm=hole_centre,
+        cross_hole_thread=thread, cross_hole_source_url=dimensions["cross_hole_source_url"],
+        datum="Stem axis along Z, collar top at Z = 0 mm and cross-hole axis along X",
+        representation=("Castor stem and collar with a smooth basic minor-diameter M8 cross hole" if thread
+                        else "Castor stem and collar with a nominal plain cross hole" if hole else "Plain castor stem and collar"),
+    )
+    return scripts, result
 
 
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
@@ -9003,6 +9067,7 @@ def main():
         "spur-gear": (SPUR_GEAR_STANDARD,),
         "straight-gear-rack": (STRAIGHT_GEAR_RACK_STANDARD,),
         "castor-top-plate": (CASTOR_PLATE_STANDARD,),
+        "castor-solid-stem": (CASTOR_STEM_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -9159,6 +9224,14 @@ def main():
             component.add_argument("--wheel-mm", type=float, help="Compatible wheel diameter for the selected plate")
             component.add_argument("--slot-span-mm", type=float, default=0, help="Distance between slot end centres")
             component.add_argument("--corner-radius-mm", type=float, default=0)
+        if name == "castor-solid-stem":
+            component.add_argument("--stem-mm", type=float, help="Nominal stem diameter")
+            component.add_argument("--actual-mm", type=float, help="Stem diameter within the nominal tolerance")
+            component.add_argument("--length-mm", type=float, help="Length above the collar, defaults to the standard minimum")
+            component.add_argument("--collar-mm", nargs=2, type=float, metavar=("DIAMETER","THICKNESS"))
+            component.add_argument("--cross-hole", choices=("none","plain","threaded"), default="none")
+            component.add_argument("--hole-mm", type=float, help="Plain cross-hole diameter")
+            component.add_argument("--hole-centre-mm", type=float, help="Cross-hole height above the collar")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -9529,6 +9602,8 @@ def main():
                                                           "slotted_minimum_span_mm","compatible_wheel_diameters_mm")}
                     for size,row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == CASTOR_STEM_STANDARD:
+                result["sizes"] = {size: row["stem_diameters_mm"] for size,row in dimensions["sizes"].items()}
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -9704,6 +9779,9 @@ def main():
             elif args.command == "castor-top-plate":
                 script, result = castor_top_plate(dimensions, args.size, args.thickness_mm,args.bolt_mm,args.wheel_mm,
                                                   args.slot_span_mm,args.corner_radius_mm)
+            elif args.command == "castor-solid-stem":
+                script, result = castor_solid_stem(dimensions, args.size,args.stem_mm,args.actual_mm,args.length_mm,
+                                                   args.collar_mm,args.cross_hole,args.hole_mm,args.hole_centre_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)

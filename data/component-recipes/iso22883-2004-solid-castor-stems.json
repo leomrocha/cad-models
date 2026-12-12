@@ -1,0 +1,116 @@
+{
+  "standard": "ISO 22883:2004 solid castor stems",
+  "standard_url": "https://www.iso.org/standard/36542.html",
+  "cross_hole_source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=10",
+  "minimum_length_diameter_ratio": 1.5,
+  "stem_diameter_negative_tolerance_mm": 0.3,
+  "cross_hole_centre_mm": 19,
+  "cross_hole_centre_tolerance_mm": 0.25,
+  "plain_cross_hole_range_mm": [
+    8,
+    8.3
+  ],
+  "threaded_cross_hole": {
+    "designation": "M8",
+    "pitch_mm": 1.25,
+    "major_diameter_mm": 8
+  },
+  "sizes": {
+    "50": {
+      "wheel_diameter_mm": 50,
+      "stem_diameters_mm": [
+        20,
+        22
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "63": {
+      "wheel_diameter_mm": 63,
+      "stem_diameters_mm": [
+        20,
+        22
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "75": {
+      "wheel_diameter_mm": 75,
+      "stem_diameters_mm": [
+        20,
+        22
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "80": {
+      "wheel_diameter_mm": 80,
+      "stem_diameters_mm": [
+        20,
+        22
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "100": {
+      "wheel_diameter_mm": 100,
+      "stem_diameters_mm": [
+        20,
+        22
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "125": {
+      "wheel_diameter_mm": 125,
+      "stem_diameters_mm": [
+        22,
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "150": {
+      "wheel_diameter_mm": 150,
+      "stem_diameters_mm": [
+        22,
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "160": {
+      "wheel_diameter_mm": 160,
+      "stem_diameters_mm": [
+        22,
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "200": {
+      "wheel_diameter_mm": 200,
+      "stem_diameters_mm": [
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "250": {
+      "wheel_diameter_mm": 250,
+      "stem_diameters_mm": [
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    },
+    "300": {
+      "wheel_diameter_mm": 300,
+      "stem_diameters_mm": [
+        27
+      ],
+      "source": "ISO 22883:2004 Table 3 and Figure 3",
+      "source_url": "https://cdn.standards.iteh.ai/samples/36542/0ef5dd7fcd47480e9c03fc04123f88ab/ISO-22883-2004.pdf#page=9"
+    }
+  }
+}
