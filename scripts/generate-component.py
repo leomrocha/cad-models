@@ -1759,18 +1759,15 @@ def rod_end(dimensions, size, standard, tilt):
         raise ValueError("The transition and thread must fit between the eye and the shank end")
     neck = min(shank, math.sqrt(head ** 2 - start ** 2) * 0.7)
     stations = [(start, neck, eye_half), (shoulder, shank, shank)]
-    sections = [
-        (z, [(a * math.cos(math.tau * i / 64), b * math.sin(math.tau * i / 64)) for i in range(64)])
-        for z, a, b in stations
-    ]
-    overlap = min((height - shoulder) / 4, (shoulder - start) / 4)
     if female:
         flats = positive_mm(row["wrench_flats_mm"], "Wrench size")
         flats_length = positive_mm(row["wrench_length_mm"], "Wrench flat length")
         if not thread < flats < 2 * shank or flats_length >= thread_length:
             raise ValueError("Both wrench flats must fit within the internally threaded shank")
+        # A continuous loft avoids sliver faces where the shank met the transition.
+        stations.append((height, shank, shank))
         minor = positive_mm(thread - 5 * math.sqrt(3) * pitch / 8, "Internal thread minor diameter")
-        segment = f"cyl({shank}, {height - shoulder + overlap}, segs=64, z0={shoulder - overlap}) | rot(90,0,0)"
+        shank_union = ""
         bore = f"cyl({minor / 2}, {thread_length + 1}, segs=64, z0=0) | rot(-90,0,0) | move(0,{-height - 1},0)"
         stop = -height + (flats_length - 1) / 2
         cuts = f" | cut({bore})" + "".join(
@@ -1782,20 +1779,27 @@ def rod_end(dimensions, size, standard, tilt):
     else:
         pitch_diameter = positive_mm(thread - 3 * math.sqrt(3) * pitch / 8, "External thread pitch diameter")
         plain_end = height - thread_length
+        overlap = min((height - shoulder) / 4, (shoulder - start) / 4)
         profile = [(shank, shoulder - overlap), (shank, plain_end),
                    (pitch_diameter / 2, plain_end), (pitch_diameter / 2, height)]
-        segment = f"revolve({profile}, segs=64) | rot(90,0,0)"
+        shank_union = f" | union(revolve({profile}, segs=64) | rot(90,0,0))"
         cuts = ""
         result.update(thread_pitch_diameter_mm=pitch_diameter)
         attachment = "Male rod end with simplified housing transition, smooth external thread envelope and separate inner ring"
+    sections = [
+        (z, [(a * math.cos(math.tau * i / 64), b * math.sin(math.tau * i / 64)) for i in range(64)])
+        for z, a, b in stations
+    ]
     result.update(centre_height_mm=height, shoulder_distance_mm=shoulder, shank_diameter_mm=2 * shank,
                   thread_diameter_mm=thread, thread_pitch_mm=pitch, thread_length_mm=thread_length,
                   datum="Eye centre at the origin, head axis along Z and shank along −Y",
                   representation=attachment)
+    if "thread_hand" in row:
+        result["thread_hand"] = row["thread_hand"]
     return (
         'units("mm")\n'
         f"housing = revolve({eye}, segs={segments}) | union(loft({sections}, segs=64) | rot(90,0,0))"
-        f" | union({segment}){cuts}\n"
+        f"{shank_union}{cuts}\n"
         f"inner_ring = revolve({inner}, segs={segments}) | rot(0,{tilt},0)\n"
     ), result
 
