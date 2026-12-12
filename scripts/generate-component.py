@@ -54,6 +54,7 @@ IMPERIAL_TIMING_BELT_STANDARD = "ISO 19347:2015 imperial-pitch trapezoidal synch
 IMPERIAL_TIMING_PULLEY_STANDARD = "ISO 19347:2015 imperial-pitch synchronous pulleys"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
+SLIP_ON_FLANGE_STANDARD = "ASME B16.5-2025 slip-on welding flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
 TYPE_RX_GASKET_STANDARD = "ASME B16.20-2023 Type RX ring-joint gaskets"
 TYPE_BX_GASKET_STANDARD = "ASME B16.20-2023 Type BX ring-joint gaskets"
@@ -2798,6 +2799,33 @@ def axial_drill_pattern_mesh(hole, circle, count, lower, upper):
     return "".join(vertices + faces)
 
 
+def asme_b16_5_jointing_face(row, size, facing, inner, bolt_clearance):
+    ring = None
+    face_outline = []
+    face = height = 0
+    if facing == "RF":
+        face = row["raised_face_diameter_mm"] / 2
+        height = row["raised_face_height_mm"]
+        if not inner < face < bolt_clearance:
+            raise ValueError(f"{size} raised face must clear the bore and the bolt holes")
+        face_outline = [(inner, -height), (face, -height)]
+    elif facing == "RTJ":
+        ring = row.get("ring_joint")
+        if ring is None:
+            raise ValueError(f"{size} has no ring-joint facing in Table 5")
+        height, face = ring["groove_depth_mm"], ring["outer_diameter_mm"] / 2
+        pitch, half_width = ring["pitch_diameter_mm"] / 2, ring["groove_width_mm"] / 2
+        opening_left, opening_right = pitch-half_width, pitch+half_width
+        offset = height * math.tan(math.radians(ring["half_angle_deg"]))
+        if not inner < opening_left < opening_right < min(face,bolt_clearance) or offset >= half_width:
+            raise ValueError(f"{size} ring-joint groove must clear the bore, face edge and bolt holes")
+        face_outline = [(inner, -height), (opening_left, -height), (opening_left+offset, 0),
+                        (opening_right-offset, 0), (opening_right, -height), (face, -height)]
+        radius = ring["bottom_radius_mm"]
+        face_outline = filleted_outline(face_outline, (0, 0, radius, radius, 0, 0))
+    return face_outline, face, height, ring
+
+
 def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing="RF"):
     row, result = sourced_row(dimensions, WELDING_NECK_FLANGE_STANDARD, size)
     if bore is None:
@@ -2816,29 +2844,7 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
     wall = round(pipe - inner, 12)
     if not 0 < inner < pipe <= hub < circle - hole < circle + hole < outside:
         raise ValueError(f"{size} bore, hub and drilling dimensions must leave positive wall and clearance")
-    ring = None
-    face_outline = []
-    face = height = 0
-    if facing == "RF":
-        face = row["raised_face_diameter_mm"] / 2
-        height = row["raised_face_height_mm"]
-        if not inner < face < circle - hole:
-            raise ValueError(f"{size} raised face must clear the bore and the bolt holes")
-        face_outline = [(inner, -height), (face, -height)]
-    elif facing == "RTJ":
-        ring = row.get("ring_joint")
-        if ring is None:
-            raise ValueError(f"{size} has no ring-joint facing in Table 5")
-        height, face = ring["groove_depth_mm"], ring["outer_diameter_mm"] / 2
-        pitch, half_width = ring["pitch_diameter_mm"] / 2, ring["groove_width_mm"] / 2
-        opening_left, opening_right = pitch-half_width, pitch+half_width
-        offset = height * math.tan(math.radians(ring["half_angle_deg"]))
-        if not inner < opening_left < opening_right < min(face, circle-hole) or offset >= half_width:
-            raise ValueError(f"{size} ring-joint groove must clear the bore, face edge and bolt holes")
-        face_outline = [(inner, -height), (opening_left, -height), (opening_left+offset, 0),
-                        (opening_right-offset, 0), (opening_right, -height), (face, -height)]
-        radius = ring["bottom_radius_mm"]
-        face_outline = filleted_outline(face_outline, (0, 0, radius, radius, 0, 0))
+    face_outline, face, height, ring = asme_b16_5_jointing_face(row,size,facing,inner,circle-hole)
     if weld_end == "square":
         end_outline, angles, root = [(0, pipe)], [], wall
     else:
@@ -2901,6 +2907,47 @@ def welding_neck_flange(dimensions, size, bore=None, weld_end="prepared", facing
                        "with a straight bore and nominal smooth jointing face",
     )
     return tuple(scripts), mesh, result
+
+
+def slip_on_flange(dimensions, size, bore=None, taper=0, facing="RF"):
+    row, result = sourced_row(dimensions, SLIP_ON_FLANGE_STANDARD, size)
+    minimum_bore = row["minimum_slip_on_bore_mm"]
+    tolerance = row["slip_on_bore_positive_tolerance_mm"]
+    bore = minimum_bore if bore is None else positive_mm(bore,"Slip-on bore")
+    if not 0 <= round(bore-minimum_bore,12) <= tolerance:
+        raise ValueError(f"{size} slip-on bore must be between {minimum_bore:g} and {minimum_bore+tolerance:g} mm")
+    if not 0 <= taper <= 7:
+        raise ValueError("Slip-on hub taper must be between 0 and 7 degrees")
+    if facing not in ("RF","FF","RTJ"):
+        raise ValueError("Choose raised face, flat face, or ring joint")
+    inner, hub = bore/2,row["hub_diameter_mm"]/2
+    tf, length = row["minimum_plate_thickness_mm"],row["length_through_hub_mm"]
+    hub_end = hub-(length-tf)*math.tan(math.radians(taper))
+    circle, hole = row["bolt_circle_mm"]/2,row["bolt_hole_diameter_mm"]/2
+    outside = row["outside_diameter_mm"]/2
+    if not 0 < inner < hub_end <= hub < circle-hole < circle+hole < outside or not length > tf > 0:
+        raise ValueError(f"{size} bore, hub and drilling dimensions must leave positive wall and clearance")
+    face_profile, face, height, ring = asme_b16_5_jointing_face(row,size,facing,inner,circle-hole)
+    outline = face_profile + ([(face,0)] if face else [(inner,0)])
+    outline += [(outside,0),(outside,tf),(hub,tf),(hub_end,length),(inner,length),outline[0]]
+    count = row["bolt_hole_count"]
+    cutter = axial_drill_pattern_mesh(hole,circle,count,-height-1,tf+1)
+    script = f'units("mm")\ncomponent = revolve({outline}, segs=128) | cut(load("profile.obj"))\n'
+    result.update(
+        nps=row["nps"], pressure_class=row["pressure_class"], dimensions_class=row["dimensions_class"],
+        outside_diameter_mm=2*outside, plate_thickness_mm=tf, length_through_hub_mm=length, overall_length_mm=length+height,
+        bore_mm=bore, minimum_slip_on_bore_mm=minimum_bore, slip_on_bore_positive_tolerance_mm=tolerance,
+        nominal_pipe_outside_diameter_mm=row["nominal_pipe_outside_diameter_mm"],
+        hub_diameter_mm=2*hub, hub_end_diameter_mm=2*hub_end, hub_taper_deg=taper,
+        bolt_circle_mm=2*circle, bolt_hole_diameter_mm=2*hole, bolt_hole_count=count,
+        bolt_diameter_in=row["bolt_diameter_in"], first_hole_angle_deg=180/count,
+        facing=facing, jointing_face_diameter_mm=2*face, jointing_face_height_mm=height, ring_joint=ring,
+        drilling_source_url=row["drilling_source_url"],
+        facing_source_url=dimensions["facing_source_url"] if ring is None else ring["source_url"],
+        datum="Flange axis along Z, plain flange face at Z = 0 mm and hub at positive Z",
+        representation="Slip-on welding flange with a straight through bore and nominal smooth jointing face",
+    )
+    return script,cutter,result
 
 
 def ring_joint_gasket(dimensions, size, section="octagonal"):
@@ -8598,6 +8645,7 @@ def main():
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
+        "slip-on-flange": (SLIP_ON_FLANGE_STANDARD,),
         "flat-gasket": (FLAT_GASKET_SERIES, FULL_FACE_GASKET_SERIES, TONGUE_GROOVE_GASKET_SERIES,
                         SPIGOT_RECESS_GASKET_SERIES),
         "ring-joint-gasket": (TYPE_R_GASKET_STANDARD, TYPE_RX_GASKET_STANDARD, TYPE_BX_GASKET_STANDARD),
@@ -8736,6 +8784,10 @@ def main():
                                    help="Choose the no-backing-ring profile or square unprepared stock")
             component.add_argument("--facing", choices=("RF", "FF", "RTJ"), default="RF",
                                    help="Choose raised face, flat face, or ring joint where listed")
+        if name == "slip-on-flange":
+            component.add_argument("--bore-mm", type=float, help="Defaults to the tabulated minimum slip-on bore")
+            component.add_argument("--hub-taper-deg", type=float, default=0, help="Hub taper angle from 0 to 7 degrees")
+            component.add_argument("--facing", choices=("RF","FF","RTJ"), default="RF")
         if name == "flat-gasket":
             component.add_argument("--thickness-mm", type=float, required=True)
             component.add_argument("--material", help="Optional KLINGERSIL material code")
@@ -9003,6 +9055,12 @@ def main():
                           | {"ring_joint": row.get("ring_joint", {}).get("ring")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == SLIP_ON_FLANGE_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("minimum_slip_on_bore_mm", "slip_on_bore_positive_tolerance_mm",
+                                                          "ring_joint")}
+                    for size,row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == OPEN_TIMING_BELT_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in ("pitch_mm", "widths_mm",
@@ -9207,6 +9265,9 @@ def main():
             elif args.command == "welding-neck-flange":
                 script, obj_mesh, result = welding_neck_flange(dimensions, args.size, args.bore_mm,
                                                                args.weld_end, args.facing)
+            elif args.command == "slip-on-flange":
+                script, obj_mesh, result = slip_on_flange(dimensions, args.size, args.bore_mm,
+                                                          args.hub_taper_deg,args.facing)
             elif args.command == "flat-gasket":
                 script, result = flat_gasket(dimensions, args.size, args.thickness_mm, args.material)
             elif args.command == "ring-joint-gasket":
