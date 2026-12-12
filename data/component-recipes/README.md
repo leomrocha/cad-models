@@ -1,6 +1,6 @@
 # Standard component generation recipes
 
-The JSON files here provide a small set of dimension inputs derived from publicly released military drawings. Each lists reviewed nominal sections and length or part options. The generator converts those inputs to Sculta geometry and exports IFC using the headless Sculta IFC add-on.
+The JSON recipes contain reviewed dimensions and part options derived from the cited standards and drawings. The generator converts those inputs to Sculta geometry and exports IFC using the headless Sculta IFC add-on.
 
 Run from the repository root with Python 3 and `sculta-ifc` available on your path. Use `--sculta-ifc` to supply a different executable path. The destination directory must exist and have room for the export above the 20 GB free-space floor.
 
@@ -31,7 +31,10 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [MS51832E](ms51832e.json) | `key-locked-insert` | `--size MS51832CA102L` |
 | [MS21208B](ms21208b.json) | `helical-insert` | `--size MS21208C4-15` |
 | [MS21209E](ms21209e.json) | `helical-insert` | `--size MS21209F6-20L` |
+| [ISO 8735:1997](iso8735-1997.json) | `tapped-dowel-pin` | `--size 'A 10' --length-mm 40` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
+
+The ISO 8735 length list shows the commercial range. The generator also accepts nominal lengths above 200 mm in 20 mm increments.
 
 The recipes identify their drawing revisions. The plan links the superseding standards and describes the simplified geometry of each model. [Implementation and verification plan](../../STANDARD-COMPONENTS-PLAN.md)

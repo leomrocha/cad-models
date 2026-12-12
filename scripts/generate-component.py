@@ -38,6 +38,7 @@ INCH_NUT_STANDARD = "ASME B18.2.2-2022"
 INCH_WASHER_STANDARD = "ASME B18.21.1-2009"
 HARDENED_WASHER_STANDARD = "ASTM F436/F436M-24"
 DOWEL_PIN_STANDARD = "ISO 8734:1997"
+TAPPED_DOWEL_PIN_STANDARD = "ISO 8735:1997"
 TAPER_PIN_STANDARD = "ISO 2339:1986"
 CLEVIS_PIN_STANDARD = "ISO 2341:1986"
 SLOTTED_PIN_STANDARD = "ISO 8752:2009"
@@ -161,7 +162,7 @@ HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
 HEADED_COMMANDS = ("hex-screw", "hex-bolt", "socket-cap-screw", "countersunk-screw", "button-screw",
                    "cross-pan-screw", "slotted-pan-screw", "hexalobular-pan-screw")
 PAN_HEADS = (PAN_STANDARD, SLOTTED_PAN_STANDARD, HEXALOBULAR_PAN_STANDARD)
-PIN_COMMANDS = ("parallel-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
+PIN_COMMANDS = ("parallel-dowel-pin", "tapped-dowel-pin", "taper-pin", "clevis-pin", "slotted-spring-pin",
                 "coiled-spring-pin", "parallel-grooved-pin", "taper-grooved-pin",
                 "centre-grooved-pin", "round-head-grooved-pin", "countersunk-head-grooved-pin", "split-pin")
 ROLLER_COMMANDS = ("cylindrical-roller", "needle-roller", "tapered-roller")
@@ -642,8 +643,11 @@ def u_rebar(dimensions, size, leg_a, width, leg_c, standard):
 
 def pin_component(dimensions, size, length, standard, *, point_form="A"):
     row, result = dimension_row(dimensions, standard, size, metric_thread=False)
-    check_length(row, size, length, "mm")
+    if standard != TAPPED_DOWEL_PIN_STANDARD or length <= 200 or length % 20:
+        check_length(row, size, length, "mm")
     radius = result["diameter_mm"] / 2
+    if standard == TAPPED_DOWEL_PIN_STANDARD:
+        return tapped_dowel_pin(row, result, radius, length)
     if standard == TAPER_PIN_STANDARD:
         return taper_pin(row, result, radius, length)
     if standard == CLEVIS_PIN_STANDARD:
@@ -683,6 +687,52 @@ def crowned_pin_end(radius, rise, pole, direction):
         profile.append((r, z))
     profile.append((radius, pole + direction * rise))
     return profile
+
+
+def tapped_dowel_pin(row, result, radius, length):
+    a, c, thread, pitch, entry, t1, t2, t3 = (
+        positive_mm(row[f"{key}_mm"], key.replace("_", " "))
+        for key in ("mouth_bevel", "insertion_lead", "thread_diameter", "pitch",
+                    "entry_diameter", "thread_depth", "drill_depth", "entry_depth")
+    )
+    form = row["form"]
+    if form not in ("A", "B"):
+        raise ValueError("ISO 8735 requires pin form A or B")
+    bevel_slope = math.tan(math.radians(15))
+    entry_slope = math.tan(math.radians(60))
+    thread_radius = (thread - 3 * math.sqrt(3) * pitch / 8) / 2
+    drill_radius = (thread - 5 * math.sqrt(3) * pitch / 8) / 2
+    mouth_radius = radius - a * bevel_slope
+    tip_radius = radius - c * bevel_slope
+    entry_end = t3 + (entry / 2 - thread_radius) / entry_slope
+    drill_tip = t2 + drill_radius / math.tan(math.radians(59))
+    if not (0 < drill_radius < thread_radius < thread / 2 < entry / 2 < mouth_radius
+            and 0 < tip_radius and t3 < entry_end < t1 < t2 < drill_tip < length - c
+            and a < length - c):
+        raise ValueError("The extraction hole and both end profiles must fit inside the pin")
+
+    profile = [(tip_radius, 0)]
+    if form == "A":
+        crown_radius = 2 * radius
+        linear = 2 * (crown_radius - bevel_slope * tip_radius)
+        quadratic = 1 + bevel_slope ** 2
+        rise = 2 * tip_radius ** 2 / (linear + math.sqrt(linear ** 2 - 4 * quadratic * tip_radius ** 2))
+        profile = crowned_pin_end(tip_radius + rise * bevel_slope, rise, 0, 1)
+    profile.extend([
+        (radius, c), (radius, length - a), (mouth_radius, length),
+        (entry / 2, length), (entry / 2, length - t3), (thread_radius, length - entry_end),
+        (thread_radius, length - t1), (drill_radius, length - t1),
+        (drill_radius, length - t2), (0, length - drill_tip),
+    ])
+    result.update(
+        length_mm=length, form=form, fit=row["fit"], material=row["material"], thread_class=f"M{thread:g} × {pitch:g}-6H",
+        thread_depth_mm=t1, drill_depth_mm=t2, entry_depth_mm=t3, entry_diameter_mm=entry,
+        thread_envelope_diameter_mm=2 * thread_radius, drill_diameter_mm=2 * drill_radius,
+        crown_radius_mm=2 * radius if form == "A" else None, insertion_lead_mm=c,
+        datum="Insertion end Z = 0 mm, extraction opening at the opposite end",
+        representation="Hardened parallel dowel pin with a blind extraction hole and smooth thread envelope",
+    )
+    return f'units("mm")\ncomponent = revolve({profile}, segs=96)\n', result
 
 
 def taper_pin(row, result, radius, length):
@@ -4405,6 +4455,7 @@ def main():
         "flat-point-set-screw": (SET_SCREW_STANDARD,), "threaded-rod": (ROD_STANDARD,),
         "double-end-stud": (STUD_STANDARD,),
         "parallel-dowel-pin": (DOWEL_PIN_STANDARD,),
+        "tapped-dowel-pin": (TAPPED_DOWEL_PIN_STANDARD,),
         "taper-pin": (TAPER_PIN_STANDARD,),
         "clevis-pin": (CLEVIS_PIN_STANDARD,),
         "slotted-spring-pin": (SLOTTED_PIN_STANDARD,),
