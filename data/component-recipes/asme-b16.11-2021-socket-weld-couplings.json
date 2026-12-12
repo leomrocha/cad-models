@@ -1,0 +1,763 @@
+{
+  "standard": "ASME B16.11-2021 Table 6.1-2 couplings",
+  "standard_url": "https://www.asme.org/codes-standards/find-codes-standards/b16-11-forged-fittings-socket-welding-threaded/2021",
+  "body_wall_source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=19",
+  "sizes": {
+    "1/8 Class 3000": {
+      "nps": "1/8",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        10.8,
+        11.2
+      ],
+      "body_bore_range_mm": [
+        6.1,
+        7.6
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 3.18,
+      "socket_wall_local_min_mm": 3.18,
+      "body_wall_min_mm": 2.41,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          1.5
+        ],
+        "half": [
+          16,
+          1
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/8 Class 6000": {
+      "nps": "1/8",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        10.8,
+        11.2
+      ],
+      "body_bore_range_mm": [
+        3.2,
+        4.8
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 3.96,
+      "socket_wall_local_min_mm": 3.43,
+      "body_wall_min_mm": 3.15,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          1.5
+        ],
+        "half": [
+          16,
+          1
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/4 Class 3000": {
+      "nps": "1/4",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        14.2,
+        14.6
+      ],
+      "body_bore_range_mm": [
+        8.5,
+        10
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 3.78,
+      "socket_wall_local_min_mm": 3.3,
+      "body_wall_min_mm": 3.02,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          1.5
+        ],
+        "half": [
+          16,
+          1
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/4 Class 6000": {
+      "nps": "1/4",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        14.2,
+        14.6
+      ],
+      "body_bore_range_mm": [
+        5.6,
+        7.1
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 4.6,
+      "socket_wall_local_min_mm": 4.01,
+      "body_wall_min_mm": 3.68,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          1.5
+        ],
+        "half": [
+          16,
+          1
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3/8 Class 3000": {
+      "nps": "3/8",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        17.6,
+        18
+      ],
+      "body_bore_range_mm": [
+        11.8,
+        13.3
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 4.01,
+      "socket_wall_local_min_mm": 3.5,
+      "body_wall_min_mm": 3.2,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          3
+        ],
+        "half": [
+          17.5,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3/8 Class 6000": {
+      "nps": "3/8",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        17.6,
+        18
+      ],
+      "body_bore_range_mm": [
+        8.4,
+        9.9
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 5.03,
+      "socket_wall_local_min_mm": 4.37,
+      "body_wall_min_mm": 4.01,
+      "laying_lengths_mm": {
+        "full": [
+          6.5,
+          3
+        ],
+        "half": [
+          17.5,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/2 Class 3000": {
+      "nps": "1/2",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        21.8,
+        22.2
+      ],
+      "body_bore_range_mm": [
+        15,
+        16.6
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 4.67,
+      "socket_wall_local_min_mm": 4.09,
+      "body_wall_min_mm": 3.73,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          22.5,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/2 Class 6000": {
+      "nps": "1/2",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        21.8,
+        22.2
+      ],
+      "body_bore_range_mm": [
+        11,
+        12.5
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 5.97,
+      "socket_wall_local_min_mm": 5.18,
+      "body_wall_min_mm": 4.78,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          22.5,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1/2 Class 9000": {
+      "nps": "1/2",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        21.8,
+        22.2
+      ],
+      "body_bore_range_mm": [
+        5.6,
+        7.2
+      ],
+      "socket_depth_min_mm": 9.5,
+      "socket_wall_average_min_mm": 9.35,
+      "socket_wall_local_min_mm": 8.18,
+      "body_wall_min_mm": 7.47,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          22.5,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3/4 Class 3000": {
+      "nps": "3/4",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        27.2,
+        27.6
+      ],
+      "body_bore_range_mm": [
+        20.2,
+        21.7
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 4.9,
+      "socket_wall_local_min_mm": 4.27,
+      "body_wall_min_mm": 3.91,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          24,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3/4 Class 6000": {
+      "nps": "3/4",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        27.2,
+        27.6
+      ],
+      "body_bore_range_mm": [
+        14.8,
+        16.3
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 6.96,
+      "socket_wall_local_min_mm": 6.04,
+      "body_wall_min_mm": 5.56,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          24,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3/4 Class 9000": {
+      "nps": "3/4",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        27.2,
+        27.6
+      ],
+      "body_bore_range_mm": [
+        10.3,
+        11.8
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 9.78,
+      "socket_wall_local_min_mm": 8.56,
+      "body_wall_min_mm": 7.82,
+      "laying_lengths_mm": {
+        "full": [
+          9.5,
+          3
+        ],
+        "half": [
+          24,
+          1.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1 Class 3000": {
+      "nps": "1",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        33.9,
+        34.3
+      ],
+      "body_bore_range_mm": [
+        25.9,
+        27.4
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 5.69,
+      "socket_wall_local_min_mm": 4.98,
+      "body_wall_min_mm": 4.55,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          28.5,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1 Class 6000": {
+      "nps": "1",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        33.9,
+        34.3
+      ],
+      "body_bore_range_mm": [
+        19.9,
+        21.5
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 7.92,
+      "socket_wall_local_min_mm": 6.93,
+      "body_wall_min_mm": 6.35,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          28.5,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1 Class 9000": {
+      "nps": "1",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        33.9,
+        34.3
+      ],
+      "body_bore_range_mm": [
+        14.4,
+        16
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 11.38,
+      "socket_wall_local_min_mm": 9.96,
+      "body_wall_min_mm": 9.09,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          28.5,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/4 Class 3000": {
+      "nps": "1-1/4",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        42.7,
+        43.1
+      ],
+      "body_bore_range_mm": [
+        34.3,
+        35.8
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 6.07,
+      "socket_wall_local_min_mm": 5.28,
+      "body_wall_min_mm": 4.85,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          30,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/4 Class 6000": {
+      "nps": "1-1/4",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        42.7,
+        43.1
+      ],
+      "body_bore_range_mm": [
+        28.7,
+        30.2
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 7.92,
+      "socket_wall_local_min_mm": 6.93,
+      "body_wall_min_mm": 6.35,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          30,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/4 Class 9000": {
+      "nps": "1-1/4",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        42.7,
+        43.1
+      ],
+      "body_bore_range_mm": [
+        22,
+        23.5
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 12.14,
+      "socket_wall_local_min_mm": 10.62,
+      "body_wall_min_mm": 9.7,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          30,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/2 Class 3000": {
+      "nps": "1-1/2",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        48.8,
+        49.2
+      ],
+      "body_bore_range_mm": [
+        40.1,
+        41.6
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 6.35,
+      "socket_wall_local_min_mm": 5.54,
+      "body_wall_min_mm": 5.08,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          32,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/2 Class 6000": {
+      "nps": "1-1/2",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        48.8,
+        49.2
+      ],
+      "body_bore_range_mm": [
+        33.2,
+        34.7
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 8.92,
+      "socket_wall_local_min_mm": 7.8,
+      "body_wall_min_mm": 7.14,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          32,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "1-1/2 Class 9000": {
+      "nps": "1-1/2",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        48.8,
+        49.2
+      ],
+      "body_bore_range_mm": [
+        27.2,
+        28.7
+      ],
+      "socket_depth_min_mm": 12.5,
+      "socket_wall_average_min_mm": 12.7,
+      "socket_wall_local_min_mm": 11.12,
+      "body_wall_min_mm": 10.15,
+      "laying_lengths_mm": {
+        "full": [
+          12.5,
+          4
+        ],
+        "half": [
+          32,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "2 Class 3000": {
+      "nps": "2",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        61.2,
+        61.7
+      ],
+      "body_bore_range_mm": [
+        51.7,
+        53.3
+      ],
+      "socket_depth_min_mm": 16,
+      "socket_wall_average_min_mm": 6.93,
+      "socket_wall_local_min_mm": 6.04,
+      "body_wall_min_mm": 5.54,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          4
+        ],
+        "half": [
+          41,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "2 Class 6000": {
+      "nps": "2",
+      "pressure_class": 6000,
+      "socket_bore_range_mm": [
+        61.2,
+        61.7
+      ],
+      "body_bore_range_mm": [
+        42.1,
+        43.6
+      ],
+      "socket_depth_min_mm": 16,
+      "socket_wall_average_min_mm": 10.92,
+      "socket_wall_local_min_mm": 9.5,
+      "body_wall_min_mm": 8.74,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          4
+        ],
+        "half": [
+          41,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "2 Class 9000": {
+      "nps": "2",
+      "pressure_class": 9000,
+      "socket_bore_range_mm": [
+        61.2,
+        61.7
+      ],
+      "body_bore_range_mm": [
+        37.4,
+        38.9
+      ],
+      "socket_depth_min_mm": 16,
+      "socket_wall_average_min_mm": 13.84,
+      "socket_wall_local_min_mm": 12.12,
+      "body_wall_min_mm": 11.07,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          4
+        ],
+        "half": [
+          41,
+          2
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "2-1/2 Class 3000": {
+      "nps": "2-1/2",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        73.9,
+        74.4
+      ],
+      "body_bore_range_mm": [
+        61.2,
+        64.2
+      ],
+      "socket_depth_min_mm": 16,
+      "socket_wall_average_min_mm": 8.76,
+      "socket_wall_local_min_mm": 7.67,
+      "body_wall_min_mm": 7.01,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          5
+        ],
+        "half": [
+          43,
+          2.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "3 Class 3000": {
+      "nps": "3",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        89.8,
+        90.3
+      ],
+      "body_bore_range_mm": [
+        76.4,
+        79.4
+      ],
+      "socket_depth_min_mm": 16,
+      "socket_wall_average_min_mm": 9.52,
+      "socket_wall_local_min_mm": 8.3,
+      "body_wall_min_mm": 7.62,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          5
+        ],
+        "half": [
+          44.5,
+          2.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    },
+    "4 Class 3000": {
+      "nps": "4",
+      "pressure_class": 3000,
+      "socket_bore_range_mm": [
+        115.2,
+        115.7
+      ],
+      "body_bore_range_mm": [
+        100.7,
+        103.8
+      ],
+      "socket_depth_min_mm": 19,
+      "socket_wall_average_min_mm": 10.69,
+      "socket_wall_local_min_mm": 9.35,
+      "body_wall_min_mm": 8.56,
+      "laying_lengths_mm": {
+        "full": [
+          19,
+          5
+        ],
+        "half": [
+          48,
+          2.5
+        ]
+      },
+      "source": "ASME B16.11-2021 Tables 6.1-1 and 6.1-2 (SI), Figure 6.2.7-1 and Table 1.1.1-1.",
+      "source_url": "https://www.alekvs.com/wp-content/uploads/2026/03/ASME-B16.11-2021-Forged-Fittings-Socket-Welding-and-Threaded.pdf#page=21"
+    }
+  }
+}
