@@ -2,6 +2,7 @@
 """Generate a standard component from a reviewed dimension file using Sculta IFC."""
 
 import argparse
+from bisect import bisect_left
 import json
 import math
 import os
@@ -45,6 +46,7 @@ RADIAL_SHAFT_SEAL_SERIES = "SKF HMS5 and HMSA10"
 ROLLER_CHAIN_SERIES = "ISO 606:2015 SKF B-series roller chains"
 V_BELT_PULLEY_STANDARD = "ISO 4183:1995"
 V_RIBBED_PULLEY_STANDARD = "ISO 9982:2021"
+OPEN_TIMING_BELT_STANDARD = "ISO 17396:2024 open-ended timing belts"
 PLATE_FLANGE_STANDARD = "EN 1092-1:2018 Type 01"
 WELDING_NECK_FLANGE_STANDARD = "ASME B16.5-2025 welding neck flanges"
 TYPE_R_GASKET_STANDARD = "ASME B16.20-2023 Type R ring-joint gaskets"
@@ -2186,6 +2188,79 @@ def v_ribbed_belt(dimensions, size, length, ribs, mounted_diameter=None):
     return f'units("mm")\ncomponent = revolve({profile + profile[:1]}, segs=128)\n', None, result
 
 
+def timing_belt_cut_edge(tooth, pitch, length, phase):
+    domain = [(x+(i+.5+phase)*pitch, y)
+              for i in range(-1, math.ceil(length/pitch)+1) for x,y in tooth]
+    stations = [x for x,_ in domain]
+
+    def at(x):
+        i = bisect_left(stations,x)
+        x0,y0 = domain[i-1]
+        x1,y1 = domain[i]
+        return x, y0+(y1-y0)*(x-x0)/(x1-x0)
+
+    return [at(0), *((x,y) for x,y in domain if 1e-10 < x < length-1e-10), at(length)]
+
+
+def open_timing_belt(dimensions, size, width, length=None, teeth=None, layout="single", height=None):
+    row, result = sourced_row(dimensions, OPEN_TIMING_BELT_STANDARD, size)
+    if layout not in ("single", "double-aligned", "double-staggered"):
+        raise ValueError("Choose single, double-aligned or double-staggered teeth")
+    pitch = row["pitch_mm"]
+    width = positive_mm(width, "Belt width")
+    if width not in row["widths_mm"]:
+        raise ValueError(f"{size} permits nominal widths of {', '.join(map(str,row['widths_mm']))} mm")
+    if teeth is not None:
+        if length is not None or not isinstance(teeth,int) or teeth < 1:
+            raise ValueError("Specify a positive whole number of pitches or a cut length")
+        length = pitch*teeth
+    length = positive_mm(length, "Cut length")
+    tooth_height = row["tooth_height_mm"]
+    double = layout != "single"
+    if double:
+        allowed_heights = [row["double_sided_height_mm"]]
+        if allowed_heights[0] is None:
+            raise ValueError(f"{size} has no double-sided height in ISO 17396")
+    else:
+        allowed_heights = row["single_sided_height_options_mm"]
+    height = allowed_heights[0] if height is None else positive_mm(height, "Overall belt height")
+    if height not in allowed_heights:
+        raise ValueError(f"{size} permits overall heights of {', '.join(map(str,allowed_heights))} mm for {layout}")
+    thickness = height - (2 if double else 1)*tooth_height
+    if thickness <= 0:
+        raise ValueError(f"{size} overall height must leave positive backing thickness")
+
+    angle = row["tooth_angle_deg"]
+    taper = tooth_height*math.tan(math.radians(angle/2))
+    half_width = row["tooth_width_mm"]/2
+    if row["tooth_width_reference"] == "root":
+        root, head = half_width, half_width-taper
+    else:
+        root, head = half_width+taper, half_width
+    if not 0 < head < root < pitch/2:
+        raise ValueError(f"{size} tooth dimensions must leave room between pitches")
+    rr, ra = row["root_radius_mm"], row["head_radius_mm"]
+    outline = [(-pitch/2,0), (-root,0), (-head,tooth_height), (head,tooth_height), (root,0), (pitch/2,0)]
+    tooth = filleted_outline(outline, (0,rr,ra,ra,rr,0), steps=8)[1:-1]
+    bottom = [(x,-z) for x,z in timing_belt_cut_edge(tooth,pitch,length,0)]
+    if double:
+        phase = .5 if layout == "double-staggered" else 0
+        top = [(x,thickness+z) for x,z in timing_belt_cut_edge(tooth,pitch,length,phase)]
+    else:
+        top = [(0,thickness),(length,thickness)]
+    outline = bottom + top[::-1]
+    result.update(
+        layout=layout, pitch_mm=pitch, cut_length_mm=length, pitch_count=length/pitch, nominal_width_mm=width,
+        width_tolerance_mm=row["width_tolerance_mm"], overall_height_mm=height, backing_thickness_mm=thickness,
+        tooth_height_mm=tooth_height, tooth_angle_deg=angle, nominal_root_width_mm=2*root,
+        nominal_head_width_mm=2*head, root_radius_mm=rr, head_radius_mm=ra,
+        width_table_source_url=dimensions["width_table_source_url"],
+        datum="Cut length along X, width centred on Y = 0 mm, lower tooth roots at Z = 0 mm",
+        representation="Straight open-ended synchronous belt cut with rounded nominal teeth",
+    )
+    return f'units("mm")\ncomponent = extrude2d({outline}, {-width/2}, {width/2}) | rot(90, 0, 0)\n', result
+
+
 def circular_bolted_plate(bore, outside, bolt_circle, hole, hole_count, thickness):
     def contour(radius, segments, cx=0, cy=0):
         return [(cx + radius * math.cos(angle), cy + radius * math.sin(angle))
@@ -4296,7 +4371,7 @@ def stock_tube(dimensions, size, length, standard):
     return f'units("mm")\ncomponent = {script}\n', result
 
 
-def filleted_outline(vertices, radii):
+def filleted_outline(vertices, radii, *, steps=16):
     profile, setbacks = [], []
     for i, ((x, y), radius) in enumerate(zip(vertices, radii, strict=True)):
         if radius == 0:
@@ -4316,8 +4391,8 @@ def filleted_outline(vertices, radii):
         scale = radius / math.sin(abs(turn))
         cx, cy = x + (ax + bx) * scale, y + (ay + by) * scale
         start = math.atan2(y + inset * ay - cy, x + inset * ax - cx)
-        for step in range(17):
-            angle = start + turn * step / 16
+        for step in range(steps+1):
+            angle = start + turn * step / steps
             profile.append((cx + radius * math.cos(angle), cy + radius * math.sin(angle)))
         setbacks.append(inset)
     for i, point in enumerate(vertices):
@@ -8083,6 +8158,7 @@ def main():
         "v-belt-pulley": (V_BELT_PULLEY_STANDARD,),
         "v-ribbed-pulley": (V_RIBBED_PULLEY_STANDARD,),
         "v-ribbed-belt": (V_RIBBED_PULLEY_STANDARD,),
+        "open-timing-belt": (OPEN_TIMING_BELT_STANDARD,),
         "plate-flange": (PLATE_FLANGE_STANDARD,),
         "blind-flange": (BLIND_FLANGE_STANDARD,),
         "welding-neck-flange": (WELDING_NECK_FLANGE_STANDARD,),
@@ -8191,6 +8267,13 @@ def main():
             component.add_argument("--ribs", type=int, required=True)
             component.add_argument("--mounted-diameter-mm", type=float,
                                    help="Optional effective diameter of the two equal pulleys")
+        if name == "open-timing-belt":
+            component.add_argument("--width-mm", type=float, required=True)
+            cut = component.add_mutually_exclusive_group(required=True)
+            cut.add_argument("--length-mm", type=float)
+            cut.add_argument("--teeth", type=int, help="Cut length expressed as a whole number of pitches")
+            component.add_argument("--layout", choices=("single", "double-aligned", "double-staggered"), default="single")
+            component.add_argument("--height-mm", type=float, help="Select a listed overall height")
         if name in ("plate-flange", "blind-flange"):
             component.add_argument("--facing", choices=("A", "B1", "B2"), help="Jointing face, defaults by PN")
             component.add_argument("--bolt-holes", type=int, help="Use a documented alternate bolt hole count")
@@ -8469,6 +8552,12 @@ def main():
                           | {"ring_joint": row.get("ring_joint", {}).get("ring")}
                     for size, row in dimensions["sizes"].items()
                 }
+            if dimensions["standard"] == OPEN_TIMING_BELT_STANDARD:
+                result["sizes"] = {
+                    size: {field: row[field] for field in ("pitch_mm", "widths_mm",
+                           "single_sided_height_options_mm", "double_sided_height_mm")}
+                    for size, row in dimensions["sizes"].items()
+                }
             if dimensions["standard"] == TYPE_R_GASKET_STANDARD:
                 result["sizes"] = {
                     size: {field: row[field] for field in
@@ -8618,6 +8707,9 @@ def main():
             elif args.command == "v-ribbed-belt":
                 script, obj_mesh, result = v_ribbed_belt(dimensions, args.size, args.effective_length_mm,
                                                        args.ribs, args.mounted_diameter_mm)
+            elif args.command == "open-timing-belt":
+                script, result = open_timing_belt(dimensions, args.size, args.width_mm, args.length_mm,
+                                                  args.teeth, args.layout, args.height_mm)
             elif args.command in ("plate-flange", "blind-flange"):
                 script, result = pipe_flange(dimensions, args.size, args.facing, getattr(args, "bore_mm", None),
                                              args.bolt_holes, standard=standard)
@@ -8823,6 +8915,9 @@ def main():
                 # Both grooves and conforming covers contribute indexed face records.
                 mebibytes = math.ceil((2*result["grooves_per_face"] + 8)*result["circumferential_segments"]/96)
                 export_limit = max(export_limit, mebibytes*1024**2)
+            if args.command == "open-timing-belt":
+                tooth_tracks = 1 if args.layout == "single" else 2
+                export_limit = max(export_limit, math.ceil(result["pitch_count"])*tooth_tracks*256*1024)
             result["free_space"] = generate_ifc(script, args.sculta_ifc, output, obj_mesh=obj_mesh,
                                                 export_limit=export_limit)
             result["output"] = str(output)

@@ -1886,3 +1886,9 @@ Sculta IFC readback verified 108 assemblies across the 18 NPS sizes in each seri
 ### Item 4.4 continuation. Generate ISO 17396 metric open-ended synchronous belts
 
 Use the four T and four AT profiles in Tables 1 and 2 and the 31 width selections in Table 3. Generate a straight cut length from either a length or a pitch count. Include single-sided, aligned double-sided and staggered double-sided sections where the ISO table gives the overall height. Derive the complementary head or root width from tooth height and flank angle. Generate the head and root radii, partial teeth at cut faces and the alternative AT10 and AT20 single-sided heights. Stage one AT5 belt with staggered teeth. [ISO 17396:2024](https://www.iso.org/standard/88593.html), [Tooth sections and belt widths](https://cdn.standards.iteh.ai/samples/88593/f5dfe5f2a1864ef58b4556eed767b4ab/ISO-17396-2024.pdf#page=9)
+
+Sculta IFC readback verified 95 belt cuts, including all 31 width selections, partial cuts, both double-sided arrangements, the two alternative backing heights and a 500 mm T2.5 cut. It checked the outer dimensions, tooth sections, phase, volume and closed topology. Stage the 30 × 16 mm staggered AT5 model.
+
+### Item 4.4 continuation. Generate ISO 13050 profile G endless synchronous belts
+
+Use the G8M and G14M belt sections and widths in Tables 1 and 2. Generate each flank from Equation 1, with the Table 1 root radius and the tip chord. Use the tabulated pitch-line differential for the circular belt section. Check the pitch diameter, chord, tooth profile, width and closed topology for both pitches, and keep one G8M representative. [ISO 13050:2022](https://www.iso.org/standard/82453.html), [Profile G tooth drawing and equation](https://cdn.standards.iteh.ai/samples/82453/0e1d2bcffa7845508a40c1398697a52b/ISO-13050-2022.pdf#page=10), [Nominal belt widths](https://cdn.standards.iteh.ai/samples/82453/0e1d2bcffa7845508a40c1398697a52b/ISO-13050-2022.pdf#page=11)
