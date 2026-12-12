@@ -190,6 +190,7 @@ FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 SHACKLE_STANDARD = "ISO 2415:2022"
 WIRE_ROPE_THIMBLE_STANDARD = "EN 13411-1:2002+A1:2008"
 SOLID_THIMBLE_STANDARD = "EN 13411-9:2021"
+OVAL_WIRE_ROPE_FERRULE_STANDARD = "EN 13411-3:2022 Annex A"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7737,6 +7738,38 @@ def solid_wire_rope_thimble(dimensions, size, width=None, length=None, groove_wi
     return 'units("mm")\nThimble = load("profile.obj")\n',mesh,result
 
 
+def oval_wire_rope_ferrule(dimensions, size, length=None, bore_minor=None, bore_major=None, wall=None):
+    if dimensions["standard"] != OVAL_WIRE_ROPE_FERRULE_STANDARD:
+        raise ValueError(f"Expected dimension data for {OVAL_WIRE_ROPE_FERRULE_STANDARD}")
+    size = size.replace(",",".")
+    if size not in dimensions["sizes"]:
+        raise ValueError(f"Unsupported ferrule size: {size}")
+    row = dimensions["sizes"][size]
+
+    def actual(value, label, nominal, deviation):
+        baseline = row[nominal]
+        value = baseline if value is None else positive_mm(value,label)
+        lower,upper = (baseline+offset for offset in row[deviation])
+        if not lower-1e-10 <= value <= upper+1e-10:
+            raise ValueError(f"{label} must be {lower:g} to {upper:g} mm for size {size}")
+        return value
+
+    length = actual(length,"Blank length","length_mm","length_deviation_mm")
+    minor = actual(bore_minor,"Minor bore","bore_minor_mm","bore_minor_deviation_mm")
+    major = actual(bore_major,"Major bore","bore_major_mm","bore_major_deviation_mm")
+    wall = actual(wall,"Wall thickness","wall_mm","average_wall_deviation_mm")
+    half_run = (major-minor)/2
+    outlines = [capsule_outline((-half_run,0),(half_run,0),r) for r in (minor/2+wall,minor/2)]
+    vertices = [f"v {x:.15g} {y:.15g} {z:.15g}\n" for z in (0,length) for section in outlines for x,y in section]
+    mesh = "".join(vertices+annular_ring_faces(2,len(outlines[0])))
+    result = dict(standard=OVAL_WIRE_ROPE_FERRULE_STANDARD,size=size,source=dimensions["source"],
+                  source_url=dimensions["table_url"],bore_minor_mm=minor,bore_major_mm=major,wall_mm=wall,
+                  outside_minor_mm=minor+2*wall,outside_major_mm=major+2*wall,length_mm=length,
+                  datum="Major and minor bore axes along X and Y, blank length along Z from 0 mm",
+                  representation="Unpressed seamless oval aluminium ferrule blank, common to Types A and B")
+    return 'units("mm")\nFerrule = load("profile.obj")\n',mesh,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -10505,6 +10538,7 @@ def main():
         "dee-shackle": (SHACKLE_STANDARD,),
         "wire-rope-thimble": (WIRE_ROPE_THIMBLE_STANDARD,),
         "solid-wire-rope-thimble": (SOLID_THIMBLE_STANDARD,),
+        "oval-wire-rope-ferrule": (OVAL_WIRE_ROPE_FERRULE_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10708,6 +10742,11 @@ def main():
             component.add_argument("--heel-width-mm", type=float)
             component.add_argument("--rotation-resistant-rope", action="store_true",
                                    help="Apply Annex A width guidance for rotation-resistant ropes")
+        if name == "oval-wire-rope-ferrule":
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--bore-minor-mm", type=float)
+            component.add_argument("--bore-major-mm", type=float)
+            component.add_argument("--wall-mm", type=float)
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -11052,6 +11091,8 @@ def main():
                 result["size_parameter"] = "Nominal rope diameter in mm"
                 result["outside_width_to_rope_diameter_range"] = dimensions["outside_width_to_rope_diameter_range"]
                 result["outside_length_to_width_range"] = dimensions["outside_length_to_width_range"]
+            if dimensions["standard"] == OVAL_WIRE_ROPE_FERRULE_STANDARD:
+                result["sizes"] = dimensions["sizes"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
                 result["sizes"] = {
@@ -11649,6 +11690,10 @@ def main():
                     dimensions,args.size,args.outside_width_mm,args.outside_length_mm,args.groove_width_mm,
                     args.groove_depth_mm,args.pin_bore_mm,args.body_width_mm,args.heel_width_mm,
                     args.rotation_resistant_rope,
+                )
+            elif args.command == "oval-wire-rope-ferrule":
+                script, obj_mesh, result = oval_wire_rope_ferrule(
+                    dimensions,args.size,args.length_mm,args.bore_minor_mm,args.bore_major_mm,args.wall_mm,
                 )
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
