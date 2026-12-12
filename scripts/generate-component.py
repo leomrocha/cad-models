@@ -189,6 +189,7 @@ LIFTING_EYE_NUT_STANDARD = "DIN 582:2024-05"
 FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 SHACKLE_STANDARD = "ISO 2415:2022"
 WIRE_ROPE_THIMBLE_STANDARD = "EN 13411-1:2002+A1:2008"
+SOLID_THIMBLE_STANDARD = "EN 13411-9:2021"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
 HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
@@ -7632,6 +7633,110 @@ def formed_wire_rope_thimble(dimensions, size, eye_width=None, eye_length=None, 
     return script+'\n',mesh,result
 
 
+def solid_thimble_outline(radius, drop, heel, depth):
+    taper = radius-heel/2
+
+    def flank(t):
+        tangent = 2*taper*t
+        scale = depth/math.hypot(drop,tangent)
+        return radius-taper*t*t-drop*scale,-drop*t+tangent*scale
+
+    # Intersect the inward offset with the same heel plane at every depth.
+    low,high = 1,1+depth/drop
+    for _ in range(40):
+        middle = (low+high)/2
+        if flank(middle)[1] > -drop:
+            low = middle
+        else:
+            high = middle
+    limit = (low+high)/2
+    tip = flank(limit)[0]
+    flank_points = [(tip,-drop)] + [flank(limit*i/48) for i in range(47,0,-1)]
+    crown = [((radius-depth)*math.cos(math.pi*i/96),(radius-depth)*math.sin(math.pi*i/96))
+             for i in range(97)]
+    heel_edge = [(tip*(2*i/16-1),-drop) for i in range(1,16)]
+    return flank_points+crown+[(-x,z) for x,z in reversed(flank_points)]+heel_edge
+
+
+def solid_thimble_mesh(radius, drop, heel, bore, body_width, groove_width, groove_depth):
+    baseline = solid_thimble_outline(radius,drop,heel,0)
+    root = solid_thimble_outline(radius,drop,heel,groove_depth)
+    if root[0][0] <= 0:
+        raise ValueError("The bottom must leave room for both groove exits")
+    for (x,z),(next_x,next_z) in zip(root,root[1:]+root[:1],strict=True):
+        dx,dz = next_x-x,next_z-z
+        t = min(1,max(0,-(x*dx+z*dz)/(dx*dx+dz*dz)))
+        if math.hypot(x+t*dx,z+t*dz) <= bore:
+            raise ValueError("The bore must leave material below the groove")
+    directions = [math.atan2(z,x) for x,z in baseline]
+    # Use a constant circular pin bore while the outer perimeter follows the groove.
+    pin_ring = [(bore*math.cos(a),bore*math.sin(a)) for a in directions]
+    angles = [math.pi*i/32-math.pi/2 for i in range(33)]
+    section = [(-body_width/2,0), *[(groove_width/2*math.sin(a),groove_depth*math.cos(a)) for a in angles],
+               (body_width/2,0)]
+    vertices = []
+    for y,depth in section:
+        outline = solid_thimble_outline(radius,drop,heel,depth)
+        vertices.extend(f"v {x:.15g} {y:.15g} {z:.15g}\n" for x,z in outline)
+    sides = len(baseline)
+    first_pin = len(vertices)
+    second_pin = first_pin+sides
+    last_outline = first_pin-sides
+    for y in (-body_width/2,body_width/2):
+        vertices.extend(f"v {x:.15g} {y:.15g} {z:.15g}\n" for x,z in pin_ring)
+    faces = []
+
+    def quad(a,b,c,d):
+        faces.extend((f"f {a+1} {b+1} {c+1}\n",f"f {a+1} {c+1} {d+1}\n"))
+
+    for j in range(sides):
+        k = (j+1)%sides
+        for start in range(0,last_outline,sides):
+            quad(start+j,start+j+sides,start+k+sides,start+k)
+        quad(j,k,first_pin+k,first_pin+j)
+        quad(first_pin+j,first_pin+k,second_pin+k,second_pin+j)
+        quad(last_outline+j,second_pin+j,second_pin+k,last_outline+k)
+    return "".join(vertices+faces)
+
+
+def solid_wire_rope_thimble(dimensions, size, width=None, length=None, groove_width=None, groove_depth=None,
+                            bore=None, body_width=None, heel=None, rotation_resistant=False):
+    if dimensions["standard"] != SOLID_THIMBLE_STANDARD:
+        raise ValueError(f"Expected dimension data for {SOLID_THIMBLE_STANDARD}")
+    rope = positive_mm(float(size),"Nominal rope diameter")
+    width = 3.2*rope if width is None else positive_mm(width,"Outside width")
+    length = 2.1*width if length is None else positive_mm(length,"Outside length")
+    low,high = dimensions["outside_width_to_rope_diameter_range"]
+    if rotation_resistant:
+        low = dimensions["rotation_resistant_width_to_rope_diameter_guidance"]
+    # Allow for rounding when a caller derives an exact limit from another dimension.
+    ratio_tolerance = 1e-12
+    if not low-ratio_tolerance <= width/rope <= high+ratio_tolerance:
+        raise ValueError(f"Outside width must be {low:g} to {high:g} times the rope diameter")
+    low,high = dimensions["outside_length_to_width_range"]
+    if not low-ratio_tolerance <= length/width <= high+ratio_tolerance:
+        raise ValueError(f"Outside length must be {low:g} to {high:g} times the outside width")
+    min_width = dimensions["ferrule_groove_width_to_rope_diameter_minimum"]
+    min_depth = dimensions["groove_depth_to_rope_diameter_minimum"]
+    groove_width = 1.1*rope if groove_width is None else positive_mm(groove_width,"Groove width")
+    groove_depth = .45*rope if groove_depth is None else positive_mm(groove_depth,"Groove depth")
+    if groove_width/rope < min_width-ratio_tolerance or groove_depth/rope < min_depth-ratio_tolerance:
+        raise ValueError("Groove dimensions must reach the Figure A.1 ferrule-secured minima")
+    bore = 1.25*rope if bore is None else positive_mm(bore,"Pin bore diameter")
+    body_width = groove_width+.28*rope if body_width is None else positive_mm(body_width,"Body width")
+    heel = 1.25*rope if heel is None else positive_mm(heel,"Heel width")
+    if body_width <= groove_width or heel >= width or groove_depth >= width/2:
+        raise ValueError("The groove and heel must fit inside the body")
+    mesh = solid_thimble_mesh(width/2,length-width/2,heel,bore/2,body_width,groove_width,groove_depth)
+    result = dict(standard=SOLID_THIMBLE_STANDARD,size=f"{rope:g}",source="EN 13411-9 Figure A.1",
+                  source_url=dimensions["figure_url"],rope_diameter_mm=rope,outside_width_mm=width,
+                  outside_length_mm=length,groove_width_mm=groove_width,groove_depth_mm=groove_depth,
+                  pin_bore_diameter_mm=bore,body_width_mm=body_width,heel_width_mm=heel,
+                  rotation_resistant_rope=rotation_resistant,datum="Pin axis along Y through X = Z = 0 mm",
+                  representation="Solid thimble with an open peripheral U-groove and a round pin bore")
+    return 'units("mm")\nThimble = load("profile.obj")\n',mesh,result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -10399,6 +10504,7 @@ def main():
         "forged-eye-bolt": (FORGED_EYE_BOLT_STANDARD,),
         "dee-shackle": (SHACKLE_STANDARD,),
         "wire-rope-thimble": (WIRE_ROPE_THIMBLE_STANDARD,),
+        "solid-wire-rope-thimble": (SOLID_THIMBLE_STANDARD,),
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
@@ -10592,6 +10698,16 @@ def main():
             component.add_argument("--joint-gap-mm", type=float)
             component.add_argument("--end", choices=("pointed","truncated"), default="pointed")
             component.add_argument("--truncation-mm", type=float, help="Truncation plane below the virtual inner apex")
+        if name == "solid-wire-rope-thimble":
+            component.add_argument("--outside-width-mm", type=float)
+            component.add_argument("--outside-length-mm", type=float)
+            component.add_argument("--groove-width-mm", type=float)
+            component.add_argument("--groove-depth-mm", type=float)
+            component.add_argument("--pin-bore-mm", type=float)
+            component.add_argument("--body-width-mm", type=float)
+            component.add_argument("--heel-width-mm", type=float)
+            component.add_argument("--rotation-resistant-rope", action="store_true",
+                                   help="Apply Annex A width guidance for rotation-resistant ropes")
         if name == "floating-nutplate":
             component.add_argument("--float-x-in", type=float, default=0.0, help="Offset along the rivet line")
             component.add_argument("--float-y-in", type=float, default=0.0, help="Offset across the rivet line")
@@ -10932,6 +11048,10 @@ def main():
             }
             if dimensions["standard"] == WIRE_ROPE_THIMBLE_STANDARD:
                 result["rope_diameter_range_mm"] = dimensions["rope_diameter_range_mm"]
+            if dimensions["standard"] == SOLID_THIMBLE_STANDARD:
+                result["size_parameter"] = "Nominal rope diameter in mm"
+                result["outside_width_to_rope_diameter_range"] = dimensions["outside_width_to_rope_diameter_range"]
+                result["outside_length_to_width_range"] = dimensions["outside_length_to_width_range"]
             if dimensions["standard"] in KEY_LOCKED_INSERT_DRAWINGS:
                 prefix = dimensions["standard"][:-1]
                 result["sizes"] = {
@@ -11523,6 +11643,12 @@ def main():
                 script, obj_mesh, result = formed_wire_rope_thimble(
                     dimensions,args.size,args.eye_width_mm,args.eye_length_mm,args.included_angle_deg,args.groove_width_mm,
                     args.groove_depth_mm,args.wall_thickness_mm,args.joint_gap_mm,args.end,args.truncation_mm,
+                )
+            elif args.command == "solid-wire-rope-thimble":
+                script, obj_mesh, result = solid_wire_rope_thimble(
+                    dimensions,args.size,args.outside_width_mm,args.outside_length_mm,args.groove_width_mm,
+                    args.groove_depth_mm,args.pin_bore_mm,args.body_width_mm,args.heel_width_mm,
+                    args.rotation_resistant_rope,
                 )
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),

@@ -1,0 +1,11 @@
+{
+  "standard": "EN 13411-9:2021",
+  "standard_url": "https://www.dinmedia.de/en/standard/din-en-13411-9/328708177",
+  "figure_url": "https://cdn.standards.iteh.ai/samples/67463/a1acdc3d6d334c36bcbcc78ef005cd95/SIST-EN-13411-9-2021.pdf#page=11",
+  "outside_width_to_rope_diameter_range": [2.7, 4.5],
+  "outside_length_to_width_range": [1.9, 2.5],
+  "rotation_resistant_width_to_rope_diameter_guidance": 3,
+  "ferrule_groove_width_to_rope_diameter_minimum": 1.05,
+  "groove_depth_to_rope_diameter_minimum": 0.4,
+  "sizes": {}
+}
