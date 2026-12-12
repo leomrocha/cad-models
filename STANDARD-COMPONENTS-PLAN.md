@@ -449,7 +449,7 @@ The System HR recipe implements all 168 size and length pairs with two washers i
 
 ### Item 4.6 continuation. Square beveled structural washer
 
-Generated one ASTM F436 nominal 3/4 in square beveled washer with 1.75 in sides, a Ø13/16 in bore, 5/16 in mean thickness and a 1:6 bearing-face slope. The local recipe covers nine inch sizes. IFC readback at the representative and range endpoints verified a closed part, the cylindrical hole normal to the flat bearing face, the side lengths and both thickness extremes. The model uses a smooth bore and square edges. [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html), [Coburn-Myers engineering drawing](https://www.coburnmyers.com/uploads/f436%20hardened%20washers.pdf#page=2)
+The released recipe covers nine inch sizes from 1/2 to 1 1/2 in for both square and clipped-square beveled washers. The single 3/4 in square draft retains its 1.75 in sides, Ø13/16 in bore, 5/16 in mean thickness and 1:6 slope. IFC readback on all 18 selections verified the smooth through-bore, closed mesh, bearing planes, side lengths, and the distance from the bore centre to the clipped edge. The drawing supplies a minimum side and nominal bore, clip distance and mean thickness. The generator selects the minimum side and places the specified clip edge at the thin edge. [ASTM F436/F436M-24](https://store.astm.org/f0436_f0436m-24.html), [Square and clipped-square dimensional drawing](https://www.coburnmyers.com/uploads/f436%20hardened%20washers.pdf#page=2)
 
 ### Item 4.6 continuation. Shape 21 U-bar reinforcement
 

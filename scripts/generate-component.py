@@ -3104,13 +3104,24 @@ def beveled_washer(dimensions, size, standard):
     bore = positive_number(row["bore_in"], "Washer bore (in)") * MM_PER_INCH
     half_side = side / 2
     low, high = thickness - half_side / 6, thickness + half_side / 6
-    if low <= 0 or bore >= side:
+    near_edge = half_side
+    shape = "square"
+    if "edge_distance_in" in row:
+        edge = positive_number(row["edge_distance_in"], "Clipped edge distance (in)")
+        bolt = positive_number(row["bolt_diameter_in"], "Nominal bolt diameter (in)")
+        if edge < bolt * 7 / 8:
+            raise ValueError("The clipped edge must be at least 7/8 of the bolt diameter from the bore centre")
+        near_edge = edge * MM_PER_INCH
+        shape = "clipped square"
+        result["clipped_edge_distance_mm"] = near_edge
+    far_edge = side - near_edge
+    if low <= 0 or bore / 2 >= min(near_edge, far_edge):
         raise ValueError("The square beveled section must leave material around the bore and at the thin edge")
-    outline = [(-half_side, 0), (half_side, 0), (half_side, high), (-half_side, low)]
+    outline = [(-near_edge, 0), (far_edge, 0), (far_edge, high), (-near_edge, low)]
     result.update(side_mm=side, bore_mm=bore, mean_thickness_mm=thickness, taper=1 / 6,
                   edge_thickness_mm=[low, high], material=row["material"], surface_finish=row["surface_finish"],
                   datum="Flat bearing face Z = 0 mm, thickness rises along +X",
-                  representation="Hardened square washer with a 1:6 beveled bearing face and a cylindrical bore")
+                  representation=f"Hardened {shape} washer with a 1:6 beveled bearing face and a cylindrical bore")
     return (
         'units("mm")\n'
         f"component = extrude2d({outline}, {-half_side}, {half_side}) | rot(90,0,0)"
