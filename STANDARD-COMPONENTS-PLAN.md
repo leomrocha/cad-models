@@ -1553,6 +1553,10 @@ Use the SI columns of Table 6.1-1 to generate 45° and 90° elbows for all 33 NP
 
 Extend the elbow generator with the 19 NPS 1 through 24 short-radius 90° rows in Table 6.1-4. Use the same wall and weld-end parameters and the shorter center-to-end distance from the table. Sculta IFC readback passed 90 square and bevelled cases. The extension reproduced all 247 long-radius meshes and receipts and uses the existing elbow catalogue representative. [ASME B16.9-2024 Table 6.1-4](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=21)
 
+### Item 4.5 continuation. ASME B16.9 3D-radius butt-weld elbow sizes
+
+Extend the elbow generator with the 32 NPS 3/4 through 48 rows in Table 6.1-6, with a choice of 45° or 90°. Sculta IFC readback passed 136 cases covering both angles, both weld ends and square, single and compound preparations. The extension reproduced all 337 previously checked long-radius and short-radius meshes and receipts. The 3D-radius sizes use the existing elbow catalogue representative. [ASME B16.9-2024 Table 6.1-6](https://semetalgroup.com/wp-content/uploads/ASME-B16.9-2024-Buttwelding-Fittings-Standard.pdf#page=23)
+
 ### Item 5 continuation. Glulam catalogue verification
 
 The staged catalogue contains 177 proposals. All 177 representative IFC hashes matched. The combined geometry audit covers 177 representatives and 10602 additional variants. Build, sync, Jekyll site generation, matching SQLite and DuckDB results for all 177 proposals, routes and raw links passed. The site output contains zero copied CAD, image or database assets.
