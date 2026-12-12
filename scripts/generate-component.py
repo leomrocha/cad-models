@@ -190,6 +190,7 @@ FORGED_EYE_BOLT_STANDARD = "ISO 3266:2010 + Amd 1:2015"
 SHACKLE_STANDARD = "ISO 2415:2022"
 OPEN_TURNBUCKLE_STANDARD = "DIN 1480:2005-09"
 CLOSED_TURNBUCKLE_STANDARD = "DIN 1478:2005-09"
+HEX_TURNBUCKLE_STANDARD = "DIN 1479:2005-09"
 WOOD_SCREW_SERIES = "SPAX-S, ETA-12/0114 Annex A1 (2024)"
 ANCHOR_ROD_STANDARD = "ASTM F1554-20"
 SHEAR_STUD_STANDARD = "ISO 13918:2017 SD1"
@@ -7023,6 +7024,88 @@ def closed_turnbuckle_body(dimensions, size, length=None, outside=None, wall=Non
     return tuple(scripts),result
 
 
+def hex_turnbuckle_body(dimensions, size, length=None, flats=None, thread_depth=None, relief_diameter=None,
+                        inspection_offset=None, inspection_hole=None, bore_mode="minor"):
+    size = size.strip().upper()
+    row, result = sourced_row(dimensions,HEX_TURNBUCKLE_STANDARD,size)
+    min_length,nominal_length,max_length = row["length_mm"]
+    min_flats,max_flats = row["across_flats_mm"]
+    min_hole,nominal_hole,max_hole = row["inspection_hole_mm"]
+    length = nominal_length if length is None else positive_mm(length,"Body length")
+    flats = max_flats if flats is None else positive_mm(flats,"Width across flats")
+    hole = nominal_hole if inspection_hole is None else positive_mm(inspection_hole,"Inspection hole")
+    if not min_length <= length <= max_length:
+        raise ValueError(f"{size} permits a body length from {min_length:g} to {max_length:g} mm")
+    if not min_flats <= flats <= max_flats:
+        raise ValueError(f"{size} permits a width across flats from {min_flats:g} to {max_flats:g} mm")
+    if not min_hole <= hole <= max_hole:
+        raise ValueError(f"{size} permits an inspection hole from {min_hole:g} to {max_hole:g} mm")
+
+    half,flat_r,corner = length/2,flats/2,flats/math.sqrt(3)
+    engagement = row["thread_depth_typical_mm"]
+    engagement = engagement if thread_depth is None else positive_mm(thread_depth,"Thread depth")
+    offset = row["inspection_offset_typical_mm"]
+    offset = offset if inspection_offset is None else positive_mm(inspection_offset,"Inspection offset")
+    check_z = half-offset
+    if not hole/2 <= check_z < half-hole/2:
+        raise ValueError("Leave separate inspection holes inside both end faces")
+
+    major,pitch = row["thread_major_diameter_mm"],row["thread_pitch_mm"]
+    minor = major-5*math.sqrt(3)*pitch/8
+    if bore_mode not in ("minor","major"):
+        raise ValueError("Choose a basic minor-diameter bore or a major-diameter envelope")
+    entry = major/2
+    bore = (minor if bore_mode == "minor" else major)/2
+    chamfer = entry-bore
+    middle = []
+    min_relief = row["central_relief_min_mm"]
+    if min_relief is None:
+        if relief_diameter is not None:
+            raise ValueError("The overlapping-thread form uses a continuous bore")
+        if not half < engagement <= length or offset > engagement:
+            raise ValueError("The two threads must overlap and reach both inspection positions")
+        form = "overlapping"
+    else:
+        relief_diameter = min_relief if relief_diameter is None else positive_mm(relief_diameter,"Relief diameter")
+        if not min_relief <= relief_diameter < flats or not chamfer < engagement < half:
+            raise ValueError("Leave a central relief, a positive hex wall and enough straight bore for the threads")
+        centre_bore = relief_diameter/2
+        shoulder = half-engagement
+        middle = [(bore,-shoulder),(centre_bore,-shoulder),(centre_bore,shoulder),(bore,shoulder)]
+        form = "recessed"
+
+    drill = [(0,-half-pitch),(entry,-half-pitch),(entry,-half)]
+    if chamfer:
+        drill.append((bore,-half+chamfer))
+    drill.extend(middle)
+    if chamfer:
+        drill.append((bore,half-chamfer))
+    drill.extend(((entry,half),(entry,half+pitch),(0,half+pitch),(0,-half-pitch)))
+    groove_z = -half+major
+    groove_root = corner-min(.18*pitch,(corner-flat_r)/2)
+    groove_half = .55*pitch
+    groove = [(corner+pitch,groove_z-groove_half),(corner,groove_z-groove_half),
+              (groove_root,groove_z),(corner,groove_z+groove_half),(corner+pitch,groove_z+groove_half),
+              (corner+pitch,groove_z-groove_half)]
+    scripts = []
+    for drill_steps,hole_steps,groove_steps in ((96,80,96),(80,96,108),(112,72,84),(128,64,120),(72,112,132)):
+        holes = [f"cyl({hole/2},{corner+1},segs={hole_steps},z0=0) | rot(-90,0,0) | move(0,0,{z})"
+                 for z in (-check_z,check_z)]
+        tools = (f"revolve({drill},segs={drill_steps})",f"revolve({groove},segs={groove_steps})",*holes)
+        cuts = "".join(f" | cut({tool})" for tool in tools)
+        scripts.append(f'units("mm")\nTurnbuckle_body = cyl({corner},{length},segs=6,z0={-half}){cuts}\n')
+    result.update(length_mm=length,across_flats_mm=flats,across_corners_mm=2*corner,
+                  thread_form=form,thread_depth_mm=engagement,central_relief_diameter_mm=relief_diameter,
+                  inspection_offset_mm=offset,inspection_hole_diameter_mm=hole,inspection_hole_z_mm=[-check_z,check_z],
+                  thread_major_diameter_mm=major,thread_pitch_mm=pitch,thread_minor_diameter_mm=minor,
+                  bore_mode=bore_mode,thread_bore_diameter_mm=2*bore,entry_chamfer_mm=chamfer,
+                  groove_z_mm=groove_z,groove_root_diameter_mm=2*groove_root,groove_width_mm=2*groove_half,
+                  negative_z_thread_hand="left",positive_z_thread_hand="right",
+                  datum="Thread axis on Z with the hexagon centred at Z = 0 mm. Inspection holes open on positive Y.",
+                  representation=f"DIN 1479 hexagon turnbuckle body with {form} smooth thread envelopes")
+    return tuple(scripts),result
+
+
 def structural_bolt_assembly(dimensions, size, length, grip, standard):
     row, _ = sourced_row(dimensions, standard, size)
     script, result = headed_fastener(dimensions, size, length, standard)
@@ -9792,6 +9875,7 @@ def main():
         "bow-shackle": (SHACKLE_STANDARD,),
         "open-turnbuckle-body": (OPEN_TURNBUCKLE_STANDARD,),
         "closed-turnbuckle-body": (CLOSED_TURNBUCKLE_STANDARD,),
+        "hex-turnbuckle-body": (HEX_TURNBUCKLE_STANDARD,),
         "anchor-rod": (ANCHOR_ROD_STANDARD,),
         "shear-stud": (SHEAR_STUD_STANDARD,),
         "u-rebar": (BENT_REBAR_STANDARD,),
@@ -9923,6 +10007,14 @@ def main():
             component.add_argument("--thread-depth-mm", type=float)
             component.add_argument("--inspection-offset-mm", type=float)
             component.add_argument("--wrench-hole-mm", type=float)
+            component.add_argument("--inspection-hole-mm", type=float)
+            component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
+        if name == "hex-turnbuckle-body":
+            component.add_argument("--length-mm", type=float)
+            component.add_argument("--across-flats-mm", type=float)
+            component.add_argument("--thread-depth-mm", type=float)
+            component.add_argument("--relief-diameter-mm", type=float)
+            component.add_argument("--inspection-offset-mm", type=float)
             component.add_argument("--inspection-hole-mm", type=float)
             component.add_argument("--bore-mode", choices=("minor","major"), default="minor")
         if name == "floating-nutplate":
@@ -10822,6 +10914,10 @@ def main():
                                                          args.wall_thickness_mm,args.end_diameter_mm,args.thread_depth_mm,
                                                          args.inspection_offset_mm,args.wrench_hole_mm,
                                                          args.inspection_hole_mm,args.bore_mode)
+            elif args.command == "hex-turnbuckle-body":
+                script, result = hex_turnbuckle_body(dimensions,args.size,args.length_mm,args.across_flats_mm,
+                                                      args.thread_depth_mm,args.relief_diameter_mm,args.inspection_offset_mm,
+                                                      args.inspection_hole_mm,args.bore_mode)
             elif args.command == "wood-screw":
                 script, result = wood_screw(dimensions, args.size, positive_mm(args.length_mm, "Length"),
                                             standard, thread_length=args.thread_length_mm)
