@@ -1,0 +1,142 @@
+{
+  "standard": "BS 4449:2005+A3:2016",
+  "sizes": {
+    "6": {
+      "diameter_mm": 6,
+      "nominal_area_mm2": 28.3,
+      "nominal_mass_kg_per_m": 0.222,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "8": {
+      "diameter_mm": 8,
+      "nominal_area_mm2": 50.3,
+      "nominal_mass_kg_per_m": 0.395,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "10": {
+      "diameter_mm": 10,
+      "nominal_area_mm2": 78.5,
+      "nominal_mass_kg_per_m": 0.617,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "12": {
+      "diameter_mm": 12,
+      "nominal_area_mm2": 113,
+      "nominal_mass_kg_per_m": 0.888,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter. The optional B500B rib profile is a selected CAD approximation informed by the Çebitaş dimensional limits.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification",
+      "cad_core_mm": 11.6,
+      "cad_rib_height_mm": 0.65,
+      "cad_rib_pitch_mm": 8,
+      "cad_rib_crest_mm": 0.75,
+      "cad_rib_slope_deg": 55,
+      "cad_rib_skew": 0.4,
+      "rib_source_url": "https://www.cebitas.com.tr/downloads/BS-4449-B500B-2.pdf"
+    },
+    "16": {
+      "diameter_mm": 16,
+      "nominal_area_mm2": 201,
+      "nominal_mass_kg_per_m": 1.58,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "20": {
+      "diameter_mm": 20,
+      "nominal_area_mm2": 314,
+      "nominal_mass_kg_per_m": 2.47,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "25": {
+      "diameter_mm": 25,
+      "nominal_area_mm2": 491,
+      "nominal_mass_kg_per_m": 3.85,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "32": {
+      "diameter_mm": 32,
+      "nominal_area_mm2": 804,
+      "nominal_mass_kg_per_m": 6.31,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "40": {
+      "diameter_mm": 40,
+      "nominal_area_mm2": 1257,
+      "nominal_mass_kg_per_m": 9.86,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    },
+    "50": {
+      "diameter_mm": 50,
+      "nominal_area_mm2": 1963,
+      "nominal_mass_kg_per_m": 15.4,
+      "grade": "B500B",
+      "grades": [
+        "B500A",
+        "B500B",
+        "B500C"
+      ],
+      "source": "BS 4449:2005+A3:2016 nominal section and mass per metre. The fit model uses a circular section at the nominal diameter.",
+      "source_url": "https://knowledge.bsigroup.com/products/steel-for-the-reinforcement-of-concrete-weldable-reinforcing-steel-bar-coil-and-decoiled-product-specification"
+    }
+  }
+}

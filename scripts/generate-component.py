@@ -2821,14 +2821,22 @@ def structural_bolt_assembly(dimensions, size, length, grip, standard):
     return script, result
 
 
-def rebar(dimensions, size, length, ribs):
+def rebar(dimensions, size, length, ribs, grade=None):
     row, result = dimension_row(dimensions, REBAR_STANDARD, size, metric_thread=False)
     nominal = result["diameter_mm"]
+    default_grade = row["grade"]
+    grade = default_grade if grade is None else grade
+    if grade not in row.get("grades", [default_grade]):
+        raise ValueError(f"Reinforcement grade {grade} is unavailable for {size}")
     result.update(length_mm=length, nominal_area_mm2=positive_mm(row["nominal_area_mm2"], "Nominal area"),
-                  grade=row["grade"], datum="Bar axis along +Z, square cut at Z = 0 mm")
+                  grade=grade, datum="Bar axis along +Z, square cut at Z = 0 mm")
+    if "nominal_mass_kg_per_m" in row:
+        result["nominal_mass_kg_per_m"] = positive_number(row["nominal_mass_kg_per_m"], "Nominal mass per metre")
     if not ribs:
         result.update(representation="Straight reinforcing bar with nominal circular section")
         return f'units("mm")\ncomponent = cyl({nominal / 2}, {length}, segs=64, z0=0)\n', result
+    if "cad_core_mm" not in row or grade != default_grade:
+        raise ValueError(f"No CAD rib profile has been reviewed for {grade} diameter {nominal:g} mm")
     core = positive_mm(row["cad_core_mm"], "CAD core diameter") / 2
     height = positive_mm(row["cad_rib_height_mm"], "CAD rib height")
     pitch = positive_mm(row["cad_rib_pitch_mm"], "CAD rib spacing")
@@ -5244,6 +5252,7 @@ def main():
         if name == "rebar":
             component.add_argument("--length-mm", type=float, required=True)
             component.add_argument("--ribs", action="store_true", help="Include the selected CAD ribs")
+            component.add_argument("--grade", choices=("B500A", "B500B", "B500C"))
         if name == "u-rebar":
             component.add_argument("--leg-a-mm", type=float, required=True)
             component.add_argument("--width-b-mm", type=float, required=True)
@@ -5326,7 +5335,7 @@ def main():
                 )
             elif args.command == "rebar":
                 script, result = rebar(dimensions, args.size,
-                                       positive_mm(args.length_mm, "Bar length"), args.ribs)
+                                       positive_mm(args.length_mm, "Bar length"), args.ribs, grade=args.grade)
             elif args.command == "u-rebar":
                 script, result = u_rebar(dimensions, args.size, positive_mm(args.leg_a_mm, "Leg A"),
                                          positive_mm(args.width_b_mm, "Width B"), positive_mm(args.leg_c_mm, "Leg C"),

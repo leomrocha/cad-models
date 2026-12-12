@@ -109,6 +109,7 @@ python scripts/generate-component.py --dimensions data/component-recipes/ms20470
 | [ASTM F1554-20 uncoated anchor rods](astm-f1554-2020-anchor-rods.json) | `anchor-rod` | `--size '3/4-10 UNC' --length-in 18 --projection-thread-in 4 --head-form heavy-hex` or `--size '1 1/2-8 UN' --length-in 24 --projection-thread-in 24 --grade 55` |
 | [EN 14399-4:2015 HV bolting assemblies with EN 14399-6 washers](en14399-4-2015-hv-bolting-assemblies.json) | `hv-assembly` | `--size M16 --length-mm 60 --grip-mm 32` |
 | [EN 14399-3:2015 HR bolting assemblies with two EN 14399-6 washers](en14399-3-2015-hr-bolting-assemblies.json) | `hr-assembly` | `--size M16 --length-mm 80 --grip-mm 48` |
+| [BS 4449:2005+A3:2016 straight reinforcement bars](bs4449-2016-reinforcing-bars.json) | `rebar` | `--size 16 --length-mm 6000 --grade B500C` or `--size 12 --length-mm 160 --ribs` |
 
 Use the generator's `--help` for the other component families and supply the reviewed data for the required standard or manufacturer series. A dataset contains a `standard` identifier and a `sizes` object keyed by designation. The generator prints a JSON receipt with the resolved dimensions, modeled features, source and free-space measurements. Save the receipt alongside the IFC when you need to repeat or check the export.
 
