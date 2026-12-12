@@ -134,6 +134,7 @@ TOOTH_WASHER_STANDARDS = (INTERNAL_TOOTH_WASHER_DRAWING, EXTERNAL_TOOTH_WASHER_D
 AIRCRAFT_LOCKNUT_DRAWING = "MS21042M"
 NUTPLATE_DRAWING = "MS21047F"
 FLOATING_NUTPLATE_DRAWING = "MS21075H"
+ONE_LUG_FLOATING_NUTPLATE_DRAWING = "MS21061G"
 MM_PER_INCH = 25.4
 SOCKET_STANDARDS = (SOCKET_SCREW_STANDARD, COUNTERSUNK_STANDARD, BUTTON_STANDARD)
 HEADLESS_COMMANDS = ("flat-point-set-screw", "threaded-rod", "double-end-stud")
@@ -2789,8 +2790,11 @@ def nutplate(dimensions, size, standard):
 
 def floating_nutplate(dimensions, size, standard, float_x, float_y):
     row, result = sourced_row(dimensions, standard, size)
-    if not (math.isfinite(float_x) and math.isfinite(float_y) and math.hypot(float_x, float_y) <= 0.020 + 1e-12):
-        raise ValueError("The modeled nut displacement is limited to 0.020 in from the cage centre")
+    one_lug = standard == ONE_LUG_FLOATING_NUTPLATE_DRAWING
+    lateral_travel = 0.030 if one_lug else 0.020
+    if not (math.isfinite(float_x) and math.isfinite(float_y)
+            and math.hypot(float_x, float_y) <= lateral_travel + 1e-12):
+        raise ValueError(f"The modeled nut displacement is limited to {lateral_travel:.3f} in from the cage centre")
     geometry = {key: positive_number(row[f"{key}_in"], f"{key.replace('_', ' ')} (in)")
                 for key in ("length", "width", "height", "base_thickness", "hole_pitch",
                             "rivet_hole", "cage_aperture", "thread_major", "cad_thread_bore")}
@@ -2799,12 +2803,12 @@ def floating_nutplate(dimensions, size, standard, float_x, float_y):
     relief = row["entrance_relief_in"]
     relief_depth = 0.062 if relief is not None else 0
     thread_bore = geometry["cad_thread_bore"] / 2
-    body = (geometry["thread_major"] + 0.040) / 2
-    flange = body + 0.044
+    body = (geometry["thread_major"] + (0.022 if one_lug else 0.040)) / 2
+    flange = body + (0.064 if one_lug else 0.044)
     rail = 0.010
     wall = width / 2 - rail
-    opening = body + 0.022
-    lateral_travel = 0.020
+    stop_clearance = 0.032 if one_lug else 0.022
+    opening = body + stop_clearance
     eyelets = row["eyelets"]
     flange_height, vertical_gap = 0.020, 0.007
     nut_base = base + 0.001
@@ -2812,20 +2816,23 @@ def floating_nutplate(dimensions, size, standard, float_x, float_y):
     lip_top = lip_z + rail
     if not (body + lateral_travel < opening < flange - lateral_travel < flange + lateral_travel < wall
             and max(lip_top, nut_base + relief_depth) < height and aperture / 2 < flange
-            and aperture / 2 >= geometry["thread_major"] / 2 + lateral_travel - 1e-12):
+            and aperture / 2 >= (thread_bore if one_lug else geometry["thread_major"] / 2)
+            + lateral_travel - 1e-12):
         raise ValueError("The nut, cage and float clearance must fit the sourced envelope")
     if relief is not None and not thread_bore < relief / 2 < body:
         raise ValueError("The entrance relief must fit inside the captive nut")
 
     h, x, y = pitch / 2, length / 2, width / 2
-    lug = min(y, hole / 2 + 0.034)
-    rail_end = (flange + lateral_travel + h) / 2
-    sleeve, eyelet_rim = hole / 2 + 0.007, hole / 2 + 0.019
-    if not (h + eyelet_rim < x and eyelet_rim < lug and flange + lateral_travel < rail_end < h):
-        raise ValueError("The mounting holes and retention rails must fit within the plate outline")
-    outline = [(-x,-lug), (-h,-lug), (-rail_end,-y), (rail_end,-y), (h,-lug), (x,-lug),
-               (x,lug), (h,lug), (rail_end,y), (-rail_end,y), (-h,lug), (-x,lug)]
-    profile = filleted_outline(outline, [0.010] * len(outline))
+    dimple = None
+    if one_lug:
+        near = positive_number(row["rivet_offset_in"], "Near rivet centre offset")
+        tail = positive_number(row["rivet_edge_distance_in"], "Far rivet end distance")
+        if row["dimpled"]:
+            dimple = positive_number(row["rivet_entry_diameter_in"], "Dimple major diameter") / 2
+    else:
+        near, tail = h, x - h
+    profile, centers, rail_end = floating_nutplate_outline(length, width, pitch, near, tail, hole,
+                                                           flange + lateral_travel, one_lug, dimple)
     cage = f"extrude2d({profile}, 0, {base})"
     overlap = 0.002
     for sign in (-1, 1):
@@ -2834,10 +2841,14 @@ def floating_nutplate(dimensions, size, standard, float_x, float_y):
         cage += (f" | union(box({2 * rail_end - 0.006},{y - opening},{rail},z0={lip_z})"
                  f" | move(0,{sign * (y + opening) / 2},0))")
         cage += (f" | union(box({rail},{body},{flange_height + overlap},z0={base - overlap})"
-                 f" | move({sign * (flange + 0.022 + rail / 2)},0,0))")
+                 f" | move({sign * (flange + stop_clearance + rail / 2)},0,0))")
     cage += f" | cut(cyl({aperture / 2},{base + 0.02},segs=96,z0=-0.01))"
     eyelet_parts = []
-    for index, center in enumerate((-h, h), start=1):
+    sleeve, eyelet_rim = hole / 2 + 0.007, hole / 2 + 0.019
+    for index, center in enumerate(centers, start=1):
+        if dimple is not None:
+            cage += floating_nutplate_dimple(hole / 2, dimple, center, height)
+            continue
         mount_radius = sleeve + 0.0005 if eyelets else hole / 2
         cage += f" | cut(cyl({mount_radius},{height + 0.02},segs=64,z0=-0.01) | move({center},0,0))"
         if eyelets:
@@ -2864,14 +2875,59 @@ def floating_nutplate(dimensions, size, standard, float_x, float_y):
            f" | move({float_x},{float_y},0)")
     result.update({f"{key}_in": value for key, value in geometry.items()},
                   thread_class=row["thread_class"], eyelets=eyelets, dry_film_lubricant=row["dry_film_lubricant"],
-                  material="Steel per MS21075H",
-                  float_x_in=float_x, float_y_in=float_y, drawing_min_planar_float_in=0.020,
+                  material=f"Steel per {standard}",
+                  float_x_in=float_x, float_y_in=float_y, drawing_min_planar_float_in=lateral_travel,
                   entrance_relief_in=relief, entrance_relief_depth_in=relief_depth,
                   cad_nut_body_diameter_in=2*body, cad_nut_flange_diameter_in=2*flange,
                   cad_eyelet_stack_height_in=row.get("eyelet_height_in"), cad_axial_gap_in=vertical_gap,
                   datum="Mounting face Z = 0, rivet hole line along X, cage centered at X = Y = 0",
                   representation="Floating aircraft nutplate with a separate cage, smooth-bore nut and optional eyelets")
+    if one_lug:
+        result.update(rivet_offset_in=near, rivet_edge_distance_in=tail, dimpled=row["dimpled"],
+                      rivet_entry_diameter_in=2 * dimple if dimple is not None else None,
+                      datum="Mounting face Z = 0, nut centre at X = Y = 0, both rivet holes on +X",
+                      representation="One-lug floating aircraft nutplate with a separate cage and smooth-bore nut")
     return "\n".join(('units("in")', f"Mounting_cage = {cage}", f"Floating_nut = {nut}", *eyelet_parts, "")), result
+
+
+def floating_nutplate_outline(length, width, pitch, near, tail, hole, moving_flange, one_lug, dimple):
+    y = width / 2
+    rail_end = (moving_flange + near) / 2
+    if not moving_flange < rail_end < near:
+        raise ValueError("The retention rails must clear the mounting holes")
+    if not one_lug:
+        x = length / 2
+        lug = min(y, hole / 2 + 0.034)
+        eyelet_rim = hole / 2 + 0.019
+        if not (near + eyelet_rim < x and eyelet_rim < lug):
+            raise ValueError("The eyelets must fit within the plate outline")
+        outline = [(-x,-lug), (-near,-lug), (-rail_end,-y), (rail_end,-y), (near,-lug), (x,-lug),
+                   (x,lug), (near,lug), (rail_end,y), (-rail_end,y), (-near,lug), (-x,lug)]
+        centers = (-near, near)
+    else:
+        centers = (near, near + pitch)
+        x = centers[1] + tail
+        left = x - length
+        lug = min(y, max(hole / 2, dimple or 0) + 0.035)
+        if left >= -moving_flange - 0.005 or (dimple or hole / 2) + 0.014 >= tail:
+            raise ValueError("The cage and rivet dimples must fit within the one-lug envelope")
+        rail_end = (moving_flange + min(near, -left)) / 2
+        outline = [(left,-y), (centers[1],-y), (x,-lug), (x,lug), (centers[1],y), (left,y)]
+    return filleted_outline(outline, [0.010] * len(outline)), centers, rail_end
+
+
+def floating_nutplate_dimple(hole, mouth, center, height):
+    slope = math.tan(math.radians(50))
+    depth = (mouth - hole) / slope
+    if not 0 < depth < height - 0.008:
+        raise ValueError("The dimple must fit below the assembly height")
+    wall = 0.012
+    boss = [(0,0), (mouth + wall,0), (hole + wall,depth),
+            (hole + wall,depth + 0.008), (0,depth + 0.008), (0,0)]
+    tool = [(0,-0.005), (mouth + 0.005 * slope,-0.005),
+            (hole,depth), (hole,height + 0.01), (0,height + 0.01), (0,-0.005)]
+    return (f" | union(revolve({boss}, segs=64) | move({center},0,0))"
+            f" | cut(revolve({tool}, segs=64) | move({center},0,0))")
 
 
 def bearing_roller(dimensions, size, length, standard):
@@ -4108,7 +4164,7 @@ def main():
         "precision-dowel": (PRECISION_DOWEL_DRAWING,),
         "aircraft-locknut": (AIRCRAFT_LOCKNUT_DRAWING,),
         "nutplate": (NUTPLATE_DRAWING,),
-        "floating-nutplate": (FLOATING_NUTPLATE_DRAWING,),
+        "floating-nutplate": (FLOATING_NUTPLATE_DRAWING, ONE_LUG_FLOATING_NUTPLATE_DRAWING),
         "hex-nut": (NUT_STANDARD, FLANGE_NUT_STANDARD, CASTLE_NUT_STANDARD, LOCK_NUT_STANDARD,
                     INCH_NUT_STANDARD),
         "plain-washer": (WASHER_STANDARD, LARGE_WASHER_STANDARD, INCH_WASHER_STANDARD,
