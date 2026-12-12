@@ -1,0 +1,72 @@
+{
+  "standard": "ISO 13918:2017 Type UD",
+  "standard_url": "https://www.iso.org/standard/67251.html",
+  "amendment_url": "https://www.iso.org/standard/81942.html",
+  "amendment_source_url": "https://cdn.standards.iteh.ai/samples/81942/dd52641245d34a1c9a3812c571a2cdda/ISO-13918-2017-Amd-1-2021.pdf#page=5",
+  "collar_guidance_source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=13",
+  "nominal_tip_angle_deg": 140,
+  "tip_angle_tolerance_deg": 7,
+  "stock_length_tolerance_mm": 1,
+  "sizes": {
+    "6": {
+      "shaft_diameter_mm": 6,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 8.5,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.4,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 6 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    },
+    "8": {
+      "shaft_diameter_mm": 8,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 11,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.6,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 8 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    },
+    "10": {
+      "shaft_diameter_mm": 10,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 13,
+      "collar_guidance_height_mm": 4,
+      "stock_length_addition_mm": 2.8,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 10 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    },
+    "12": {
+      "shaft_diameter_mm": 12,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 16,
+      "collar_guidance_height_mm": 5,
+      "stock_length_addition_mm": 3.4,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 12 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    },
+    "14.6": {
+      "shaft_diameter_mm": 14.6,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 18.5,
+      "collar_guidance_height_mm": 6,
+      "stock_length_addition_mm": 3.9,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 14.6 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    },
+    "16": {
+      "shaft_diameter_mm": 16,
+      "shaft_diameter_tolerance_mm": 0.1,
+      "collar_guidance_diameter_mm": 21,
+      "collar_guidance_height_mm": 7,
+      "stock_length_addition_mm": 3.9,
+      "installed_length_min_mm": 20,
+      "source": "ISO 13918:2017 Figure 5 and Table 7, diameter 16 mm",
+      "source_url": "https://www.normsplash.com/FreeDownload/158148185/ISO-13918-2017-en.pdf#page=19"
+    }
+  }
+}
