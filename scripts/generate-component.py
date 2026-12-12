@@ -3145,12 +3145,18 @@ def flanged_timber_shear_plate(row, result):
     return f'units("mm")\ncomponent = revolve({profile}, segs=128)\n', result
 
 
-def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_layout=None):
+def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_layout=None, spike_alignment=None):
     row, result = sourced_row(dimensions, standard, size)
+    if spike_alignment is not None and row["type"] != "C10":
+        raise ValueError("Spike alignment selection is available for EN 912 Type C10")
     if row["type"] == "C8":
         return square_bored_timber_plate(row, result, nail_holes, tooth_layout)
     if tooth_layout is not None:
         raise ValueError("Tooth layout selection is available for EN 912 Type C8")
+    if row["type"] == "C10":
+        if nail_holes:
+            raise ValueError("Type C10 has no optional nail holes")
+        return cast_spiked_timber_plate(row, result, spike_alignment)
     if row["type"] == "C9":
         return square_bored_timber_plate(row, result, nail_holes, None)
     if row["type"] == "C2":
@@ -3163,7 +3169,7 @@ def timber_toothed_plate(dimensions, size, standard, nail_holes=False, tooth_lay
         return square_timber_plate(row, result)
     plate_type = row["type"]
     if plate_type not in ("C1", "C6"):
-        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C9")
+        raise ValueError("This toothed plate generator supports EN 912 Types C1 through C10")
     outer = positive_mm(row["outside_diameter_mm"], "Outside diameter") / 2
     bore = positive_mm(row["bolt_hole_diameter_mm"], "Bolt hole diameter") / 2
     height = positive_mm(row["height_mm"], "Overall height")
@@ -3483,6 +3489,62 @@ def square_bored_timber_plate(row, result, nail_holes, tooth_layout):
                       datum="Bolt axis X = Y = 0 mm, underside Z = 0 mm, optional nail holes on X",
                       representation="Type C9 square single-sided toothed timber plate with a raised collar")
     return f'units("mm")\ncomponent = {plate}{teeth}{holes}{translation}\n', result
+
+
+def cast_spiked_timber_plate(row, result, spike_alignment):
+    outer = positive_mm(row["outside_diameter_mm"], "Ring outside diameter") / 2
+    bore = positive_mm(row["inside_diameter_mm"], "Ring inside diameter") / 2
+    height = positive_mm(row["height_mm"], "Overall height")
+    stock = positive_mm(row["thickness_mm"], "Ring web thickness")
+    root = positive_mm(row["spike_root_diameter_mm"], "Spike root diameter") / 2
+    tip = positive_mm(row["cad_spike_tip_diameter_mm"], "Selected truncated tip diameter") / 2
+    rings = [positive_mm(row["inner_spike_circle_mm"], "Inner spike circle diameter") / 2]
+    if row["outer_spike_circle_mm"] is not None:
+        rings.append(positive_mm(row["outer_spike_circle_mm"], "Outer spike circle diameter") / 2)
+    count = row["spikes_per_face"]
+    if not isinstance(count, int) or count < 4 or count % len(rings):
+        raise ValueError("Spike count must divide equally into the spike circles")
+    count_per_circle = count // len(rings)
+    step = math.tau / count_per_circle
+    alignment = spike_alignment or ("aligned" if row["faces_must_align"] else "staggered")
+    if alignment not in ("aligned", "staggered") or (row["faces_must_align"] and alignment != "aligned"):
+        raise ValueError("This size requires aligned spikes" if row["faces_must_align"] else "Invalid spike alignment")
+
+    projection = (height - stock) / 2
+    draft = math.tan(math.radians(7.5))
+    cap_slope = math.tan(math.radians(60))
+    cap_height = (root - projection * draft - tip) / (cap_slope - draft)
+    if not (bore + root < rings[0] <= rings[-1] < outer - root and 0 < cap_height < projection):
+        raise ValueError("The spike bases and tapered tips must fit the ring")
+    if 2 * rings[0] * math.sin(step / 2) <= 2 * root:
+        raise ValueError("Adjacent spike roots on the same circle overlap")
+    if len(rings) == 2:
+        spacing = math.hypot(rings[1] - rings[0], 2 * math.sqrt(math.prod(rings)) * math.sin(step / 4))
+        if spacing <= 2 * root:
+            raise ValueError("Spike roots on the inner and outer circles overlap")
+
+    tip_start = projection - cap_height
+    spike = [(0, -stock / 4), (root, -stock / 4), (root, 0), (root - tip_start * draft, tip_start),
+             (tip, projection), (0, projection), (0, -stock / 4)]
+    half_stock = stock / 2
+    web = [(bore, -half_stock), (outer, -half_stock), (outer, half_stock), (bore, half_stock), (bore, -half_stock)]
+    additions = []
+    for side in (1, -1):
+        for ring_index, radius in enumerate(rings):
+            phase = step * (ring_index + (side < 0 and alignment == "staggered")) / 2
+            for index in range(count_per_circle):
+                angle = phase + step * index
+                x, y = radius * math.cos(angle), radius * math.sin(angle)
+                flip = "" if side > 0 else " | rot(180,0,0)"
+                additions.append(f" | union(revolve({spike}, segs=32){flip} | move({x},{y},{side * half_stock}))")
+    result.update(type="C10", outside_diameter_mm=2 * outer, inside_diameter_mm=2 * bore,
+                  height_mm=height, thickness_mm=stock, material="EN-GJMB-350-10 malleable cast iron",
+                  spikes_per_face=count, spike_root_diameter_mm=2 * root, cad_spike_tip_diameter_mm=2 * tip,
+                  spike_projection_mm=projection, spike_draft_deg=7.5, spike_tip_included_angle_deg=120,
+                  inner_spike_circle_mm=2 * rings[0], outer_spike_circle_mm=row["outer_spike_circle_mm"],
+                  spike_alignment=alignment, datum="Ring axis X = Y = 0 mm, web midplane Z = 0 mm",
+                  representation="Type C10 malleable cast iron ring with conical spikes on both faces")
+    return f'units("mm")\ncomponent = revolve({web}, segs=128)' + "".join(additions) + "\n", result
 
 
 def square_timber_outline(peak, root, run, zigzag_edges):
@@ -3923,6 +3985,8 @@ def main():
             component.add_argument("--nail-holes", action="store_true", help="Include the optional nail holes")
             component.add_argument("--tooth-layout", choices=("mixed", "parallel"),
                                    help="Choose the C8 mixed or all-parallel tooth fold lines")
+            component.add_argument("--spike-alignment", choices=("aligned", "staggered"),
+                                   help="Choose the relative alignment of the C10 spike patterns")
         if name in ("e-clip", "wire-snap-ring"):
             component.add_argument("--state", choices=("free", "seated"), default="free",
                                    help="Choose the free outline or the nominal seated assembly envelope")
@@ -4031,7 +4095,7 @@ def main():
                 script, result = timber_shear_plate(dimensions, args.size, standard)
             elif args.command == "timber-toothed-plate":
                 script, result = timber_toothed_plate(dimensions, args.size, standard, args.nail_holes,
-                                                      args.tooth_layout)
+                                                      args.tooth_layout, args.spike_alignment)
             elif args.command == "bearing-lockwasher":
                 script, result = bearing_lockwasher(dimensions, args.size, standard)
             elif args.command in ("round-head-grooved-pin", "countersunk-head-grooved-pin"):
